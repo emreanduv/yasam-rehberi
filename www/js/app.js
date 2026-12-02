@@ -811,7 +811,7 @@ function settingsView() {
     <section class="panel"><div class="panel-h">Gösterilecek mealler</div><div>
       ${E.meals.map((t) => row(esc(E.source(t).name), "meal:" + t, S.meals.includes(t))).join("")}</div></section>
     <section class="panel"><div class="panel-h">Görünüm</div><div>
-      ${row("Arapça metni göster", "arabic", S.arabic)}${EN ? "" : row("Tefsir açıklamasını göster", "tafsir", S.tafsir)}</div></section>
+      ${row(EN ? "Night reading (Gece Ufku)" : "Gece okuma (Gece Ufku)", "gece", geceAcik())}${row("Arapça metni göster", "arabic", S.arabic)}${EN ? "" : row("Tefsir açıklamasını göster", "tafsir", S.tafsir)}</div></section>
     <section class="panel"><div class="panel-h">Kaynaklar</div>
       <table class="src"><thead><tr><th>Eser</th><th>Sürüm</th><th>Güncelleme</th></tr></thead><tbody>
       ${(EN ? E.sources.filter((s) => E.meals.includes(s.id)) : E.sources).map((s) => `<tr><td>${esc(s.name)}</td><td>${esc(s.version || "—")}</td><td>${s.updated ? esc(s.updated.split("-").reverse().join(".")) : "—"}</td></tr>`).join("")}
@@ -1483,6 +1483,7 @@ document.addEventListener("change", async (e) => {
     if (!next.length) { el.checked = true; toast("En az bir meal seçili olmalı"); return; }
     S.meals = next;
   } else { S[key] = el.checked; }
+  if (key === "gece") temaUygula();
   await store.set("settings", S);
 });
 
@@ -1518,6 +1519,8 @@ async function boot() {
     }
   }
   S = { ...S, ...(await store.get("settings", {})) };
+  temaUygula();
+  ozelGun();
   if (KURAN && (!Array.isArray(S.meals) || !S.meals.some((t) => E.meals.includes(t)))) S.meals = [...E.meals];
   saved = await store.get("saved", []);
   kaza = await store.get("kaza", {});
@@ -1536,6 +1539,25 @@ async function boot() {
   if (S.acilis === "sofra" && (!location.hash || location.hash === "#/")) history.replaceState(null, "", "#/sofra");
   lastHash = location.hash;
   route();
+}
+
+// ── Gece Ufku: gece okuma modu ve bayram/kandil şeridi (Mr. Anduv! ortak modülü) ──
+// Ayar yoksa cihazın koyu/açık görünümüne uyar; seçilince saklanır.
+function geceAcik() { return typeof S.gece === "boolean" ? S.gece : !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches); }
+function temaUygula() {
+  const g = geceAcik(), h = document.documentElement;
+  if (g) h.setAttribute("data-tema", "gece"); else h.removeAttribute("data-tema");
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", g ? "#0B1022" : "#14171a");
+}
+function ozelGun() {
+  if (!window.AnduvOrtak) return;
+  const b = window.AnduvOrtak.bayramModu({ dini: true });
+  document.querySelector(".bayram-serit")?.remove();
+  if (!b || b.tur === "ay") return;
+  const s = document.createElement("div");
+  s.className = "bayram-serit"; s.setAttribute("role", "note");
+  s.textContent = (b.tur === "anma" ? "" : "✦ ") + (EN ? b.ad.en : b.ad.tr) + (b.tur === "anma" ? "" : " ✦");
+  document.body.insertBefore(s, document.body.firstChild);
 }
 
 boot().catch((err) => {
