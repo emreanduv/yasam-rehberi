@@ -14,5 +14,7 @@
 <script src="dil.js"></script>
 <script type="module" src="js/app.js"></script>
 <script>/* Ekran uyanık kalsın (web, PWA, VR tarayıcı): dokunulmasa da kararmasın */(function(){var k=null;function al(){try{if(!k&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(function(x){k=x;x.addEventListener('release',function(){k=null;});}).catch(function(){});}catch(e){}}['pointerdown','keydown','touchend'].forEach(function(e){addEventListener(e,al,{passive:true});});document.addEventListener('visibilitychange',al);al();})();</script>
+<script src="vitrin.js"></script>
+<script>if (window.Vitrin) /* Vitrin (P06): Diğer oyunlarımız */ Vitrin.kur({ urun: 'yasamrehberi', dil: () => document.documentElement.lang === 'en' ? 'en' : 'tr', ayarSatiri: '.rows [data-act="rh-oner"]', renk: { zemin: '#1e2226', yazi: '#efe8d4', vurgu: '#c9a227' } });</script>
 </body>
 </html>
