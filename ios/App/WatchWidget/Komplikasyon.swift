@@ -44,11 +44,13 @@ struct VakitKaydi: TimelineEntry {
     var bugun: [Int] = []    // günün altı vakti (dakika)
     var siradaki: Int = 2
     var yarin: Bool = false
+    var kalanMod: Bool = false   // "Kalan süre" komplikasyonu: AKŞ 00:41
 }
 
 struct VakitSaglayici: AppIntentTimelineProvider {
+    var kalanMod = false
     func placeholder(in context: Context) -> VakitKaydi {
-        VakitKaydi(date: .now, ad: "Öğle", saat: "12:53", zaman: .now.addingTimeInterval(3600), ilAdi: "İstanbul", bugun: [370, 457, 773, 932, 1078, 1160], siradaki: 2)
+        VakitKaydi(date: .now, ad: "Öğle", saat: "12:53", zaman: .now.addingTimeInterval(2460), ilAdi: "İstanbul", bugun: [370, 457, 773, 932, 1078, 1160], siradaki: 2, kalanMod: kalanMod)
     }
     #if os(watchOS)
     // watchOS'ta kadran ayarı öneri listesinden seçilir: her il bir seçenek (alfabetik)
@@ -84,6 +86,13 @@ struct VakitSaglayici: AppIntentTimelineProvider {
         let y = yer(configuration)
         var kayitlar: [VakitKaydi] = []
         var an = Date()
+        if kalanMod {
+            // Saniyesiz geri sayım: her dakika başında bir kayıt, önümüzdeki 2 saat (watchOS sınırları içinde)
+            let dakikaBasi = Date(timeIntervalSince1970: (an.timeIntervalSince1970 / 60).rounded(.down) * 60)
+            kayitlar.append(kayit(yer: y, an: an))
+            for i in 1...120 { kayitlar.append(kayit(yer: y, an: dakikaBasi.addingTimeInterval(Double(i) * 60))) }
+            return Timeline(entries: kayitlar, policy: .atEnd)
+        }
         // Şimdiden başlayıp her vakit girişinde yeni kayıt: önümüzdeki ~24 saat
         for _ in 0..<7 {
             let k = kayit(yer: y, an: an)
@@ -96,7 +105,7 @@ struct VakitSaglayici: AppIntentTimelineProvider {
         let d = Vakit.durum(lat: yer.lat, lon: yer.lon, an)
         let dk = Int((d.zaman.timeIntervalSince(Vakit.gunBasi(Vakit.trGun(d.zaman))) / 60).rounded())
         return VakitKaydi(date: an, ad: Vakit.ad[d.siradaki], saat: Vakit.hhmm(dk), zaman: d.zaman, ilAdi: yer.ad,
-                          bugun: d.bugun, siradaki: d.siradaki, yarin: d.yarin)
+                          bugun: d.bugun, siradaki: d.siradaki, yarin: d.yarin, kalanMod: kalanMod)
     }
 }
 
@@ -108,7 +117,47 @@ struct VakitGorunum: View {
     private var saatParca: (String, String) { let p = k.saat.split(separator: ":"); return p.count == 2 ? (String(p[0]), String(p[1])) : (k.saat, "") }
     private var kisaAd: String { k.ad.count > 6 ? String(k.ad.prefix(5)) : k.ad }
 
+    /// Vakte kalan süre, saniyesiz: "00:41" (yukarı yuvarlanır; vakit girmeden 00:00 görünmez)
+    private var kalan: String { let m = max(1, Int((k.zaman.timeIntervalSince(k.date) / 60).rounded(.up))); return String(format: "%02d:%02d", m / 60, m % 60) }
+    private var ucHarf: String { String(k.ad.prefix(3)) }
+
     var body: some View {
+        if k.kalanMod { kalanGorunum } else { saatGorunum }
+    }
+
+    // "Kalan süre" komplikasyonu (Oğuzhan'ın önerisi): AKŞ 00:41; yer varsa vakit saatiyle birlikte
+    @ViewBuilder private var kalanGorunum: some View {
+        switch aile {
+        case .accessoryInline:
+            ViewThatFits {
+                Text("\(k.ad) \(k.saat) · \(kalan)")
+                Text("\(ucHarf) \(k.saat) · \(kalan)")
+                Text("\(k.ad) \(kalan)")
+                Text("\(ucHarf) \(kalan)")
+                Text(kalan)
+            }
+        case .accessoryCircular:
+            VStack(spacing: -1) {
+                Text(kisaAd).font(.system(size: 10, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.6)
+                Text(kalan).font(.system(size: 16, weight: .bold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
+                Text(k.saat).font(.system(size: 10, weight: .medium)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.5).opacity(0.75)
+            }
+        #if os(watchOS)
+        case .accessoryCorner:
+            Text(kalan).font(.system(size: 14, weight: .bold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
+                .widgetLabel { Text("\(k.ad) \(k.saat)") }
+        #endif
+        default: // accessoryRectangular
+            VStack(alignment: .leading, spacing: 1) {
+                Text("\(k.ad) · \(k.saat)").font(.system(size: 15, weight: .bold)).lineLimit(1).minimumScaleFactor(0.6)
+                Text("\(kalan) kaldı").font(.system(size: 20, weight: .bold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
+                Text(k.ilAdi).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    @ViewBuilder private var saatGorunum: some View {
         switch aile {
         case .accessoryInline:
             // Tek satırlık yer (Fotoğraflar/Portre kadranının alt yazısı) dar: "AKŞAM 17…" diye kesilmesin.
@@ -217,6 +266,29 @@ struct OrtaWidget: View {
 #endif
 
 @main
+struct YasamRehberiKomplikasyonlar: WidgetBundle {
+    var body: some Widget {
+        YasamRehberiKomplikasyon()
+        YasamRehberiKalanSure()
+    }
+}
+
+/// Kadranda "AKŞ 00:41": sıradaki vakte kalan süre, saniyesiz, dakikada bir güncellenir
+struct YasamRehberiKalanSure: Widget {
+    var body: some WidgetConfiguration {
+        AppIntentConfiguration(kind: "YasamRehberiKalan", intent: VakitAyari.self, provider: VakitSaglayici(kalanMod: true)) { k in
+            VakitGorunum(k: k).containerBackground(for: .widget) { ArkaPlan() }
+        }
+        .configurationDisplayName("Vakte kalan süre")
+        .description("Sıradaki vakte kalan süre, saniyesiz (ör. Akş 00:41)")
+        #if os(watchOS)
+        .supportedFamilies([.accessoryRectangular, .accessoryCircular, .accessoryCorner, .accessoryInline])
+        #else
+        .supportedFamilies([.accessoryRectangular, .accessoryCircular, .accessoryInline])
+        #endif
+    }
+}
+
 struct YasamRehberiKomplikasyon: Widget {
     var body: some WidgetConfiguration {
         AppIntentConfiguration(kind: "YasamRehberiVakit", intent: VakitAyari.self, provider: VakitSaglayici()) { k in

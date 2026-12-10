@@ -180,3 +180,7 @@ Emre: "çizimler, görseller yalapşap; çok daha iyisini yapabilirsin." Bütün
 - 27 Kasım 11:2x: Emre onayladı. 1.6.1 (derleme 43) App Store incelemesine gönderildi. Onay gelince SON-SURUM → 1.6.1.
 - 27 Kasım 15:5x: Emre saatinden fotoğraf attı: Fotoğraflar kadranının alt satırında (accessoryInline) "AKŞAM 17…" kesiliyor. Düzeltme: ViewThatFits ("Akşam 17:45" → "Akş 17:45" → "17:45"). 1.6.1 incelemeden geri çekildi (asc-surum geri_cek), yeni derleme 1.6.1 ile yeniden gönderilecek.
 - 27 Kasım: 1.6.1 derleme 44 (Watch tek satır düzeltmesiyle) yeniden incelemeye gönderildi.
+
+## 10 Aralık 2026 · 1.6.2 "Vakte kalan süre" komplikasyonu → TestFlight
+- 1.6.1 yayında (SON-SURUM 1.6.1). Oğuzhan (kullanıcı): "AKŞ 17:13 vaktin saati; benim istediğim saniye olmadan AKŞ 00:41 yazsın, seçenek olarak; ikisi aynı anda olursa mükemmel."
+- İkinci widget türü `YasamRehberiKalan` (WidgetBundle): dakikada bir kayıt (2 saat, .atEnd), kalan süre yukarı yuvarlanır. Tek satırda ViewThatFits: "Akşam 17:13 · 00:41" → "Akş 17:13 · 00:41" → "Akşam 00:41" → "Akş 00:41" → "00:41". Eski "Sıradaki vakit" aynen duruyor; kadranda hangisi istenirse o seçilir.
