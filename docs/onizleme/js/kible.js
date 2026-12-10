@@ -32,7 +32,9 @@ export async function getPosition() {
     try {
       const perm = await Geo.checkPermissions();
       if (perm.location !== "granted" && perm.coarseLocation !== "granted") {
-        const r = await Geo.requestPermissions({ permissions: ["location", "coarseLocation"] });
+        // Android: yalnız yaklaşık konum istenir (manifestte ACCESS_FINE_LOCATION yok); iOS'ta ikisi aynı izindir
+        const android = window.Capacitor?.getPlatform?.() === "android";
+        const r = await Geo.requestPermissions({ permissions: android ? ["coarseLocation"] : ["location", "coarseLocation"] });
         if (r.location !== "granted" && r.coarseLocation !== "granted") throw new Error("izin");
       }
     } catch (e) {
