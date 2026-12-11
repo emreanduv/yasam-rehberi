@@ -196,3 +196,4 @@ Emre: "çizimler, görseller yalapşap; çok daha iyisini yapabilirsin." Bütün
 ## 11 Aralık 2026 · 1.6.3 widget konumu (kullanıcı görüşü) → TestFlight
 - 1.6.2 yayında (SON-SURUM 1.6.2). Oğuzhan: "kilit ekranı sayacı ve vakti güzel; tek sıkıntı konum, hep İstanbul; uygulamada vakitler konuma göre."
 - Sebep: widget/komplikasyon yalnız `CLLocationManager().location` önbelleğine bakıyordu; widget sürecinde boş gelince İstanbul'a düşüyordu. Düzeltme: `TekKonum` (widget içinde tek seferlik requestLocation, 8 sn, il düzeyi doğruluk) + CLGeocoder ile şehir adı; son konum widget'ın kendi ayarında saklanır. AppDelegate her öne gelişte `WidgetCenter.reloadAllTimelines()`.
+- 11 Aralık 12:1x: Emre onayladı. App Store: 1.6.3 (derleme 46) WAITING_FOR_REVIEW. Google Play: 1.6.3 (22) dahili testte yayında; kapalı test taslağı hâlâ 21, testler başlarken 22 ile değiştirilecek.
