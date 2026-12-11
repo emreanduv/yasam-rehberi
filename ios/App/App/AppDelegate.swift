@@ -1,5 +1,6 @@
 import UIKit
 import Capacitor
+import WidgetKit
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -9,6 +10,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         SesKoruyucu.shared.baslat() // ses koruyucu: arka plandan dönünce ses geri gelsin
         application.isIdleTimerDisabled = true // ekran uyanık kalsın (maç izlerken kararmasın)
+        // Kilit ekranı/ana ekran widget'ı uygulama her öne geldiğinde yenilensin (konum değiştiyse yeni şehir)
+        NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { _ in
+            WidgetCenter.shared.reloadAllTimelines()
+        }
         // Override point for customization after application launch.
         return true
     }

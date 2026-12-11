@@ -65,25 +65,36 @@ struct VakitSaglayici: AppIntentTimelineProvider {
     }
     #endif
     func snapshot(for configuration: VakitAyari, in context: Context) async -> VakitKaydi {
-        kayit(yer: yer(configuration), an: .now)
+        kayit(yer: await yer(configuration), an: .now)
     }
 
-    /// Seçili il varsa o; yoksa saatin bilinen konumu; o da yoksa saat uygulamasındaki il / İstanbul
-    private func yer(_ c: VakitAyari) -> (lat: Double, lon: Double, ad: String) {
+    /// Seçili il varsa o; yoksa cihazın şu anki konumu (widget kendisi bir kez ister, şehir adıyla);
+    /// alınamazsa son bilinen konum; o da yoksa İstanbul.
+    /// (Kullanıcı görüşü, 11 Aralık 2026: "kilit ekranında hep İstanbul görünüyor" — eskiden yalnız önbellekteki
+    /// konuma bakılıyordu, widget sürecinde o hep boş geliyordu.)
+    private func yer(_ c: VakitAyari) async -> (lat: Double, lon: Double, ad: String) {
         if let il = c.il?.id {
             let (lat, lon) = Vakit.koord[il - 1]
             return (lat, lon, Vakit.il[il - 1])
         }
-        let m = CLLocationManager()
-        let izin = m.authorizationStatus
-        if izin == .authorizedWhenInUse || izin == .authorizedAlways, let l = m.location {
-            return (l.coordinate.latitude, l.coordinate.longitude, "Konumum")
+        let d = UserDefaults.standard
+        if let l = await TekKonum().al() {
+            let lat = l.coordinate.latitude, lon = l.coordinate.longitude
+            var ad = d.string(forKey: "wSonAd") ?? "Konumum"
+            let eskiLat = d.object(forKey: "wSonLat") as? Double, eskiLon = d.object(forKey: "wSonLon") as? Double
+            let uzak = eskiLat == nil || abs((eskiLat ?? 0) - lat) + abs((eskiLon ?? 0) - lon) > 0.05
+            if uzak || d.string(forKey: "wSonAd") == nil { ad = await TekKonum.sehirAdi(l) ?? "Konumum" }
+            d.set(lat, forKey: "wSonLat"); d.set(lon, forKey: "wSonLon"); d.set(ad, forKey: "wSonAd")
+            return (lat, lon, ad)
+        }
+        if let lat = d.object(forKey: "wSonLat") as? Double, let lon = d.object(forKey: "wSonLon") as? Double {
+            return (lat, lon, d.string(forKey: "wSonAd") ?? "Konumum")
         }
         let (lat, lon) = Vakit.koord[33]
         return (lat, lon, "İstanbul")
     }
     func timeline(for configuration: VakitAyari, in context: Context) async -> Timeline<VakitKaydi> {
-        let y = yer(configuration)
+        let y = await yer(configuration)
         var kayitlar: [VakitKaydi] = []
         var an = Date()
         if kalanMod {
@@ -301,5 +312,48 @@ struct YasamRehberiKomplikasyon: Widget {
         #else
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular, .accessoryCircular, .accessoryInline])
         #endif
+    }
+}
+
+
+/// Widget/komplikasyon sürecinde tek seferlik konum (il düzeyi yeter), 8 sn zaman aşımıyla
+@MainActor
+final class TekKonum: NSObject, CLLocationManagerDelegate {
+    private var m: CLLocationManager?
+    private var bekleyen: CheckedContinuation<CLLocation?, Never>?
+
+    func al() async -> CLLocation? {
+        let m = CLLocationManager()
+        self.m = m
+        switch m.authorizationStatus {
+        case .denied, .restricted, .notDetermined: return m.location
+        default: break
+        }
+        if let l = m.location, abs(l.timestamp.timeIntervalSinceNow) < 15 * 60 { return l }
+        return await withCheckedContinuation { c in
+            bekleyen = c
+            m.delegate = self
+            m.desiredAccuracy = kCLLocationAccuracyKilometer
+            m.requestLocation()
+            DispatchQueue.main.asyncAfter(deadline: .now() + 8) { [weak self] in self?.bitir(m.location) }
+        }
+    }
+    nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        let l = locations.last
+        Task { @MainActor in self.bitir(l) }
+    }
+    nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
+        Task { @MainActor in self.bitir(nil) }
+    }
+    private func bitir(_ l: CLLocation?) {
+        guard let c = bekleyen else { return }
+        bekleyen = nil
+        c.resume(returning: l)
+    }
+
+    /// Şehir/ilçe adı (CLGeocoder; ağ yoksa nil)
+    static func sehirAdi(_ l: CLLocation) async -> String? {
+        let p = try? await CLGeocoder().reverseGeocodeLocation(l, preferredLocale: Locale(identifier: "tr_TR")).first
+        return p?.administrativeArea ?? p?.locality ?? p?.subAdministrativeArea
     }
 }

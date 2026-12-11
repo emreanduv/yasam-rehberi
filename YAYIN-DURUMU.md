@@ -192,3 +192,7 @@ Emre: "çizimler, görseller yalapşap; çok daha iyisini yapabilirsin." Bütün
   - Kapalı test (Alpha): bütün ülkeler seçili; 1.6.2 (21) taslak sürüm hazır, sürüm notları TR+EN. Test kullanıcıları (Testers Community grubu) Emre kredi alınca eklenip incelemeye gönderilecek.
   - Dahili test: 1.6.2 (21) yayında.
   - Kalan tek beyan: Uygulama içeriği → tacirlik durumu (hesap "satıcı"; bu uygulama için "geçerli değil" önerilir, ücretsiz/kazançsız). Yasal beyan olduğu için Emre'nin onayıyla.
+
+## 11 Aralık 2026 · 1.6.3 widget konumu (kullanıcı görüşü) → TestFlight
+- 1.6.2 yayında (SON-SURUM 1.6.2). Oğuzhan: "kilit ekranı sayacı ve vakti güzel; tek sıkıntı konum, hep İstanbul; uygulamada vakitler konuma göre."
+- Sebep: widget/komplikasyon yalnız `CLLocationManager().location` önbelleğine bakıyordu; widget sürecinde boş gelince İstanbul'a düşüyordu. Düzeltme: `TekKonum` (widget içinde tek seferlik requestLocation, 8 sn, il düzeyi doğruluk) + CLGeocoder ile şehir adı; son konum widget'ın kendi ayarında saklanır. AppDelegate her öne gelişte `WidgetCenter.reloadAllTimelines()`.
