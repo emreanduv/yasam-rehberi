@@ -833,7 +833,7 @@ function settingsView() {
       <div class="panel-b" style="font-size:13px;line-height:1.5;color:#3d382d;border-top:1px solid var(--panel-line)">
         ${EN ? "English translations: Marmaduke Pickthall (1930, public domain; text from Tanzil.net via the open quran-api project) and Saheeh International by the Noor International Center (QuranEnc.com, version 1.1.2), both shown without any change." : `Mealler ve tefsir <a href="https://quranenc.com">QuranEnc.com</a>'dan alınmıştır ve hiçbir değişiklik yapılmadan gösterilir.`}
         ${linkTanzil(E.core.meta.arabic_credit)}
-        <br>Ezan bildirim sesi: <a href="https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg">“Beautiful adhan”</a>, Adam-synagda, Wikimedia Commons (CC0, kamu malı); ilk 30 saniyesi.
+        <br>Ezan bildirim sesi: <a href="https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg">“Beautiful adhan”</a>, Adam-synagda, Wikimedia Commons (CC0, kamu malı); ilk 30 saniyesi. "İkinci okuyuş": aynı kaydın ilk 30 saniyesi, makamı korunarak yapay zekâ ses dönüştürmesiyle (ElevenLabs) başka bir sese çevrildi.
       </div>
     </section>
     ${EN ? "" : `<a class="btn-go btn-dark" href="https://quranenc.com/tr/browse/turkish_rwwad">${ICON.note}Mealle ilgili not gönder</a>`}
@@ -959,8 +959,8 @@ function bildirimPanel(pos) {
     ${V.VAKITLER.map((v) => row(`${v.ad}${v.key === "aksam" ? " <small>(Ramazan'da iftar)</small>" : v.key === "gunes" ? " <small>(doğuş)</small>" : ""}`, "k:" + v.key, a.keys[v.key], !a.on)).join("")}
     ${row("Ramazan'da sahur hatırlatması <small>(imsaktan 45 dk önce)</small>", "sahur", a.sahur, !a.on)}
     ${onceSel}
-    <label class="opt"><span>Bildirim sesi${a.ses === "ezan" && a.once ? ` <small>(ezan vakit girince çalar; önceden hatırlatmada kısa ses)</small>` : ""}</span>
-    <select data-act="vses" class="nz-sel" ${a.on ? "" : "disabled"}>${[["dit", "Kısa ses"], ["ezan", "Ezan (ilk 30 sn)"], ["sistem", "Telefonun sesi"]]
+    <label class="opt"><span>Bildirim sesi${(a.ses === "ezan" || a.ses === "ezan2") && a.once ? ` <small>(ezan vakit girince çalar; önceden hatırlatmada kısa ses)</small>` : ""}</span>
+    <select data-act="vses" class="nz-sel" ${a.on ? "" : "disabled"}>${[["dit", "Kısa ses"], ["ezan", "Ezan (ilk 30 sn)"], ["ezan2", "Ezan · ikinci okuyuş (ilk 30 sn)"], ["sistem", "Telefonun sesi"]]
       .map(([k, l]) => `<option value="${k}" ${a.ses === k ? "selected" : ""}>${l}</option>`).join("")}</select></label>
     </div>
     <div class="panel-b nz-foot" id="nz-bstat">${!pos ? "Bildirimler için önce konumu kullan." : a.on ? "Kuruluyor…" : "Kapalı."}</div>

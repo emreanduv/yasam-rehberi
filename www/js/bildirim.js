@@ -7,8 +7,12 @@ const KANAL = "vakit";
 const SES = "dit.wav";
 // Bildirim sesleri: "dit" kısa ses · "ezan" vakit girince ezan (30 sn; Wikimedia Commons, CC0) · "sistem" telefonun sesi.
 // Android'de ses kanala bağlıdır: her ses için ayrı kanal.
-const IOS_SES = { dit: "dit.wav", ezan: "ezan.caf", sistem: undefined };
-const KANALLAR = { dit: [KANAL, "dit.wav", "Vakit girdiğinde kısa bir ses"], ezan: ["vakit-ezan", "ezan.ogg", "Vakit girince ezan sesi"], sistem: ["vakit-sistem", undefined, "Telefonun bildirim sesi"] };
+// "ezan2": aynı CC0 kaydın ilk 30 sn'si, ElevenLabs ses dönüştürmesiyle ikinci bir okuyuş sesine çevrilmiş hâli (makam aynı).
+const IOS_SES = { dit: "dit.wav", ezan: "ezan.caf", ezan2: "ezan2.caf", sistem: undefined };
+const KANALLAR = { dit: [KANAL, "dit.wav", "Vakit girdiğinde kısa bir ses"], ezan: ["vakit-ezan", "ezan.ogg", "Vakit girince ezan sesi"],
+  ezan2: ["vakit-ezan2", "ezan2.ogg", "Vakit girince ezan (ikinci okuyuş)"], sistem: ["vakit-sistem", undefined, "Telefonun bildirim sesi"] };
+const KANAL_AD = { dit: "Namaz vakitleri", ezan: "Namaz vakitleri · ezan", ezan2: "Namaz vakitleri · ezan (ikinci okuyuş)", sistem: "Namaz vakitleri · telefon sesi" };
+export const ezanMi = (ses) => ses === "ezan" || ses === "ezan2";
 const sesBilgi = (ses) => ({ sound: android() ? KANALLAR[ses][1] : IOS_SES[ses], channelId: KANALLAR[ses][0] });
 
 export const destekli = () => !!LN();
@@ -30,7 +34,7 @@ export async function izinIste() {
   if (android()) {
     try {
       for (const [ses, [id, sound, description]] of Object.entries(KANALLAR))
-        await ln.createChannel({ id, name: ses === "dit" ? "Namaz vakitleri" : ses === "ezan" ? "Namaz vakitleri · ezan" : "Namaz vakitleri · telefon sesi",
+        await ln.createChannel({ id, name: KANAL_AD[ses],
           description, importance: 5, ...(sound ? { sound } : {}), vibration: true, visibility: 1 });
     } catch { /* kanal zaten var */ }
   }
@@ -71,7 +75,7 @@ export async function kur(list, base = ID_BASE, ses = "dit") {
     notifications: list.map((n) => ({
       id: n.id, title: n.title, body: n.body,
       schedule: { at: n.at, allowWhileIdle: true },
-      ...sesBilgi(ses === "ezan" && !n.ezan ? "dit" : (KANALLAR[ses] ? ses : "dit")),
+      ...sesBilgi(ezanMi(ses) && !n.ezan ? "dit" : (KANALLAR[ses] ? ses : "dit")),
     })),
   });
   return list.length;
