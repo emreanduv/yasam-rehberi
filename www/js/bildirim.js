@@ -7,10 +7,9 @@ const KANAL = "vakit";
 const SES = "dit.wav";
 // Bildirim sesleri: "dit" kısa ses · "ezan" vakit girince ezan (30 sn; Wikimedia Commons, CC0) · "sistem" telefonun sesi.
 // Android'de ses kanala bağlıdır: her ses için ayrı kanal.
-// "ezan2": ikinci okuyuş; ElevenLabs ses sentezi (kendi ses modelimiz), ilk 29 sn (store/ses/ezan2-kaynak.json).
-const IOS_SES = { dit: "dit.wav", ezan: "ezan.caf", ezan2: "ezan2.caf", sistem: undefined };
-const KANALLAR = { dit: [KANAL, "dit.wav", "Vakit girdiğinde kısa bir ses"], ezan: ["vakit-ezan", "ezan.ogg", "Vakit girince ezan sesi"],
-  ezan2: ["vakit-ezan2", "ezan2.ogg", "Vakit girince ezan (ikinci okuyuş)"], sistem: ["vakit-sistem", undefined, "Telefonun bildirim sesi"] };
+// "ezan2": ikinci okuyuş için ayrılmış yer; ses dosyası hazır olunca KANALLAR/IOS_SES'e eklenir (araclar/ezan2-hazirla.sh).
+const IOS_SES = { dit: "dit.wav", ezan: "ezan.caf", sistem: undefined };
+const KANALLAR = { dit: [KANAL, "dit.wav", "Vakit girdiğinde kısa bir ses"], ezan: ["vakit-ezan", "ezan.ogg", "Vakit girince ezan sesi"], sistem: ["vakit-sistem", undefined, "Telefonun bildirim sesi"] };
 const KANAL_AD = { dit: "Namaz vakitleri", ezan: "Namaz vakitleri · ezan", ezan2: "Namaz vakitleri · ezan (ikinci okuyuş)", sistem: "Namaz vakitleri · telefon sesi" };
 export const ezanMi = (ses) => ses === "ezan" || ses === "ezan2";
 const sesBilgi = (ses) => ({ sound: android() ? KANALLAR[ses][1] : IOS_SES[ses], channelId: KANALLAR[ses][0] });

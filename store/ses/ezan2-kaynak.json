@@ -1,8 +1,0 @@
-{
- "baslik": "Ezan · ikinci okuyuş",
- "arac": "ElevenLabs metinden sese (eleven_v4), kendi profesyonel ses modelimiz",
- "tarih": "2026-12-12",
- "istem": "ElevenLabs'te kendi hazırladığımız ezan metni (iki denemeden ikincisi seçildi)",
- "kesim": "ilk 29,0 sn (28,7–29,3 sn arası cümle sonu sessizliğinde), loudnorm -16 LUFS",
- "lisans": "Kendi üretimimiz (ElevenLabs ücretli plan ticari kullanım hakkı)"
-}
