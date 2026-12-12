@@ -11,7 +11,7 @@ window.DIL_EN = {
 "Sor": "Ask",
 "Sureler": "Surahs",
 "Tesbih": "Tasbih",
-"Saat": "Clock",
+"Saat": "Time",
 "Çarşı": "Bazaar",
 "Miras": "Inheritance",
 "Aç": "Open",
@@ -861,5 +861,10 @@ window.DIL_EN = {
 "30 dk önce": "30 min before",
 "45 dk önce": "45 min before",
 "1 saat önce": "1 hour before",
-"(ezan vakit girince çalar; önceden hatırlatmada kısa ses)": "(the adhan plays when the time comes; short sound for the early reminder)"
+"(ezan vakit girince çalar; önceden hatırlatmada kısa ses)": "(the adhan plays when the time comes; short sound for the early reminder)",
+"Günün öğüdü": "Today's advice",
+"Neden?": "Why?",
+"Sofra'na göre": "From your Sofra",
+"Bildirim açık": "Notification on",
+"Her gün bir öğüt ve sebebi: beslenme, su, hareket, uyku, nefes. Sofra'yı kullanıyorsan dünkü kaydına göre seçilir. Bildirim için vakit bildirimlerine izin vermiş olman yeter.": "A piece of advice and its reason every day: food, water, movement, sleep, breathing. If you use Sofra, it is picked from yesterday's log. Allowing prayer-time notifications is enough."
 };

@@ -14,6 +14,13 @@ const sesBilgi = (ses) => ({ sound: android() ? KANALLAR[ses][1] : IOS_SES[ses],
 export const destekli = () => !!LN();
 const android = () => window.Capacitor?.getPlatform?.() === "android";
 
+/** İzin sormadan: bildirim izni zaten verilmiş mi? (öğüt gibi kendiliğinden kurulanlar için) */
+export async function izinVar() {
+  const ln = LN();
+  if (!ln) return false;
+  try { return (await ln.checkPermissions()).display === "granted"; } catch { return false; }
+}
+
 export async function izinIste() {
   const ln = LN();
   if (!ln) return false;

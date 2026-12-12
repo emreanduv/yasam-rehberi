@@ -198,3 +198,8 @@ Emre: "çizimler, görseller yalapşap; çok daha iyisini yapabilirsin." Bütün
 - Sebep: widget/komplikasyon yalnız `CLLocationManager().location` önbelleğine bakıyordu; widget sürecinde boş gelince İstanbul'a düşüyordu. Düzeltme: `TekKonum` (widget içinde tek seferlik requestLocation, 8 sn, il düzeyi doğruluk) + CLGeocoder ile şehir adı; son konum widget'ın kendi ayarında saklanır. AppDelegate her öne gelişte `WidgetCenter.reloadAllTimelines()`.
 - 11 Aralık 12:1x: Emre onayladı. App Store: 1.6.3 (derleme 46) WAITING_FOR_REVIEW. Google Play: 1.6.3 (22) dahili testte yayında; kapalı test taslağı hâlâ 21, testler başlarken 22 ile değiştirilecek.
 - 11 Aralık 14:1x: Emre onayladı; Play tacirlik beyanı kaydedildi (bu uygulama için satıcı değil). Kapalı test taslağı 22 (1.6.3) ile güncellendi. Play'de yayınlama özetinde bekleyen değişiklikler (mağaza girişi, ülkeler, tacirlik) kapalı test başlatılırken birlikte incelemeye gönderilecek; eksik yalnız Testers Community testçi grubu.
+
+## 12 Aralık 2026 · 1.6.4 Günün öğüdü (Emre'nin fikri)
+- 1.6.3 yayında (SON-SURUM 1.6.3). Emre: "angarya (içtiğin suyu işle) yerine doğru yönlendirme: su iç, ibadet saati, meditasyon zamanı, dengeli beslen; bugün sebze ağırlıklı ye desin ama sebebini de söylesin."
+- `www/js/ogut.js`: 25 öğüt + 3 Ramazan öğüdü (başlık, öğüt, neden, kaynak; TR+EN). Sofra'nın dünkü kaydı varsa kişisel seçim (lif < 18 g → sebze; su < %60 → su; adım < %50 → yürüyüş, nedenin başına dünkü rakam). Bugün'de "Günün öğüdü" kartı ("Neden?" açılır), günlük bildirim (OGUT_BASE 4000, 3 gün ileri, saat Ayarlar'da, izin sormaz).
+- Sofra: su bildirimleri "işle" demeden sebep söylüyor; Sofra'nın günlük motivasyon bildirimi kaldırıldı (öğüt onun yerine; günde iki dürtme olmasın).

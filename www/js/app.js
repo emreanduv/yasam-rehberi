@@ -10,6 +10,7 @@ import { KURAN } from "./ozellik.js";
 import * as RH from "./rehber.js";
 import { KAVRAM_EN } from "./en-kavram.js";
 import { sahneKur } from "./sahne.js";
+import { gununOgudu } from "./ogut.js";
 import { RAHLE as RAHLE_CIZIM, BANT, KONU } from "./cizim.js";
 
 // ---------------------------------------------------------------------------
@@ -17,7 +18,7 @@ import { RAHLE as RAHLE_CIZIM, BANT, KONU } from "./cizim.js";
 // ---------------------------------------------------------------------------
 const APP_NAME = "Yaşam Rehberi";
 const MAKER = "Bir Mr. Anduv! yapımıdır.";
-const VERSION = "1.6.3";
+const VERSION = "1.6.4";
 const EN = !!(window.DIL && window.DIL.kod === "en");   // dil English: Pickthall (1930, kamu malı) ve Saheeh International (QuranEnc.com, izinli; HUKUK.md H6)
 const QURANENC = { rowwad: "turkish_rwwad", ozek: "turkish_shahin", saban: "turkish_shaban", muhtasar: "turkish_mokhtasar" };
 const SHORT = { rowwad: "Rowwad", ozek: "Ali Özek", saban: "Ş. Britiş", pickthall: "Pickthall", saheeh: "Saheeh Intl." };
@@ -460,6 +461,7 @@ function bugunView() {
     ${gunAyet}
     <a class="bg-devam" href="#/tesbih"><span class="bg-devam-r">${tesbihHalka(tz.n, tz.h)}</span><span class="bg-devam-z"><small>Son zikir</small>${esc(tz.ad)}</span>
       <span class="btn-go bg-devam-b">DEVAM ${tz.h ? `${tz.n}/${tz.h}` : tz.n} ${ICON.next}</span></a>
+    ${ogutPanel()}
     ${sofraPanel()}
     ${kazaPanel()}
     ${pos ? bildirimPanel(pos) : ""}
@@ -782,6 +784,14 @@ function savedView() {
     : `<div class="empty">Henüz kaydedilmiş ayet yok.<br>Bir ayeti açıp “Kaydet”e dokunduğunda burada görünür.</div>`}</main>`;
 }
 
+function ogutAyarPanel() {
+  const acik = S.ogut !== false, saat = Number.isFinite(S.ogutSaat) ? S.ogutSaat : 10;
+  return `<section class="panel"><div class="panel-h">Günün öğüdü</div><div class="panel-b">
+    <div class="seg"><button class="${acik ? "on" : ""}" data-act="ogut" data-k="1">Bildirim açık</button><button class="${acik ? "" : "on"}" data-act="ogut" data-k="0">Kapalı</button></div>
+    <label class="opt" style="margin-top:8px"><span>Saat</span><select data-act="ogutsaat" class="nz-sel" ${acik ? "" : "disabled"}>${[7, 8, 9, 10, 11, 12, 14, 17, 20].map((h) => `<option value="${h}" ${h === saat ? "selected" : ""}>${String(h).padStart(2, "0")}.00</option>`).join("")}</select></label>
+    <div style="font-size:13px;color:var(--muted);margin-top:8px">Her gün bir öğüt ve sebebi: beslenme, su, hareket, uyku, nefes. Sofra'yı kullanıyorsan dünkü kaydına göre seçilir. Bildirim için vakit bildirimlerine izin vermiş olman yeter.</div></div></section>`;
+}
+
 function acilisPanel() {
   const a = S.acilis === "sofra" ? "sofra" : "bugun";
   const b = (k, ad) => `<button class="${a === k ? "on" : ""}" data-act="acilis" data-k="${k}">${ad}</button>`;
@@ -799,6 +809,7 @@ function settingsView() {
       hiçbir veri toplanmaz. Vakitler Diyanet'in hesap yöntemiyle telefonda hesaplanır.</div></section>
     <section class="panel"><div class="panel-h">Dil · Language</div><div class="rows"><a class="row" href="#" data-act="dil"><span>${window.DIL ? (window.DIL.kod === "en" ? "English" : "Türkçe") : "Türkçe"}</span><span class="meta">${window.DIL && window.DIL.kod === "en" ? "Türkçe’ye geç" : "Switch to English"} ›</span></a></div></section>
     ${acilisPanel()}
+    ${ogutAyarPanel()}
     ${RH.ayarPanelleri(view.silOnay)}
     <div class="made" style="font-style:normal;color:var(--muted)">Reklamsız ve ücretsiz · Sürüm ${VERSION}</div>
     <div class="made">${esc(MAKER)}</div>
@@ -826,6 +837,7 @@ function settingsView() {
     <div class="credits" style="text-align:center">Veri sürümü: ${esc(E.core.meta.built)}</div>
     <section class="panel"><div class="panel-h">Dil · Language</div><div class="rows"><a class="row" href="#" data-act="dil"><span>${window.DIL ? (window.DIL.kod === "en" ? "English" : "Türkçe") : "Türkçe"}</span><span class="meta">${window.DIL && window.DIL.kod === "en" ? "Türkçe’ye geç" : "Switch to English"} ›</span></a></div></section>
     ${acilisPanel()}
+    ${ogutAyarPanel()}
     ${RH.ayarPanelleri(view.silOnay)}
     <div class="made" style="font-style:normal;color:var(--muted)">Reklamsız ve ücretsiz · Sürüm ${VERSION}</div>
     <div class="made">${esc(MAKER)}</div>
@@ -995,7 +1007,32 @@ function modulView(ad) {
 const MOD_KEYS = ["mrAnduvTesbih.v1", "vakit-v1"];
 const modVeri = {};
 const modYazT = {};
-const SAAT_BASE = 2000, SAAT_MAX = 20, TESBIH_BASE = 3000, TESBIH_MAX = 6;
+const SAAT_BASE = 2000, SAAT_MAX = 20, TESBIH_BASE = 3000, TESBIH_MAX = 6, OGUT_BASE = 4000;
+
+// Günün öğüdü: her gün tek bildirim (varsayılan 10.00), "gir, işle" değil "şunu yap, çünkü…". İzin sormaz;
+// vakit bildirimleri için izin verilmişse kurulur. Ayarlar → Günün öğüdü ile kapatılır.
+const ogutDil = () => (window.DIL && window.DIL.kod === "en" ? "en" : "tr");
+const ogutRamazan = (d) => { try { return !!V.hicri(d).ramazan; } catch { return false; } };
+async function ogutBildirimKur() {
+  if (!B.destekli()) return;
+  if (S.ogut === false) { await B.iptal(OGUT_BASE); return; }
+  if (!(await B.izinVar())) return;
+  const saat = Number.isFinite(S.ogutSaat) ? S.ogutSaat : 10, now = Date.now() + 60000, list = [];
+  for (let g = 0; g < 4 && list.length < 3; g++) {
+    const at = new Date(); at.setDate(at.getDate() + g); at.setHours(saat, 0, 0, 0);
+    if (at.getTime() < now) continue;
+    const o = gununOgudu(at, { dil: ogutDil(), ramazan: ogutRamazan(at) });
+    list.push({ id: OGUT_BASE + list.length, at, title: `${ogutDil() === "en" ? "Today's advice" : "Günün öğüdü"} · ${o.baslik}`.slice(0, 80), body: `${o.ogut} ${o.neden.split(/(?<=[.;])\s/)[0]}`.slice(0, 220) });
+  }
+  await B.kur(list, OGUT_BASE);
+}
+function ogutPanel() {
+  const d = new Date(), o = gununOgudu(d, { dil: ogutDil(), ramazan: ogutRamazan(d) });
+  return `<section class="panel ogut"><div class="panel-h"><span>Günün öğüdü</span>${o.kisisel ? `<span class="ogut-kisi">Sofra'na göre</span>` : ""}</div><div class="panel-b">
+    <div class="ogut-b">${esc(o.baslik)}</div><p class="ogut-t">${esc(o.ogut)}</p>
+    <details class="ogut-n"><summary>Neden?</summary><p>${esc(o.neden)}</p><small>${ogutDil() === "en" ? `Source: ${esc(o.kaynak)} · General information, not medical advice.` : `Kaynak: ${esc(o.kaynak)} · Genel bilgilendirmedir, tıbbi tavsiye değildir.`}</small></details>
+  </div></section>`;
+}
 
 async function saatBildirimKur() {
   if (!B.destekli()) return;
@@ -1369,7 +1406,7 @@ function route() {
 // Uygulama arka plandan dönünce: bildirimleri ileriye yenile, Namaz ekranındaysa vakitleri tazele
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState !== "visible" || !E) return;
-  bildirimKur().catch(() => {});
+  bildirimKur().then(() => ogutBildirimKur()).catch(() => {});
   saatBildirimKur().catch(() => {});
   tesbihBildirimKur().catch(() => {});
   if (/^(#\/?)?$|^#\/(namaz|kible)/.test(location.hash) && !kible.stop) route();
@@ -1410,6 +1447,7 @@ document.addEventListener("click", async (e) => {
   if (act === "kaza-sifir") { if (!view.kazaSifir) { view.kazaSifir = true; route(); return; } kaza = {}; view.kazaSifir = false; await store.set("kaza", kaza); toast("Kaza sayıları sıfırlandı"); route(); return; }
   if (act === "rh-bastan") { RH.bastan(); toast("Rehber baştan başladı"); if (location.hash && location.hash !== "#/") location.hash = "#/"; else route(); return; }
   if (act === "rh-oner" || act === "rh-paylas-kart") { RH.puanKartKapat(); RH.paylas(toast); return; }
+  if (act === "ogut") { S.ogut = el.dataset.k === "1"; await store.set("settings", S); ogutBildirimKur().catch(() => {}); route(); return; }
   if (act === "acilis") { S.acilis = el.dataset.k === "sofra" ? "sofra" : "bugun"; await store.set("settings", S); route(); return; }
   if (act === "dil") { e.preventDefault(); if (window.DIL) window.DIL.degistir(); return; }
   if (act === "rh-yaz") { RH.puanKartKapat(); RH.bizeYaz(VERSION, `konum ${S.konum ? "seçili" : "yok"} · bildirim ${S.vakit?.on ? "açık" : "kapalı"}`); return; }
@@ -1460,6 +1498,7 @@ document.addEventListener("click", async (e) => {
 document.addEventListener("change", async (e) => {
   const el = e.target;
   if (el.dataset.act === "mr-tog") { const g = mirasGirdi(); g[el.dataset.k] = el.dataset.k === "es" ? (el.checked ? 1 : 0) : el.checked; await mirasDegisti(); return; }
+  if (el.dataset.act === "ogutsaat") { S.ogutSaat = Number(el.value); await store.set("settings", S); ogutBildirimKur().catch(() => {}); return; }
   if (el.dataset.act === "vopt" || el.dataset.act === "vonce" || el.dataset.act === "vses") {
     const a = ayarVakit();
     if (el.dataset.act === "vonce") a.once = Number(el.value);
@@ -1472,6 +1511,7 @@ document.addEventListener("change", async (e) => {
     S.vakit = a;
     await store.set("settings", S);
     if (!a.on) await bildirimKur();   // kapatınca bekleyenleri sil
+    ogutBildirimKur().catch(() => {});
     route();
     return;
   }
@@ -1534,6 +1574,7 @@ async function boot() {
   tesbihBildirimKur().catch(() => {});
   await RH.rehberHazirla(store, !!(S.konum || saved.length || Object.values(modVeri).some(Boolean)));
   if (S.acilis === "sofra" && (!location.hash || location.hash === "#/")) history.replaceState(null, "", "#/sofra");
+  setTimeout(() => ogutBildirimKur().catch(() => {}), 3000);
   lastHash = location.hash;
   route();
 }

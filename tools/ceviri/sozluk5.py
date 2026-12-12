@@ -34,4 +34,6 @@ SOZ = {
 "Ezandan önce de hatırlat": "Also remind me before the adhan", "(ör. \"Öğle ezanına 15 dakika kaldı\")": "(e.g. \"15 minutes to the Dhuhr adhan\")",
 "Kapalı": "Off", "5 dk önce": "5 min before", "10 dk önce": "10 min before", "15 dk önce": "15 min before", "20 dk önce": "20 min before", "30 dk önce": "30 min before", "45 dk önce": "45 min before", "1 saat önce": "1 hour before",
 "(ezan vakit girince çalar; önceden hatırlatmada kısa ses)": "(the adhan plays when the time comes; short sound for the early reminder)",
+"Günün öğüdü": "Today's advice", "Neden?": "Why?", "Sofra'na göre": "From your Sofra", "Bildirim açık": "Notification on", "Saat": "Time",
+"Her gün bir öğüt ve sebebi: beslenme, su, hareket, uyku, nefes. Sofra'yı kullanıyorsan dünkü kaydına göre seçilir. Bildirim için vakit bildirimlerine izin vermiş olman yeter.": "A piece of advice and its reason every day: food, water, movement, sleep, breathing. If you use Sofra, it is picked from yesterday's log. Allowing prayer-time notifications is enough.",
 }
