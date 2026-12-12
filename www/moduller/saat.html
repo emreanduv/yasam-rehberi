@@ -415,6 +415,13 @@ const TYPES={
  sleep:{ad:'Yatma saati',info:'Gece hazırlığı',sender:'Gece Nöbeti',sound:'gong',icon:'moon',mode:'repeat',d:{title:'Yatma saati',time:'23:30',before:30,days:[]}},
  custom:{ad:'Serbest',info:'Ne istersen',sender:'Asistan',sound:'zil',icon:'bell',mode:'repeat',d:{title:'',time:'12:00',days:[]}}
 };
+// Bildirim metinleri: sayaç ya da "uygulamaya gir, işle" değil; ne yapılacağı ve kısaca neden (Yaşam Rehberi 1.6.6).
+const ICERIK={
+ water:{b:'Bir bardak su iç 💧',m:['Su içmek bünyeye çok iyi gelir; hafif susuzluk bile dikkati ve enerjiyi düşürür.','Gün içine yayılan su en iyisidir; şimdi bir bardak, sonra bir sonrakine.','Baş ağrısı ve yorgunluğun sık sebebi susuzluktur; bir bardak su iç, birkaç adım at.','Acıktığını sanıyorsan önce su iç; susuzluk çoğu zaman açlıkla karışır.','Böbrekler ve sindirim düzenli suyla rahat çalışır; masana bir bardak su koy.','Su molası: kalk, bir bardak su iç, omuzlarını gevşet.']},
+ break:{b:'Gözlerini dinlendir 👀',m:['20 saniye boyunca 6 metre uzağa bak; göz yorgunluğu ve baş ağrısı azalır.','Ekrandan başını kaldır, birkaç kez göz kırp; gözün kurumasını önler.','Uzağa, mümkünse pencereden dışarı bak; göz kasları gevşer.']},
+ med:{m:['Her gün aynı saatte almak düzeni korur ve unutmayı önler.']},
+ sleep:{m:['Ekranı bırak, ışıkları kıs; düzenli uyku ertesi günün enerjisidir.','Yarına üç kısa not al, sonra bırak; zihin dinlenince uyku kolay gelir.']}
+};
 const MODES={interval:'Aralıklı',prayer:'Namaz vakitleri',once:'Tek sefer',repeat:'Tekrarlı (gün seç)',yearly:'Her yıl'};
 
 const PRESETS=[
@@ -487,9 +494,9 @@ function occ(r,d){
   const out=[],dow=d.getDay(),ds=ymd(d),T=remTitle(r);
   const dayOk=!r.days||!r.days.length||r.days.includes(dow);
   const push=(min,short,subj,body)=>{if(min>=0&&min<1440)out.push({min:Math.round(min),short,subj,body,r})};
-  const withBefore=(t,label)=>{if(r.before>0)push(t-r.before,label,`${T}: ${r.before} dk kaldı`,`${T} ${hm(t)}'de.${r.note?' '+r.note:''}`);push(t,label,T,(r.note||'Şimdi.'))};
+  const withBefore=(t,label)=>{if(r.before>0)push(t-r.before,label,`${T}: ${r.before} dk kaldı`,`${T} ${hm(t)}'de.${r.note?' '+r.note:''}`);push(t,label,T,(r.note||(ICERIK[r.type]?ICERIK[r.type].m[(+ds.slice(8)||0)%ICERIK[r.type].m.length]:'Şimdi.')))};
   switch(r.mode){
-    case 'interval':{if(!dayOk)break;const a=toMin(r.from),b=toMin(r.to),e=Math.max(5,+r.every||60);for(let t=a;t<=b;t+=e)push(t,r.title||TYPES[r.type].ad,r.title||TYPES[r.type].ad,r.type==='water'?`Bugün ${waterToday().count}/${waterToday().goal} bardak.`:(r.note||'Kısa bir mola zamanı.'));break}
+    case 'interval':{if(!dayOk)break;const a=toMin(r.from),b=toMin(r.to),e=Math.max(5,+r.every||60);let i=+ds.slice(8)||0;for(let t=a;t<=b;t+=e,i++){const O=ICERIK[r.type],baslik=(!r.title||r.title===TYPES[r.type].d.title)&&O?O.b:(r.title||TYPES[r.type].ad);push(t,r.title||TYPES[r.type].ad,baslik,r.note||(O?O.m[i%O.m.length]:'Kısa bir mola zamanı.'))}break}
     case 'prayer':{const pt=prayerTimes(d);for(const[k,nm]of PR){if(!r.prayers||!r.prayers[k])continue;if(r.before>0)push(pt[k]-r.before,nm,`${nm} vaktine ${r.before} dk`,`${nm} ${hm(pt[k])}'de. Hazırlanma vakti.`);push(pt[k],nm,`${nm} vakti`,k==='gunes'?`Güneş doğdu, ${hm(pt[k])}.`:`${nm} vakti girdi, ${hm(pt[k])}.`)}break}
     case 'once':{if(r.date!==ds)break;const t=toMin(r.time);
       if(r.type==='match'){if(r.morning&&t>9*60)push(9*60,'Maç günü','Bugün maç günü',`${T}${r.comp?' · '+r.comp:''}, ${hm(t)}.`);if(r.before>0)push(t-r.before,'Maç',`${T}: ${r.before} dk kaldı`,`Formalar hazır mı? Başlama ${hm(t)}.`);push(t,'Maç',`${T} başlıyor`,'Hakem düdüğü çaldı. İyi seyirler.');push(t+45,'Devre','Devre arası',`${T} · ilk yarı bitti (yaklaşık).`)}
