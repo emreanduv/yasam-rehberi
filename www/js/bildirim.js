@@ -7,7 +7,7 @@ const KANAL = "vakit";
 const SES = "dit.wav";
 // Bildirim sesleri: "dit" kısa ses · "ezan" vakit girince ezan (30 sn; Wikimedia Commons, CC0) · "sistem" telefonun sesi.
 // Android'de ses kanala bağlıdır: her ses için ayrı kanal.
-// "ezan2": aynı CC0 kaydın ilk 30 sn'si, ElevenLabs ses dönüştürmesiyle ikinci bir okuyuş sesine çevrilmiş hâli (makam aynı).
+// "ezan2": ikinci okuyuş; ElevenLabs ses sentezi (kendi ses modelimiz), ilk 29 sn (store/ses/ezan2-kaynak.json).
 const IOS_SES = { dit: "dit.wav", ezan: "ezan.caf", ezan2: "ezan2.caf", sistem: undefined };
 const KANALLAR = { dit: [KANAL, "dit.wav", "Vakit girdiğinde kısa bir ses"], ezan: ["vakit-ezan", "ezan.ogg", "Vakit girince ezan sesi"],
   ezan2: ["vakit-ezan2", "ezan2.ogg", "Vakit girince ezan (ikinci okuyuş)"], sistem: ["vakit-sistem", undefined, "Telefonun bildirim sesi"] };
