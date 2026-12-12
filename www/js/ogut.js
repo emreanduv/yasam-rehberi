@@ -110,3 +110,51 @@ export function gununOgudu(gun = new Date(), { dil = "tr", ramazan = false } = {
     return sec(bul("yuruyus"), en ? `Yesterday you took about ${s.adim.toLocaleString("en-GB")} steps.` : `Dün yaklaşık ${s.adim.toLocaleString("tr-TR")} adım atmışsın.`);
   return sec(OGUTLER[((n * 7) % OGUTLER.length + OGUTLER.length) % OGUTLER.length]);
 }
+
+// ─── Gün içi molalar: beden ve zihin için kısa hatırlatmalar ─────────────────────────────────────────
+// Emre (12 Aralık 2026): "ayağa kalk, yürü, temiz hava al… uygulama tam bir sağlıklı yaşam rehberine dönüşsün,
+// hem mental hem fiziksel sağlık için hatırlatsın." Her hatırlatma ne yapılacağını ve kısaca nedenini söyler;
+// "uygulamaya gir, işle" demez. Günün saatine göre seçilir, namaz vakitlerine denk getirilmez.
+// [başlık, metin] TR / EN; z: sabah | gun | ikindi | aksam; r: Ramazan gündüzünde uygun mu (yeme-içme yok)
+const M = (z, r, tr, en) => ({ z, r, tr, en });
+export const MOLALAR = [
+  M("sabah", 1, ["Güne esneyerek başla", "Boyun, omuz ve bel için iki dakika hafif esneme; kaslar ısınır, gün tutuk değil rahat başlar."], ["Start with a stretch", "Two minutes of gentle neck, shoulder and back stretches; the day starts loose, not stiff."]),
+  M("sabah", 1, ["Perdeyi aç, ışığa çık", "Sabah ışığı iç saati ayarlar; akşam uykun zamanında gelir. Beş dakika pencere önü ya da balkon."], ["Open the curtains", "Morning light sets your body clock so sleep comes on time tonight. Five minutes by a window or outside."]),
+  M("sabah", 1, ["Bugünün tek işi", "Günün en önemli tek işini şimdi belirle; zihin dağınıklığı azalır, akşam içi rahat olur."], ["Today's one thing", "Pick the single most important task of the day now; less mental clutter, an easier evening."]),
+  M("gun", 1, ["Kalk, beş dakika yürü", "Uzun oturmak dolaşımı yavaşlatır. Kalk, koridorda ya da dışarıda beş dakika yürü."], ["Stand up, walk five minutes", "Long sitting slows circulation. Get up and walk for five minutes."]),
+  M("gun", 1, ["Temiz hava al", "Pencereyi aç ya da dışarı çık; birkaç derin nefes. Taze hava ve kısa mola dikkati tazeler."], ["Get some fresh air", "Open a window or step outside for a few deep breaths. Fresh air and a short break refresh attention."]),
+  M("gun", 1, ["Gözlerini dinlendir", "20-20-20: ekrandan kalk, 20 saniye boyunca uzağa (6 metre) bak. Göz yorgunluğu ve baş ağrısı azalır."], ["Rest your eyes", "20-20-20: look 20 feet (6 m) away for 20 seconds. Less eye strain and fewer headaches."]),
+  M("gun", 1, ["Omuzlarını bırak", "Omuzlarını kulağa kaldır, üç saniye tut, bırak; üç kez. Masa başı gerginliği çözülür."], ["Drop your shoulders", "Lift shoulders to your ears, hold three seconds, release; three times. Desk tension eases."]),
+  M("gun", 1, ["Duruşunu düzelt", "Sırtını yasla, ekranı göz hizasına al, ayaklar yere bassın. Bel ve boyun ağrısını önler."], ["Fix your posture", "Back against the chair, screen at eye level, feet flat. Prevents back and neck pain."]),
+  M("gun", 0, ["Bir bardak su", "Hafif susuzluk bile dikkati düşürür; masana bir bardak su koy."], ["A glass of water", "Even mild dehydration dulls focus; put a glass of water on your desk."]),
+  M("gun", 1, ["Merdivenden in", "Bir sonraki inişte asansör yerine merdiven. Gün içine serpilen küçük hareketler toplanır."], ["Take the stairs", "Next time, stairs instead of the lift. Small movements add up."]),
+  M("ikindi", 1, ["Bir dakika nefes", "Dört sayıda al, dört tut, altı sayıda ver; beş kez. Uzun nefes vermek sakinleştirir, öğleden sonra yorgunluğunu alır."], ["One minute of breathing", "In for four, hold four, out for six; five times. Long exhales calm you and lift the afternoon slump."]),
+  M("ikindi", 1, ["Kalk, esne, yürü", "İkindi durgunluğu çoğu zaman hareketsizliktendir. İki dakika esne, birkaç dakika yürü."], ["Stand, stretch, walk", "The afternoon slump is often just stillness. Stretch two minutes, walk a few."]),
+  M("ikindi", 0, ["Atıştırmadan önce su", "Acıktığını hissediyorsan önce bir bardak su iç, on dakika bekle; susuzluk açlıkla karışır."], ["Water before a snack", "Feeling peckish? Drink a glass of water and wait ten minutes; thirst masquerades as hunger."]),
+  M("ikindi", 1, ["Bildirimleri sustur", "Yarım saat bildirimleri kapat, tek işe odaklan. Sürekli bölünmek zihni yorar."], ["Silence notifications", "Mute notifications for half an hour and focus on one task. Constant interruptions tire the mind."]),
+  M("ikindi", 1, ["Gün ışığında yürü", "Hava açıksa on dakika dışarıda yürü; gün ışığı ve hareket ruh hâlini iyileştirir."], ["Walk in daylight", "If it's bright, walk outside for ten minutes; daylight and movement lift your mood."]),
+  M("aksam", 1, ["Bir yakınını ara", "Bugün bir dostunu ya da büyüğünü ara, hâlini sor. Yakın ilişkiler ruh sağlığının en güçlü dayanağıdır."], ["Call someone close", "Call a friend or an elder today and ask how they are. Close relationships are a strong support for mental health."]),
+  M("aksam", 1, ["Ekranı bırak", "Yatmadan bir saat önce telefonu başka odaya koy; ekran ışığı uykuyu geciktirir."], ["Put the screen away", "An hour before bed, leave the phone in another room; screen light delays sleep."]),
+  M("aksam", 1, ["Günün üç güzel şeyi", "Bugün iyi giden üç şeyi düşün ya da yaz. Şükürle bakmak zihni sakinleştirir."], ["Three good things", "Think of or write down three things that went well today. Gratitude calms the mind."]),
+  M("aksam", 1, ["Akşam yürüyüşü", "Akşam yemeğinden sonra on dakika yürü; sindirime ve uykuya iyi gelir."], ["Evening walk", "Walk ten minutes after dinner; it helps digestion and sleep."]),
+  M("aksam", 1, ["Yarını hafiflet", "Yarın için üç kısa not al, sonra bırak. Yapılacaklar kâğıtta durunca zihin dinlenir."], ["Lighten tomorrow", "Jot three notes for tomorrow, then let go. With tasks on paper, the mind rests."]),
+  M("aksam", 1, ["Sessiz beş dakika", "Telefonu bir kenara bırak, beş dakika sessizce otur ya da camdan bak. Gün sindirilir."], ["Five quiet minutes", "Set the phone aside and sit quietly for five minutes. Let the day settle."]),
+];
+
+const MOLA_SAAT = { 2: [11, 16], 4: [10.5, 13, 15.5, 18], 6: [10, 11.5, 13.5, 15, 16.5, 19] };
+const zaman = (h) => (h < 12 ? "sabah" : h < 15 ? "gun" : h < 18 ? "ikindi" : "aksam");
+
+/** Bir günün molaları: [{at, title, body}] — vakitler (Date[]) ±20 dk'ya denk gelirse 25 dk kaydırılır */
+export function molaPlani(gun, { adet = 4, dil = "tr", ramazan = false, vakitler = [] } = {}) {
+  const saatler = MOLA_SAAT[adet] || MOLA_SAAT[4], n = gunNo(gun), out = [], kullanilan = new Set();
+  saatler.forEach((h, i) => {
+    const at = new Date(gun); at.setHours(Math.floor(h), Math.round((h % 1) * 60), 0, 0);
+    for (let k = 0; k < 3 && vakitler.some((v) => Math.abs(v - at) < 20 * 60000); k++) at.setMinutes(at.getMinutes() + 25);
+    const z = zaman(at.getHours() + at.getMinutes() / 60);
+    const havuz = MOLALAR.filter((m) => m.z === z && (!ramazan || m.r) && !kullanilan.has(m));
+    const m = havuz[(n * 5 + i * 3) % havuz.length]; kullanilan.add(m);
+    const [title, body] = m[dil] || m.tr;
+    out.push({ at, title, body });
+  });
+  return out;
+}

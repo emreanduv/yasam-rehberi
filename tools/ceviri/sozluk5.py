@@ -36,4 +36,6 @@ SOZ = {
 "(ezan vakit girince çalar; önceden hatırlatmada kısa ses)": "(the adhan plays when the time comes; short sound for the early reminder)",
 "Günün öğüdü": "Today's advice", "Neden?": "Why?", "Sofra'na göre": "From your Sofra", "Bildirim açık": "Notification on", "Saat": "Time",
 "Her gün bir öğüt ve sebebi: beslenme, su, hareket, uyku, nefes. Sofra'yı kullanıyorsan dünkü kaydına göre seçilir. Bildirim için vakit bildirimlerine izin vermiş olman yeter.": "A piece of advice and its reason every day: food, water, movement, sleep, breathing. If you use Sofra, it is picked from yesterday's log. Allowing prayer-time notifications is enough.",
+"Gün içi molalar": "Daily breaks", "Seyrek": "Rarely", "Normal": "Normal", "Sık": "Often",
+"Gün içinde beden ve zihin için kısa hatırlatmalar: kalk, biraz yürü; temiz hava al; gözlerini dinlendir; bir dakika nefes; akşam ekranı bırak, bir yakınını ara. Seyrek günde 2, Normal 4, Sık 6; 10.00–19.00 arası, namaz vakitlerine denk getirilmez. Ramazan'da gündüz yeme-içme hatırlatılmaz.": "Short reminders for body and mind during the day: stand up and walk a bit; get fresh air; rest your eyes; a minute of breathing; in the evening, put the screen away and call someone close. Rarely 2 a day, Normal 4, Often 6; between 10:00 and 19:00, never at prayer times. No food or drink reminders during Ramadan daytime.",
 }

@@ -10,7 +10,7 @@ import { KURAN } from "./ozellik.js";
 import * as RH from "./rehber.js";
 import { KAVRAM_EN } from "./en-kavram.js";
 import { sahneKur } from "./sahne.js";
-import { gununOgudu } from "./ogut.js";
+import { gununOgudu, molaPlani } from "./ogut.js";
 import { RAHLE as RAHLE_CIZIM, BANT, KONU } from "./cizim.js";
 
 // ---------------------------------------------------------------------------
@@ -789,7 +789,10 @@ function ogutAyarPanel() {
   return `<section class="panel"><div class="panel-h">Günün öğüdü</div><div class="panel-b">
     <div class="seg"><button class="${acik ? "on" : ""}" data-act="ogut" data-k="1">Bildirim açık</button><button class="${acik ? "" : "on"}" data-act="ogut" data-k="0">Kapalı</button></div>
     <label class="opt" style="margin-top:8px"><span>Saat</span><select data-act="ogutsaat" class="nz-sel" ${acik ? "" : "disabled"}>${[7, 8, 9, 10, 11, 12, 14, 17, 20].map((h) => `<option value="${h}" ${h === saat ? "selected" : ""}>${String(h).padStart(2, "0")}.00</option>`).join("")}</select></label>
-    <div style="font-size:13px;color:var(--muted);margin-top:8px">Her gün bir öğüt ve sebebi: beslenme, su, hareket, uyku, nefes. Sofra'yı kullanıyorsan dünkü kaydına göre seçilir. Bildirim için vakit bildirimlerine izin vermiş olman yeter.</div></div></section>`;
+    <div style="font-size:13px;color:var(--muted);margin-top:8px">Her gün bir öğüt ve sebebi: beslenme, su, hareket, uyku, nefes. Sofra'yı kullanıyorsan dünkü kaydına göre seçilir. Bildirim için vakit bildirimlerine izin vermiş olman yeter.</div></div></section>
+  <section class="panel"><div class="panel-h">Gün içi molalar</div><div class="panel-b">
+    <div class="seg">${[[0, "Kapalı"], [2, "Seyrek"], [4, "Normal"], [6, "Sık"]].map(([n, t]) => `<button class="${molaAdet() === n ? "on" : ""}" data-act="mola" data-k="${n}">${t}</button>`).join("")}</div>
+    <div style="font-size:13px;color:var(--muted);margin-top:8px">Gün içinde beden ve zihin için kısa hatırlatmalar: kalk, biraz yürü; temiz hava al; gözlerini dinlendir; bir dakika nefes; akşam ekranı bırak, bir yakınını ara. Seyrek günde 2, Normal 4, Sık 6; 10.00–19.00 arası, namaz vakitlerine denk getirilmez. Ramazan'da gündüz yeme-içme hatırlatılmaz.</div></div></section>`;
 }
 
 function acilisPanel() {
@@ -1007,7 +1010,7 @@ function modulView(ad) {
 const MOD_KEYS = ["mrAnduvTesbih.v1", "vakit-v1"];
 const modVeri = {};
 const modYazT = {};
-const SAAT_BASE = 2000, SAAT_MAX = 20, TESBIH_BASE = 3000, TESBIH_MAX = 6, OGUT_BASE = 4000;
+const SAAT_BASE = 2000, SAAT_MAX = 20, TESBIH_BASE = 3000, TESBIH_MAX = 6, OGUT_BASE = 4000, MOLA_BASE = 5000;
 
 // Günün öğüdü: her gün tek bildirim (varsayılan 10.00), "gir, işle" değil "şunu yap, çünkü…". İzin sormaz;
 // vakit bildirimleri için izin verilmişse kurulur. Ayarlar → Günün öğüdü ile kapatılır.
@@ -1026,6 +1029,28 @@ async function ogutBildirimKur() {
   }
   await B.kur(list, OGUT_BASE);
 }
+// Gün içi molalar (beden + zihin): kalk-yürü, temiz hava, göz, nefes, bir yakınını ara…
+// Sıklık: 0 kapalı, 2 seyrek, 4 normal (varsayılan), 6 sık. Namaz vaktine ±20 dk denk gelmez.
+// iOS 64 bekleyen bildirim sınırı yüzünden en çok 8 tane (yaklaşık iki gün) kurulur.
+const molaAdet = () => ([0, 2, 4, 6].includes(S.mola) ? S.mola : 4);
+async function molaBildirimKur() {
+  if (!B.destekli()) return;
+  const adet = molaAdet();
+  if (!adet) { await B.iptal(MOLA_BASE); return; }
+  if (!(await B.izinVar())) return;
+  const now = Date.now() + 60000, list = [], k = S.konum;
+  for (let g = 0; g < 3 && list.length < 8; g++) {
+    const gun = new Date(); gun.setDate(gun.getDate() + g); gun.setHours(12, 0, 0, 0);
+    let vakitler = [];
+    try { if (k && Number.isFinite(k.lat)) vakitler = Object.values(V.times(k.lat, k.lon, gun)).filter((x) => x instanceof Date); } catch {}
+    for (const m of molaPlani(gun, { adet, dil: ogutDil(), ramazan: ogutRamazan(gun), vakitler })) {
+      if (m.at.getTime() < now || list.length >= 8) continue;
+      list.push({ id: MOLA_BASE + list.length, at: m.at, title: m.title.slice(0, 80), body: m.body.slice(0, 220) });
+    }
+  }
+  await B.kur(list, MOLA_BASE);
+}
+function saglikBildirimKur() { return ogutBildirimKur().then(() => molaBildirimKur()); }
 function ogutPanel() {
   const d = new Date(), o = gununOgudu(d, { dil: ogutDil(), ramazan: ogutRamazan(d) });
   return `<section class="panel ogut"><div class="panel-h"><span>Günün öğüdü</span>${o.kisisel ? `<span class="ogut-kisi">Sofra'na göre</span>` : ""}</div><div class="panel-b">
@@ -1406,7 +1431,7 @@ function route() {
 // Uygulama arka plandan dönünce: bildirimleri ileriye yenile, Namaz ekranındaysa vakitleri tazele
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState !== "visible" || !E) return;
-  bildirimKur().then(() => ogutBildirimKur()).catch(() => {});
+  bildirimKur().then(() => saglikBildirimKur()).catch(() => {});
   saatBildirimKur().catch(() => {});
   tesbihBildirimKur().catch(() => {});
   if (/^(#\/?)?$|^#\/(namaz|kible)/.test(location.hash) && !kible.stop) route();
@@ -1448,6 +1473,7 @@ document.addEventListener("click", async (e) => {
   if (act === "rh-bastan") { RH.bastan(); toast("Rehber baştan başladı"); if (location.hash && location.hash !== "#/") location.hash = "#/"; else route(); return; }
   if (act === "rh-oner" || act === "rh-paylas-kart") { RH.puanKartKapat(); RH.paylas(toast); return; }
   if (act === "ogut") { S.ogut = el.dataset.k === "1"; await store.set("settings", S); ogutBildirimKur().catch(() => {}); route(); return; }
+  if (act === "mola") { S.mola = Number(el.dataset.k); await store.set("settings", S); molaBildirimKur().catch(() => {}); route(); return; }
   if (act === "acilis") { S.acilis = el.dataset.k === "sofra" ? "sofra" : "bugun"; await store.set("settings", S); route(); return; }
   if (act === "dil") { e.preventDefault(); if (window.DIL) window.DIL.degistir(); return; }
   if (act === "rh-yaz") { RH.puanKartKapat(); RH.bizeYaz(VERSION, `konum ${S.konum ? "seçili" : "yok"} · bildirim ${S.vakit?.on ? "açık" : "kapalı"}`); return; }
@@ -1511,7 +1537,7 @@ document.addEventListener("change", async (e) => {
     S.vakit = a;
     await store.set("settings", S);
     if (!a.on) await bildirimKur();   // kapatınca bekleyenleri sil
-    ogutBildirimKur().catch(() => {});
+    saglikBildirimKur().catch(() => {});
     route();
     return;
   }
@@ -1574,7 +1600,7 @@ async function boot() {
   tesbihBildirimKur().catch(() => {});
   await RH.rehberHazirla(store, !!(S.konum || saved.length || Object.values(modVeri).some(Boolean)));
   if (S.acilis === "sofra" && (!location.hash || location.hash === "#/")) history.replaceState(null, "", "#/sofra");
-  setTimeout(() => ogutBildirimKur().catch(() => {}), 3000);
+  setTimeout(() => saglikBildirimKur().catch(() => {}), 3000);
   lastHash = location.hash;
   route();
 }

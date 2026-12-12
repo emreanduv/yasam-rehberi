@@ -913,7 +913,7 @@ function buildNotifs(){const N=NS(),out=[];const now=new Date();const today=dk(n
     out.push({id:100000+d*100+i,title:m[0],body:m[1],schedule:{at,allowWhileIdle:true},extra:{kind:"water",d:k}});}}}
   if(N.moti&&false){const M=S.lang==="en"?MOTI_MSG_EN:MOTI_MSG;const m=M[(h>>3)%M.length];const at=new Date(base);at.setHours(N.mHour,(h%4)*10,0,0);
    if(at>now)out.push({id:200000+d,title:(nm&&d%2===0?nm+", ":"")+m[0],body:m[1],schedule:{at,allowWhileIdle:true},extra:{kind:"moti",d:k}});}}
- return out.slice(0,24);} /* iOS 64 bildirim sınırını Yaşam Rehberi'nin vakit bildirimleriyle paylaşır */
+ return out.slice(0,14);} /* iOS 64 bildirim sınırını Yaşam Rehberi'nin vakit bildirimleriyle paylaşır */
 let notifBusy=false;
 async function scheduleNotifs(){const P=LN();if(!P||!CAP()||notifBusy)return;notifBusy=true;
  try{const pend=await P.getPending();const biz=((pend&&pend.notifications)||[]).filter(n=>n.id>=100000&&n.id<300000);if(biz.length)await P.cancel({notifications:biz.map(n=>({id:n.id}))});
