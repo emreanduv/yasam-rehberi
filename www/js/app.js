@@ -18,7 +18,7 @@ import { RAHLE as RAHLE_CIZIM, BANT, KONU } from "./cizim.js";
 // ---------------------------------------------------------------------------
 const APP_NAME = "Yaşam Rehberi";
 const MAKER = "Bir Mr. Anduv! yapımıdır.";
-const VERSION = "1.6.6";
+const VERSION = "1.6.7";
 const EN = !!(window.DIL && window.DIL.kod === "en");   // dil English: Pickthall (1930, kamu malı) ve Saheeh International (QuranEnc.com, izinli; HUKUK.md H6)
 const QURANENC = { rowwad: "turkish_rwwad", ozek: "turkish_shahin", saban: "turkish_shaban", muhtasar: "turkish_mokhtasar" };
 const SHORT = { rowwad: "Rowwad", ozek: "Ali Özek", saban: "Ş. Britiş", pickthall: "Pickthall", saheeh: "Saheeh Intl." };
@@ -1059,11 +1059,24 @@ function ogutPanel() {
   </div></section>`;
 }
 
+// Eski sürümlerin kaydettiği planda su hatırlatıcısı "Bugün 0/8 bardak." diye kalmıştı; Hatırlatıcılar ekranı
+// açılmadan da yeni dile çevrilir (sayaç değil, öğüt + sebep).
+const SU_OGUT = ["Su içmek bünyeye çok iyi gelir; hafif susuzluk bile dikkati ve enerjiyi düşürür.",
+  "Gün içine yayılan su en iyisidir; şimdi bir bardak, sonra bir sonrakine.",
+  "Baş ağrısı ve yorgunluğun sık sebebi susuzluktur; bir bardak su iç, birkaç adım at.",
+  "Acıktığını sanıyorsan önce su iç; susuzluk çoğu zaman açlıkla karışır.",
+  "Böbrekler ve sindirim düzenli suyla rahat çalışır; masana bir bardak su koy.",
+  "Su molası: kalk, bir bardak su iç, omuzlarını gevşet."];
+function suYeni(n, i) {
+  if (!/^Bugün \d+\/\d+ bardak\.?$/.test(n.body.trim())) return n;
+  const g = n.at.getDate();
+  return { ...n, title: n.title === "Su iç" ? "Bir bardak su iç 💧" : n.title, body: SU_OGUT[(g + i) % SU_OGUT.length] };
+}
 async function saatBildirimKur() {
   if (!B.destekli()) return;
   const now = Date.now() + 5000;
   const list = (S.saatPlan || []).filter((n) => n.at > now).slice(0, SAAT_MAX)
-    .map((n, i) => ({ id: SAAT_BASE + i, at: new Date(n.at), title: String(n.title).slice(0, 80), body: String(n.body || "").slice(0, 160) }));
+    .map((n, i) => suYeni({ id: SAAT_BASE + i, at: new Date(n.at), title: String(n.title).slice(0, 80), body: String(n.body || "").slice(0, 160) }, i));
   if (!list.length) { await B.iptal(SAAT_BASE); return; }
   if (!(await B.izinIste())) return;
   await B.kur(list, SAAT_BASE);
