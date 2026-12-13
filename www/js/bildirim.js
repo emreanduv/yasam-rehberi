@@ -8,10 +8,25 @@ const SES = "dit.wav";
 // Bildirim sesleri: "dit" kısa ses · "ezan" vakit girince ezan (30 sn; Wikimedia Commons, CC0) · "sistem" telefonun sesi.
 // Android'de ses kanala bağlıdır: her ses için ayrı kanal.
 // "ezan2": ikinci okuyuş için ayrılmış yer; ses dosyası hazır olunca KANALLAR/IOS_SES'e eklenir (araclar/ezan2-hazirla.sh).
+// "anons": vakit girince kısa sesli anons ("Öğle vakti girdi."), her vakte kendi kaydı (ElevenLabs, kendi ses modelimiz).
 const IOS_SES = { dit: "dit.wav", ezan: "ezan.caf", sistem: undefined };
 const KANALLAR = { dit: [KANAL, "dit.wav", "Vakit girdiğinde kısa bir ses"], ezan: ["vakit-ezan", "ezan.ogg", "Vakit girince ezan sesi"], sistem: ["vakit-sistem", undefined, "Telefonun bildirim sesi"] };
 const KANAL_AD = { dit: "Namaz vakitleri", ezan: "Namaz vakitleri · ezan", ezan2: "Namaz vakitleri · ezan (ikinci okuyuş)", sistem: "Namaz vakitleri · telefon sesi" };
+export const ANONS_VAKIT = ["imsak", "gunes", "ogle", "ikindi", "aksam", "yatsi"];
+const ANONS_AD = { imsak: "İmsak", gunes: "Güneş", ogle: "Öğle", ikindi: "İkindi", aksam: "Akşam", yatsi: "Yatsı" };
+for (const k of ANONS_VAKIT) {
+  IOS_SES[`anons_${k}`] = `anons_${k}.caf`;
+  KANALLAR[`anons_${k}`] = [`vakit-anons-${k}`, `anons_${k}.ogg`, `${ANONS_AD[k]} vakti girince sesli anons`];
+  KANAL_AD[`anons_${k}`] = `Namaz vakitleri · ${ANONS_AD[k]} anonsu`;
+}
 export const ezanMi = (ses) => ses === "ezan" || ses === "ezan2";
+/** vakit girince özel ses çalan seçenekler (önceden hatırlatmada kısa ses kalır) */
+export const vakitSesli = (ses) => ezanMi(ses) || ses === "anons";
+const sesSec = (ses, n) => {
+  if (ses === "anons") return n.vk && KANALLAR[`anons_${n.vk}`] ? `anons_${n.vk}` : "dit";
+  if (ezanMi(ses) && !n.ezan) return "dit";
+  return KANALLAR[ses] ? ses : "dit";
+};
 const sesBilgi = (ses) => ({ sound: android() ? KANALLAR[ses][1] : IOS_SES[ses], channelId: KANALLAR[ses][0] });
 
 export const destekli = () => !!LN();
@@ -74,7 +89,7 @@ export async function kur(list, base = ID_BASE, ses = "dit") {
     notifications: list.map((n) => ({
       id: n.id, title: n.title, body: n.body,
       schedule: { at: n.at, allowWhileIdle: true },
-      ...sesBilgi(ezanMi(ses) && !n.ezan ? "dit" : (KANALLAR[ses] ? ses : "dit")),
+      ...sesBilgi(sesSec(ses, n)),
     })),
   });
   return list.length;
@@ -84,6 +99,6 @@ export async function deneme(ses = "dit") {
   const ln = LN();
   if (!ln) return false;
   await ln.schedule({ notifications: [{ id: ID_BASE + 999, title: "Deneme · Yaşam Rehberi", body: "Vakit bildirimleri böyle gelecek.",
-    schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true }, ...sesBilgi(KANALLAR[ses] ? ses : "dit") }] });
+    schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true }, ...sesBilgi(sesSec(ses, { vk: "ogle", ezan: true })) }] });
   return true;
 }
