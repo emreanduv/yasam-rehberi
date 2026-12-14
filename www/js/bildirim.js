@@ -73,17 +73,31 @@ async function bizimBekleyenler(base) {
   return notifications.filter((n) => n.id >= base && n.id < base + 1000);
 }
 
-export async function iptal(base = ID_BASE) {
+// Aynı anda açılış ve ayar değişimi olursa iptal/kur çiftlerini sırayla işle.
+let sira = Promise.resolve();
+function sirala(is) {
+  const sonuc = sira.then(is);
+  sira = sonuc.catch(() => {});
+  return sonuc;
+}
+export const iptal = (base = ID_BASE) => sirala(() => temizle(base));
+async function temizle(base) {
   const ln = LN();
   if (!ln) return;
   const list = await bizimBekleyenler(base);
   if (list.length) await ln.cancel({ notifications: list.map((n) => ({ id: n.id })) });
 }
 
-export async function kur(list, base = ID_BASE, ses = "dit") {
+export const kur = (list, base = ID_BASE, ses = "dit") => sirala(async () => {
   const ln = LN();
   if (!ln) return 0;
-  await iptal(base);
+  await temizle(base);
+  if (window.Capacitor?.getPlatform?.() === "ios") {
+    // 36 vakit + 6 saat + 6 tesbihat + 3 öğüt + 12 yol. Deneme için 1 yer.
+    const limit = { [ID_BASE]: 36, 2000: 6, 3000: 6, 4000: 3, 5000: 12 };
+    const kalan = 63 - (await ln.getPending()).notifications.length;
+    list = list.slice(0, Math.max(0, Math.min(kalan, limit[base] ?? 0)));
+  }
   if (!list.length) return 0;
   await ln.schedule({
     notifications: list.map((n) => ({
@@ -94,12 +108,13 @@ export async function kur(list, base = ID_BASE, ses = "dit") {
     })),
   });
   return list.length;
-}
+});
 
-export async function deneme(ses = "dit") {
+export const deneme = (ses = "dit") => sirala(async () => {
   const ln = LN();
   if (!ln) return false;
+  if (window.Capacitor?.getPlatform?.() === "ios" && (await ln.getPending()).notifications.length >= 64) return false;
   await ln.schedule({ notifications: [{ id: ID_BASE + 999, title: "Deneme · Yaşam Rehberi", body: "Vakit bildirimleri böyle gelecek.",
     schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true }, ...sesBilgi(sesSec(ses, { vk: "ogle", ezan: true })) }] });
   return true;
-}
+});
