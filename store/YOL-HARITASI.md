@@ -14,6 +14,9 @@ Emre'nin hedefi (14 Aralık 2026): Yaşam Rehberi, öğütleri, bildirimleri, ö
 | 1.6.9 | **Günlük yol**: gün namaz vakitlerine yaslanır. Sabah niyet ve hafif hareket, kuşlukta günün ayeti, öğleden sonra yürüyüş ve dengeli tabak, ikindide zikir ve nefes, akşam aile ve şükür, yatsıdan sonra muhasebe ve uyku. Sade 4 / Dengeli 6 / Tam 8; Cuma hazırlığı; Ramazan'da gündüz yeme-içme yok | main'de, derleniyor |
 | 1.6.9 | **Yılın ritmi**: kandil geceleri, ilk teravih, bayram arifeleri ve bayram sabahı, Aşure, hicri yılbaşı, üç aylar (Diyanet 2027 takvimi) | main'de |
 | 1.6.9 | **Haftanın ritmi**: Pazar ve Çarşamba akşamı isteğe bağlı nafile oruç (sahur) hatırlatması; Ramazan'da ve bayram günlerinde gelmez; Ayarlar'dan kapatılır | main'de |
+| 1.6.9 | **Millî günler**: 12 Mart, 18 Mart, 23 Nisan, 19 Mayıs (spora bağlı), 15 Temmuz, 30 Ağustos, 29 Ekim, 10 Kasım (09.00, saygı duruşundan önce) | main'de |
+| 1.6.9 | **Cumartesi çarşı günü**: ölçülü alışveriş, emeği tanı (Çarşı'da künye), mahalle esnafı, kul hakkı; dokununca Çarşı | main'de |
+| 1.6.9 | Hassasiyet düzeltmeleri: oruçta hekim uyarısı, Cuma/teravih herkese uygun dil, (s.a.v.), fitre zamanı, kuvvet hareketi (DSÖ) | main'de |
 | 1.6.9 | Bildirime dokununca ilgili sayfa (günün ayeti → o ayet, diğerleri → Bugün) | main'de |
 
 ## Sıradakiler
