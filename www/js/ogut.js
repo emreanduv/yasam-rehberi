@@ -37,6 +37,8 @@ export const OGUTLER = [
   // Hareket
   O("yuruyus", ["Yemekten sonra 10 dakika yürü", "Bugün öğle ya da akşam yemeğinden sonra kısa bir yürüyüş.", "Yemek sonrası yürüyüş kan şekerinin yükselişini yumuşatır; haftada 150 dakika orta tempolu hareket önerilir.", "DSÖ, Fiziksel aktivite"],
     ["Walk 10 minutes after a meal", "Take a short walk after lunch or dinner today.", "A walk after eating softens the blood-sugar rise; 150 minutes of moderate activity a week is recommended.", "WHO, Physical activity"]),
+  O("kuvvet", ["Haftada iki gün kuvvet", "Bugün beş dakika: duvara dayanarak şınav, sandalyeden kalk-otur, kısa plank; her birinden iki tur.", "Yürüyüşün yanında kas güçlendirme de gerekir; kemik ve eklemi korur, yaşla gelen güç kaybını yavaşlatır. Haftada en az iki gün önerilir.", "DSÖ, Fiziksel aktivite"],
+    ["Strength twice a week", "Five minutes today: wall push-ups, sit-to-stands from a chair, a short plank; two rounds each.", "Besides walking you need muscle-strengthening; it protects bones and joints and slows age-related loss of strength. At least two days a week is recommended.", "WHO, Physical activity"]),
   O("merdiven", ["Merdiveni seç", "Bugün asansör yerine bir iki kat merdiven; otobüsten bir durak önce in.", "Gün içine serpilen küçük hareketler toplanır; uzun oturmanın zararını azaltır.", "DSÖ, Fiziksel aktivite"],
     ["Take the stairs", "Today choose a flight or two of stairs over the lift; get off one stop early.", "Small bits of movement add up and cut the harm of long sitting.", "WHO, Physical activity"]),
   O("otur", ["Her saat bir kalk", "Masa başındaysan her saat iki dakika kalk, esne, birkaç adım at.", "Uzun süre kesintisiz oturmak dolaşımı yavaşlatır; kısa molalar bel ve boynu da rahatlatır.", "DSÖ, Hareketsiz davranış"],
@@ -123,6 +125,7 @@ export const YOL = {
     Y(1, ["Güne bir niyetle başla", "Bugün kime iyilik edeceğini, neyi güzel yapacağını bir cümleyle belirle. Niyet, günün pusulasıdır."], ["Start the day with an intention", "Decide in one sentence what good you will do today. Intention is the compass of the day."]),
     Y(1, ["Perdeyi aç, ışığa çık", "Sabah ışığı iç saati ayarlar; akşam uykun zamanında gelir. Beş dakika pencere önü ya da balkon."], ["Open the curtains", "Morning light sets your body clock so sleep comes on time tonight."]),
     Y(1, ["İki dakika esne", "Boyun, omuz ve bel için hafif esneme; kaslar ısınır, gün tutuk değil rahat başlar."], ["Two minutes of stretching", "Gentle neck, shoulder and back stretches; the day starts loose, not stiff."]),
+    Y(1, ["Beş dakika güç", "Duvara dayanarak 10 şınav, 10 çömelme, 20 saniye plank. Kas gücü yaşla azalır; haftada iki gün yeter."], ["Five minutes of strength", "10 wall push-ups, 10 squats, a 20-second plank. Muscle strength fades with age; twice a week is enough."]),
     Y(0, ["Güzel bir kahvaltı", "Yumurta, peynir, zeytin, domates, tam tahıllı ekmek; gün boyu enerji dengede kalır, öğlene kadar acıkmazsın."], ["A proper breakfast", "Eggs, cheese, olives, tomato, wholegrain bread keep your energy steady until noon."]),
   ],
   ogle: [
@@ -156,7 +159,7 @@ export const YOL = {
     Y(1, ["Yarını hafiflet", "Yarın için üç kısa not al, sonra bırak. Yapılacaklar kâğıtta durunca zihin dinlenir."], ["Lighten tomorrow", "Jot three notes for tomorrow, then let go."]),
   ],
   cuma: [
-    Y(1, ["Bugün Cuma", "Gusül al, temiz giyin, Cuma namazına erken çık; hutbeyi dikkatle dinle. Haftanın en güzel buluşması."], ["It's Friday", "Take a full bath, dress cleanly and leave early for the Friday prayer; listen closely to the sermon."]),
+    Y(1, ["Bugün Cuma", "Gusül al, temiz giyin; Cuma namazına gidiyorsan erken çık, hutbeyi dikkatle dinle. Bugün duayı ve salavatı çoğalt."], ["It's Friday", "Take a full bath and dress cleanly; if you go to the Friday prayer, leave early and listen closely to the sermon. Increase your du'a and blessings today."]),
   ],
 };
 // Yılın ritmi: Diyanet İşleri Başkanlığı dinî günler takvimi (2027). Kandiller o günün akşamı (gece) başlar.
@@ -180,7 +183,7 @@ const KANDIL_TR = {
   "Miraç Kandili": "Namazın farz kılındığı Miraç'ın yıldönümü. Bu gece namazını huşuyla kıl, birkaç rekât nafile ya da kaza ekle, dua et.",
   "Berat Kandili": "Af ve arınma gecesi olarak bilinir. Tövbe et, dua et; küs olduğun biri varsa barışmaya niyet et.",
   "Kadir Gecesi": "Kur'an'ın indirilmeye başlandığı gece. Uyumadan önce namaz, Kur'an, dua ve tövbe için bir vakit ayır.",
-  "Mevlid Kandili": "Peygamber Efendimizin dünyaya teşrifinin yıldönümü. Siyerinden bir sayfa oku, salavat getir, bir iyilik yap.",
+  "Mevlid Kandili": "Peygamber Efendimizin (s.a.v.) dünyaya teşrifinin yıldönümü. Siyerinden bir sayfa oku, salavat getir, bir iyilik yap.",
   "Regaip Kandili": "Üç ayların ilk kandili. Dua, namaz ve Kur'an için bir vakit ayır; Ramazan'a hazırlık başlasın.",
 };
 const KANDIL_EN = {
@@ -193,15 +196,35 @@ const KANDIL_EN = {
 const OZEL = {
   ucay: [["Üç aylar başladı", "Recep, Şaban, Ramazan. Bu üç ay boyunca her gün biraz Kur'an, biraz dua ve bir iyilik; Ramazan'a hazır gir."], ["The three holy months begin", "Rajab, Sha'ban, Ramadan. A little Qur'an, a little du'a and one good deed each day; arrive ready for Ramadan."]],
   hicri: [["Hicri yılbaşı", "Yeni yıla bir niyetle başla: geçen yılın muhasebesini yap, bu yıl edinmek istediğin bir güzel alışkanlığı seç."], ["Islamic New Year", "Begin the year with an intention: review the last one and choose one good habit to build this year."]],
-  asure: [["Bugün Aşure günü", "Dilersen nafile oruç tut; aşure pişirip komşularınla, yakınlarınla paylaş. Paylaşılan sofra bereketlidir."], ["Today is Ashura", "Fast voluntarily if you wish; cook ashure and share it with neighbours and family."]],
+  asure: [["Bugün Aşure günü", "Dilersen nafile oruç tut (sağlığın elveriyorsa); aşure pişirip komşularınla, yakınlarınla paylaş. Paylaşılan sofra bereketlidir."], ["Today is Ashura", "Fast voluntarily if you wish; cook ashure and share it with neighbours and family."]],
   rbayram: [["Bayramın mübarek olsun", "Bayram namazına git, anne babanı ve büyüklerini ziyaret et, çocukları sevindir; küs olduğunla barış."], ["Blessed Eid", "Attend the Eid prayer, visit your parents and elders, make the children happy, and make peace with anyone estranged."]],
   kbayram: [["Bayramın mübarek olsun", "Bayram namazına git, kurbanını paylaş, büyüklerini ziyaret et; komşunu ve ihtiyaç sahibini unutma."], ["Blessed Eid al-Adha", "Attend the Eid prayer, share your sacrifice, visit your elders; remember your neighbours and those in need."]],
-  ramazanArife: [["Bu gece ilk teravih", "Yarın Ramazan başlıyor. Teravihe git, sahura kalkmak için alarmını kur ve niyetini et. Hayırlı Ramazanlar."], ["First tarawih tonight", "Ramadan begins tomorrow. Go to tarawih, set an alarm for suhoor and make your intention."]],
-  rbayramArife: [["Yarın Ramazan Bayramı", "Fitreni vermediysen bugün ver. Bayram namazı için erken yat; yarın büyüklerini ziyaret et."], ["Eid tomorrow", "Give your zakat al-fitr today if you haven't. Sleep early for the Eid prayer; visit your elders tomorrow."]],
+  ramazanArife: [["Bu gece ilk teravih", "Yarın Ramazan başlıyor. Teravih kıl, sahura kalkmak için alarmını kur ve niyetini et. Sağlık sorunun varsa oruç için hekimine danış. Hayırlı Ramazanlar."], ["First tarawih tonight", "Ramadan begins tomorrow. Pray tarawih, set an alarm for suhoor and make your intention. If you have a health condition, ask your doctor about fasting."]],
+  rbayramArife: [["Yarın Ramazan Bayramı", "Fitreni vermediysen bayram namazından önce ver; ihtiyaç sahibine erken ulaşsın. Bayram namazı için erken yat, yarın büyüklerini ziyaret et."], ["Eid tomorrow", "If you haven't given zakat al-fitr, give it before the Eid prayer so it reaches those in need in time. Sleep early for the Eid prayer; visit your elders tomorrow."]],
   kbayramArife: [["Yarın Kurban Bayramı", "Bayram namazı için erken yat. Kurban payını, ziyaret edeceğin büyüklerini ve ihtiyaç sahiplerini bugünden planla."], ["Eid al-Adha tomorrow", "Sleep early for the Eid prayer. Plan your sacrifice share, your visits and those in need today."]],
-  oruc1: [["Yarın Pazartesi: nafile oruç", "Dilersen yarın nafile oruç tut. Sahura kalkmak için erken yat, alarmını kur; oruç sabrı ve iradeyi güçlendirir."], ["Tomorrow is Monday: voluntary fast", "Fast tomorrow if you wish. Sleep early and set an alarm for suhoor; fasting builds patience and willpower."]],
-  oruc4: [["Yarın Perşembe: nafile oruç", "Dilersen yarın nafile oruç tut. Sahura kalkmak için erken yat, alarmını kur; oruç sabrı ve iradeyi güçlendirir."], ["Tomorrow is Thursday: voluntary fast", "Fast tomorrow if you wish. Sleep early and set an alarm for suhoor; fasting builds patience and willpower."]],
+  oruc1: [["Yarın Pazartesi: nafile oruç", "Dilersen yarın nafile oruç tut; sahur için erken yat, alarmını kur. Kronik hastalığın varsa, ilaç kullanıyorsan ya da hamileysen önce hekimine danış."], ["Tomorrow is Monday: voluntary fast", "Fast tomorrow if you wish; sleep early and set an alarm for suhoor. If you have a chronic illness, take medication or are pregnant, ask your doctor first."]],
+  oruc4: [["Yarın Perşembe: nafile oruç", "Dilersen yarın nafile oruç tut; sahur için erken yat, alarmını kur. Kronik hastalığın varsa, ilaç kullanıyorsan ya da hamileysen önce hekimine danış."], ["Tomorrow is Thursday: voluntary fast", "Fast tomorrow if you wish; sleep early and set an alarm for suhoor. If you have a chronic illness, take medication or are pregnant, ask your doctor first."]],
 };
+// Millî günler (her yıl aynı tarih). saat: bildirimin sabit saati (10 Kasım 09.05 saygı duruşundan önce).
+// Atatürk'e söz yakıştırılmaz, İstiklal Marşı bestesi kullanılmaz; metinler yalnız anma ve yapılacak bir şey.
+const MILLI = {
+  "03-12": [["İstiklal Marşı'nın kabulü", "1921'de bugün kabul edildi; Mehmet Akif Ersoy'u rahmetle an. Bugün on kıtanın tamamını bir kez baştan sona oku."], ["Adoption of the National Anthem", "Adopted on this day in 1921; remember its poet Mehmet Akif Ersoy. Read all ten stanzas once today."]],
+  "03-18": [["Çanakkale Zaferi ve Şehitleri Anma Günü", "Şehitlerimizi rahmetle an, onlar için bir Fatiha oku. Bugün bir büyüğüne Çanakkale'yi sor, dinle."], ["Çanakkale Victory and Martyrs' Day", "Remember the martyrs with mercy and recite al-Fatiha for them. Ask an elder about Çanakkale today and listen."]],
+  "04-23": [["23 Nisan", "Ulusal Egemenlik ve Çocuk Bayramı kutlu olsun. Bugün bir çocuğu sevindir; birlikte oyna, bir kitap oku."], ["April 23", "Happy National Sovereignty and Children's Day. Make a child happy today: play together, read a book."]],
+  "05-19": [["19 Mayıs", "Atatürk'ü Anma, Gençlik ve Spor Bayramı kutlu olsun. Bugün 30 dakika yürü ya da koş; bayramı hareketle kutla."], ["May 19", "Happy Commemoration of Atatürk, Youth and Sports Day. Walk or run for 30 minutes today."]],
+  "07-15": [["15 Temmuz", "Demokrasi ve Millî Birlik Günü. Şehitlerimizi rahmetle, gazilerimizi minnetle an."], ["July 15", "Democracy and National Unity Day. Remember the martyrs with mercy and the veterans with gratitude."]],
+  "08-30": [["30 Ağustos", "Zafer Bayramı kutlu olsun. Bu toprakları bize bırakanları rahmetle an; bugün bir gaziye ya da büyüğüne selam ver."], ["August 30", "Happy Victory Day. Remember those who left us this land; greet a veteran or an elder today."]],
+  "10-29": [["29 Ekim", "Cumhuriyet Bayramı kutlu olsun. Bayrağını as, ailenle bayramı kutla."], ["October 29", "Happy Republic Day. Hang your flag and celebrate with your family."]],
+  "11-10": [["10 Kasım", "Saat 09.05'te bir dakikalık saygı duruşu. Atatürk'ü ve aziz şehitlerimizi rahmetle anıyoruz."], ["November 10", "One minute of silence at 09:05. We remember Atatürk and our martyrs with mercy."], [9, 0]],
+};
+// Cumartesi çarşı günü: kazancın ve harcamanın helal, ölçülü, bilinçli olması. Çarşı bölümü marka damgalamaz;
+// burada da hiçbir marka övülmez ya da yerilmez, yalnız bilmeye ve ölçüye çağrılır. Dokununca Çarşı açılır.
+const CARSI = [
+  [["Alışverişte ölçü", "Listeyle çık, ihtiyacın kadar al; indirim diye fazlasını sepete koyma. İsraf hem cebi hem bereketi götürür."], ["Shop with measure", "Go with a list and buy what you need; don't overfill the basket for a discount. Waste drains both pocket and blessing."]],
+  [["Emeği tanı", "Aldığın ürünü kimin, nerede ürettiğini merak et. Çarşı'da adını ara ya da barkodunu okut, künyesine bak; bilerek seç."], ["Know the maker", "Wonder who made what you buy, and where. Search it in Çarşı or scan its barcode and read its record; choose knowingly."]],
+  [["Mahallenin esnafı", "Bu hafta bir alışverişini mahallendeki esnaftan yap, selamını ver. Komşunun dükkânı açık kaldıkça mahalle yaşar."], ["Your local shopkeeper", "Make one purchase this week from a shop in your neighbourhood and greet them. A street lives while its shops stay open."]],
+  [["Kul hakkı", "Borcun varsa vaktinde öde, aldığın fişi kontrol et, emanetini sahibine ver. Helal kazanç ve hak gözetmek huzurun temelidir."], ["Others' rights", "Pay debts on time, check your receipts, return what was entrusted to you. Honest earning and respecting rights are the root of peace."]],
+];
 const anahtar = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const gunEkle = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 const dini = (d) => DINI[anahtar(d)] || null;
@@ -214,15 +237,21 @@ function bayramGunu(d) {
 export function ozelDuraklar(gun, { dil = "tr", ramazan = false, yarinRamazan = false, oruc = true } = {}) {
   const en = dil === "en", sec = (k) => { const [tr, e] = OZEL[k]; const [title, body] = en ? e : tr; return { title, body }; };
   const out = {}, bugun = dini(gun), yarin = dini(gunEkle(gun, 1));
+  const milli = MILLI[anahtar(gun).slice(5)];
+  if (milli) { const [title, body] = en ? milli[1] : milli[0]; out.sabah = { title, body, ...(milli[2] ? { saat: milli[2] } : {}) }; }
   if (bugun) {
     const [tur, adTr, adEn] = bugun;
     if (tur === "kandil") out.aksam = en ? { title: `Tonight: ${adEn}`, body: KANDIL_EN[adEn] } : { title: `Bu gece ${adTr}`, body: KANDIL_TR[adTr] };
-    else if (OZEL[tur]) out.sabah = sec(tur);
+    else if (OZEL[tur] && !out.sabah) out.sabah = sec(tur);
   }
   if (yarin) {
     if (yarin[0] === "ramazan") out.aksam = sec("ramazanArife");
     else if (yarin[0] === "rbayram") out.yatsi = sec("rbayramArife");
     else if (yarin[0] === "kbayram") out.yatsi = sec("kbayramArife");
+  }
+  if (gun.getDay() === 6 && !out.ogle) {
+    const c = CARSI[Math.floor(gunNo(gun) / 7) % CARSI.length], [title, body] = en ? c[1] : c[0];
+    out.ogle = { title, body, git: "#/carsi" };
   }
   const g = gunEkle(gun, 1).getDay();
   if (oruc && !out.yatsi && (g === 1 || g === 4) && !ramazan && !yarinRamazan && !(yarin && yarin[0] === "ramazan") && !bayramGunu(gunEkle(gun, 1))) out.yatsi = sec(g === 1 ? "oruc1" : "oruc4");
@@ -255,7 +284,11 @@ export function yolPlani(gun, t, { adet = 6, dil = "tr", ramazan = false, yarinR
     if (cuma && d === "ara1") return;                          // Cuma: öğleden önceki yer hazırlık hatırlatmasının
     let at = zamanlar[d];
     for (let k = 0; k < 3 && vakitler.some((v) => Math.abs(v - at) < 20 * 60000); k++) at = ekle(at, 25);
-    if (ozel[d]) { out.push({ at, durak: d, ozel: true, ...ozel[d] }); return; }
+    if (ozel[d]) {
+      const { saat, ...o } = ozel[d];
+      if (saat) { at = new Date(gun); at.setHours(saat[0], saat[1], 0, 0); }
+      out.push({ at, durak: d, ozel: true, ...o }); return;
+    }
     if (d === "ayet") { out.push({ at, durak: d }); return; }
     let havuz = (d === "ogle" && cuma) ? YOL.cuma : YOL[d.startsWith("ara") ? "ara" : d];
     if (cuma && d === "ogle") at = ekle(t.ogle, -75);        // Cuma: namazdan önce hazırlık
