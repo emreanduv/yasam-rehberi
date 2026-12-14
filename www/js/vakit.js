@@ -61,6 +61,16 @@ export function hicri(date = new Date()) {
   return null;
 }
 
+// Ramazan günü mü? Diyanet takviminin yayımlandığı yıllarda Diyanet'in tarihleri (ilk oruç günü, bayramın 1. günü),
+// diğer yıllarda telefonun hicri takvimi. Saat uygulaması (Vakit.swift) aynı tabloyu kullanır.
+export const RAMAZAN_DIYANET = { 2027: ["2027-02-08", "2027-03-09"] };
+export function ramazanMi(date = new Date()) {
+  const k = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+  const r = RAMAZAN_DIYANET[date.getFullYear()];
+  if (r) return k >= r[0] && k < r[1];
+  return !!hicri(date)?.ramazan;
+}
+
 // ---------------------------------------------------------------------------
 // Bildirim planı: önümüzdeki günlerin vakitleri → yerel bildirim listesi
 // iOS en fazla 64 bekleyen bildirime izin verir. Bütçe: namaz 36 + Saat 20 + tesbihat 6 + deneme 1 = 63.
@@ -76,8 +86,7 @@ export function plan(lat, lon, ayar, now = new Date()) {
   for (let g = 0; g < 21 && out.length < MAX_BEKLEYEN; g++) {
     const day = new Date(now); day.setDate(day.getDate() + g);
     const t = times(lat, lon, day);
-    const h = hicri(t.ogle);
-    const ram = !!h?.ramazan;
+    const ram = ramazanMi(t.ogle);
     const gunluk = [];
     // Ramazan: imsaktan 45 dk önce sahur hatırlatması
     if (ram && ayar.sahur) gunluk.push({ slot: 9, at: new Date(t.imsak - 45 * 60000), title: `Sahur · imsak ${hhmm(t.imsak)}`, body: "İmsaka 45 dakika kaldı. Hayırlı sahurlar." });

@@ -79,4 +79,71 @@ enum Vakit {
         let imsak = gunBasi(y).addingTimeInterval(Double(hesapla(y.0, y.1, y.2, lat: lat, lon: lon)[0]) * 60)
         return Durum(bugun: v, siradaki: 0, zaman: imsak, yarin: true, gunBasi: base)
     }
+
+    // MARK: Ramazan: iftar ve sahur
+    // Diyanet takviminin yayımlandığı yıllarda Diyanet'in tarihleri (ilk oruç günü, bayramın 1. günü),
+    // diğer yıllarda Ümmü'l-Kurâ hicri takvimi. Telefon uygulaması (www/js/vakit.js RAMAZAN_DIYANET) aynı tabloyu kullanır.
+    static let ramazanDiyanet: [Int: ((Int, Int, Int), (Int, Int, Int))] = [
+        2027: ((2027, 2, 8), (2027, 3, 9)),
+    ]
+
+    private static func sira(_ g: (Int, Int, Int)) -> Int { g.0 * 10000 + g.1 * 100 + g.2 }
+
+    /// Türkiye takvimine göre bu gün Ramazan'ın oruç günü mü
+    static func orucGunu(_ g: (Int, Int, Int)) -> Bool {
+        if let r = ramazanDiyanet[g.0] { return sira(g) >= sira(r.0) && sira(g) < sira(r.1) }
+        var h = Calendar(identifier: .islamicUmmAlQura); h.timeZone = TimeZone(secondsFromGMT: tz * 3600)!
+        return h.component(.month, from: gunBasi(g).addingTimeInterval(12 * 3600)) == 9
+    }
+
+    /// Ramazan'ın kaçıncı günü (Ramazan dışında nil)
+    static func ramazanGunu(_ g: (Int, Int, Int)) -> Int? {
+        guard orucGunu(g) else { return nil }
+        var n = 1, t = gunBasi(g)
+        while n < 31 { t = t.addingTimeInterval(-86400); if orucGunu(trGun(t.addingTimeInterval(3600))) { n += 1 } else { break } }
+        return n
+    }
+
+    struct Oruc { let iftar: Bool; let hedef: Date; let gun: Int }
+
+    /// Ramazan'da geçerli sayaç: imsaktan önce sahur, imsakla akşam arası iftar,
+    /// akşamdan sonra ertesi gün de oruçsa sahur. Ramazan dışında nil.
+    static func oruc(lat: Double, lon: Double, _ now: Date = Date()) -> Oruc? {
+        let g = trGun(now), base = gunBasi(g)
+        let v = hesapla(g.0, g.1, g.2, lat: lat, lon: lon)
+        let imsak = base.addingTimeInterval(Double(v[0]) * 60), aksam = base.addingTimeInterval(Double(v[4]) * 60)
+        if let n = ramazanGunu(g) {
+            if now < imsak { return Oruc(iftar: false, hedef: imsak, gun: n) }
+            if now < aksam { return Oruc(iftar: true, hedef: aksam, gun: n) }
+        }
+        let y = trGun(now.addingTimeInterval(86400))
+        if now >= aksam, let n = ramazanGunu(y) {
+            let yi = gunBasi(y).addingTimeInterval(Double(hesapla(y.0, y.1, y.2, lat: lat, lon: lon)[0]) * 60)
+            return Oruc(iftar: false, hedef: yi, gun: n)
+        }
+        return nil
+    }
+
+    /// Ramazan'a kaç gün var (Ramazan içindeyse 0; bir yıl içinde bulunamazsa nil)
+    static func ramazanaKalan(_ now: Date = Date()) -> Int? {
+        let bugun = gunBasi(trGun(now))
+        for i in 0..<400 {
+            if orucGunu(trGun(bugun.addingTimeInterval(Double(i) * 86400 + 3600))) { return i }
+        }
+        return nil
+    }
+
+    // MARK: Dinî günler (Diyanet takvimi). Kandiller o günün akşamı başlar.
+    static let diniGunler: [String: String] = [
+        "2027-01-04": "Miraç Kandili", "2027-01-22": "Berat Kandili", "2027-03-05": "Kadir Gecesi",
+        "2027-03-08": "Ramazan Bayramı arifesi", "2027-03-09": "Ramazan Bayramı", "2027-03-10": "Ramazan Bayramı",
+        "2027-03-11": "Ramazan Bayramı", "2027-05-15": "Kurban Bayramı arifesi", "2027-05-16": "Kurban Bayramı",
+        "2027-05-17": "Kurban Bayramı", "2027-05-18": "Kurban Bayramı", "2027-05-19": "Kurban Bayramı",
+        "2027-06-06": "Hicri yılbaşı", "2027-06-15": "Aşure günü", "2027-08-13": "Mevlid Kandili",
+        "2027-11-29": "Üç aylar başladı", "2027-12-02": "Regaib Kandili", "2027-12-24": "Miraç Kandili",
+    ]
+    static func diniGun(_ now: Date = Date()) -> String? {
+        let g = trGun(now)
+        return diniGunler[String(format: "%04d-%02d-%02d", g.0, g.1, g.2)]
+    }
 }
