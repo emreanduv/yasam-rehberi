@@ -875,5 +875,12 @@ window.DIL_EN = {
 "Ezan · ikinci okuyuş (ilk 30 sn)": "Adhan · second voice (first 30 s)",
 "\"İkinci okuyuş\": yapay zekâ ses sentezi (ElevenLabs, kendi ses modelimiz); ilk 29 saniyesi.": "\"Second voice\": AI speech synthesis (ElevenLabs, our own voice model); first 29 seconds.",
 "Vakit anonsu (sesli)": "Prayer-time announcement (voice)",
-"\"Vakit anonsu\" kayıtları: yapay zekâ ses sentezi (ElevenLabs, kendi ses modelimiz).": "\"Prayer-time announcement\" recordings: AI speech synthesis (ElevenLabs, our own voice model)."
+"\"Vakit anonsu\" kayıtları: yapay zekâ ses sentezi (ElevenLabs, kendi ses modelimiz).": "\"Prayer-time announcement\" recordings: AI speech synthesis (ElevenLabs, our own voice model).",
+"Günlük yol": "Daily path",
+"Sade": "Light",
+"Dengeli": "Balanced",
+"Tam": "Full",
+"Gün, namaz vakitlerinin etrafında kurulur: sabah bir niyet ve hafif hareket, kuşlukta günün ayeti, öğleden sonra kısa yürüyüş ve dengeli tabak, ikindide zikir ve nefes, akşam aile ve şükür, yatsıdan sonra günün muhasebesi ve uyku. Bildirimleri takip etmen yeter; uygulamaya bir şey işlemen gerekmez. Sade günde 4, Dengeli 6, Tam 8 hatırlatma; namaz vakitlerine denk getirilmez. Cuma günü namazdan önce hazırlık hatırlatılır, Ramazan'da gündüz yeme-içme hatırlatılmaz. Kandil geceleri, Ramazan'ın ilk teravihi, bayram arifeleri, Aşure ve hicri yılbaşı Diyanet takvimine göre kendiliğinden eklenir. Bildirime dokununca ilgili sayfa açılır.": "Your day is built around the prayer times: an intention and light movement in the morning, the verse of the day mid-morning, a short walk and a balanced plate after the noon prayer, remembrance and breathing in the afternoon, family and gratitude in the evening, a review of the day and sleep after the night prayer. Just follow the notifications; nothing to log. Light 4, Balanced 6, Full 8 reminders a day, never at prayer times. On Fridays you are reminded to get ready before the prayer; in Ramadan there are no daytime food or drink reminders. Blessed nights, the first tarawih of Ramadan, the eves of Eid, Ashura and the Islamic New Year are added automatically from the Diyanet calendar. Tapping a notification opens the related page.",
+"Pazartesi-Perşembe orucu: hatırlat": "Monday-Thursday fast: remind me",
+"Pazar ve Çarşamba akşamı, ertesi gün nafile oruç tutmak isteyene sahur hatırlatması. Ramazan'da ve bayram günlerinde gelmez.": "On Sunday and Wednesday evenings, a suhoor reminder for anyone who wants to fast voluntarily the next day. Not sent in Ramadan or on Eid days."
 };
