@@ -10,6 +10,12 @@
 		2FAD9763203C412B000D30F8 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 2FAD9762203C412B000D30F8 /* config.xml */; };
 		A1D17A01A1D17A01A1D17A01 /* dit.wav in Resources */ = {isa = PBXBuildFile; fileRef = A1D17A02A1D17A02A1D17A02 /* dit.wav */; };
 		E2A0CAF1E2A0CAF1E2A0CAF1 /* ezan.caf in Resources */ = {isa = PBXBuildFile; fileRef = E2A0CAF2E2A0CAF2E2A0CAF2 /* ezan.caf */; };
+		A9A0C000A9A0C000A9A0C000 /* anons_imsak.caf in Resources */ = {isa = PBXBuildFile; fileRef = A9A0D000A9A0D000A9A0D000 /* anons_imsak.caf */; };
+		A9A0C001A9A0C001A9A0C001 /* anons_gunes.caf in Resources */ = {isa = PBXBuildFile; fileRef = A9A0D001A9A0D001A9A0D001 /* anons_gunes.caf */; };
+		A9A0C002A9A0C002A9A0C002 /* anons_ogle.caf in Resources */ = {isa = PBXBuildFile; fileRef = A9A0D002A9A0D002A9A0D002 /* anons_ogle.caf */; };
+		A9A0C003A9A0C003A9A0C003 /* anons_ikindi.caf in Resources */ = {isa = PBXBuildFile; fileRef = A9A0D003A9A0D003A9A0D003 /* anons_ikindi.caf */; };
+		A9A0C004A9A0C004A9A0C004 /* anons_aksam.caf in Resources */ = {isa = PBXBuildFile; fileRef = A9A0D004A9A0D004A9A0D004 /* anons_aksam.caf */; };
+		A9A0C005A9A0C005A9A0C005 /* anons_yatsi.caf in Resources */ = {isa = PBXBuildFile; fileRef = A9A0D005A9A0D005A9A0D005 /* anons_yatsi.caf */; };
 		4D22ABE92AF431CB00220026 /* CapApp-SPM in Frameworks */ = {isa = PBXBuildFile; productRef = 4D22ABE82AF431CB00220026 /* CapApp-SPM */; };
 		50379B232058CBB4000EE86E /* capacitor.config.json in Resources */ = {isa = PBXBuildFile; fileRef = 50379B222058CBB4000EE86E /* capacitor.config.json */; };
 		504EC3081FED79650016851F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 504EC3071FED79650016851F /* AppDelegate.swift */; };
@@ -23,6 +29,12 @@
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
 		A1D17A02A1D17A02A1D17A02 /* dit.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = dit.wav; sourceTree = "<group>"; };
 		E2A0CAF2E2A0CAF2E2A0CAF2 /* ezan.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = ezan.caf; sourceTree = "<group>"; };
+		A9A0D000A9A0D000A9A0D000 /* anons_imsak.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = anons_imsak.caf; sourceTree = "<group>"; };
+		A9A0D001A9A0D001A9A0D001 /* anons_gunes.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = anons_gunes.caf; sourceTree = "<group>"; };
+		A9A0D002A9A0D002A9A0D002 /* anons_ogle.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = anons_ogle.caf; sourceTree = "<group>"; };
+		A9A0D003A9A0D003A9A0D003 /* anons_ikindi.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = anons_ikindi.caf; sourceTree = "<group>"; };
+		A9A0D004A9A0D004A9A0D004 /* anons_aksam.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = anons_aksam.caf; sourceTree = "<group>"; };
+		A9A0D005A9A0D005A9A0D005 /* anons_yatsi.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = anons_yatsi.caf; sourceTree = "<group>"; };
 		50379B222058CBB4000EE86E /* capacitor.config.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = capacitor.config.json; sourceTree = "<group>"; };
 		504EC3041FED79650016851F /* App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = App.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		504EC3071FED79650016851F /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -81,6 +93,12 @@
 				2FAD9762203C412B000D30F8 /* config.xml */,
 				A1D17A02A1D17A02A1D17A02 /* dit.wav */,
 				E2A0CAF2E2A0CAF2E2A0CAF2 /* ezan.caf */,
+				A9A0D000A9A0D000A9A0D000 /* anons_imsak.caf */,
+				A9A0D001A9A0D001A9A0D001 /* anons_gunes.caf */,
+				A9A0D002A9A0D002A9A0D002 /* anons_ogle.caf */,
+				A9A0D003A9A0D003A9A0D003 /* anons_ikindi.caf */,
+				A9A0D004A9A0D004A9A0D004 /* anons_aksam.caf */,
+				A9A0D005A9A0D005A9A0D005 /* anons_yatsi.caf */,
 				50B271D01FEDC1A000F3C39B /* public */,
 			);
 			path = App;
@@ -175,6 +193,12 @@
 				2FAD9763203C412B000D30F8 /* config.xml in Resources */,
 				A1D17A01A1D17A01A1D17A01 /* dit.wav in Resources */,
 				E2A0CAF1E2A0CAF1E2A0CAF1 /* ezan.caf in Resources */,
+				A9A0C000A9A0C000A9A0C000 /* anons_imsak.caf in Resources */,
+				A9A0C001A9A0C001A9A0C001 /* anons_gunes.caf in Resources */,
+				A9A0C002A9A0C002A9A0C002 /* anons_ogle.caf in Resources */,
+				A9A0C003A9A0C003A9A0C003 /* anons_ikindi.caf in Resources */,
+				A9A0C004A9A0C004A9A0C004 /* anons_aksam.caf in Resources */,
+				A9A0C005A9A0C005A9A0C005 /* anons_yatsi.caf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

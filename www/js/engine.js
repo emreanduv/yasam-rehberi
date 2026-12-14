@@ -41,7 +41,7 @@ export class Engine {
   ingilizce(en, kavram) {
     this.lang = "en";
     this.core.meta = { ...this.core.meta, arabic_credit: "Arabic text: Tanzil.net (CC BY 3.0) — http://tanzil.net" };
-    for (const s of en.sources) { this.sources.push(s); this.core.texts[s.id] = en.texts[s.id]; this.core.footnotes[s.id] = {}; }
+    for (const s of en.sources) { this.sources.push(s); this.core.texts[s.id] = en.texts[s.id]; this.core.footnotes[s.id] = (en.footnotes && en.footnotes[s.id]) || {}; }
     this.meals = en.sources.map((s) => s.id);
     this.surahs = this.core.surahs.map((s, i) => ({ ...s, name: en.surahs[i].name, en: en.surahs[i].en }));
     // dil.js: sure adları özel ad sayılır ("Kaldığın yerden devam · Al-Faatiha 1" kalıbı çevrilsin)

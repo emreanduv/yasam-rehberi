@@ -10,6 +10,7 @@ import { KURAN } from "./ozellik.js";
 import * as RH from "./rehber.js";
 import { KAVRAM_EN } from "./en-kavram.js";
 import { sahneKur } from "./sahne.js";
+import { gununOgudu, yolPlani } from "./ogut.js";
 import { RAHLE as RAHLE_CIZIM, BANT, KONU } from "./cizim.js";
 
 // ---------------------------------------------------------------------------
@@ -17,11 +18,11 @@ import { RAHLE as RAHLE_CIZIM, BANT, KONU } from "./cizim.js";
 // ---------------------------------------------------------------------------
 const APP_NAME = "Yaşam Rehberi";
 const MAKER = "Bir Mr. Anduv! yapımıdır.";
-const VERSION = "1.6.1";
-const EN = !!(window.DIL && window.DIL.kod === "en");   // dil English: telifsiz İngilizce mealler (Pickthall, Yusuf Ali)
+const VERSION = "1.6.9";
+const EN = !!(window.DIL && window.DIL.kod === "en");   // dil English: Pickthall (1930, kamu malı) ve Saheeh International (QuranEnc.com, izinli; HUKUK.md H6)
 const QURANENC = { rowwad: "turkish_rwwad", ozek: "turkish_shahin", saban: "turkish_shaban", muhtasar: "turkish_mokhtasar" };
-const SHORT = { rowwad: "Rowwad", ozek: "Ali Özek", saban: "Ş. Britiş", pickthall: "Pickthall", yusufali: "Yusuf Ali" };
-const COLOR = { rowwad: "var(--c-rowwad)", ozek: "var(--c-ozek)", saban: "var(--c-saban)", pickthall: "var(--c-rowwad)", yusufali: "var(--c-ozek)" };
+const SHORT = { rowwad: "Rowwad", ozek: "Ali Özek", saban: "Ş. Britiş", pickthall: "Pickthall", saheeh: "Saheeh Intl." };
+const COLOR = { rowwad: "var(--c-rowwad)", ozek: "var(--c-ozek)", saban: "var(--c-saban)", pickthall: "var(--c-rowwad)", saheeh: "var(--c-ozek)" };
 const FAQ = [
   ["Sakız orucu bozar mı?", "Oruç"], ["Miras nasıl paylaştırılır?", "Miras"],
   ["Faiz hakkında ne denir?", "Faiz"], ["Boşanan kadın ne kadar bekler?", "Boşanma"],
@@ -460,6 +461,8 @@ function bugunView() {
     ${gunAyet}
     <a class="bg-devam" href="#/tesbih"><span class="bg-devam-r">${tesbihHalka(tz.n, tz.h)}</span><span class="bg-devam-z"><small>Son zikir</small>${esc(tz.ad)}</span>
       <span class="btn-go bg-devam-b">DEVAM ${tz.h ? `${tz.n}/${tz.h}` : tz.n} ${ICON.next}</span></a>
+    ${yolPanel()}
+    ${ogutPanel()}
     ${sofraPanel()}
     ${kazaPanel()}
     ${pos ? bildirimPanel(pos) : ""}
@@ -782,6 +785,19 @@ function savedView() {
     : `<div class="empty">Henüz kaydedilmiş ayet yok.<br>Bir ayeti açıp “Kaydet”e dokunduğunda burada görünür.</div>`}</main>`;
 }
 
+function ogutAyarPanel() {
+  const acik = S.ogut !== false, saat = Number.isFinite(S.ogutSaat) ? S.ogutSaat : 10;
+  return `<section class="panel"><div class="panel-h">Günün öğüdü</div><div class="panel-b">
+    <div class="seg"><button class="${acik ? "on" : ""}" data-act="ogut" data-k="1">Bildirim açık</button><button class="${acik ? "" : "on"}" data-act="ogut" data-k="0">Kapalı</button></div>
+    <label class="opt" style="margin-top:8px"><span>Saat</span><select data-act="ogutsaat" class="nz-sel" ${acik ? "" : "disabled"}>${[7, 8, 9, 10, 11, 12, 14, 17, 20].map((h) => `<option value="${h}" ${h === saat ? "selected" : ""}>${String(h).padStart(2, "0")}.00</option>`).join("")}</select></label>
+    <div style="font-size:13px;color:var(--muted);margin-top:8px">Her gün bir öğüt ve sebebi: beslenme, su, hareket, uyku, nefes. Sofra'yı kullanıyorsan dünkü kaydına göre seçilir. Bildirim için vakit bildirimlerine izin vermiş olman yeter.</div></div></section>
+  <section class="panel"><div class="panel-h">Günlük yol</div><div class="panel-b">
+    <div class="seg">${[[0, "Kapalı"], [4, "Sade"], [6, "Dengeli"], [8, "Tam"]].map(([n, t]) => `<button class="${yolAdet() === n ? "on" : ""}" data-act="mola" data-k="${n}">${t}</button>`).join("")}</div>
+    <div style="font-size:13px;color:var(--muted);margin-top:8px">Gün, namaz vakitlerinin etrafında kurulur: sabah bir niyet ve hafif hareket, kuşlukta günün ayeti, öğleden sonra kısa yürüyüş ve dengeli tabak, ikindide zikir ve nefes, akşam aile ve şükür, yatsıdan sonra günün muhasebesi ve uyku. Bildirimleri takip etmen yeter; uygulamaya bir şey işlemen gerekmez. Sade günde 4, Dengeli 6, Tam 8 hatırlatma; namaz vakitlerine denk getirilmez. Cuma günü namazdan önce hazırlık hatırlatılır, Ramazan'da gündüz yeme-içme hatırlatılmaz. Kandil geceleri, Ramazan'ın ilk teravihi, bayram arifeleri, Aşure ve hicri yılbaşı Diyanet takvimine göre; millî bayramlar ve anma günleri (10 Kasım'da 09.05'ten önce) kendiliğinden eklenir. Cumartesi öğleden sonra çarşı günüdür: ölçülü alışveriş, emeği tanımak, mahalle esnafı ve kul hakkı. Bildirime dokununca ilgili sayfa açılır.</div>
+    ${yolAdet() ? `<div class="seg" style="margin-top:10px"><button class="${S.yolOruc !== false ? "on" : ""}" data-act="yoloruc" data-k="1">Pazartesi-Perşembe orucu: hatırlat</button><button class="${S.yolOruc === false ? "on" : ""}" data-act="yoloruc" data-k="0">Kapalı</button></div>
+    <div style="font-size:13px;color:var(--muted);margin-top:6px">Pazar ve Çarşamba akşamı, ertesi gün nafile oruç tutmak isteyene sahur hatırlatması. Ramazan'da ve bayram günlerinde gelmez.</div>` : ""}</div></section>`;
+}
+
 function acilisPanel() {
   const a = S.acilis === "sofra" ? "sofra" : "bugun";
   const b = (k, ad) => `<button class="${a === k ? "on" : ""}" data-act="acilis" data-k="${k}">${ad}</button>`;
@@ -799,6 +815,7 @@ function settingsView() {
       hiçbir veri toplanmaz. Vakitler Diyanet'in hesap yöntemiyle telefonda hesaplanır.</div></section>
     <section class="panel"><div class="panel-h">Dil · Language</div><div class="rows"><a class="row" href="#" data-act="dil"><span>${window.DIL ? (window.DIL.kod === "en" ? "English" : "Türkçe") : "Türkçe"}</span><span class="meta">${window.DIL && window.DIL.kod === "en" ? "Türkçe’ye geç" : "Switch to English"} ›</span></a></div></section>
     ${acilisPanel()}
+    ${ogutAyarPanel()}
     ${RH.ayarPanelleri(view.silOnay)}
     <div class="made" style="font-style:normal;color:var(--muted)">Reklamsız ve ücretsiz · Sürüm ${VERSION}</div>
     <div class="made">${esc(MAKER)}</div>
@@ -818,15 +835,16 @@ function settingsView() {
       ${(EN ? E.sources.filter((s) => E.meals.includes(s.id)) : E.sources).map((s) => `<tr><td>${esc(s.name)}</td><td>${esc(s.version || "—")}</td><td>${s.updated ? esc(s.updated.split("-").reverse().join(".")) : "—"}</td></tr>`).join("")}
       </tbody></table>
       <div class="panel-b" style="font-size:13px;line-height:1.5;color:#3d382d;border-top:1px solid var(--panel-line)">
-        ${EN ? "English translations: Marmaduke Pickthall (1930) and Abdullah Yusuf Ali (1934), both in the public domain, shown without any change. Text: Tanzil.net via the open quran-api project." : `Mealler ve tefsir <a href="https://quranenc.com">QuranEnc.com</a>'dan alınmıştır ve hiçbir değişiklik yapılmadan gösterilir.`}
+        ${EN ? "English translations: Marmaduke Pickthall (1930, public domain; text from Tanzil.net via the open quran-api project) and Saheeh International by the Noor International Center (QuranEnc.com, version 1.1.2), both shown without any change." : `Mealler ve tefsir <a href="https://quranenc.com">QuranEnc.com</a>'dan alınmıştır ve hiçbir değişiklik yapılmadan gösterilir.`}
         ${linkTanzil(E.core.meta.arabic_credit)}
-        <br>Ezan bildirim sesi: <a href="https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg">“Beautiful adhan”</a>, Adam-synagda, Wikimedia Commons (CC0, kamu malı); ilk 30 saniyesi.
+        <br>Ezan bildirim sesi: <a href="https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg">“Beautiful adhan”</a>, Adam-synagda, Wikimedia Commons (CC0, kamu malı); ilk 30 saniyesi. "Vakit anonsu" kayıtları: yapay zekâ ses sentezi (ElevenLabs, kendi ses modelimiz).
       </div>
     </section>
     ${EN ? "" : `<a class="btn-go btn-dark" href="https://quranenc.com/tr/browse/turkish_rwwad">${ICON.note}Mealle ilgili not gönder</a>`}
     <div class="credits" style="text-align:center">Veri sürümü: ${esc(E.core.meta.built)}</div>
     <section class="panel"><div class="panel-h">Dil · Language</div><div class="rows"><a class="row" href="#" data-act="dil"><span>${window.DIL ? (window.DIL.kod === "en" ? "English" : "Türkçe") : "Türkçe"}</span><span class="meta">${window.DIL && window.DIL.kod === "en" ? "Türkçe’ye geç" : "Switch to English"} ›</span></a></div></section>
     ${acilisPanel()}
+    ${ogutAyarPanel()}
     ${RH.ayarPanelleri(view.silOnay)}
     <div class="made" style="font-style:normal;color:var(--muted)">Reklamsız ve ücretsiz · Sürüm ${VERSION}</div>
     <div class="made">${esc(MAKER)}</div>
@@ -945,8 +963,8 @@ function bildirimPanel(pos) {
     ${V.VAKITLER.map((v) => row(`${v.ad}${v.key === "aksam" ? " <small>(Ramazan'da iftar)</small>" : v.key === "gunes" ? " <small>(doğuş)</small>" : ""}`, "k:" + v.key, a.keys[v.key], !a.on)).join("")}
     ${row("Ramazan'da sahur hatırlatması <small>(imsaktan 45 dk önce)</small>", "sahur", a.sahur, !a.on)}
     ${onceSel}
-    <label class="opt"><span>Bildirim sesi${a.ses === "ezan" && a.once ? ` <small>(ezan vakit girince çalar; önceden hatırlatmada kısa ses)</small>` : ""}</span>
-    <select data-act="vses" class="nz-sel" ${a.on ? "" : "disabled"}>${[["dit", "Kısa ses"], ["ezan", "Ezan (ilk 30 sn)"], ["sistem", "Telefonun sesi"]]
+    <label class="opt"><span>Bildirim sesi${B.vakitSesli(a.ses) && a.once ? ` <small>(${a.ses === "anons" ? "anons" : "ezan"} vakit girince çalar; önceden hatırlatmada kısa ses)</small>` : ""}</span>
+    <select data-act="vses" class="nz-sel" ${a.on ? "" : "disabled"}>${[["dit", "Kısa ses"], ["ezan", "Ezan (ilk 30 sn)"], ["anons", "Vakit anonsu (sesli)"], ["sistem", "Telefonun sesi"]]
       .map(([k, l]) => `<option value="${k}" ${a.ses === k ? "selected" : ""}>${l}</option>`).join("")}</select></label>
     </div>
     <div class="panel-b nz-foot" id="nz-bstat">${!pos ? "Bildirimler için önce konumu kullan." : a.on ? "Kuruluyor…" : "Kapalı."}</div>
@@ -996,13 +1014,99 @@ function modulView(ad) {
 const MOD_KEYS = ["mrAnduvTesbih.v1", "vakit-v1"];
 const modVeri = {};
 const modYazT = {};
-const SAAT_BASE = 2000, SAAT_MAX = 20, TESBIH_BASE = 3000, TESBIH_MAX = 6;
+const SAAT_BASE = 2000, SAAT_MAX = 20, TESBIH_BASE = 3000, TESBIH_MAX = 6, OGUT_BASE = 4000, MOLA_BASE = 5000;
 
+// Günün öğüdü: her gün tek bildirim (varsayılan 10.00), "gir, işle" değil "şunu yap, çünkü…". İzin sormaz;
+// vakit bildirimleri için izin verilmişse kurulur. Ayarlar → Günün öğüdü ile kapatılır.
+const ogutDil = () => (window.DIL && window.DIL.kod === "en" ? "en" : "tr");
+const ogutRamazan = (d) => { try { return !!V.hicri(d).ramazan; } catch { return false; } };
+async function ogutBildirimKur() {
+  if (!B.destekli()) return;
+  if (S.ogut === false) { await B.iptal(OGUT_BASE); return; }
+  if (!(await B.izinVar())) return;
+  const saat = Number.isFinite(S.ogutSaat) ? S.ogutSaat : 10, now = Date.now() + 60000, list = [];
+  for (let g = 0; g < 4 && list.length < 3; g++) {
+    const at = new Date(); at.setDate(at.getDate() + g); at.setHours(saat, 0, 0, 0);
+    if (at.getTime() < now) continue;
+    const o = gununOgudu(at, { dil: ogutDil(), ramazan: ogutRamazan(at) });
+    list.push({ id: OGUT_BASE + list.length, at, title: `${ogutDil() === "en" ? "Today's advice" : "Günün öğüdü"} · ${o.baslik}`.slice(0, 80), body: `${o.ogut} ${o.neden.split(/(?<=[.;])\s/)[0]}`.slice(0, 220) });
+  }
+  await B.kur(list, OGUT_BASE);
+}
+// Günlük yol: namaz vakitlerine yaslanan gün akışı (ogut.js yolPlani). Sıklık 0 / 4 sade / 6 dengeli / 8 tam.
+// Eski "Gün içi molalar" ayarı (S.mola: 2/4/6) bir üst seviyeye taşınır. iOS 64 bekleyen sınırı için en çok 12.
+const yolAdet = () => ([0, 4, 6, 8].includes(S.yol) ? S.yol : ({ 0: 0, 2: 4, 4: 6, 6: 8 })[S.mola] ?? 6);
+const molaAdet = yolAdet;
+const yolKonum = () => (S.konum && Number.isFinite(S.konum.lat) ? S.konum : { lat: 41.01, lon: 28.97 });   // konum yoksa İstanbul
+function yolAyet(gun) {
+  if (!KURAN || !E) return null;
+  try {
+    const day = Math.floor((gun - new Date(gun.getFullYear(), 0, 0)) / 864e5);
+    const [ds, da] = DAILY[day % DAILY.length].split(":").map(Number);
+    const v = E.verse(E.indexOf(ds, da), mealsOn()), fm = Object.keys(v.texts)[0];
+    let metin = String(v.texts[fm] || "").trim();
+    if (metin.length > 230) metin = metin.slice(0, metin.lastIndexOf(" ", 226)) + " …";
+    return { title: `${ogutDil() === "en" ? "Verse of the day" : "Günün ayeti"} · ${v.title}`, body: `${metin} (${E.source(fm).credit})`, git: `#/ayet/${ds}/${da}` };
+  } catch { return null; }
+}
+function yolGun(gun) {
+  const k = yolKonum(), t = V.times(k.lat, k.lon, gun);
+  const yarin = new Date(gun); yarin.setDate(yarin.getDate() + 1);
+  return yolPlani(gun, t, { adet: yolAdet(), dil: ogutDil(), ramazan: ogutRamazan(gun), yarinRamazan: ogutRamazan(yarin), oruc: S.yolOruc !== false })
+    .map((d) => (d.durak === "ayet" ? { ...d, ...(yolAyet(gun) || {}) } : d)).filter((d) => d.title);
+}
+async function molaBildirimKur() {
+  if (!B.destekli()) return;
+  if (!yolAdet()) { await B.iptal(MOLA_BASE); return; }
+  if (!(await B.izinVar())) return;
+  const now = Date.now() + 60000, list = [];
+  for (let g = 0; g < 3 && list.length < 12; g++) {
+    const gun = new Date(); gun.setDate(gun.getDate() + g); gun.setHours(12, 0, 0, 0);
+    for (const m of yolGun(gun)) {
+      if (m.at.getTime() < now || list.length >= 12) continue;
+      list.push({ id: MOLA_BASE + list.length, at: m.at, title: m.title.slice(0, 90), body: m.body.slice(0, 300), extra: { git: m.git || "#/" } });
+    }
+  }
+  await B.kur(list, MOLA_BASE);
+}
+// Bugün ekranında "Bugünün yolu": günün durakları, geçenler soluk, sıradaki öne çıkar
+function yolPanel() {
+  if (!yolAdet()) return "";
+  const gun = new Date(); gun.setHours(12, 0, 0, 0);
+  const now = Date.now(), d = yolGun(gun);
+  if (!d.length) return "";
+  const sira = d.findIndex((x) => +x.at > now), en = ogutDil() === "en";
+  const kalan = sira < 0 ? (en ? "done" : "tamamlandı") : en ? `${d.length - sira} left` : `${d.length - sira} durak kaldı`;
+  return `<section class="panel yol"><div class="panel-h"><span>${en ? "Today's path" : "Bugünün yolu"}</span><span class="meta">${kalan}</span></div>
+    <div class="yol-l">${d.map((x, i) => `<div class="yol-d${i < sira || sira < 0 ? " gecti" : ""}${i === sira ? " sira" : ""}"><span class="yol-s">${V.hhmm(x.at)}</span><span class="yol-t"><b>${esc(x.title)}</b>${i === sira ? `<small>${esc(x.body)}</small>` : ""}</span></div>`).join("")}</div></section>`;
+}
+function saglikBildirimKur() { return ogutBildirimKur().then(() => molaBildirimKur()); }
+function ogutPanel() {
+  const d = new Date(), o = gununOgudu(d, { dil: ogutDil(), ramazan: ogutRamazan(d) });
+  return `<section class="panel ogut"><div class="panel-h"><span>Günün öğüdü</span>${o.kisisel ? `<span class="ogut-kisi">Sofra'na göre</span>` : ""}</div><div class="panel-b">
+    <div class="ogut-b">${esc(o.baslik)}</div><p class="ogut-t">${esc(o.ogut)}</p>
+    <details class="ogut-n"><summary>Neden?</summary><p>${esc(o.neden)}</p><small>${ogutDil() === "en" ? `Source: ${esc(o.kaynak)} · General information, not medical advice.` : `Kaynak: ${esc(o.kaynak)} · Genel bilgilendirmedir, tıbbi tavsiye değildir.`}</small></details>
+  </div></section>`;
+}
+
+// Eski sürümlerin kaydettiği planda su hatırlatıcısı "Bugün 0/8 bardak." diye kalmıştı; Hatırlatıcılar ekranı
+// açılmadan da yeni dile çevrilir (sayaç değil, öğüt + sebep).
+const SU_OGUT = ["Su içmek bünyeye çok iyi gelir; hafif susuzluk bile dikkati ve enerjiyi düşürür.",
+  "Gün içine yayılan su en iyisidir; şimdi bir bardak, sonra bir sonrakine.",
+  "Baş ağrısı ve yorgunluğun sık sebebi susuzluktur; bir bardak su iç, birkaç adım at.",
+  "Acıktığını sanıyorsan önce su iç; susuzluk çoğu zaman açlıkla karışır.",
+  "Böbrekler ve sindirim düzenli suyla rahat çalışır; masana bir bardak su koy.",
+  "Su molası: kalk, bir bardak su iç, omuzlarını gevşet."];
+function suYeni(n, i) {
+  if (!/^Bugün \d+\/\d+ bardak\.?$/.test(n.body.trim())) return n;
+  const g = n.at.getDate();
+  return { ...n, title: n.title === "Su iç" ? "Bir bardak su iç 💧" : n.title, body: SU_OGUT[(g + i) % SU_OGUT.length] };
+}
 async function saatBildirimKur() {
   if (!B.destekli()) return;
   const now = Date.now() + 5000;
   const list = (S.saatPlan || []).filter((n) => n.at > now).slice(0, SAAT_MAX)
-    .map((n, i) => ({ id: SAAT_BASE + i, at: new Date(n.at), title: String(n.title).slice(0, 80), body: String(n.body || "").slice(0, 160) }));
+    .map((n, i) => suYeni({ id: SAAT_BASE + i, at: new Date(n.at), title: String(n.title).slice(0, 80), body: String(n.body || "").slice(0, 160) }, i));
   if (!list.length) { await B.iptal(SAAT_BASE); return; }
   if (!(await B.izinIste())) return;
   await B.kur(list, SAAT_BASE);
@@ -1370,7 +1474,7 @@ function route() {
 // Uygulama arka plandan dönünce: bildirimleri ileriye yenile, Namaz ekranındaysa vakitleri tazele
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState !== "visible" || !E) return;
-  bildirimKur().catch(() => {});
+  bildirimKur().then(() => saglikBildirimKur()).catch(() => {});
   saatBildirimKur().catch(() => {});
   tesbihBildirimKur().catch(() => {});
   if (/^(#\/?)?$|^#\/(namaz|kible)/.test(location.hash) && !kible.stop) route();
@@ -1411,6 +1515,9 @@ document.addEventListener("click", async (e) => {
   if (act === "kaza-sifir") { if (!view.kazaSifir) { view.kazaSifir = true; route(); return; } kaza = {}; view.kazaSifir = false; await store.set("kaza", kaza); toast("Kaza sayıları sıfırlandı"); route(); return; }
   if (act === "rh-bastan") { RH.bastan(); toast("Rehber baştan başladı"); if (location.hash && location.hash !== "#/") location.hash = "#/"; else route(); return; }
   if (act === "rh-oner" || act === "rh-paylas-kart") { RH.puanKartKapat(); RH.paylas(toast); return; }
+  if (act === "ogut") { S.ogut = el.dataset.k === "1"; await store.set("settings", S); ogutBildirimKur().catch(() => {}); route(); return; }
+  if (act === "yoloruc") { S.yolOruc = el.dataset.k === "1"; await store.set("settings", S); molaBildirimKur().catch(() => {}); route(); return; }
+  if (act === "mola") { S.yol = Number(el.dataset.k); await store.set("settings", S); molaBildirimKur().catch(() => {}); route(); return; }
   if (act === "acilis") { S.acilis = el.dataset.k === "sofra" ? "sofra" : "bugun"; await store.set("settings", S); route(); return; }
   if (act === "dil") { e.preventDefault(); if (window.DIL) window.DIL.degistir(); return; }
   if (act === "rh-yaz") { RH.puanKartKapat(); RH.bizeYaz(VERSION, `konum ${S.konum ? "seçili" : "yok"} · bildirim ${S.vakit?.on ? "açık" : "kapalı"}`); return; }
@@ -1461,6 +1568,7 @@ document.addEventListener("click", async (e) => {
 document.addEventListener("change", async (e) => {
   const el = e.target;
   if (el.dataset.act === "mr-tog") { const g = mirasGirdi(); g[el.dataset.k] = el.dataset.k === "es" ? (el.checked ? 1 : 0) : el.checked; await mirasDegisti(); return; }
+  if (el.dataset.act === "ogutsaat") { S.ogutSaat = Number(el.value); await store.set("settings", S); ogutBildirimKur().catch(() => {}); return; }
   if (el.dataset.act === "vopt" || el.dataset.act === "vonce" || el.dataset.act === "vses") {
     const a = ayarVakit();
     if (el.dataset.act === "vonce") a.once = Number(el.value);
@@ -1473,6 +1581,7 @@ document.addEventListener("change", async (e) => {
     S.vakit = a;
     await store.set("settings", S);
     if (!a.on) await bildirimKur();   // kapatınca bekleyenleri sil
+    saglikBildirimKur().catch(() => {});
     route();
     return;
   }
@@ -1538,6 +1647,9 @@ async function boot() {
   tesbihBildirimKur().catch(() => {});
   await RH.rehberHazirla(store, !!(S.konum || saved.length || Object.values(modVeri).some(Boolean)));
   if (S.acilis === "sofra" && (!location.hash || location.hash === "#/")) history.replaceState(null, "", "#/sofra");
+  setTimeout(() => saglikBildirimKur().catch(() => {}), 3000);
+  if (bildirimGit) { history.replaceState(null, "", bildirimGit); bildirimGit = null; }
+  acildi = true;
   lastHash = location.hash;
   route();
 }
@@ -1560,6 +1672,16 @@ function ozelGun() {
   s.textContent = (b.tur === "anma" ? "" : "✦ ") + (EN ? b.ad.en : b.ad.tr) + (b.tur === "anma" ? "" : " ✦");
   document.body.insertBefore(s, document.body.firstChild);
 }
+
+// Bildirime dokununca ilgili sayfa: günün ayeti → o ayet, diğerleri → Bugün. Açılış bitmeden gelirse beklenir.
+let bildirimGit = null, acildi = false;
+try {
+  window.Capacitor?.Plugins?.LocalNotifications?.addListener?.("localNotificationActionPerformed", (e) => {
+    const g = e?.notification?.extra?.git;
+    const h = typeof g === "string" && /^#\/[\w\/?=&%.-]*$/.test(g) ? g : "#/";
+    if (acildi) { if (location.hash !== h) location.hash = h; else route(); } else bildirimGit = h;
+  });
+} catch { /* bildirim eklentisi yok (web) */ }
 
 boot().catch((err) => {
   $app.innerHTML = `<div class="empty">Veriler yüklenemedi.<br>${esc(err.message)}</div>`;

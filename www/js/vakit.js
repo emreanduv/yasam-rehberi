@@ -87,7 +87,7 @@ export function plan(lat, lon, ayar, now = new Date()) {
       if (v.key === "gunes") body = "Güneş doğdu; kerahat vakti.";
       if (ram && v.key === "aksam") { title = `İftar vakti · ${hhmm(t.aksam)}`; body = "İftar vakti. Hayırlı iftarlar!"; }
       if (ram && v.key === "imsak") { title = `İmsak · ${hhmm(t.imsak)}`; body = "İmsak vakti girdi; oruç başladı."; }
-      gunluk.push({ slot: VAKITLER.indexOf(v), at: t[v.key], title, body, ezan: v.key !== "gunes" });   // güneşte ezan okunmaz
+      gunluk.push({ slot: VAKITLER.indexOf(v), at: t[v.key], title, body, ezan: v.key !== "gunes", vk: v.key });   // güneşte ezan okunmaz
       // 2) önceden hatırlatma (ör. "Öğle ezanına 15 dakika kaldı"), kısa sesle
       if (once) {
         const dk = ayar.once;
@@ -101,7 +101,7 @@ export function plan(lat, lon, ayar, now = new Date()) {
     for (const n of gunluk.sort((a, b) => a.at - b.at)) {
       if (n.at <= now) continue;
       if (out.length >= MAX_BEKLEYEN) break;
-      out.push({ id: ID_BASE + g * 20 + n.slot, at: n.at, title: n.title, body: n.body, ezan: !!n.ezan });
+      out.push({ id: ID_BASE + g * 20 + n.slot, at: n.at, title: n.title, body: n.body, ezan: !!n.ezan, vk: n.vk });
     }
   }
   return out;
