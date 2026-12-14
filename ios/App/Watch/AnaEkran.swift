@@ -38,6 +38,25 @@ struct AnaEkran: View {
                                 .font(.footnote).foregroundStyle(Renk.soluk)
                         }.buttonStyle(.plain)
 
+                        // Ramazan: iftara / sahura kalan
+                        if let o = Vakit.oruc(lat: yer.lat, lon: yer.lon, ctx.date) {
+                            VStack(spacing: 0) {
+                                Text(o.iftar ? "İFTARA KALAN" : "SAHURA KALAN")
+                                    .font(.system(size: 11, weight: .bold)).foregroundStyle(Renk.murekkep)
+                                    .frame(maxWidth: .infinity).padding(.vertical, 3).background(Renk.sari)
+                                Text("\(o.iftar ? "Akşam" : "İmsak") · \(saat(o.hedef))")
+                                    .font(.system(size: 14, weight: .semibold)).foregroundStyle(Renk.murekkep2).padding(.top, 3)
+                                Text(kalan(o.hedef, ctx.date))
+                                    .font(.system(size: 30, weight: .bold).monospacedDigit()).lineLimit(1).minimumScaleFactor(0.5)
+                                    .foregroundStyle(Renk.murekkep)
+                                Text("Ramazan'ın \(o.gun). günü").font(.system(size: 11)).foregroundStyle(Renk.murekkep2).padding(.bottom, 5)
+                            }
+                            .background(Renk.panel).clipShape(RoundedRectangle(cornerRadius: 8))
+                        }
+                        if let gun = Vakit.diniGun(ctx.date) {
+                            Text(gun).font(.system(size: 13, weight: .bold)).foregroundStyle(Renk.sari)
+                        }
+
                         // Sıradaki vakit
                         VStack(spacing: 0) {
                             Text(d.yarin ? "SIRADAKİ · YARIN" : "SIRADAKİ")
