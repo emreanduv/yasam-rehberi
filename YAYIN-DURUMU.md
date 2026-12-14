@@ -213,3 +213,9 @@ Emre: "çizimler, görseller yalapşap; çok daha iyisini yapabilirsin." Bütün
 - 13 Aralık 23:5x: 1.6.6 App Store'da yayında (SON-SURUM 1.6.6). 1.6.7 (derleme 52) incelemeye gönderildi: WAITING_FOR_REVIEW. Ezan ikinci okuyuş: ElevenLabs ses dönüştürme çıktısı Emre'ye göre ezan gibi değil; vazgeçildi. Yerine 'vakit anonsu' (Emre'nin sesiyle 'Öğle vakti girdi.') deneniyor, bir örnek üretildi, Emre'nin dinlemesi bekleniyor.
 - 14 Aralık 01:1x: Emre 'Öğle vakti girdi.' anonsunu beğendi, diğer vakitleri istedi. 1.6.8 Vakit anonsu: ElevenLabs metinden sese (eleven_v4, Emre Anduv sesi, [calm]) İmsak/Güneş doğdu/Öğle/İkindi/Akşam/Yatsı; kayıtlar sayfa içinde opus'a alınıp aktarıldı (sha256 doğrulandı), loudnorm, iOS caf (anons_<vakit>.caf) + Android raw ogg; her vakte ayrı Android kanalı (vakit-anons-<vakit>). Ayarlar → Bildirim sesi → 'Vakit anonsu (sesli)'; önceden hatırlatmada kısa ses. Kaynaklar'da yapay zekâ ses sentezi diye yazılı.
 - 14 Aralık 01:3x: 1.6.8 derlendi: iOS TestFlight (run 53), Play dahili 1.6.8 (30) yayında. App Store'a gönderim Emre'nin cihaz denemesinden sonra (1.6.7 hâlâ incelemede).
+
+## Güncelleme — 14 Aralık 2026
+- App Store: 1.6.7 onaylandı, yayında (READY_FOR_SALE); store/SON-SURUM = 1.6.7.
+- 1.6.9 main'e birleşti (PR #5): Günlük yol + yılın ritmi (Diyanet 2027 dinî günler) + Pazartesi-Perşembe nafile oruç hatırlatması + bildirime dokununca ilgili sayfa. iOS (TestFlight) ve Android derlemeleri alındı.
+- App Store'a 1.6.9 gönderimi: TestFlight'ta cihazda denendikten sonra (1.6.8 vakit anonsu da onunla birlikte gider).
+- Yol haritası: store/YOL-HARITASI.md
