@@ -811,7 +811,8 @@ function settingsView() {
     <section class="panel"><div class="panel-h">Gösterilecek mealler</div><div>
       ${E.meals.map((t) => row(esc(E.source(t).name), "meal:" + t, S.meals.includes(t))).join("")}</div></section>
     <section class="panel"><div class="panel-h">Görünüm</div><div>
-      ${row(EN ? "Night reading (Gece Ufku)" : "Gece okuma (Gece Ufku)", "gece", geceAcik())}${row("Arapça metni göster", "arabic", S.arabic)}${EN ? "" : row("Tefsir açıklamasını göster", "tafsir", S.tafsir)}</div></section>
+      ${row(EN ? "Night reading (Gece Ufku)" : "Gece okuma (Gece Ufku)", "gece", geceAcik())}${row("Arapça metni göster", "arabic", S.arabic)}${EN ? "" : row("Tefsir açıklamasını göster", "tafsir", S.tafsir)}</div>
+      <div class="rows"><a class="row" href="https://emreanduv.github.io/turkiye-yuzyil/" target="_blank" rel="noopener"><span>${EN ? "Get Gece Ufku for your computer" : "Gece Ufku'nu bilgisayarına kur"}</span><span class="meta">Mac · Windows · Linux ›</span></a></div></section>
     <section class="panel"><div class="panel-h">Kaynaklar</div>
       <table class="src"><thead><tr><th>Eser</th><th>Sürüm</th><th>Güncelleme</th></tr></thead><tbody>
       ${(EN ? E.sources.filter((s) => E.meals.includes(s.id)) : E.sources).map((s) => `<tr><td>${esc(s.name)}</td><td>${esc(s.version || "—")}</td><td>${s.updated ? esc(s.updated.split("-").reverse().join(".")) : "—"}</td></tr>`).join("")}
