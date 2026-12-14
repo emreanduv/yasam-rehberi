@@ -875,5 +875,10 @@ window.DIL_EN = {
 "Ezan · ikinci okuyuş (ilk 30 sn)": "Adhan · second voice (first 30 s)",
 "\"İkinci okuyuş\": yapay zekâ ses sentezi (ElevenLabs, kendi ses modelimiz); ilk 29 saniyesi.": "\"Second voice\": AI speech synthesis (ElevenLabs, our own voice model); first 29 seconds.",
 "Vakit anonsu (sesli)": "Prayer-time announcement (voice)",
-"\"Vakit anonsu\" kayıtları: yapay zekâ ses sentezi (ElevenLabs, kendi ses modelimiz).": "\"Prayer-time announcement\" recordings: AI speech synthesis (ElevenLabs, our own voice model)."
+"\"Vakit anonsu\" kayıtları: yapay zekâ ses sentezi (ElevenLabs, kendi ses modelimiz).": "\"Prayer-time announcement\" recordings: AI speech synthesis (ElevenLabs, our own voice model).",
+"Günlük yol": "Daily path",
+"Sade": "Light",
+"Dengeli": "Balanced",
+"Tam": "Full",
+"Gün, namaz vakitlerinin etrafında kurulur: sabah bir niyet ve hafif hareket, kuşlukta günün ayeti, öğleden sonra kısa yürüyüş ve dengeli tabak, ikindide zikir ve nefes, akşam aile ve şükür, yatsıdan sonra günün muhasebesi ve uyku. Bildirimleri takip etmen yeter; uygulamaya bir şey işlemen gerekmez. Sade günde 4, Dengeli 6, Tam 8 hatırlatma; namaz vakitlerine denk getirilmez. Cuma günü namazdan önce hazırlık hatırlatılır, Ramazan'da gündüz yeme-içme hatırlatılmaz.": "Your day is built around the prayer times: an intention and light movement in the morning, the verse of the day mid-morning, a short walk and a balanced plate after the noon prayer, remembrance and breathing in the afternoon, family and gratitude in the evening, a review of the day and sleep after the night prayer. Just follow the notifications; nothing to log. Light 4, Balanced 6, Full 8 reminders a day, never at prayer times. On Fridays you are reminded to get ready before the prayer; in Ramadan there are no daytime food or drink reminders."
 };
