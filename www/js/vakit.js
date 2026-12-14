@@ -70,6 +70,8 @@ export function hicri(date = new Date()) {
   return null;
 }
 
+// Ramazan günü: ogut.js ramazanMi (Diyanet tarihleri tek yerde; Saat uygulaması Vakit.swift aynı tarihleri kullanır).
+
 // ---------------------------------------------------------------------------
 // Bildirim planı: önümüzdeki günlerin vakitleri → yerel bildirim listesi
 // iOS en fazla 64 bekleyen bildirime izin verir. Bütçe: namaz 36 + yol 12 + öğüt 3 + Saat 6 + tesbihat 6 + deneme 1 = 64.

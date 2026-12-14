@@ -8,14 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		2FAD9763203C412B000D30F8 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 2FAD9762203C412B000D30F8 /* config.xml */; };
-		A1D17A01A1D17A01A1D17A01 /* dit.wav in Resources */ = {isa = PBXBuildFile; fileRef = A1D17A02A1D17A02A1D17A02 /* dit.wav */; };
-		E2A0CAF1E2A0CAF1E2A0CAF1 /* ezan.caf in Resources */ = {isa = PBXBuildFile; fileRef = E2A0CAF2E2A0CAF2E2A0CAF2 /* ezan.caf */; };
-		A9A0C000A9A0C000A9A0C000 /* anons_imsak.caf in Resources */ = {isa = PBXBuildFile; fileRef = A9A0D000A9A0D000A9A0D000 /* anons_imsak.caf */; };
-		A9A0C001A9A0C001A9A0C001 /* anons_gunes.caf in Resources */ = {isa = PBXBuildFile; fileRef = A9A0D001A9A0D001A9A0D001 /* anons_gunes.caf */; };
-		A9A0C002A9A0C002A9A0C002 /* anons_ogle.caf in Resources */ = {isa = PBXBuildFile; fileRef = A9A0D002A9A0D002A9A0D002 /* anons_ogle.caf */; };
-		A9A0C003A9A0C003A9A0C003 /* anons_ikindi.caf in Resources */ = {isa = PBXBuildFile; fileRef = A9A0D003A9A0D003A9A0D003 /* anons_ikindi.caf */; };
-		A9A0C004A9A0C004A9A0C004 /* anons_aksam.caf in Resources */ = {isa = PBXBuildFile; fileRef = A9A0D004A9A0D004A9A0D004 /* anons_aksam.caf */; };
-		A9A0C005A9A0C005A9A0C005 /* anons_yatsi.caf in Resources */ = {isa = PBXBuildFile; fileRef = A9A0D005A9A0D005A9A0D005 /* anons_yatsi.caf */; };
+		33F30B901347B1C61B9F330E /* Adhan in Frameworks */ = {isa = PBXBuildFile; productRef = 80899D11ABFE8ED917B23FED /* Adhan */; };
 		4D22ABE92AF431CB00220026 /* CapApp-SPM in Frameworks */ = {isa = PBXBuildFile; productRef = 4D22ABE82AF431CB00220026 /* CapApp-SPM */; };
 		50379B232058CBB4000EE86E /* capacitor.config.json in Resources */ = {isa = PBXBuildFile; fileRef = 50379B222058CBB4000EE86E /* capacitor.config.json */; };
 		504EC3081FED79650016851F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 504EC3071FED79650016851F /* AppDelegate.swift */; };
@@ -23,18 +16,94 @@
 		504EC30F1FED79650016851F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 504EC30E1FED79650016851F /* Assets.xcassets */; };
 		504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC3101FED79650016851F /* LaunchScreen.storyboard */; };
 		50B271D11FEDC1A000F3C39B /* public in Resources */ = {isa = PBXBuildFile; fileRef = 50B271D01FEDC1A000F3C39B /* public */; };
+		93A96AC748D2CA4E0D5B888C /* Adhan in Frameworks */ = {isa = PBXBuildFile; productRef = 45D93062C7D943E2D44490F4 /* Adhan */; };
+		A1D17A01A1D17A01A1D17A01 /* dit.wav in Resources */ = {isa = PBXBuildFile; fileRef = A1D17A02A1D17A02A1D17A02 /* dit.wav */; };
+		A9A0C000A9A0C000A9A0C000 /* anons_imsak.caf in Resources */ = {isa = PBXBuildFile; fileRef = A9A0D000A9A0D000A9A0D000 /* anons_imsak.caf */; };
+		A9A0C001A9A0C001A9A0C001 /* anons_gunes.caf in Resources */ = {isa = PBXBuildFile; fileRef = A9A0D001A9A0D001A9A0D001 /* anons_gunes.caf */; };
+		A9A0C002A9A0C002A9A0C002 /* anons_ogle.caf in Resources */ = {isa = PBXBuildFile; fileRef = A9A0D002A9A0D002A9A0D002 /* anons_ogle.caf */; };
+		A9A0C003A9A0C003A9A0C003 /* anons_ikindi.caf in Resources */ = {isa = PBXBuildFile; fileRef = A9A0D003A9A0D003A9A0D003 /* anons_ikindi.caf */; };
+		A9A0C004A9A0C004A9A0C004 /* anons_aksam.caf in Resources */ = {isa = PBXBuildFile; fileRef = A9A0D004A9A0D004A9A0D004 /* anons_aksam.caf */; };
+		A9A0C005A9A0C005A9A0C005 /* anons_yatsi.caf in Resources */ = {isa = PBXBuildFile; fileRef = A9A0D005A9A0D005A9A0D005 /* anons_yatsi.caf */; };
+		AD00BEEF0000000000000005 /* YasamRehberiWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD00BEEF0000000000000001 /* YasamRehberiWatchApp.swift */; };
+		AD00BEEF0000000000000006 /* Vakit.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD00BEEF0000000000000002 /* Vakit.swift */; };
+		AD00BEEF0000000000000007 /* AnaEkran.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD00BEEF0000000000000003 /* AnaEkran.swift */; };
+		AD00BEEF0000000000000008 /* YasamRehberiWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = AD00BEEF0000000000000004 /* YasamRehberiWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		AD00BEEF0000000000000015 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AD00BEEF0000000000000014 /* Assets.xcassets */; };
+		AD00BEEF0000000000000017 /* SaatBildirim.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD00BEEF0000000000000016 /* SaatBildirim.swift */; };
+		AD00BEEF0000000000000019 /* KibleEkrani.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD00BEEF0000000000000018 /* KibleEkrani.swift */; };
+		AD00BEEF000000000000001D /* Komplikasyon.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD00BEEF000000000000001A /* Komplikasyon.swift */; };
+		AD00BEEF000000000000001E /* Vakit.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD00BEEF0000000000000002 /* Vakit.swift */; };
+		AD00BEEF000000000000001F /* YasamRehberiKomplikasyon.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AD00BEEF000000000000001C /* YasamRehberiKomplikasyon.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		AD00BEEF000000000000002C /* Konum.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD00BEEF000000000000002B /* Konum.swift */; };
+		AD00BEEF0000000000000034 /* Komplikasyon.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD00BEEF000000000000001A /* Komplikasyon.swift */; };
+		AD00BEEF0000000000000035 /* Vakit.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD00BEEF0000000000000002 /* Vakit.swift */; };
+		AD00BEEF0000000000000036 /* YasamRehberiWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = AD00BEEF0000000000000033 /* YasamRehberiWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D5D8DCCBD14044460F9F6920 /* Adhan in Frameworks */ = {isa = PBXBuildFile; productRef = 39B863792F21828FCBB1A278 /* Adhan */; };
+		E2A0CAF1E2A0CAF1E2A0CAF1 /* ezan.caf in Resources */ = {isa = PBXBuildFile; fileRef = E2A0CAF2E2A0CAF2E2A0CAF2 /* ezan.caf */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AD00BEEF0000000000000013 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AD00BEEF000000000000000D;
+			remoteInfo = YasamRehberiWatch;
+		};
+		AD00BEEF0000000000000029 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AD00BEEF0000000000000024;
+			remoteInfo = YasamRehberiKomplikasyon;
+		};
+		AD00BEEF000000000000003F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AD00BEEF000000000000003A;
+			remoteInfo = YasamRehberiWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		AD00BEEF0000000000000011 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				AD00BEEF0000000000000008 /* YasamRehberiWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AD00BEEF0000000000000028 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				AD00BEEF000000000000001F /* YasamRehberiKomplikasyon.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AD00BEEF000000000000003E /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				AD00BEEF0000000000000036 /* YasamRehberiWidget.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
-		A1D17A02A1D17A02A1D17A02 /* dit.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = dit.wav; sourceTree = "<group>"; };
-		E2A0CAF2E2A0CAF2E2A0CAF2 /* ezan.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = ezan.caf; sourceTree = "<group>"; };
-		A9A0D000A9A0D000A9A0D000 /* anons_imsak.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = anons_imsak.caf; sourceTree = "<group>"; };
-		A9A0D001A9A0D001A9A0D001 /* anons_gunes.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = anons_gunes.caf; sourceTree = "<group>"; };
-		A9A0D002A9A0D002A9A0D002 /* anons_ogle.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = anons_ogle.caf; sourceTree = "<group>"; };
-		A9A0D003A9A0D003A9A0D003 /* anons_ikindi.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = anons_ikindi.caf; sourceTree = "<group>"; };
-		A9A0D004A9A0D004A9A0D004 /* anons_aksam.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = anons_aksam.caf; sourceTree = "<group>"; };
-		A9A0D005A9A0D005A9A0D005 /* anons_yatsi.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = anons_yatsi.caf; sourceTree = "<group>"; };
 		50379B222058CBB4000EE86E /* capacitor.config.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = capacitor.config.json; sourceTree = "<group>"; };
 		504EC3041FED79650016851F /* App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = App.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		504EC3071FED79650016851F /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -44,6 +113,27 @@
 		504EC3131FED79650016851F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		50B271D01FEDC1A000F3C39B /* public */ = {isa = PBXFileReference; lastKnownFileType = folder; path = public; sourceTree = "<group>"; };
 		958DCC722DB07C7200EA8C5F /* debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = debug.xcconfig; path = ../debug.xcconfig; sourceTree = SOURCE_ROOT; };
+		A1D17A02A1D17A02A1D17A02 /* dit.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = dit.wav; sourceTree = "<group>"; };
+		A9A0D000A9A0D000A9A0D000 /* anons_imsak.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = anons_imsak.caf; sourceTree = "<group>"; };
+		A9A0D001A9A0D001A9A0D001 /* anons_gunes.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = anons_gunes.caf; sourceTree = "<group>"; };
+		A9A0D002A9A0D002A9A0D002 /* anons_ogle.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = anons_ogle.caf; sourceTree = "<group>"; };
+		A9A0D003A9A0D003A9A0D003 /* anons_ikindi.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = anons_ikindi.caf; sourceTree = "<group>"; };
+		A9A0D004A9A0D004A9A0D004 /* anons_aksam.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = anons_aksam.caf; sourceTree = "<group>"; };
+		A9A0D005A9A0D005A9A0D005 /* anons_yatsi.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = anons_yatsi.caf; sourceTree = "<group>"; };
+		AD00BEEF0000000000000001 /* YasamRehberiWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YasamRehberiWatchApp.swift; sourceTree = "<group>"; };
+		AD00BEEF0000000000000002 /* Vakit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vakit.swift; sourceTree = "<group>"; };
+		AD00BEEF0000000000000003 /* AnaEkran.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnaEkran.swift; sourceTree = "<group>"; };
+		AD00BEEF0000000000000004 /* YasamRehberiWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = YasamRehberiWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AD00BEEF0000000000000014 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AD00BEEF0000000000000016 /* SaatBildirim.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaatBildirim.swift; sourceTree = "<group>"; };
+		AD00BEEF0000000000000018 /* KibleEkrani.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KibleEkrani.swift; sourceTree = "<group>"; };
+		AD00BEEF000000000000001A /* Komplikasyon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Komplikasyon.swift; sourceTree = "<group>"; };
+		AD00BEEF000000000000001B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AD00BEEF000000000000001C /* YasamRehberiKomplikasyon.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = YasamRehberiKomplikasyon.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		AD00BEEF000000000000002B /* Konum.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Konum.swift; sourceTree = "<group>"; };
+		AD00BEEF0000000000000032 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AD00BEEF0000000000000033 /* YasamRehberiWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = YasamRehberiWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E2A0CAF2E2A0CAF2E2A0CAF2 /* ezan.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = ezan.caf; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -52,6 +142,30 @@
 			buildActionMask = 2147483647;
 			files = (
 				4D22ABE92AF431CB00220026 /* CapApp-SPM in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AD00BEEF000000000000000B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D5D8DCCBD14044460F9F6920 /* Adhan in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AD00BEEF0000000000000022 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				93A96AC748D2CA4E0D5B888C /* Adhan in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AD00BEEF0000000000000038 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				33F30B901347B1C61B9F330E /* Adhan in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -104,6 +218,37 @@
 			path = App;
 			sourceTree = "<group>";
 		};
+		AD00BEEF0000000000000009 /* Watch */ = {
+			isa = PBXGroup;
+			children = (
+				AD00BEEF0000000000000001 /* YasamRehberiWatchApp.swift */,
+				AD00BEEF0000000000000002 /* Vakit.swift */,
+				AD00BEEF0000000000000003 /* AnaEkran.swift */,
+				AD00BEEF0000000000000016 /* SaatBildirim.swift */,
+				AD00BEEF0000000000000018 /* KibleEkrani.swift */,
+				AD00BEEF000000000000002B /* Konum.swift */,
+				AD00BEEF0000000000000014 /* Assets.xcassets */,
+			);
+			path = Watch;
+			sourceTree = "<group>";
+		};
+		AD00BEEF0000000000000020 /* WatchWidget */ = {
+			isa = PBXGroup;
+			children = (
+				AD00BEEF000000000000001A /* Komplikasyon.swift */,
+				AD00BEEF000000000000001B /* Info.plist */,
+			);
+			path = WatchWidget;
+			sourceTree = "<group>";
+		};
+		AD00BEEF0000000000000031 /* PhoneWidget */ = {
+			isa = PBXGroup;
+			children = (
+				AD00BEEF0000000000000032 /* Info.plist */,
+			);
+			path = PhoneWidget;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -130,6 +275,68 @@
 			productName = App;
 			productReference = 504EC3041FED79650016851F /* App.app */;
 			productType = "com.apple.product-type.application";
+		};
+		AD00BEEF000000000000000D /* YasamRehberiWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AD00BEEF000000000000000E /* Build configuration list for PBXNativeTarget "YasamRehberiWatch" */;
+			buildPhases = (
+				AD00BEEF000000000000000A /* Sources */,
+				AD00BEEF000000000000000B /* Frameworks */,
+				AD00BEEF000000000000000C /* Resources */,
+				AD00BEEF0000000000000028 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AD00BEEF000000000000002A /* PBXTargetDependency */,
+			);
+			name = YasamRehberiWatch;
+			packageProductDependencies = (
+				39B863792F21828FCBB1A278 /* Adhan */,
+			);
+			productName = YasamRehberiWatch;
+			productReference = AD00BEEF0000000000000004 /* YasamRehberiWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AD00BEEF0000000000000024 /* YasamRehberiKomplikasyon */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AD00BEEF0000000000000025 /* Build configuration list for PBXNativeTarget "YasamRehberiKomplikasyon" */;
+			buildPhases = (
+				AD00BEEF0000000000000021 /* Sources */,
+				AD00BEEF0000000000000022 /* Frameworks */,
+				AD00BEEF0000000000000023 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = YasamRehberiKomplikasyon;
+			packageProductDependencies = (
+				45D93062C7D943E2D44490F4 /* Adhan */,
+			);
+			productName = YasamRehberiKomplikasyon;
+			productReference = AD00BEEF000000000000001C /* YasamRehberiKomplikasyon.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		AD00BEEF000000000000003A /* YasamRehberiWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AD00BEEF000000000000003B /* Build configuration list for PBXNativeTarget "YasamRehberiWidget" */;
+			buildPhases = (
+				AD00BEEF0000000000000037 /* Sources */,
+				AD00BEEF0000000000000038 /* Frameworks */,
+				AD00BEEF0000000000000039 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = YasamRehberiWidget;
+			packageProductDependencies = (
+				80899D11ABFE8ED917B23FED /* Adhan */,
+			);
+			productName = YasamRehberiWidget;
+			productReference = AD00BEEF0000000000000033 /* YasamRehberiWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -167,6 +374,7 @@
 			mainGroup = 504EC2FB1FED79650016851F;
 			packageReferences = (
 				D4C12C0A2AAA248700AAC8A2 /* XCLocalSwiftPackageReference "CapApp-SPM" */,
+				F5F8B015A182E9C6C66CAAC4 /* XCRemoteSwiftPackageReference "adhan-swift" */,
 			);
 			productRefGroup = 504EC3051FED79650016851F /* Products */;
 			projectDirPath = "";
@@ -202,6 +410,28 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AD00BEEF000000000000000C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AD00BEEF0000000000000015 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AD00BEEF0000000000000023 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AD00BEEF0000000000000039 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -213,7 +443,56 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AD00BEEF000000000000000A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AD00BEEF0000000000000005 /* YasamRehberiWatchApp.swift in Sources */,
+				AD00BEEF0000000000000006 /* Vakit.swift in Sources */,
+				AD00BEEF0000000000000007 /* AnaEkran.swift in Sources */,
+				AD00BEEF0000000000000017 /* SaatBildirim.swift in Sources */,
+				AD00BEEF0000000000000019 /* KibleEkrani.swift in Sources */,
+				AD00BEEF000000000000002C /* Konum.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AD00BEEF0000000000000021 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AD00BEEF000000000000001D /* Komplikasyon.swift in Sources */,
+				AD00BEEF000000000000001E /* Vakit.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AD00BEEF0000000000000037 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AD00BEEF0000000000000034 /* Komplikasyon.swift in Sources */,
+				AD00BEEF0000000000000035 /* Vakit.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AD00BEEF0000000000000012 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AD00BEEF000000000000000D /* YasamRehberiWatch */;
+			targetProxy = AD00BEEF0000000000000013 /* PBXContainerItemProxy */;
+		};
+		AD00BEEF000000000000002A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AD00BEEF0000000000000024 /* YasamRehberiKomplikasyon */;
+			targetProxy = AD00BEEF0000000000000029 /* PBXContainerItemProxy */;
+		};
+		AD00BEEF0000000000000040 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AD00BEEF000000000000003A /* YasamRehberiWidget */;
+			targetProxy = AD00BEEF000000000000003F /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		504EC30B1FED79650016851F /* Main.storyboard */ = {
@@ -349,6 +628,7 @@
 			baseConfigurationReference = 958DCC722DB07C7200EA8C5F /* debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = App/Info.plist;
@@ -360,7 +640,6 @@
 				MARKETING_VERSION = 1.0.0;
 				OTHER_SWIFT_FLAGS = "$(inherited) \"-D\" \"COCOAPODS\" \"-DDEBUG\"";
 				PRODUCT_BUNDLE_IDENTIFIER = com.anduv.yasamrehberi;
-				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_VERSION = 5.0;
@@ -372,6 +651,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = App/Info.plist;
@@ -382,9 +662,172 @@
 				);
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.anduv.yasamrehberi;
-				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		AD00BEEF000000000000000F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Yaşam Rehberi";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Kıble pusulasının saatin yönünü gösterebilmesi için kullanılır.";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.anduv.yasamrehberi;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.anduv.yasamrehberi.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		AD00BEEF0000000000000010 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Yaşam Rehberi";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Kıble pusulasının saatin yönünü gösterebilmesi için kullanılır.";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.anduv.yasamrehberi;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.anduv.yasamrehberi.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		AD00BEEF0000000000000026 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = WatchWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.anduv.yasamrehberi.watchkitapp.komplikasyon;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		AD00BEEF0000000000000027 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = WatchWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.anduv.yasamrehberi.watchkitapp.komplikasyon;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		AD00BEEF000000000000003C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = PhoneWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.anduv.yasamrehberi.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AD00BEEF000000000000003D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = PhoneWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.anduv.yasamrehberi.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -411,152 +854,6 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-/* End XCConfigurationList section */
-
-/* Begin XCLocalSwiftPackageReference section */
-		D4C12C0A2AAA248700AAC8A2 /* XCLocalSwiftPackageReference "CapApp-SPM" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = "CapApp-SPM";
-		};
-/* End XCLocalSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		4D22ABE82AF431CB00220026 /* CapApp-SPM */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = D4C12C0A2AAA248700AAC8A2 /* XCLocalSwiftPackageReference "CapApp-SPM" */;
-			productName = "CapApp-SPM";
-		};
-/* End XCSwiftPackageProductDependency section */
-/* Begin Watch */
-		AD00BEEF0000000000000001 /* YasamRehberiWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YasamRehberiWatchApp.swift; sourceTree = "<group>"; };
-		AD00BEEF0000000000000002 /* Vakit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vakit.swift; sourceTree = "<group>"; };
-		AD00BEEF0000000000000003 /* AnaEkran.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnaEkran.swift; sourceTree = "<group>"; };
-		AD00BEEF0000000000000004 /* YasamRehberiWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = YasamRehberiWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		AD00BEEF0000000000000005 /* YasamRehberiWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD00BEEF0000000000000001 /* YasamRehberiWatchApp.swift */; };
-		AD00BEEF0000000000000006 /* Vakit.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD00BEEF0000000000000002 /* Vakit.swift */; };
-		AD00BEEF0000000000000007 /* AnaEkran.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD00BEEF0000000000000003 /* AnaEkran.swift */; };
-		AD00BEEF0000000000000008 /* YasamRehberiWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = AD00BEEF0000000000000004 /* YasamRehberiWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		AD00BEEF0000000000000009 /* Watch */ = {
-			isa = PBXGroup;
-			children = (
-				AD00BEEF0000000000000001 /* YasamRehberiWatchApp.swift */,
-				AD00BEEF0000000000000002 /* Vakit.swift */,
-				AD00BEEF0000000000000003 /* AnaEkran.swift */,
-				AD00BEEF0000000000000016 /* SaatBildirim.swift */,
-				AD00BEEF0000000000000018 /* KibleEkrani.swift */,
-				AD00BEEF000000000000002B /* Konum.swift */,
-				AD00BEEF0000000000000014 /* Assets.xcassets */,
-			);
-			path = Watch;
-			sourceTree = "<group>";
-		};
-		AD00BEEF000000000000000A /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				AD00BEEF0000000000000005 /* YasamRehberiWatchApp.swift in Sources */,
-				AD00BEEF0000000000000006 /* Vakit.swift in Sources */,
-				AD00BEEF0000000000000007 /* AnaEkran.swift in Sources */,
-				AD00BEEF0000000000000017 /* SaatBildirim.swift in Sources */,
-				AD00BEEF0000000000000019 /* KibleEkrani.swift in Sources */,
-				AD00BEEF000000000000002C /* Konum.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		AD00BEEF000000000000000B /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		AD00BEEF000000000000000C /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				AD00BEEF0000000000000015 /* Assets.xcassets in Resources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		AD00BEEF000000000000000D /* YasamRehberiWatch */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = AD00BEEF000000000000000E /* Build configuration list for PBXNativeTarget "YasamRehberiWatch" */;
-			buildPhases = (
-				AD00BEEF000000000000000A /* Sources */,
-				AD00BEEF000000000000000B /* Frameworks */,
-				AD00BEEF000000000000000C /* Resources */,
-				AD00BEEF0000000000000028 /* Embed Foundation Extensions */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				AD00BEEF000000000000002A /* PBXTargetDependency */,
-			);
-			name = YasamRehberiWatch;
-			productName = YasamRehberiWatch;
-			productReference = AD00BEEF0000000000000004 /* YasamRehberiWatch.app */;
-			productType = "com.apple.product-type.application";
-		};
-		AD00BEEF000000000000000F /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Yaşam Rehberi";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.anduv.yasamrehberi;
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Kıble pusulasının saatin yönünü gösterebilmesi için kullanılır.";
-				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.anduv.yasamrehberi.watchkitapp;
-				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
-			};
-			name = Debug;
-		};
-		AD00BEEF0000000000000010 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Yaşam Rehberi";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.anduv.yasamrehberi;
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Kıble pusulasının saatin yönünü gösterebilmesi için kullanılır.";
-				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.anduv.yasamrehberi.watchkitapp;
-				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-				SWIFT_COMPILATION_MODE = wholemodule;
-			};
-			name = Release;
-		};
 		AD00BEEF000000000000000E /* Build configuration list for PBXNativeTarget "YasamRehberiWatch" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -565,142 +862,6 @@
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
-		};
-		AD00BEEF0000000000000011 /* Embed Watch Content */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
-			dstSubfolderSpec = 16;
-			files = (
-				AD00BEEF0000000000000008 /* YasamRehberiWatch.app in Embed Watch Content */,
-			);
-			name = "Embed Watch Content";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		AD00BEEF0000000000000013 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = AD00BEEF000000000000000D;
-			remoteInfo = YasamRehberiWatch;
-		};
-		AD00BEEF0000000000000012 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = AD00BEEF000000000000000D /* YasamRehberiWatch */;
-			targetProxy = AD00BEEF0000000000000013 /* PBXContainerItemProxy */;
-		};
-		AD00BEEF0000000000000014 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		AD00BEEF0000000000000015 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AD00BEEF0000000000000014 /* Assets.xcassets */; };
-		AD00BEEF0000000000000016 /* SaatBildirim.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaatBildirim.swift; sourceTree = "<group>"; };
-		AD00BEEF0000000000000017 /* SaatBildirim.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD00BEEF0000000000000016 /* SaatBildirim.swift */; };
-		AD00BEEF0000000000000018 /* KibleEkrani.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KibleEkrani.swift; sourceTree = "<group>"; };
-		AD00BEEF0000000000000019 /* KibleEkrani.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD00BEEF0000000000000018 /* KibleEkrani.swift */; };
-		AD00BEEF000000000000001A /* Komplikasyon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Komplikasyon.swift; sourceTree = "<group>"; };
-		AD00BEEF000000000000001B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		AD00BEEF000000000000001C /* YasamRehberiKomplikasyon.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = YasamRehberiKomplikasyon.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		AD00BEEF000000000000001D /* Komplikasyon.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD00BEEF000000000000001A /* Komplikasyon.swift */; };
-		AD00BEEF000000000000001E /* Vakit.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD00BEEF0000000000000002 /* Vakit.swift */; };
-		AD00BEEF000000000000001F /* YasamRehberiKomplikasyon.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AD00BEEF000000000000001C /* YasamRehberiKomplikasyon.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		AD00BEEF0000000000000020 /* WatchWidget */ = {
-			isa = PBXGroup;
-			children = (
-				AD00BEEF000000000000001A /* Komplikasyon.swift */,
-				AD00BEEF000000000000001B /* Info.plist */,
-			);
-			path = WatchWidget;
-			sourceTree = "<group>";
-		};
-		AD00BEEF0000000000000021 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				AD00BEEF000000000000001D /* Komplikasyon.swift in Sources */,
-				AD00BEEF000000000000001E /* Vakit.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		AD00BEEF0000000000000022 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		AD00BEEF0000000000000023 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		AD00BEEF0000000000000024 /* YasamRehberiKomplikasyon */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = AD00BEEF0000000000000025 /* Build configuration list for PBXNativeTarget "YasamRehberiKomplikasyon" */;
-			buildPhases = (
-				AD00BEEF0000000000000021 /* Sources */,
-				AD00BEEF0000000000000022 /* Frameworks */,
-				AD00BEEF0000000000000023 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = YasamRehberiKomplikasyon;
-			productName = YasamRehberiKomplikasyon;
-			productReference = AD00BEEF000000000000001C /* YasamRehberiKomplikasyon.appex */;
-			productType = "com.apple.product-type.app-extension";
-		};
-		AD00BEEF0000000000000026 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				INFOPLIST_FILE = WatchWidget/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.anduv.yasamrehberi.watchkitapp.komplikasyon;
-				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
-			};
-			name = Debug;
-		};
-		AD00BEEF0000000000000027 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				INFOPLIST_FILE = WatchWidget/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.anduv.yasamrehberi.watchkitapp.komplikasyon;
-				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-				SWIFT_COMPILATION_MODE = wholemodule;
-			};
-			name = Release;
 		};
 		AD00BEEF0000000000000025 /* Build configuration list for PBXNativeTarget "YasamRehberiKomplikasyon" */ = {
 			isa = XCConfigurationList;
@@ -711,136 +872,6 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		AD00BEEF0000000000000028 /* Embed Foundation Extensions */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 13;
-			files = (
-				AD00BEEF000000000000001F /* YasamRehberiKomplikasyon.appex in Embed Foundation Extensions */,
-			);
-			name = "Embed Foundation Extensions";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		AD00BEEF0000000000000029 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = AD00BEEF0000000000000024;
-			remoteInfo = YasamRehberiKomplikasyon;
-		};
-		AD00BEEF000000000000002A /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = AD00BEEF0000000000000024 /* YasamRehberiKomplikasyon */;
-			targetProxy = AD00BEEF0000000000000029 /* PBXContainerItemProxy */;
-		};
-		AD00BEEF000000000000002B /* Konum.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Konum.swift; sourceTree = "<group>"; };
-		AD00BEEF000000000000002C /* Konum.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD00BEEF000000000000002B /* Konum.swift */; };
-		AD00BEEF0000000000000031 /* PhoneWidget */ = {
-			isa = PBXGroup;
-			children = (
-				AD00BEEF0000000000000032 /* Info.plist */,
-			);
-			path = PhoneWidget;
-			sourceTree = "<group>";
-		};
-		AD00BEEF0000000000000032 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		AD00BEEF0000000000000033 /* YasamRehberiWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = YasamRehberiWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		AD00BEEF0000000000000034 /* Komplikasyon.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD00BEEF000000000000001A /* Komplikasyon.swift */; };
-		AD00BEEF0000000000000035 /* Vakit.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD00BEEF0000000000000002 /* Vakit.swift */; };
-		AD00BEEF0000000000000036 /* YasamRehberiWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = AD00BEEF0000000000000033 /* YasamRehberiWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		AD00BEEF0000000000000037 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				AD00BEEF0000000000000034 /* Komplikasyon.swift in Sources */,
-				AD00BEEF0000000000000035 /* Vakit.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		AD00BEEF0000000000000038 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		AD00BEEF0000000000000039 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		AD00BEEF000000000000003A /* YasamRehberiWidget */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = AD00BEEF000000000000003B /* Build configuration list for PBXNativeTarget "YasamRehberiWidget" */;
-			buildPhases = (
-				AD00BEEF0000000000000037 /* Sources */,
-				AD00BEEF0000000000000038 /* Frameworks */,
-				AD00BEEF0000000000000039 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = YasamRehberiWidget;
-			productName = YasamRehberiWidget;
-			productReference = AD00BEEF0000000000000033 /* YasamRehberiWidget.appex */;
-			productType = "com.apple.product-type.app-extension";
-		};
-		AD00BEEF000000000000003C /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				INFOPLIST_FILE = PhoneWidget/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.anduv.yasamrehberi.widget;
-				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
-			};
-			name = Debug;
-		};
-		AD00BEEF000000000000003D /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				INFOPLIST_FILE = PhoneWidget/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.anduv.yasamrehberi.widget;
-				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				SWIFT_COMPILATION_MODE = wholemodule;
-			};
-			name = Release;
-		};
 		AD00BEEF000000000000003B /* Build configuration list for PBXNativeTarget "YasamRehberiWidget" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -850,30 +881,48 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		AD00BEEF000000000000003E /* Embed App Extensions */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 13;
-			files = (
-				AD00BEEF0000000000000036 /* YasamRehberiWidget.appex in Embed App Extensions */,
-			);
-			name = "Embed App Extensions";
-			runOnlyForDeploymentPostprocessing = 0;
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		D4C12C0A2AAA248700AAC8A2 /* XCLocalSwiftPackageReference "CapApp-SPM" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "CapApp-SPM";
 		};
-		AD00BEEF000000000000003F /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = AD00BEEF000000000000003A;
-			remoteInfo = YasamRehberiWidget;
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		F5F8B015A182E9C6C66CAAC4 /* XCRemoteSwiftPackageReference "adhan-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/batoulapps/adhan-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.5.0;
+			};
 		};
-		AD00BEEF0000000000000040 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = AD00BEEF000000000000003A /* YasamRehberiWidget */;
-			targetProxy = AD00BEEF000000000000003F /* PBXContainerItemProxy */;
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		39B863792F21828FCBB1A278 /* Adhan */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F5F8B015A182E9C6C66CAAC4 /* XCRemoteSwiftPackageReference "adhan-swift" */;
+			productName = Adhan;
 		};
-/* End Watch */
+		45D93062C7D943E2D44490F4 /* Adhan */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F5F8B015A182E9C6C66CAAC4 /* XCRemoteSwiftPackageReference "adhan-swift" */;
+			productName = Adhan;
+		};
+		4D22ABE82AF431CB00220026 /* CapApp-SPM */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D4C12C0A2AAA248700AAC8A2 /* XCLocalSwiftPackageReference "CapApp-SPM" */;
+			productName = "CapApp-SPM";
+		};
+		80899D11ABFE8ED917B23FED /* Adhan */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F5F8B015A182E9C6C66CAAC4 /* XCRemoteSwiftPackageReference "adhan-swift" */;
+			productName = Adhan;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 504EC2FC1FED79650016851F /* Project object */;
 }

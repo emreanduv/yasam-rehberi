@@ -220,3 +220,4 @@ Emre: "çizimler, görseller yalapşap; çok daha iyisini yapabilirsin." Bütün
 - App Store'a 1.6.9 gönderimi: TestFlight'ta cihazda denendikten sonra (1.6.8 vakit anonsu da onunla birlikte gider).
 - Yol haritası: store/YOL-HARITASI.md
 - 14 Aralık öğlen: PR #6 (millî günler, Cumartesi çarşı günü, oruçta hekim uyarısı, Cuma/teravih dili, s.a.v., fitre, kuvvet) main'e birleşti (Emre onayı). Yeni derlemeler: iOS TestFlight 1.6.9 (55 beklenir), Play dahili 1.6.9 (32) yayında. Günlük yol varsayılanı Dengeli (6) kalır (Emre).
+- 14 Aralık 14:3x: Emre'nin onayıyla PR #4 (Gece Ufku görünümü, bayram/kandil şeridi, "Gece Ufku'nu bilgisayarına kur") ve PR #9 (saatte iftar/sahur sayacı, "İftar · Sahur" kadran parçası, Diyanet 2027 Ramazan tablosu) main'e birleşti. iOS 1.6.9 yeni derleme TestFlight'ta (dahili grup), Android 1.6.9 AAB derlendi. App Store gönderimi Emre'nin cihazda (telefon + saat) denemesinden sonra; 1.6.7 incelemedeyse ona dokunulmaz.

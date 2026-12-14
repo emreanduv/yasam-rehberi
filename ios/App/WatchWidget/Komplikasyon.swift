@@ -281,6 +281,7 @@ struct YasamRehberiKomplikasyonlar: WidgetBundle {
     var body: some Widget {
         YasamRehberiKomplikasyon()
         YasamRehberiKalanSure()
+        YasamRehberiOruc()
     }
 }
 
@@ -315,6 +316,130 @@ struct YasamRehberiKomplikasyon: Widget {
     }
 }
 
+
+// MARK: - İftar · Sahur (Ramazan'da geri sayım; Ramazan dışında Ramazan'a kalan gün)
+
+struct OrucKaydi: TimelineEntry {
+    let date: Date
+    let oruc: Vakit.Oruc?
+    let kalanGun: Int?
+    let ilAdi: String
+}
+
+struct OrucSaglayici: TimelineProvider {
+    func placeholder(in context: Context) -> OrucKaydi {
+        OrucKaydi(date: .now, oruc: Vakit.Oruc(iftar: true, hedef: .now.addingTimeInterval(5400), gun: 12), kalanGun: 0, ilAdi: "İstanbul")
+    }
+    func getSnapshot(in context: Context, completion: @escaping (OrucKaydi) -> Void) {
+        Task { @MainActor in completion(kayit(await yer(), .now)) }
+    }
+    func getTimeline(in context: Context, completion: @escaping (Timeline<OrucKaydi>) -> Void) {
+        Task { @MainActor in
+            let y = await yer()
+            var kayitlar = [kayit(y, .now)]
+            // Sahur → iftar → sahur geçişlerinde yeni kayıt; sayaç kendisi saniye saniye akar
+            var an = Date()
+            for _ in 0..<4 {
+                guard let o = Vakit.oruc(lat: y.lat, lon: y.lon, an) else { break }
+                an = o.hedef.addingTimeInterval(1)
+                kayitlar.append(kayit(y, an))
+            }
+            let yarin = Vakit.gunBasi(Vakit.trGun(Date().addingTimeInterval(86400)))
+            completion(Timeline(entries: kayitlar, policy: .after(min(yarin, kayitlar.last!.date.addingTimeInterval(60)))))
+        }
+    }
+    private func kayit(_ y: (lat: Double, lon: Double, ad: String), _ an: Date) -> OrucKaydi {
+        OrucKaydi(date: an, oruc: Vakit.oruc(lat: y.lat, lon: y.lon, an), kalanGun: Vakit.ramazanaKalan(an), ilAdi: y.ad)
+    }
+    /// Konum: tek seferlik, alınamazsa son bilinen, o da yoksa İstanbul (vakit widget'ıyla aynı sıra)
+    @MainActor private func yer() async -> (lat: Double, lon: Double, ad: String) {
+        let d = UserDefaults.standard
+        if let l = await TekKonum().al() { return (l.coordinate.latitude, l.coordinate.longitude, d.string(forKey: "wSonAd") ?? "Konumum") }
+        if let lat = d.object(forKey: "wSonLat") as? Double, let lon = d.object(forKey: "wSonLon") as? Double {
+            return (lat, lon, d.string(forKey: "wSonAd") ?? "Konumum")
+        }
+        let (lat, lon) = Vakit.koord[33]
+        return (lat, lon, "İstanbul")
+    }
+}
+
+struct OrucGorunum: View {
+    @Environment(\.widgetFamily) private var aile
+    let k: OrucKaydi
+    private var hedefSaat: String {
+        guard let o = k.oruc else { return "" }
+        return Vakit.hhmm(Int((o.hedef.timeIntervalSince(Vakit.gunBasi(Vakit.trGun(o.hedef))) / 60).rounded()))
+    }
+    var body: some View {
+        if let o = k.oruc {
+            let etiket = o.iftar ? "İftar" : "Sahur"
+            switch aile {
+            case .accessoryInline:
+                ViewThatFits {
+                    Text("\(etiket) \(hedefSaat) · ") + Text(o.hedef, style: .timer)
+                    Text(o.hedef, style: .timer)
+                }
+            case .accessoryCircular:
+                VStack(spacing: -1) {
+                    Text(etiket).font(.system(size: 10, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.6)
+                    Text(o.hedef, style: .timer).font(.system(size: 13, weight: .bold)).monospacedDigit()
+                        .multilineTextAlignment(.center).lineLimit(1).minimumScaleFactor(0.5)
+                    Text(hedefSaat).font(.system(size: 10, weight: .medium)).monospacedDigit().opacity(0.75)
+                }
+            #if os(watchOS)
+            case .accessoryCorner:
+                Text(o.hedef, style: .timer).font(.system(size: 13, weight: .bold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
+                    .widgetLabel { Text("\(etiket) \(hedefSaat)") }
+            #endif
+            default:
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("\(o.iftar ? "İftara" : "Sahura") kalan · \(hedefSaat)").font(.system(size: 14, weight: .bold)).lineLimit(1).minimumScaleFactor(0.6)
+                    Text(o.hedef, style: .timer).font(.system(size: 22, weight: .bold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
+                    Text("Ramazan'ın \(o.gun). günü · \(k.ilAdi)").font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        } else {
+            let metin = k.kalanGun.map { "Ramazan'a \($0) gün" } ?? "Ramazan"
+            switch aile {
+            case .accessoryInline: Text(metin)
+            case .accessoryCircular:
+                VStack(spacing: -1) {
+                    Text("Ramazan").font(.system(size: 9, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.6)
+                    Text(k.kalanGun.map(String.init) ?? "–").font(.system(size: 18, weight: .bold)).monospacedDigit()
+                    Text("gün").font(.system(size: 9)).opacity(0.75)
+                }
+            #if os(watchOS)
+            case .accessoryCorner:
+                Text(k.kalanGun.map(String.init) ?? "–").font(.system(size: 14, weight: .bold)).monospacedDigit()
+                    .widgetLabel { Text("Ramazan'a") }
+            #endif
+            default:
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("İftar · Sahur").font(.system(size: 14, weight: .bold))
+                    Text(metin).font(.system(size: 18, weight: .bold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
+                    Text("Ramazan'da geri sayım burada").font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+    }
+}
+
+struct YasamRehberiOruc: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: "YasamRehberiOruc", provider: OrucSaglayici()) { k in
+            OrucGorunum(k: k).containerBackground(for: .widget) { ArkaPlan() }
+        }
+        .configurationDisplayName("İftar · Sahur")
+        .description("Ramazan'da iftara ve sahura kalan süre")
+        #if os(watchOS)
+        .supportedFamilies([.accessoryRectangular, .accessoryCircular, .accessoryCorner, .accessoryInline])
+        #else
+        .supportedFamilies([.accessoryRectangular, .accessoryCircular, .accessoryInline])
+        #endif
+    }
+}
 
 /// Widget/komplikasyon sürecinde tek seferlik konum (il düzeyi yeter), 8 sn zaman aşımıyla
 @MainActor
