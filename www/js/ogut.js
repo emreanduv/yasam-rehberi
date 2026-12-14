@@ -159,6 +159,75 @@ export const YOL = {
     Y(1, ["Bugün Cuma", "Gusül al, temiz giyin, Cuma namazına erken çık; hutbeyi dikkatle dinle. Haftanın en güzel buluşması."], ["It's Friday", "Take a full bath, dress cleanly and leave early for the Friday prayer; listen closely to the sermon."]),
   ],
 };
+// Yılın ritmi: Diyanet İşleri Başkanlığı dinî günler takvimi (2027). Kandiller o günün akşamı (gece) başlar.
+// Kaynak: Diyanet 2027 dinî günler takvimi (basında yayımlanan liste, 14 Aralık 2026'da iki kaynaktan karşılaştırıldı).
+// Yeni yılın takvimi yayımlanınca buraya eklenir. tur: kandil | ramazan (ilk oruç günü) | rbayram | kbayram (1. gün) | asure | hicri | ucay
+export const DINI = {
+  "2027-01-04": ["kandil", "Miraç Kandili", "Miraj Night"],
+  "2027-01-22": ["kandil", "Berat Kandili", "Night of Bara'ah"],
+  "2027-02-08": ["ramazan"],
+  "2027-03-05": ["kandil", "Kadir Gecesi", "Laylat al-Qadr"],
+  "2027-03-09": ["rbayram"],
+  "2027-05-16": ["kbayram"],
+  "2027-06-06": ["hicri"],
+  "2027-06-15": ["asure"],
+  "2027-08-13": ["kandil", "Mevlid Kandili", "Mawlid Night"],
+  "2027-11-29": ["ucay"],
+  "2027-12-02": ["kandil", "Regaip Kandili", "Raghaib Night"],
+  "2027-12-24": ["kandil", "Miraç Kandili", "Miraj Night"],
+};
+const KANDIL_TR = {
+  "Miraç Kandili": "Namazın farz kılındığı Miraç'ın yıldönümü. Bu gece namazını huşuyla kıl, birkaç rekât nafile ya da kaza ekle, dua et.",
+  "Berat Kandili": "Af ve arınma gecesi olarak bilinir. Tövbe et, dua et; küs olduğun biri varsa barışmaya niyet et.",
+  "Kadir Gecesi": "Kur'an'ın indirilmeye başlandığı gece. Uyumadan önce namaz, Kur'an, dua ve tövbe için bir vakit ayır.",
+  "Mevlid Kandili": "Peygamber Efendimizin dünyaya teşrifinin yıldönümü. Siyerinden bir sayfa oku, salavat getir, bir iyilik yap.",
+  "Regaip Kandili": "Üç ayların ilk kandili. Dua, namaz ve Kur'an için bir vakit ayır; Ramazan'a hazırlık başlasın.",
+};
+const KANDIL_EN = {
+  "Miraj Night": "The anniversary of the Ascension, when the daily prayers were prescribed. Pray with presence tonight, add a few voluntary units, and make du'a.",
+  "Night of Bara'ah": "Known as a night of forgiveness and renewal. Repent, pray, and resolve to make peace with anyone you are estranged from.",
+  "Laylat al-Qadr": "The night the Qur'an began to be revealed. Before sleeping, set aside time for prayer, Qur'an, du'a and repentance.",
+  "Mawlid Night": "The anniversary of the Prophet's birth. Read a page of his life, send blessings upon him, and do one good deed.",
+  "Raghaib Night": "The first blessed night of the three holy months. Set aside time for du'a, prayer and Qur'an; begin preparing for Ramadan.",
+};
+const OZEL = {
+  ucay: [["Üç aylar başladı", "Recep, Şaban, Ramazan. Bu üç ay boyunca her gün biraz Kur'an, biraz dua ve bir iyilik; Ramazan'a hazır gir."], ["The three holy months begin", "Rajab, Sha'ban, Ramadan. A little Qur'an, a little du'a and one good deed each day; arrive ready for Ramadan."]],
+  hicri: [["Hicri yılbaşı", "Yeni yıla bir niyetle başla: geçen yılın muhasebesini yap, bu yıl edinmek istediğin bir güzel alışkanlığı seç."], ["Islamic New Year", "Begin the year with an intention: review the last one and choose one good habit to build this year."]],
+  asure: [["Bugün Aşure günü", "Dilersen nafile oruç tut; aşure pişirip komşularınla, yakınlarınla paylaş. Paylaşılan sofra bereketlidir."], ["Today is Ashura", "Fast voluntarily if you wish; cook ashure and share it with neighbours and family."]],
+  rbayram: [["Bayramın mübarek olsun", "Bayram namazına git, anne babanı ve büyüklerini ziyaret et, çocukları sevindir; küs olduğunla barış."], ["Blessed Eid", "Attend the Eid prayer, visit your parents and elders, make the children happy, and make peace with anyone estranged."]],
+  kbayram: [["Bayramın mübarek olsun", "Bayram namazına git, kurbanını paylaş, büyüklerini ziyaret et; komşunu ve ihtiyaç sahibini unutma."], ["Blessed Eid al-Adha", "Attend the Eid prayer, share your sacrifice, visit your elders; remember your neighbours and those in need."]],
+  ramazanArife: [["Bu gece ilk teravih", "Yarın Ramazan başlıyor. Teravihe git, sahura kalkmak için alarmını kur ve niyetini et. Hayırlı Ramazanlar."], ["First tarawih tonight", "Ramadan begins tomorrow. Go to tarawih, set an alarm for suhoor and make your intention."]],
+  rbayramArife: [["Yarın Ramazan Bayramı", "Fitreni vermediysen bugün ver. Bayram namazı için erken yat; yarın büyüklerini ziyaret et."], ["Eid tomorrow", "Give your zakat al-fitr today if you haven't. Sleep early for the Eid prayer; visit your elders tomorrow."]],
+  kbayramArife: [["Yarın Kurban Bayramı", "Bayram namazı için erken yat. Kurban payını, ziyaret edeceğin büyüklerini ve ihtiyaç sahiplerini bugünden planla."], ["Eid al-Adha tomorrow", "Sleep early for the Eid prayer. Plan your sacrifice share, your visits and those in need today."]],
+  oruc1: [["Yarın Pazartesi: nafile oruç", "Dilersen yarın nafile oruç tut. Sahura kalkmak için erken yat, alarmını kur; oruç sabrı ve iradeyi güçlendirir."], ["Tomorrow is Monday: voluntary fast", "Fast tomorrow if you wish. Sleep early and set an alarm for suhoor; fasting builds patience and willpower."]],
+  oruc4: [["Yarın Perşembe: nafile oruç", "Dilersen yarın nafile oruç tut. Sahura kalkmak için erken yat, alarmını kur; oruç sabrı ve iradeyi güçlendirir."], ["Tomorrow is Thursday: voluntary fast", "Fast tomorrow if you wish. Sleep early and set an alarm for suhoor; fasting builds patience and willpower."]],
+};
+const anahtar = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const gunEkle = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const dini = (d) => DINI[anahtar(d)] || null;
+// Oruç tutulmayan günler: Ramazan Bayramı 1. gün, Kurban Bayramı 1–4. gün
+function bayramGunu(d) {
+  for (let k = 0; k < 4; k++) { const x = dini(gunEkle(d, -k)); if (x && ((x[0] === "rbayram" && k === 0) || x[0] === "kbayram")) return true; }
+  return false;
+}
+/** Günün özel durakları: { durak: {title, body} } — o günün aynı adlı durağının yerine geçer. */
+export function ozelDuraklar(gun, { dil = "tr", ramazan = false, yarinRamazan = false, oruc = true } = {}) {
+  const en = dil === "en", sec = (k) => { const [tr, e] = OZEL[k]; const [title, body] = en ? e : tr; return { title, body }; };
+  const out = {}, bugun = dini(gun), yarin = dini(gunEkle(gun, 1));
+  if (bugun) {
+    const [tur, adTr, adEn] = bugun;
+    if (tur === "kandil") out.aksam = en ? { title: `Tonight: ${adEn}`, body: KANDIL_EN[adEn] } : { title: `Bu gece ${adTr}`, body: KANDIL_TR[adTr] };
+    else if (OZEL[tur]) out.sabah = sec(tur);
+  }
+  if (yarin) {
+    if (yarin[0] === "ramazan") out.aksam = sec("ramazanArife");
+    else if (yarin[0] === "rbayram") out.yatsi = sec("rbayramArife");
+    else if (yarin[0] === "kbayram") out.yatsi = sec("kbayramArife");
+  }
+  const g = gunEkle(gun, 1).getDay();
+  if (oruc && !out.yatsi && (g === 1 || g === 4) && !ramazan && !yarinRamazan && !(yarin && yarin[0] === "ramazan") && !bayramGunu(gunEkle(gun, 1))) out.yatsi = sec(g === 1 ? "oruc1" : "oruc4");
+  return out;
+}
 // Sıklık: kaç durak. 0 kapalı · 4 sade · 6 dengeli (varsayılan) · 8 tam
 const DURAK = { 4: ["sabah", "ogle", "aksam", "yatsi"], 6: ["sabah", "ayet", "ogle", "ikindi", "aksam", "yatsi"], 8: ["sabah", "ayet", "ara1", "ogle", "ara2", "ikindi", "aksam", "yatsi"] };
 const ekle = (d, m) => new Date(+d + m * 60000);
@@ -168,7 +237,8 @@ const kenar = (d, h, m, yon) => { const x = new Date(d); x.setHours(h, m, 0, 0);
  * Bir günün yol durakları: [{at, durak, title, body}] — t: o günün vakitleri (V.times); "ayet" durağının metni
  * app.js'te meal verisinden doldurulur. Vakte ±20 dk denk gelirse 25 dk kayar.
  */
-export function yolPlani(gun, t, { adet = 6, dil = "tr", ramazan = false } = {}) {
+export function yolPlani(gun, t, { adet = 6, dil = "tr", ramazan = false, yarinRamazan = false, oruc = true } = {}) {
+  const ozel = ozelDuraklar(gun, { dil, ramazan, yarinRamazan, oruc });
   const duraklar = DURAK[adet] || DURAK[6], n = gunNo(gun), out = [], vakitler = Object.values(t).filter((x) => x instanceof Date);
   const zamanlar = {
     sabah: kenar(ekle(t.gunes, 30), 7, 30, -1),
@@ -185,6 +255,7 @@ export function yolPlani(gun, t, { adet = 6, dil = "tr", ramazan = false } = {})
     if (cuma && d === "ara1") return;                          // Cuma: öğleden önceki yer hazırlık hatırlatmasının
     let at = zamanlar[d];
     for (let k = 0; k < 3 && vakitler.some((v) => Math.abs(v - at) < 20 * 60000); k++) at = ekle(at, 25);
+    if (ozel[d]) { out.push({ at, durak: d, ozel: true, ...ozel[d] }); return; }
     if (d === "ayet") { out.push({ at, durak: d }); return; }
     let havuz = (d === "ogle" && cuma) ? YOL.cuma : YOL[d.startsWith("ara") ? "ara" : d];
     if (cuma && d === "ogle") at = ekle(t.ogle, -75);        // Cuma: namazdan önce hazırlık

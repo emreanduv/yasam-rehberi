@@ -793,7 +793,9 @@ function ogutAyarPanel() {
     <div style="font-size:13px;color:var(--muted);margin-top:8px">Her gün bir öğüt ve sebebi: beslenme, su, hareket, uyku, nefes. Sofra'yı kullanıyorsan dünkü kaydına göre seçilir. Bildirim için vakit bildirimlerine izin vermiş olman yeter.</div></div></section>
   <section class="panel"><div class="panel-h">Günlük yol</div><div class="panel-b">
     <div class="seg">${[[0, "Kapalı"], [4, "Sade"], [6, "Dengeli"], [8, "Tam"]].map(([n, t]) => `<button class="${yolAdet() === n ? "on" : ""}" data-act="mola" data-k="${n}">${t}</button>`).join("")}</div>
-    <div style="font-size:13px;color:var(--muted);margin-top:8px">Gün, namaz vakitlerinin etrafında kurulur: sabah bir niyet ve hafif hareket, kuşlukta günün ayeti, öğleden sonra kısa yürüyüş ve dengeli tabak, ikindide zikir ve nefes, akşam aile ve şükür, yatsıdan sonra günün muhasebesi ve uyku. Bildirimleri takip etmen yeter; uygulamaya bir şey işlemen gerekmez. Sade günde 4, Dengeli 6, Tam 8 hatırlatma; namaz vakitlerine denk getirilmez. Cuma günü namazdan önce hazırlık hatırlatılır, Ramazan'da gündüz yeme-içme hatırlatılmaz.</div></div></section>`;
+    <div style="font-size:13px;color:var(--muted);margin-top:8px">Gün, namaz vakitlerinin etrafında kurulur: sabah bir niyet ve hafif hareket, kuşlukta günün ayeti, öğleden sonra kısa yürüyüş ve dengeli tabak, ikindide zikir ve nefes, akşam aile ve şükür, yatsıdan sonra günün muhasebesi ve uyku. Bildirimleri takip etmen yeter; uygulamaya bir şey işlemen gerekmez. Sade günde 4, Dengeli 6, Tam 8 hatırlatma; namaz vakitlerine denk getirilmez. Cuma günü namazdan önce hazırlık hatırlatılır, Ramazan'da gündüz yeme-içme hatırlatılmaz. Kandil geceleri, Ramazan'ın ilk teravihi, bayram arifeleri, Aşure ve hicri yılbaşı Diyanet takvimine göre kendiliğinden eklenir. Bildirime dokununca ilgili sayfa açılır.</div>
+    ${yolAdet() ? `<div class="seg" style="margin-top:10px"><button class="${S.yolOruc !== false ? "on" : ""}" data-act="yoloruc" data-k="1">Pazartesi-Perşembe orucu: hatırlat</button><button class="${S.yolOruc === false ? "on" : ""}" data-act="yoloruc" data-k="0">Kapalı</button></div>
+    <div style="font-size:13px;color:var(--muted);margin-top:6px">Pazar ve Çarşamba akşamı, ertesi gün nafile oruç tutmak isteyene sahur hatırlatması. Ramazan'da ve bayram günlerinde gelmez.</div>` : ""}</div></section>`;
 }
 
 function acilisPanel() {
@@ -1043,12 +1045,13 @@ function yolAyet(gun) {
     const v = E.verse(E.indexOf(ds, da), mealsOn()), fm = Object.keys(v.texts)[0];
     let metin = String(v.texts[fm] || "").trim();
     if (metin.length > 230) metin = metin.slice(0, metin.lastIndexOf(" ", 226)) + " …";
-    return { title: `Günün ayeti · ${v.title}`, body: `${metin} (${E.source(fm).credit})` };
+    return { title: `${ogutDil() === "en" ? "Verse of the day" : "Günün ayeti"} · ${v.title}`, body: `${metin} (${E.source(fm).credit})`, git: `#/ayet/${ds}/${da}` };
   } catch { return null; }
 }
 function yolGun(gun) {
   const k = yolKonum(), t = V.times(k.lat, k.lon, gun);
-  return yolPlani(gun, t, { adet: yolAdet(), dil: ogutDil(), ramazan: ogutRamazan(gun) })
+  const yarin = new Date(gun); yarin.setDate(yarin.getDate() + 1);
+  return yolPlani(gun, t, { adet: yolAdet(), dil: ogutDil(), ramazan: ogutRamazan(gun), yarinRamazan: ogutRamazan(yarin), oruc: S.yolOruc !== false })
     .map((d) => (d.durak === "ayet" ? { ...d, ...(yolAyet(gun) || {}) } : d)).filter((d) => d.title);
 }
 async function molaBildirimKur() {
@@ -1060,7 +1063,7 @@ async function molaBildirimKur() {
     const gun = new Date(); gun.setDate(gun.getDate() + g); gun.setHours(12, 0, 0, 0);
     for (const m of yolGun(gun)) {
       if (m.at.getTime() < now || list.length >= 12) continue;
-      list.push({ id: MOLA_BASE + list.length, at: m.at, title: m.title.slice(0, 90), body: m.body.slice(0, 300) });
+      list.push({ id: MOLA_BASE + list.length, at: m.at, title: m.title.slice(0, 90), body: m.body.slice(0, 300), extra: { git: m.git || "#/" } });
     }
   }
   await B.kur(list, MOLA_BASE);
@@ -1512,6 +1515,7 @@ document.addEventListener("click", async (e) => {
   if (act === "rh-bastan") { RH.bastan(); toast("Rehber baştan başladı"); if (location.hash && location.hash !== "#/") location.hash = "#/"; else route(); return; }
   if (act === "rh-oner" || act === "rh-paylas-kart") { RH.puanKartKapat(); RH.paylas(toast); return; }
   if (act === "ogut") { S.ogut = el.dataset.k === "1"; await store.set("settings", S); ogutBildirimKur().catch(() => {}); route(); return; }
+  if (act === "yoloruc") { S.yolOruc = el.dataset.k === "1"; await store.set("settings", S); molaBildirimKur().catch(() => {}); route(); return; }
   if (act === "mola") { S.yol = Number(el.dataset.k); await store.set("settings", S); molaBildirimKur().catch(() => {}); route(); return; }
   if (act === "acilis") { S.acilis = el.dataset.k === "sofra" ? "sofra" : "bugun"; await store.set("settings", S); route(); return; }
   if (act === "dil") { e.preventDefault(); if (window.DIL) window.DIL.degistir(); return; }
@@ -1640,9 +1644,21 @@ async function boot() {
   await RH.rehberHazirla(store, !!(S.konum || saved.length || Object.values(modVeri).some(Boolean)));
   if (S.acilis === "sofra" && (!location.hash || location.hash === "#/")) history.replaceState(null, "", "#/sofra");
   setTimeout(() => saglikBildirimKur().catch(() => {}), 3000);
+  if (bildirimGit) { history.replaceState(null, "", bildirimGit); bildirimGit = null; }
+  acildi = true;
   lastHash = location.hash;
   route();
 }
+
+// Bildirime dokununca ilgili sayfa: günün ayeti → o ayet, diğerleri → Bugün. Açılış bitmeden gelirse beklenir.
+let bildirimGit = null, acildi = false;
+try {
+  window.Capacitor?.Plugins?.LocalNotifications?.addListener?.("localNotificationActionPerformed", (e) => {
+    const g = e?.notification?.extra?.git;
+    const h = typeof g === "string" && /^#\/[\w\/?=&%.-]*$/.test(g) ? g : "#/";
+    if (acildi) { if (location.hash !== h) location.hash = h; else route(); } else bildirimGit = h;
+  });
+} catch { /* bildirim eklentisi yok (web) */ }
 
 boot().catch((err) => {
   $app.innerHTML = `<div class="empty">Veriler yüklenemedi.<br>${esc(err.message)}</div>`;

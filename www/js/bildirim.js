@@ -90,6 +90,7 @@ export async function kur(list, base = ID_BASE, ses = "dit") {
       id: n.id, title: n.title, body: n.body,
       schedule: { at: n.at, allowWhileIdle: true },
       ...sesBilgi(sesSec(ses, n)),
+      ...(n.extra ? { extra: n.extra } : {}),
     })),
   });
   return list.length;
