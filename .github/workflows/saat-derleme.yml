@@ -3,7 +3,7 @@ name: Saat ve widget derleme denetimi
 on:
   push:
     branches: ["claude/**"]
-    paths: ["ios/App/Watch/**", "ios/App/WatchWidget/**", "ios/App/PhoneWidget/**", ".github/workflows/saat-derleme.yml"]
+    paths: ["ios/App/App.xcodeproj/**", "ios/App/Watch/**", "ios/App/WatchWidget/**", "ios/App/PhoneWidget/**", ".github/workflows/saat-derleme.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,16 +21,9 @@ jobs:
       - run: npm ci
       - run: npx cap sync ios
       - run: sed -i '' 's/\.iOS(\.v1[0-4])/.iOS(.v15)/' ios/App/CapApp-SPM/Package.swift
-      - name: Saat uygulaması ve komplikasyon (watchOS)
+      - name: Swift paketleri (adhan-swift)
         working-directory: ios/App
-        run: |
-          xcodebuild -project App.xcodeproj -target YasamRehberiWatch -sdk watchsimulator -configuration Debug \
-            CODE_SIGNING_ALLOWED=NO build > $RUNNER_TEMP/w.log 2>&1 || { grep -E 'error:' $RUNNER_TEMP/w.log | sort -u | head -20; tail -20 $RUNNER_TEMP/w.log; exit 1; }
-      - name: Telefon widget'ı (iOS)
-        working-directory: ios/App
-        run: |
-          xcodebuild -project App.xcodeproj -target YasamRehberiWidget -sdk iphonesimulator -configuration Debug \
-            CODE_SIGNING_ALLOWED=NO build > $RUNNER_TEMP/p.log 2>&1 || { grep -E 'error:' $RUNNER_TEMP/p.log | sort -u | head -20; tail -20 $RUNNER_TEMP/p.log; exit 1; }
+        run: xcodebuild -resolvePackageDependencies -project App.xcodeproj -scheme App
       - name: Telefon uygulaması saatle birlikte (gömme denetimi)
         working-directory: ios/App
         run: |
