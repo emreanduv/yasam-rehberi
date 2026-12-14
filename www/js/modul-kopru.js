@@ -15,6 +15,7 @@
     vakit: function (d) { return P ? P.vakit(d) : null; },         // { imsak, gunes, ogle, ikindi, aksam, yatsi } (Date)
     hicri: function (d) { return P && P.hicri ? P.hicri(d) : null; }, // { gun, ay, yil, ayAdi, ramazan }
     git: function (h) { if (P) P.git(h); },
+    hatirlatmaUygun: function (at, type) { return !P || !P.hatirlatmaUygun || P.hatirlatmaUygun(at, type); },
     saatPlan: function (list) { if (P) P.saatPlan(list); },
     tesbihAyar: function (on, after) { return P ? P.tesbihAyar(on, after) : Promise.resolve(true); }
   };

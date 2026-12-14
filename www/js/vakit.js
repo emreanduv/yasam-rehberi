@@ -1,5 +1,6 @@
 // Namaz vakitleri, hicri tarih ve vakit bildirimleri. Hepsi cihazda; internet ve sunucu yok.
 // Hesap: adhan-js, "Turkey" yöntemi (imsak 18°, yatsı 17°, Diyanet temkinleri).
+import { DINI, ramazanMi } from "./ogut.js";
 import { Coordinates, CalculationMethod, PrayerTimes } from "./vendor/adhan.js";
 
 export const VAKITLER = [
@@ -49,6 +50,14 @@ const AYLAR = ["Muharrem", "Safer", "Rebiülevvel", "Rebiülahir", "Cemaziyelevv
   "Recep", "Şaban", "Ramazan", "Şevval", "Zilkade", "Zilhicce"];
 
 export function hicri(date = new Date()) {
+  // Diyanet 1448 Ramazan ve bayram günleri. Yerel gün, saat diliminden bağımsız.
+  if (date.getFullYear() === 2027) {
+    const i = (Date.UTC(2027, date.getMonth(), date.getDate()) - Date.UTC(2027, 1, 8)) / 864e5;
+    if (i >= -1 && i <= 31) {
+      const ay = i < 0 ? 8 : i < 29 ? 9 : 10;
+      return { gun: i < 0 ? 30 : i < 29 ? i + 1 : i - 28, ay, yil: 1448, ayAdi: AYLAR[ay - 1], ramazan: ay === 9 };
+    }
+  }
   for (const cal of ["islamic-umalqura", "islamic-civil", "islamic"]) {
     try {
       const parts = new Intl.DateTimeFormat(`en-u-ca-${cal}-nu-latn`, { day: "numeric", month: "numeric", year: "numeric" })
@@ -61,19 +70,11 @@ export function hicri(date = new Date()) {
   return null;
 }
 
-// Ramazan günü mü? Diyanet takviminin yayımlandığı yıllarda Diyanet'in tarihleri (ilk oruç günü, bayramın 1. günü),
-// diğer yıllarda telefonun hicri takvimi. Saat uygulaması (Vakit.swift) aynı tabloyu kullanır.
-export const RAMAZAN_DIYANET = { 2027: ["2027-02-08", "2027-03-09"] };
-export function ramazanMi(date = new Date()) {
-  const k = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-  const r = RAMAZAN_DIYANET[date.getFullYear()];
-  if (r) return k >= r[0] && k < r[1];
-  return !!hicri(date)?.ramazan;
-}
+// Ramazan günü: ogut.js ramazanMi (Diyanet tarihleri tek yerde; Saat uygulaması Vakit.swift aynı tarihleri kullanır).
 
 // ---------------------------------------------------------------------------
 // Bildirim planı: önümüzdeki günlerin vakitleri → yerel bildirim listesi
-// iOS en fazla 64 bekleyen bildirime izin verir. Bütçe: namaz 36 + Saat 20 + tesbihat 6 + deneme 1 = 63.
+// iOS en fazla 64 bekleyen bildirime izin verir. Bütçe: namaz 36 + yol 12 + öğüt 3 + Saat 6 + tesbihat 6 + deneme 1 = 64.
 // ---------------------------------------------------------------------------
 export const ID_BASE = 1000;
 export const MAX_BEKLEYEN = 36;
@@ -86,7 +87,8 @@ export function plan(lat, lon, ayar, now = new Date()) {
   for (let g = 0; g < 21 && out.length < MAX_BEKLEYEN; g++) {
     const day = new Date(now); day.setDate(day.getDate() + g);
     const t = times(lat, lon, day);
-    const ram = ramazanMi(t.ogle);
+    const h = hicri(t.ogle);
+    const ram = ramazanMi(day, !!h?.ramazan);
     const gunluk = [];
     // Ramazan: imsaktan 45 dk önce sahur hatırlatması
     if (ram && ayar.sahur) gunluk.push({ slot: 9, at: new Date(t.imsak - 45 * 60000), title: `Sahur · imsak ${hhmm(t.imsak)}`, body: "İmsaka 45 dakika kaldı. Hayırlı sahurlar." });
@@ -191,21 +193,15 @@ export function imsakiye(lat, lon, from = new Date(), gun = 30) {
 export const DINI_GUNLER = [
   ["2026-08-24", "Mevlid Kandili"],
   ["2026-12-10", "Üç Ayların Başlangıcı ve Regaib Kandili"],
-  ["2027-01-04", "Miraç Kandili"],
-  ["2027-01-22", "Berat Kandili"],
-  ["2027-02-08", "Ramazan Başlangıcı"],
-  ["2027-03-05", "Kadir Gecesi"],
+  // Aynı Diyanet kaydı hem Bugün kartını hem bildirimleri besler.
+  ...Object.entries(DINI).map(([tarih, [tur, ad]]) => [tarih, ad || ({
+    ramazan: "Ramazan Başlangıcı", rbayram: "Ramazan Bayramı (3 gün)",
+    kbayram: "Kurban Bayramı (4 gün)", hicri: "Hicri Yılbaşı",
+    asure: "Aşure Günü", ucay: "Üç Ayların Başlangıcı",
+  })[tur]]),
   ["2027-03-08", "Ramazan Bayramı Arifesi"],
-  ["2027-03-09", "Ramazan Bayramı (3 gün)"],
   ["2027-05-15", "Kurban Bayramı Arifesi"],
-  ["2027-05-16", "Kurban Bayramı (4 gün)"],
-  ["2027-06-06", "Hicri Yılbaşı"],
-  ["2027-06-15", "Aşure Günü"],
-  ["2027-08-13", "Mevlid Kandili"],
-  ["2027-11-29", "Üç Ayların Başlangıcı"],
-  ["2027-12-02", "Regaib Kandili"],
-  ["2027-12-24", "Miraç Kandili"],
-];
+].sort(([a], [b]) => a.localeCompare(b));
 // tahmin için hicri ay/gün → ad (kandiller bir önceki akşam)
 const TAHMINI = [[1, 1, "Hicri Yılbaşı", 0], [1, 10, "Aşure Günü", 0], [3, 12, "Mevlid Kandili", -1], [7, 1, "Üç Ayların Başlangıcı", 0],
   [7, 27, "Miraç Kandili", -1], [8, 15, "Berat Kandili", -1], [9, 1, "Ramazan Başlangıcı", 0], [9, 27, "Kadir Gecesi", -1],

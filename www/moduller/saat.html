@@ -416,9 +416,10 @@ const TYPES={
  custom:{ad:'Serbest',info:'Ne istersen',sender:'Asistan',sound:'zil',icon:'bell',mode:'repeat',d:{title:'',time:'12:00',days:[]}}
 };
 // Bildirim metinleri: sayaç ya da "uygulamaya gir, işle" değil; ne yapılacağı ve kısaca neden (Yaşam Rehberi 1.6.6).
+// DSÖ Healthy diet, Kanada Beslenme Rehberi ve AOA Computer vision syndrome (20-20-20).
 const ICERIK={
- water:{b:'Bir bardak su iç 💧',m:['Su içmek bünyeye çok iyi gelir; hafif susuzluk bile dikkati ve enerjiyi düşürür.','Gün içine yayılan su en iyisidir; şimdi bir bardak, sonra bir sonrakine.','Baş ağrısı ve yorgunluğun sık sebebi susuzluktur; bir bardak su iç, birkaç adım at.','Acıktığını sanıyorsan önce su iç; susuzluk çoğu zaman açlıkla karışır.','Böbrekler ve sindirim düzenli suyla rahat çalışır; masana bir bardak su koy.','Su molası: kalk, bir bardak su iç, omuzlarını gevşet.']},
- break:{b:'Gözlerini dinlendir 👀',m:['20 saniye boyunca 6 metre uzağa bak; göz yorgunluğu ve baş ağrısı azalır.','Ekrandan başını kaldır, birkaç kez göz kırp; gözün kurumasını önler.','Uzağa, mümkünse pencereden dışarı bak; göz kasları gevşer.']},
+ water:{b:'Bir bardak su iç 💧',m:["Su molası için uygun bir an mı? Suyunu yanında bulundur.", "Şekerli içecek yerine su seçmek serbest şeker alımını azaltır."]},
+ break:{b:'Gözlerini dinlendir 👀',m:["Ekrana ara ver. Yaklaşık 20 saniye boyunca 6 metre uzağa bakmayı dene.", "Biraz uzağa bak ve gözlerini kırp."]},
  med:{m:['Her gün aynı saatte almak düzeni korur ve unutmayı önler.']},
  sleep:{m:['Ekranı bırak, ışıkları kıs; düzenli uyku ertesi günün enerjisidir.','Yarına üç kısa not al, sonra bırak; zihin dinlenince uyku kolay gelir.']}
 };
@@ -479,8 +480,8 @@ function save(){S.rev=(S.rev||0)+1;memo={};try{YRK.yaz(KEY,JSON.stringify(S))}ca
 /* telefon bildirimi: önümüzdeki 7 günün en yakın 20 hatırlatması (zamanlayıcı ve ertelemeler dahil) */
 let planT;
 function yerelPlan(){const now=Date.now(),out=[];
-  for(let g=0;g<7&&out.length<60;g++){const d=addDays(new Date(),g),base=dayStart(d).getTime();for(const o of dayOcc(d)){const at=base+o.min*60000;if(at>now+30000)out.push({at,title:o.subj,body:o.body})}}
-  for(const s of S.snoozes||[])if(s.at>now)out.push({at:s.at,title:s.subj,body:s.body});
+  for(let g=0;g<7&&out.length<60;g++){const d=addDays(new Date(),g),base=dayStart(d).getTime();for(const o of dayOcc(d)){const at=base+o.min*60000;if(at>now+30000&&YRK.hatirlatmaUygun(new Date(at),o.r.type))out.push({at,type:o.r.type,title:o.subj,body:o.body})}}
+  for(const s of S.snoozes||[])if(s.at>now)out.push({at:s.at,type:s.type,title:s.subj,body:s.body});
   if(typeof tm!=='undefined'&&tm.run&&tm.end>now)out.push({at:tm.end,title:'Süre doldu',body:'Zamanlayıcı bitti.'});
   if(typeof pm!=='undefined'&&pm.run&&pm.end>now)out.push({at:pm.end,title:pm.phase==='work'?'Mola zamanı':'Çalışmaya dön',body:'Odak seansı'});
   return out.sort((a,b)=>a.at-b.at).slice(0,20)}
@@ -533,6 +534,7 @@ function tick(now){
 }
 const alarmQ=[];
 function fire(a){
+  if(!YRK.hatirlatmaUygun(new Date(),a.type))return;
   const T=TYPES[a.type]||TYPES.custom;
   S.inbox.unshift({id:uid(),at:Date.now(),type:a.type,from:T.sender,subj:a.subj,body:a.body,read:false});
   S.inbox=S.inbox.slice(0,200);
@@ -1306,7 +1308,7 @@ function secondly(now){
     if(view==='saat'){const p=nextPrayer(now);$('#nextPrayerLbl').textContent=`${p.name} ${dur(p.in)}`;if(now.getMinutes()!==lastMin){lastMin=now.getMinutes();renderToday()}}
     if(view==='kadran')drawThumbs();
     if(tm.run&&tmLeft()<=0){tm.run=false;tm.left=0;fire({type:'custom',subj:'Süre doldu',body:'Zamanlayıcı bitti.',sound:'zil',short:'Süre'})}
-    if(pm.run&&pmLeft()<=0){const was=pm.phase;pmNext();fire({type:'break',subj:was==='work'?'Mola zamanı':'Çalışmaya dön',body:was==='work'?'Kalk, biraz esne, su iç.':'Yeni tur başladı.',sound:was==='work'?'kus':'zil',short:'Odak'})}
+    if(pm.run&&pmLeft()<=0){const was=pm.phase;pmNext();fire({type:'break',subj:was==='work'?'Mola zamanı':'Çalışmaya dön',body:was==='work'?'Kalk, biraz esne.':'Yeni tur başladı.',sound:was==='work'?'kus':'zil',short:'Odak'})}
     if(view==='arac'){drawQibla();$('#tmOut').textContent=fmtMS(tmLeft());$('#pmOut').textContent=fmtMS(pmLeft());$('#pmState').textContent=`${pm.phase==='work'?'Çalışma':pm.phase==='short'?'Kısa mola':'Uzun mola'} · ${pm.round}. tur`;if(sec===0)renderWorld()}
   }
 }

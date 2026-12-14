@@ -10,7 +10,7 @@ import { KURAN } from "./ozellik.js";
 import * as RH from "./rehber.js";
 import { KAVRAM_EN } from "./en-kavram.js";
 import { sahneKur } from "./sahne.js";
-import { gununOgudu, yolPlani } from "./ogut.js";
+import { gununOgudu, yolPlani, ramazanMi } from "./ogut.js";
 import { RAHLE as RAHLE_CIZIM, BANT, KONU } from "./cizim.js";
 
 // ---------------------------------------------------------------------------
@@ -1019,7 +1019,13 @@ const SAAT_BASE = 2000, SAAT_MAX = 20, TESBIH_BASE = 3000, TESBIH_MAX = 6, OGUT_
 // Günün öğüdü: her gün tek bildirim (varsayılan 10.00), "gir, işle" değil "şunu yap, çünkü…". İzin sormaz;
 // vakit bildirimleri için izin verilmişse kurulur. Ayarlar → Günün öğüdü ile kapatılır.
 const ogutDil = () => (window.DIL && window.DIL.kod === "en" ? "en" : "tr");
-const ogutRamazan = (d) => { try { return !!V.hicri(d).ramazan; } catch { return false; } };
+const ogutRamazan = (d) => ramazanMi(d, !!V.hicri(d)?.ramazan);
+function hatirlatmaUygun(at, type) {
+  if (type !== "water" && type !== "break" && type !== "ogut") return true;
+  const k = yolKonum(), t = V.times(k.lat, k.lon, at);
+  if (Object.values(t).some(v => Math.abs(at - v) < 20 * 60000)) return false;
+  return type !== "water" || !ogutRamazan(at) || (S.konum && (at < t.imsak || at >= t.aksam));
+}
 async function ogutBildirimKur() {
   if (!B.destekli()) return;
   if (S.ogut === false) { await B.iptal(OGUT_BASE); return; }
@@ -1028,6 +1034,8 @@ async function ogutBildirimKur() {
   for (let g = 0; g < 4 && list.length < 3; g++) {
     const at = new Date(); at.setDate(at.getDate() + g); at.setHours(saat, 0, 0, 0);
     if (at.getTime() < now) continue;
+    for (let i = 0; i < 12 && !hatirlatmaUygun(at, "ogut"); i++) at.setMinutes(at.getMinutes() + 5);
+    if (at.getHours() < saat || !hatirlatmaUygun(at, "ogut")) continue;
     const o = gununOgudu(at, { dil: ogutDil(), ramazan: ogutRamazan(at) });
     list.push({ id: OGUT_BASE + list.length, at, title: `${ogutDil() === "en" ? "Today's advice" : "Günün öğüdü"} · ${o.baslik}`.slice(0, 80), body: `${o.ogut} ${o.neden.split(/(?<=[.;])\s/)[0]}`.slice(0, 220) });
   }
@@ -1091,12 +1099,8 @@ function ogutPanel() {
 
 // Eski sürümlerin kaydettiği planda su hatırlatıcısı "Bugün 0/8 bardak." diye kalmıştı; Hatırlatıcılar ekranı
 // açılmadan da yeni dile çevrilir (sayaç değil, öğüt + sebep).
-const SU_OGUT = ["Su içmek bünyeye çok iyi gelir; hafif susuzluk bile dikkati ve enerjiyi düşürür.",
-  "Gün içine yayılan su en iyisidir; şimdi bir bardak, sonra bir sonrakine.",
-  "Baş ağrısı ve yorgunluğun sık sebebi susuzluktur; bir bardak su iç, birkaç adım at.",
-  "Acıktığını sanıyorsan önce su iç; susuzluk çoğu zaman açlıkla karışır.",
-  "Böbrekler ve sindirim düzenli suyla rahat çalışır; masana bir bardak su koy.",
-  "Su molası: kalk, bir bardak su iç, omuzlarını gevşet."];
+// DSÖ Healthy diet, Kanada Beslenme Rehberi (su).
+const SU_OGUT = ["Su molası için uygun bir an mı? Suyunu yanında bulundur.", "Şekerli içecek yerine su seçmek serbest şeker alımını azaltır."];
 function suYeni(n, i) {
   if (!/^Bugün \d+\/\d+ bardak\.?$/.test(n.body.trim())) return n;
   const g = n.at.getDate();
@@ -1105,8 +1109,17 @@ function suYeni(n, i) {
 async function saatBildirimKur() {
   if (!B.destekli()) return;
   const now = Date.now() + 5000;
-  const list = (S.saatPlan || []).filter((n) => n.at > now).slice(0, SAAT_MAX)
+  const list = (S.saatPlan || []).filter((n) => {
+    if (!(n.at > now)) return false;
+    // Eski Saat kayıtlarında tür yok.
+    const type = n.type || (/^(Su$|Su iç|Bir bardak su|Water|Drink water)/i.test(n.title) || /^Bugün \d+\/\d+ bardak/.test(n.body) ? "water" : /^Gözlerini dinlendir/.test(n.title) ? "break" : "");
+    return hatirlatmaUygun(new Date(n.at), type);
+  }).slice(0, SAAT_MAX)
     .map((n, i) => suYeni({ id: SAAT_BASE + i, at: new Date(n.at), title: String(n.title).slice(0, 80), body: String(n.body || "").slice(0, 160) }, i));
+  if (ogutDil() === "en") for (const n of list) {
+    n.title = window.DIL.t(n.title);
+    n.body = window.DIL.t(n.body);
+  }
   if (!list.length) { await B.iptal(SAAT_BASE); return; }
   if (!(await B.izinIste())) return;
   await B.kur(list, SAAT_BASE);
@@ -1144,10 +1157,11 @@ window.YR = {
   git: (h) => { location.hash = h; },
   surum: VERSION,
   hicri: (d) => V.hicri(d || new Date()),
+  hatirlatmaUygun,
   sofraDegisti: () => {},
   saatPlan: async (list) => {
     S.saatPlan = (Array.isArray(list) ? list : []).filter((n) => n && n.at && n.title).slice(0, SAAT_MAX)
-      .map((n) => ({ at: Number(n.at), title: String(n.title), body: String(n.body || "") }));
+      .map((n) => ({ at: Number(n.at), type: n.type, title: String(n.title), body: String(n.body || "") }));
     await store.set("settings", S);
     saatBildirimKur().catch(() => {});
   },
@@ -1246,6 +1260,8 @@ async function konumAl(msgId) {
   try {
     const p = await K.getPosition();
     S.konum = { lat: p.lat, lon: p.lon, t: Date.now() };
+    saglikBildirimKur().catch(() => {});
+    saatBildirimKur().catch(() => {});
     await store.set("settings", S);
     return true;
   } catch (e) {
@@ -1540,7 +1556,7 @@ document.addEventListener("click", async (e) => {
   else if (act === "kible") { kibleStart(); }
   else if (act === "konum") { e.preventDefault(); if (await konumAl("nz-msg")) { await bildirimKur(); route(); } }
   else if (act === "vdeneme") {
-    if (await B.izinIste()) { await B.deneme(ayarVakit().ses); toast("5 saniye içinde deneme bildirimi gelecek"); }
+    if (await B.izinIste()) { if (await B.deneme(ayarVakit().ses)) toast("5 saniye içinde deneme bildirimi gelecek"); }
     else toast("Bildirim izni verilmedi");
   }
   else if (act === "vexact") { e.preventDefault(); await B.tamZamanliAyar(); }

@@ -95,7 +95,7 @@ enum Vakit {
 
     // MARK: Ramazan: iftar ve sahur
     // Diyanet takviminin yayımlandığı yıllarda Diyanet'in tarihleri (ilk oruç günü, bayramın 1. günü),
-    // diğer yıllarda Ümmü'l-Kurâ hicri takvimi. Telefon uygulaması (www/js/vakit.js RAMAZAN_DIYANET) aynı tabloyu kullanır.
+    // diğer yıllarda Ümmü'l-Kurâ hicri takvimi. Telefon uygulaması (www/js/ogut.js ramazanMi ve DINI) aynı tabloyu kullanır.
     static let ramazanDiyanet: [Int: ((Int, Int, Int), (Int, Int, Int))] = [
         2027: ((2027, 2, 8), (2027, 3, 9)),
     ]
