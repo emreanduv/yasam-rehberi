@@ -1,0 +1,33 @@
+/* Yaşam Rehberi × Mr. Anduv! 1923 "Gece Ufku" — gece okuma modu ve bayram/kandil modu.
+   Aile kuralı: zemin ve yapı ortak (Gece Ufku laciverti), vurgu bu uygulamanın kendi yeşil bandı ve altını.
+   Renkler: emreanduv/turkiye-yuzyil mr-anduv-1923/belirtecler/tokens.json */
+html[data-tema="gece"]{
+  --bg:#0E1428; --bar:#0B1022; --panel:#182241; --panel-alt:#1E2A4F; --panel-line:#2E3F72; --panel-rule:#26355f;
+  --head:#22305A; --ink:#EEF1F6; --ink-2:#A9B3CC; --muted:#A9B3CC; --field:#0E1428; --gold-text:#E9C766;
+  color-scheme:dark }
+html[data-tema="gece"] body{background:radial-gradient(ellipse at 85% 100%,#14321f 0,transparent 55%),var(--bg) fixed}
+/* bağlantılar: düz metin bağlantıları açık yeşil; satır/kart bağlantıları metin rengini korur */
+html[data-tema="gece"] .panel-b a:not([class]),html[data-tema="gece"] .credits a,html[data-tema="gece"] p a{color:#7FD1A6}
+html[data-tema="gece"] a.row,html[data-tema="gece"] a.panel-b,html[data-tema="gece"] a.panel{color:var(--ink)}
+html[data-tema="gece"] .panel-b[style]{color:#C9D1E3 !important}
+html[data-tema="gece"] .row .meta,html[data-tema="gece"] .status span,html[data-tema="gece"] .mn-hint,
+html[data-tema="gece"] .c-hint,html[data-tema="gece"] .bg-row.past,html[data-tema="gece"] .ims td small,
+html[data-tema="gece"] .bg-row.dini span small{color:#A9B3CC}
+html[data-tema="gece"] .mr-not{color:#C9D1E3}
+html[data-tema="gece"] .kw span,html[data-tema="gece"] .c-ok{background:#1d4d36;color:#D7ECDF}
+html[data-tema="gece"] .kw span.no,html[data-tema="gece"] .c-flag,html[data-tema="gece"] .c-bad{background:#4a2410;color:#F3DCC9}
+html[data-tema="gece"] .bg-row.on,html[data-tema="gece"] .ims tr.on td{background:#5a4a12 !important;color:#FFF3C4}
+html[data-tema="gece"] .bg-dini-a,html[data-tema="gece"] .sb-ar{color:#7FD1A6}
+html[data-tema="gece"] .kz-toplu-d input,html[data-tema="gece"] .konu,html[data-tema="gece"] .reyon-ik{background:#0E1428;color:var(--ink)}
+/* Arapça metin çerçevesi: gece için koyu, Amiri yazısı açık */
+html[data-tema="gece"] .ar-cerceve{background:radial-gradient(ellipse at 50% 0%,#1E2A4F,#141c38 70%)}
+html[data-tema="gece"] .arabic{color:#F4EFE2}
+/* ── Bayram / kandil modu ── */
+.bayram-serit{display:none}
+html[data-bayram] .bayram-serit{display:flex;justify-content:center;align-items:center;gap:8px;padding:7px 14px;
+  font:700 13px/1.2 "PT Sans",sans-serif;letter-spacing:.3px;color:#FFF7DA;
+  background:linear-gradient(90deg,#14321f,#1d4d36 50%,#14321f);box-shadow:inset 0 -2px 0 var(--gold)}
+html[data-bayram-tur="milli"] .bayram-serit{background:linear-gradient(90deg,#A11E2F,#C8102E 50%,#A11E2F);color:#fff;box-shadow:inset 0 -2px 0 #FFCC00}
+html[data-bayram-tur="anma"] .bayram-serit{background:#121A33;color:#C9D1E3;box-shadow:inset 0 -1px 0 #2E3F72}
+html[data-bayram-tur="ay"] .bayram-serit{display:none}
+html[data-bayram-tur="dini"] .band{box-shadow:inset 0 -3px 0 #E9C766}
