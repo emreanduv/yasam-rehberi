@@ -191,7 +191,7 @@ export function imsakiye(lat, lon, from = new Date(), gun = 30) {
 export const DINI_GUNLER = [
   ["2026-08-24", "Mevlid Kandili"],
   ["2026-12-10", "Üç Ayların Başlangıcı ve Regaib Kandili"],
-  ["2027-01-05", "Miraç Kandili"],
+  ["2027-01-04", "Miraç Kandili"],
   ["2027-01-22", "Berat Kandili"],
   ["2027-02-08", "Ramazan Başlangıcı"],
   ["2027-03-05", "Kadir Gecesi"],
@@ -199,6 +199,12 @@ export const DINI_GUNLER = [
   ["2027-03-09", "Ramazan Bayramı (3 gün)"],
   ["2027-05-15", "Kurban Bayramı Arifesi"],
   ["2027-05-16", "Kurban Bayramı (4 gün)"],
+  ["2027-06-06", "Hicri Yılbaşı"],
+  ["2027-06-15", "Aşure Günü"],
+  ["2027-08-13", "Mevlid Kandili"],
+  ["2027-11-29", "Üç Ayların Başlangıcı"],
+  ["2027-12-02", "Regaib Kandili"],
+  ["2027-12-24", "Miraç Kandili"],
 ];
 // tahmin için hicri ay/gün → ad (kandiller bir önceki akşam)
 const TAHMINI = [[1, 1, "Hicri Yılbaşı", 0], [1, 10, "Aşure Günü", 0], [3, 12, "Mevlid Kandili", -1], [7, 1, "Üç Ayların Başlangıcı", 0],

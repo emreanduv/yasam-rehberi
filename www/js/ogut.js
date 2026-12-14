@@ -176,7 +176,7 @@ export const DINI = {
   "2027-06-15": ["asure"],
   "2027-08-13": ["kandil", "Mevlid Kandili", "Mawlid Night"],
   "2027-11-29": ["ucay"],
-  "2027-12-02": ["kandil", "Regaip Kandili", "Raghaib Night"],
+  "2027-12-02": ["kandil", "Regaib Kandili", "Raghaib Night"],
   "2027-12-24": ["kandil", "Miraç Kandili", "Miraj Night"],
 };
 const KANDIL_TR = {
@@ -184,7 +184,7 @@ const KANDIL_TR = {
   "Berat Kandili": "Af ve arınma gecesi olarak bilinir. Tövbe et, dua et; küs olduğun biri varsa barışmaya niyet et.",
   "Kadir Gecesi": "Kur'an'ın indirilmeye başlandığı gece. Uyumadan önce namaz, Kur'an, dua ve tövbe için bir vakit ayır.",
   "Mevlid Kandili": "Peygamber Efendimizin (s.a.v.) dünyaya teşrifinin yıldönümü. Siyerinden bir sayfa oku, salavat getir, bir iyilik yap.",
-  "Regaip Kandili": "Üç ayların ilk kandili. Dua, namaz ve Kur'an için bir vakit ayır; Ramazan'a hazırlık başlasın.",
+  "Regaib Kandili": "Üç ayların ilk kandili. Dua, namaz ve Kur'an için bir vakit ayır; Ramazan'a hazırlık başlasın.",
 };
 const KANDIL_EN = {
   "Miraj Night": "The anniversary of the Ascension, when the daily prayers were prescribed. Pray with presence tonight, add a few voluntary units, and make du'a.",
