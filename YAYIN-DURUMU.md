@@ -219,3 +219,4 @@ Emre: "çizimler, görseller yalapşap; çok daha iyisini yapabilirsin." Bütün
 - 1.6.9 main'e birleşti (PR #5): Günlük yol + yılın ritmi (Diyanet 2027 dinî günler) + Pazartesi-Perşembe nafile oruç hatırlatması + bildirime dokununca ilgili sayfa. iOS (TestFlight) ve Android derlemeleri alındı; Play dahili testte 1.6.9 (31) yayında.
 - App Store'a 1.6.9 gönderimi: TestFlight'ta cihazda denendikten sonra (1.6.8 vakit anonsu da onunla birlikte gider).
 - Yol haritası: store/YOL-HARITASI.md
+- 14 Aralık öğlen: PR #6 (millî günler, Cumartesi çarşı günü, oruçta hekim uyarısı, Cuma/teravih dili, s.a.v., fitre, kuvvet) main'e birleşti (Emre onayı). Yeni derlemeler: iOS TestFlight 1.6.9 (55 beklenir), Play dahili 1.6.9 (32) yayında. Günlük yol varsayılanı Dengeli (6) kalır (Emre).
