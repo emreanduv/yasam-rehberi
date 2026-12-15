@@ -109,8 +109,11 @@ def main():
             print(f'--- {no} ---'); [print(x[:400]) for x in p]
         return
     anahtar = os.environ.get('ELEVENLABS_API_KEY', '').strip()
-    if not re.fullmatch(r'sk_[0-9a-f]{20,}', anahtar):
-        sys.exit('ELEVENLABS_API_KEY yok ya da biçimi yanlış (GitHub Secrets → Actions).')
+    if not anahtar:
+        sys.exit('ELEVENLABS_API_KEY yok: GitHub → emreanduv/yasam-rehberi → Settings → Secrets and variables → Actions.')
+    if not re.fullmatch(r'sk_[A-Za-z0-9_-]{20,}', anahtar):
+        sys.exit(f'ELEVENLABS_API_KEY biçimi beklenmedik (uzunluk {len(anahtar)}, sk_ ile başlıyor: {anahtar.startswith("sk_")}, '
+                 f'boşluk/satır sonu: {any(c.isspace() for c in anahtar)}). Anahtarı yeniden yapıştırın.')
     model = os.environ.get('MODEL', '').strip() or 'eleven_v4'
     ses = ses_sec(anahtar)
     for no, hedef, parcalar in isler:
