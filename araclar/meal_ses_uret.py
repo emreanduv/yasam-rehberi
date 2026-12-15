@@ -135,7 +135,11 @@ def main():
 
 def yaz_liste():
     var = sorted(int(f[:-4]) for f in os.listdir(CIKIS) if f.endswith('.mp3') and f[:-4].isdigit())
-    json.dump({'tr': var, 'meal': 'rowwad', 'okuyan': 'Yapay zekâ ile seslendirilmiş meal (ElevenLabs); Kur\'an tilaveti değildir.'},
+    def sure_sn(no):
+        o = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
+                            os.path.join(CIKIS, f'{no}.mp3')], capture_output=True, text=True).stdout.strip()
+        return round(float(o)) if o else 0
+    json.dump({'tr': var, 'sure': {str(n): sure_sn(n) for n in var}, 'meal': 'rowwad', 'okuyan': 'Yapay zekâ ile seslendirilmiş meal (ElevenLabs); Kur\'an tilaveti değildir.'},
               open(LISTE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('liste:', var)
 
