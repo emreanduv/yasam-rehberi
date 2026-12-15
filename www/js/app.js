@@ -11,6 +11,7 @@ import * as RH from "./rehber.js";
 import { KAVRAM_EN } from "./en-kavram.js";
 import { sahneKur } from "./sahne.js";
 import { gununOgudu, yolPlani, ramazanMi } from "./ogut.js";
+import * as DN from "./dinle.js";
 import { RAHLE as RAHLE_CIZIM, BANT, KONU } from "./cizim.js";
 
 // ---------------------------------------------------------------------------
@@ -461,6 +462,7 @@ function bugunView() {
     ${gunAyet}
     <a class="bg-devam" href="#/tesbih"><span class="bg-devam-r">${tesbihHalka(tz.n, tz.h)}</span><span class="bg-devam-z"><small>Son zikir</small>${esc(tz.ad)}</span>
       <span class="btn-go bg-devam-b">DEVAM ${tz.h ? `${tz.n}/${tz.h}` : tz.n} ${ICON.next}</span></a>
+    ${KURAN ? DN.bugunKart() : ""}
     ${yolPanel()}
     ${ogutPanel()}
     ${sofraPanel()}
@@ -752,28 +754,15 @@ function surahsView() {
   return `${topbar()}
   <section class="band cizimli">${RAHLE.replace('class="cz"', 'class="bant-cizim"')}<div class="eyebrow">Mushaf sırası</div><h1>Sureler</h1></section>
   <main class="content">
+    ${KURAN ? DN.bugunKart() : ""}
     ${hatimKart()}
     <section class="panel"><div class="panel-b search">
       <label for="sf" class="sr">Sure ara</label>
       <input id="sf" type="search" placeholder="Sure adı veya numarası" data-act="sfilter" autocomplete="off">
     </div>
-    <div class="rows" id="slist">${E.surahs.map((s) => `<a class="row sl-row" data-name="${esc(fold2(s.name))} ${s.no}" href="#/sure/${s.no}"><span class="sl-sol">${ayetDuragi(s.no)}<span class="sl-ad">${esc(s.name)}<small>${s.count} ayet</small></span></span><span class="sl-ar" lang="ar">${esc(SURE_AR[s.no - 1])}</span></a>`).join("")}</div>
+    <div class="rows" id="slist">${E.surahs.map((s) => `<a class="row sl-row" data-name="${esc(fold2(s.name))} ${s.no}" href="#/sure/${s.no}"><span class="sl-sol">${ayetDuragi(s.no)}<span class="sl-ad">${esc(s.name)}<small>${s.count} ayet${DN.var_(s.no) ? " · 🎧 sesli meal" : ""}</small></span></span><span class="sl-ar" lang="ar">${esc(SURE_AR[s.no - 1])}</span></a>`).join("")}</div>
     </section>
   </main>`;
-}
-
-// Sesli meal (Rowwad meali, yapımcının kendi sesiyle; araclar/meal_ses_uret.py). Arapça tilavet değildir.
-let mealSes = new Set();
-fetch("ses/meal/liste.json").then((r) => (r.ok ? r.json() : null)).then((j) => {
-  if (!j || !Array.isArray(j.tr)) return;
-  mealSes = new Set(j.tr);
-  if (/^#\/sure\//.test(location.hash)) route();
-}).catch(() => {});
-function mealDinle(no, first) {
-  if (first !== "rowwad" || !mealSes.has(no)) return "";
-  return `<section class="panel meal-ses"><div class="panel-h">Meali dinle</div><div class="panel-b">
-    <audio controls preload="none" src="ses/meal/tr/${no}.mp3" style="width:100%"></audio>
-    <div style="font-size:12px;color:var(--muted);margin-top:6px">Rowwad Tercüme Merkezi meali, kelimesi kelimesine. Yapay zekâ ile seslendirilmiştir; Kur'an tilaveti değildir.</div></div></section>`;
 }
 
 function surahView(no) {
@@ -787,7 +776,7 @@ function surahView(no) {
     rows += `<a class="row" id="a${v.ayah}" href="#/ayet/${no}/${v.ayah}" style="align-items:flex-start"><span class="sr-durak">${ayetDuragi(v.ayah)}</span><span style="flex:1;font-size:15px;line-height:1.5">${esc(v.texts[first])}${v.footnotes[first] ? ` <span style="color:var(--ink-2)">[dipnot]</span>` : ""}</span></a>`;
   }
   return `${topbar("Sureler")}
-  <main class="content">${sureBasligi(no, s, `${no}. sure · ${s.count} ayet · ${esc(E.source(first).name)} meali`)}${mealDinle(no, first)}<section class="panel"><div class="rows">${rows}</div></section>${credits([first])}</main>`;
+  <main class="content">${sureBasligi(no, s, `${no}. sure · ${s.count} ayet · ${esc(E.source(first).name)} meali`)}${first === "rowwad" ? DN.sureDugme(no) : ""}<section class="panel"><div class="rows">${rows}</div></section>${credits([first])}</main>`;
 }
 
 function savedView() {
@@ -1474,6 +1463,7 @@ function route() {
   else if (parts[0] === "sureler") { html = surahsView(); nav = "sure"; }
   else if (parts[0] === "sure") { html = surahView(Number(parts[1])); nav = "sure"; sonOkunan(Number(parts[1]), Number(p.get("a")) || 1); }
   else if (parts[0] === "hatim") { html = hatimView(); nav = "sure"; }
+  else if (parts[0] === "dinle" && KURAN) { html = DN.dinleView(topbar, (n) => esc(E.surahs[n - 1].name)); nav = "sure"; }
   else if (parts[0] === "kaydedilenler") { html = savedView(); nav = "ara"; }
   else if (parts[0] === "menu") { location.replace("#/"); return; }
   else if (parts[0] === "tesbih" || parts[0] === "saat" || parts[0] === "sofra") { html = modulView(parts[0]); nav = parts[0]; }
@@ -1493,6 +1483,7 @@ function route() {
   if (!parts[0] || parts[0] === "namaz" || parts[0] === "kible") namazMount();
   if (parts[0] === "kible") setTimeout(() => document.getElementById("kible")?.scrollIntoView({ block: "start" }), 50);
   renderNav(nav);
+  DN.guncelle();
   if (parts[0] !== "kible") window.scrollTo(0, 0);
   if (parts[0] === "sure" && Number(p.get("a")) > 1) setTimeout(() => document.getElementById("a" + p.get("a"))?.scrollIntoView({ block: "start" }), 50);
   // rehber: ekran ilk kez açılınca ipucu kartı; Bugün'de kullanım eşiğinde nazik puan sorusu
@@ -1653,6 +1644,7 @@ async function boot() {
       window.__INDEX || fetch("data/index.json").then((r) => r.json()),
     ]);
     E = new Engine(core, index);
+    DN.kur((n) => E.surahs[n - 1]?.name || "", () => { if (!location.hash || /^#\/(sure|sureler|dinle)?/.test(location.hash)) route(); });
     if (EN) {
       const en = window.__EN || await fetch("data/en.json").then((r) => r.json());
       E.ingilizce(en, KAVRAM_EN);
