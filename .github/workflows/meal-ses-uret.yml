@@ -1,0 +1,37 @@
+name: Sesli meal üret (ElevenLabs, yapımcının kendi sesi)
+# Sure meallerini (Rowwad, kelimesi kelimesine) Emre'nin kendi ElevenLabs ses klonuyla okur; www/ses/meal/tr/<sure>.mp3 olarak main'e işler.
+# Anahtar: secrets.ELEVENLABS_API_KEY (yalnız metinden sese + sesleri okuma izinli, kredi sınırlı). Arapça tilavet yapılmaz.
+on:
+  workflow_dispatch:
+    inputs:
+      sureler: { description: "Sureler (ör. 36 ya da 78-114)", default: "78-114" }
+      zorla: { description: "Var olanları yeniden üret (1/0)", default: "0" }
+      stabilite: { description: "v4 stability (0-1)", default: "0.9" }
+      kuru: { description: "1: API'ye gitmeden metni ve kredi tahminini göster", default: "0" }
+permissions:
+  contents: write
+concurrency: { group: meal-ses-uret, cancel-in-progress: false }
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Seslendir
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          SURELER: ${{ inputs.sureler }}
+          ZORLA: ${{ inputs.zorla }}
+          STABILITE: ${{ inputs.stabilite }}
+          KURU: ${{ inputs.kuru }}
+        run: python3 araclar/meal_ses_uret.py
+      - name: main'e işle
+        if: inputs.kuru != '1'
+        run: |
+          git config user.name "Mr. Anduv! sesli meal"
+          git config user.email "emreanduvart@gmail.com"
+          git add www/ses/meal
+          git diff --cached --quiet && { echo "değişiklik yok"; exit 0; }
+          git commit -m "Sesli meal: sureler ${{ inputs.sureler }}"
+          git pull --rebase -q origin main && git push origin HEAD:main
