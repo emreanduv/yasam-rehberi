@@ -762,6 +762,20 @@ function surahsView() {
   </main>`;
 }
 
+// Sesli meal (Rowwad meali, yapımcının kendi sesiyle; araclar/meal_ses_uret.py). Arapça tilavet değildir.
+let mealSes = new Set();
+fetch("ses/meal/liste.json").then((r) => (r.ok ? r.json() : null)).then((j) => {
+  if (!j || !Array.isArray(j.tr)) return;
+  mealSes = new Set(j.tr);
+  if (/^#\/sure\//.test(location.hash)) route();
+}).catch(() => {});
+function mealDinle(no, first) {
+  if (first !== "rowwad" || !mealSes.has(no)) return "";
+  return `<section class="panel meal-ses"><div class="panel-h">Meali dinle</div><div class="panel-b">
+    <audio controls preload="none" src="ses/meal/tr/${no}.mp3" style="width:100%"></audio>
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Rowwad Tercüme Merkezi meali, kelimesi kelimesine. Yapay zekâ ile seslendirilmiştir; Kur'an tilaveti değildir.</div></div></section>`;
+}
+
 function surahView(no) {
   const s = E.surahs[no - 1];
   if (!s) return `${topbar("Geri")}<div class="empty">Böyle bir sure yok.</div>`;
@@ -773,7 +787,7 @@ function surahView(no) {
     rows += `<a class="row" id="a${v.ayah}" href="#/ayet/${no}/${v.ayah}" style="align-items:flex-start"><span class="sr-durak">${ayetDuragi(v.ayah)}</span><span style="flex:1;font-size:15px;line-height:1.5">${esc(v.texts[first])}${v.footnotes[first] ? ` <span style="color:var(--ink-2)">[dipnot]</span>` : ""}</span></a>`;
   }
   return `${topbar("Sureler")}
-  <main class="content">${sureBasligi(no, s, `${no}. sure · ${s.count} ayet · ${esc(E.source(first).name)} meali`)}<section class="panel"><div class="rows">${rows}</div></section>${credits([first])}</main>`;
+  <main class="content">${sureBasligi(no, s, `${no}. sure · ${s.count} ayet · ${esc(E.source(first).name)} meali`)}${mealDinle(no, first)}<section class="panel"><div class="rows">${rows}</div></section>${credits([first])}</main>`;
 }
 
 function savedView() {
@@ -837,7 +851,7 @@ function settingsView() {
       <div class="panel-b" style="font-size:13px;line-height:1.5;color:#3d382d;border-top:1px solid var(--panel-line)">
         ${EN ? "English translations: Marmaduke Pickthall (1930, public domain; text from Tanzil.net via the open quran-api project) and Saheeh International by the Noor International Center (QuranEnc.com, version 1.1.2), both shown without any change." : `Mealler ve tefsir <a href="https://quranenc.com">QuranEnc.com</a>'dan alınmıştır ve hiçbir değişiklik yapılmadan gösterilir.`}
         ${linkTanzil(E.core.meta.arabic_credit)}
-        <br>Ezan bildirim sesi: <a href="https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg">“Beautiful adhan”</a>, Adam-synagda, Wikimedia Commons (CC0, kamu malı); ilk 30 saniyesi. "Vakit anonsu" kayıtları: yapay zekâ ses sentezi (ElevenLabs, kendi ses modelimiz).
+        <br>Ezan bildirim sesi: <a href="https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg">“Beautiful adhan”</a>, Adam-synagda, Wikimedia Commons (CC0, kamu malı); ilk 30 saniyesi. "Vakit anonsu" kayıtları: yapay zekâ ses sentezi (ElevenLabs, kendi ses modelimiz). Sesli meal: Rowwad Tercüme Merkezi meali (QuranEnc), kelimesi kelimesine; yapay zekâ ses sentezi (ElevenLabs, kendi ses modelimiz); Kur'an tilaveti değildir.
       </div>
     </section>
     ${EN ? "" : `<a class="btn-go btn-dark" href="https://quranenc.com/tr/browse/turkish_rwwad">${ICON.note}Mealle ilgili not gönder</a>`}
