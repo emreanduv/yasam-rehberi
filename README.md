@@ -1,5 +1,13 @@
 # Yaşam Rehberi
 
+<!-- mr-anduv:bas -->
+> **Kur'an'a sor; namaz vakti, kıble, tesbih, kalori ve su takibi. iOS ve Android.**
+>
+> [App Store](https://apps.apple.com/tr/app/id6826874224) · [Gizlilik](https://emreanduv.github.io/yasam-rehberi/gizlilik.html) · [Bütün oyunlarımız](https://emreanduv.github.io/)
+>
+> Tamamen ücretsiz, reklamsız. *Bir Mr. Anduv! yapımıdır.*
+<!-- mr-anduv:son -->
+
 Sorunu yaz, ilgili ayetleri üç Türkçe mealde yan yana gör. iOS ve Android, tamamen internetsiz.
 Bir Mr. Anduv! yapımıdır.
 
