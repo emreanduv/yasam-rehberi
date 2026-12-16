@@ -226,3 +226,4 @@ Emre: "çizimler, görseller yalapşap; çok daha iyisini yapabilirsin." Bütün
 - 14 Aralık 21.20: PR #11 (öğütlere 'neden' geri döndü) birleşti (Emre onayı). iOS TestFlight 1.6.9 (59), Play dahili 1.6.9 (36) yayında.
 - 15 Aralık 22.55: Sesli meal (Emre'nin sesi, Nutuk ayarı): Fâtiha, Yâsîn, Amme cüzü 78–114 (39 sure, 20 MB). Akış: meal-ses-uret.yml + secrets.ELEVENLABS_API_KEY (kısıtlı anahtar, 60.000 kredi sınırı). iOS TestFlight 1.6.9 (60), Play dahili 1.6.9 (37).
 - 15 Aralık 23.20: PR #13 (sesli meal Nutuk düzeninde: Bugün kartı, #/dinle, alttaki oynatıcı, iOS arka plan sesi) birleşti. iOS TestFlight 1.6.9 (61), Play dahili 1.6.9 (38).
+- 16 Aralık 10.15: 1.6.9 (derleme 61) App Store incelemesine gönderildi (WAITING_FOR_REVIEW). Play: dahili 1.6.9 (38); üretim kanalı yok, kapalı test Testers Community bekliyor.
