@@ -548,3 +548,8 @@ html, body { overflow-x: hidden; }
 #oynatici .oy-mola { width: 12px; height: 14px; border-left: 4px solid currentColor; border-right: 4px solid currentColor; box-sizing: border-box; }
 body.oynatici-acik #app { padding-bottom: calc(130px + var(--safe-bottom)); }
 body.oynatici-acik .toast { bottom: calc(140px + var(--safe-bottom)); }
+
+/* Cuma hutbesi */
+.hutbe-alinti { margin: 0; padding: 4px 0 4px 14px; border-left: 3px solid var(--gold-text); font-size: 17px; line-height: 1.5; font-style: italic; }
+.hutbe-dugmeler { display: flex; flex-direction: column; gap: 10px; }
+.hutbe-dugmeler .btn-go, .hutbe-dugmeler .btn-light { text-align: center; text-decoration: none; }

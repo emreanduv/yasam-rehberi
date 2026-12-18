@@ -93,8 +93,8 @@ export const kur = (list, base = ID_BASE, ses = "dit") => sirala(async () => {
   if (!ln) return 0;
   await temizle(base);
   if (window.Capacitor?.getPlatform?.() === "ios") {
-    // 36 vakit + 6 saat + 6 tesbihat + 3 öğüt + 12 yol. Deneme için 1 yer.
-    const limit = { [ID_BASE]: 36, 2000: 6, 3000: 6, 4000: 3, 5000: 12 };
+    // 35 vakit + 6 saat + 6 tesbihat + 3 öğüt + 12 yol + 1 Cuma hutbesi. Deneme için 1 yer.
+    const limit = { [ID_BASE]: 35, 2000: 6, 3000: 6, 4000: 3, 5000: 12, 6000: 1 };
     const kalan = 63 - (await ln.getPending()).notifications.length;
     list = list.slice(0, Math.max(0, Math.min(kalan, limit[base] ?? 0)));
   }

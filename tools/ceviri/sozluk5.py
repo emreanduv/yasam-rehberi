@@ -41,7 +41,7 @@ SOZ = {
 "Ezan · ikinci okuyuş (ilk 30 sn)": "Adhan · second voice (first 30 s)",
 "\"İkinci okuyuş\": yapay zekâ ses sentezi (ElevenLabs, kendi ses modelimiz); ilk 29 saniyesi.": "\"Second voice\": AI speech synthesis (ElevenLabs, our own voice model); first 29 seconds.",
 "Vakit anonsu (sesli)": "Prayer-time announcement (voice)",
-"\"Vakit anonsu\" kayıtları: yapay zekâ ses sentezi (ElevenLabs, kendi ses modelimiz). Sesli meal: Rowwad Tercüme Merkezi meali (QuranEnc), kelimesi kelimesine; yapay zekâ ses sentezi (ElevenLabs, kendi ses modelimiz); Kur'an tilaveti değildir.": "\"Prayer-time announcement\" recordings: AI speech synthesis (ElevenLabs, our own voice model). Audio translation: the Rowwad Translation Center's Turkish translation (QuranEnc), word for word; AI speech synthesis (ElevenLabs, our own voice model); not a Qur'an recitation.",
+"\"Vakit anonsu\" kayıtları: yapay zekâ ses sentezi (ElevenLabs, kendi ses modelimiz). Sesli meal: Rowwad Tercüme Merkezi meali (QuranEnc), kelimesi kelimesine; yapay zekâ ses sentezi (ElevenLabs, kendi ses modelimiz); Kur'an tilaveti değildir. Cuma hutbesi: başlık ve girişten kısa alıntı, Diyanet İşleri Başkanlığı'nın herkese açık hutbe listesinden değiştirilmeden ve kaynak gösterilerek; tam metin ve ses Başkanlığın resmî sitesinde açılır.": "\"Prayer-time announcement\" recordings: AI speech synthesis (ElevenLabs, our own voice model). Audio translation: the Rowwad Translation Center's Turkish translation (QuranEnc), word for word; AI speech synthesis (ElevenLabs, our own voice model); not a Qur'an recitation. Friday sermon: title and a short opening quote, taken unchanged and with attribution from the public sermon list of the Presidency of Religious Affairs; the full text and audio open on its official website.",
 "Meali dinle": "Listen to the translation",
 "Rowwad Tercüme Merkezi meali, kelimesi kelimesine. Yapay zekâ ile seslendirilmiştir; Kur'an tilaveti değildir.": "The Rowwad Translation Center's Turkish translation, word for word. Voiced with AI; not a Qur'an recitation.",
 "Günlük yol": "Daily path", "Sade": "Light", "Dengeli": "Balanced", "Tam": "Full",
@@ -56,4 +56,7 @@ SOZ = {
 "Oku": "Read",
 "DİNLE": "LISTEN",
 "Sureler": "Surahs",
+"Cuma hutbesi": "Friday sermon",
+"Cuma sabahı bildir": "Notify on Friday morning",
+"Diyanet İşleri Başkanlığı'nın her hafta camilerde okunmak üzere yayımladığı hutbenin başlığı ve girişi Cuma sabahı 10.00'da gelir; dokununca tam metni ve sesi resmî kaynağından açılır. Bunun için yalnız herkese açık hutbe bilgisi indirilir, senden hiçbir veri gönderilmez.": "The title and opening of the sermon that the Presidency of Religious Affairs publishes each week for mosques arrive on Friday at 10:00; tap to open the full text and audio from the official source. Only the public sermon information is downloaded; nothing is sent from you.",
 }

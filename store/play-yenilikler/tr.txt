@@ -1,3 +1,3 @@
-- Kendi müziğinle kullan: başka bir uygulamadan ses çalarken uygulama onu durdurmaz.
-- Sesli meal ya da anlatım başlayınca öncelik ona geçer, bitince öbür ses kaldığı yerden sürer.
+- Cuma hutbesi: her Cuma sabahı o haftanın hutbesinin başlığı ve girişi gelir; dokununca tam metni ve sesi resmî kaynağından açılır.
+- Kendi müziğinle kullan: başka uygulamadaki ses durmaz; sesli meal başlayınca öncelik ona geçer.
 - Küçük düzeltmeler ve iyileştirmeler.

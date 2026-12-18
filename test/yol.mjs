@@ -47,7 +47,7 @@ globalThis.window={Capacitor:{getPlatform:()=>"ios",Plugins:{LocalNotifications:
   cancel:async({notifications})=>notifications.forEach(n=>pending.delete(n.id)),
   schedule:async({notifications})=>notifications.forEach(n=>pending.set(n.id,n))
 }}}};
-await Promise.all([1,2,3,4,5,5].map(k=>kur(Array.from({length:40},(_,i)=>({id:k*1000+i,at:new Date()})),k*1000)));
+await Promise.all([1,2,3,4,5,5,6].map(k=>kur(Array.from({length:40},(_,i)=>({id:k*1000+i,at:new Date()})),k*1000)));
 assert.equal(pending.size,63);
 await deneme();
 assert.equal(pending.size,64);

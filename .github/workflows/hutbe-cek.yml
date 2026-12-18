@@ -1,0 +1,29 @@
+name: Cuma hutbesi bilgisi (Diyanet, herkese açık liste)
+# Her perşembe öğleden sonra ve cuma sabahı: e-Devlet "Cuma ve Bayram Hutbeleri" listesinden son hutbenin
+# başlığı, tarihi, resmî PDF ve ses bağlantısı, ilk paragraftan kısa alıntı (değiştirilmeden) → www/hutbe/son.json.
+# Uygulama bu dosyayı okuyup cuma sabahı yerel bildirim kurar. Sır yok, kişisel veri yok.
+on:
+  schedule:
+    - cron: "17 12 * * 4"   # perşembe 15.17 (TSİ)
+    - cron: "7 3 * * 5"     # cuma 06.07 (TSİ)
+    - cron: "37 5 * * 5"    # cuma 08.37 (TSİ), son deneme
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: hutbe-cek, cancel-in-progress: false }
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null
+      - run: python3 araclar/hutbe_cek.py
+      - name: main'e işle
+        run: |
+          git config user.name "Yaşam Rehberi hutbe bilgisi"
+          git config user.email "emreanduvart@gmail.com"
+          git add www/hutbe/son.json
+          git diff --cached --quiet && { echo "değişiklik yok"; exit 0; }
+          git commit -m "Hutbe bilgisi: $(python3 -c "import json;d=json.load(open('www/hutbe/son.json'));print(d['son']['tarih'],d['son']['baslik'])") [skip ci]"
+          git pull --rebase -q origin main && git push origin HEAD:main

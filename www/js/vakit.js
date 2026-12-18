@@ -74,10 +74,10 @@ export function hicri(date = new Date()) {
 
 // ---------------------------------------------------------------------------
 // Bildirim planı: önümüzdeki günlerin vakitleri → yerel bildirim listesi
-// iOS en fazla 64 bekleyen bildirime izin verir. Bütçe: namaz 36 + yol 12 + öğüt 3 + Saat 6 + tesbihat 6 + deneme 1 = 64.
+// iOS en fazla 64 bekleyen bildirime izin verir. Bütçe: namaz 35 + yol 12 + öğüt 3 + Saat 6 + tesbihat 6 + Cuma hutbesi 1 + deneme 1 = 64.
 // ---------------------------------------------------------------------------
 export const ID_BASE = 1000;
-export const MAX_BEKLEYEN = 36;
+export const MAX_BEKLEYEN = 35;
 
 export function plan(lat, lon, ayar, now = new Date()) {
   const secili = VAKITLER.filter((v) => ayar.keys[v.key]);
