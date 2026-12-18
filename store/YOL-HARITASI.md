@@ -1,4 +1,4 @@
-# Yaşam Rehberi: yol haritası (14 Aralık 2026)
+# Yaşam Rehberi: yol haritası (18 Aralık 2026)
 
 Emre'nin hedefi (14 Aralık 2026): Yaşam Rehberi, öğütleri, bildirimleri, önerileri ve hatırlatmalarıyla insanı iyi bir Müslüman ve sağlıklı, huzurlu, kendiyle ve çevresiyle barışık biri yapmaya yardım etsin. Spor, ibadet, beslenme, sükûnet ve günlük düzen hiç uğraştırmadan gelsin: **bildirimleri takip edip uygulamak yeterli olsun.**
 
@@ -11,13 +11,16 @@ Emre'nin hedefi (14 Aralık 2026): Yaşam Rehberi, öğütleri, bildirimleri, ö
 | 1.6.4 | Günün öğüdü (öğüt + sebep, kaynaklı), gün içi molalar | App Store'da yayında (1.6.6 ile) |
 | 1.6.6–1.6.7 | Su ve mola bildirimleri sayaç değil öğüt + sebep | 1.6.6 yayında, 1.6.7 incelemede |
 | 1.6.8 | Vakit anonsu (her vakte sesli anons, Emre'nin ses modeli) | TestFlight + Play dahili |
-| 1.6.9 | **Günlük yol**: gün namaz vakitlerine yaslanır. Sabah niyet ve hafif hareket, kuşlukta günün ayeti, öğleden sonra yürüyüş ve dengeli tabak, ikindide zikir ve nefes, akşam aile ve şükür, yatsıdan sonra muhasebe ve uyku. Sade 4 / Dengeli 6 / Tam 8; Cuma hazırlığı; Ramazan'da gündüz yeme-içme yok | main'de, derleniyor |
+| 1.6.9 | **Günlük yol**: gün namaz vakitlerine yaslanır. Sabah niyet ve hafif hareket, kuşlukta günün ayeti, öğleden sonra yürüyüş ve dengeli tabak, ikindide zikir ve nefes, akşam aile ve şükür, yatsıdan sonra muhasebe ve uyku. Sade 4 / Dengeli 6 / Tam 8; Cuma hazırlığı; Ramazan'da gündüz yeme-içme yok | App Store'da yayında |
 | 1.6.9 | **Yılın ritmi**: kandil geceleri, ilk teravih, bayram arifeleri ve bayram sabahı, Aşure, hicri yılbaşı, üç aylar (Diyanet 2027 takvimi) | main'de |
 | 1.6.9 | **Haftanın ritmi**: Pazar ve Çarşamba akşamı isteğe bağlı nafile oruç (sahur) hatırlatması; Ramazan'da ve bayram günlerinde gelmez; Ayarlar'dan kapatılır | main'de |
 | 1.6.9 | **Millî günler**: 12 Mart, 18 Mart, 23 Nisan, 19 Mayıs (spora bağlı), 15 Temmuz, 30 Ağustos, 29 Ekim, 10 Kasım (09.00, saygı duruşundan önce) | main'de |
 | 1.6.9 | **Cumartesi çarşı günü**: ölçülü alışveriş, emeği tanı (Çarşı'da künye), mahalle esnafı, kul hakkı; dokununca Çarşı | main'de |
 | 1.6.9 | Hassasiyet düzeltmeleri: oruçta hekim uyarısı, Cuma/teravih herkese uygun dil, (s.a.v.), fitre zamanı, kuvvet hareketi (DSÖ) | main'de |
 | 1.6.9 | Bildirime dokununca ilgili sayfa (günün ayeti → o ayet, diğerleri → Bugün) | main'de |
+| 1.6.10 | Kendi müziğinle kullan: başka uygulamanın sesi durmaz; sesli meal çalarken öncelik onda (G140) | 1.7.0 ile |
+| 1.7.0 | **Cuma hutbesi**: Cuma 10.00'da o haftanın hutbesinin başlığı + girişinden kısa, değiştirilmemiş alıntı (kaynak: Diyanet İşleri Başkanlığı); tam metin ve ses resmî sitede. Bayram hutbeleri de. Veri haftalık bulut görevinden (Perş/Cuma 07.43 ve 16.43), uygulama `www/hutbe/son.json`'u GitHub'dan okur | TestFlight + Play kapalı test (40), 18 Ara |
+| — | Diyanet'e izin dilekçesi (tam metin + sesin uygulama içinde gösterimi): `store/diyanet-izin-dilekcesi.md`, CİMER'den Emre gönderir. İzin gelirse hutbe ekranı tam metni ve sesi içerde gösterir | ⏳ Emre |
 
 ## Sıradakiler
 
