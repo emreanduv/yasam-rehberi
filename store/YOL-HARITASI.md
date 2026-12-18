@@ -19,7 +19,7 @@ Emre'nin hedefi (14 Aralık 2026): Yaşam Rehberi, öğütleri, bildirimleri, ö
 | 1.6.9 | Hassasiyet düzeltmeleri: oruçta hekim uyarısı, Cuma/teravih herkese uygun dil, (s.a.v.), fitre zamanı, kuvvet hareketi (DSÖ) | main'de |
 | 1.6.9 | Bildirime dokununca ilgili sayfa (günün ayeti → o ayet, diğerleri → Bugün) | main'de |
 | 1.6.10 | Kendi müziğinle kullan: başka uygulamanın sesi durmaz; sesli meal çalarken öncelik onda (G140) | 1.7.0 ile |
-| 1.7.0 | **Cuma hutbesi**: Cuma 10.00'da o haftanın hutbesinin başlığı + girişinden kısa, değiştirilmemiş alıntı (kaynak: Diyanet İşleri Başkanlığı); tam metin ve ses resmî sitede. Bayram hutbeleri de. Veri haftalık bulut görevinden (Perş/Cuma 07.43 ve 16.43), uygulama `www/hutbe/son.json`'u GitHub'dan okur | TestFlight + Play kapalı test (40), 18 Ara |
+| 1.7.0 | **Cuma hutbesi**: Cuma 10.00'da o haftanın hutbesinin başlığı + girişinden kısa, değiştirilmemiş alıntı (kaynak: Diyanet İşleri Başkanlığı); tam metin ve ses resmî sitede. Bayram hutbeleri de. Veri haftalık bulut görevinden (Perş/Cuma 07.43 ve 16.43), uygulama `www/hutbe/son.json`'u GitHub'dan okur | 1.7.1 (bayrak 2893 cetveli ile) App Store incelemesinde (64), 18 Ara; Play alpha'da 1.7.0 (40) incelemede, onaydan sonra 1.7.1 |
 | — | Diyanet'e izin dilekçesi (tam metin + sesin uygulama içinde gösterimi): `store/diyanet-izin-dilekcesi.md`, CİMER'den Emre gönderir. İzin gelirse hutbe ekranı tam metni ve sesi içerde gösterir | ⏳ Emre |
 
 ## Sıradakiler
