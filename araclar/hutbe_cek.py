@@ -21,11 +21,18 @@ DH = 'https://dinhizmetleri.diyanet.gov.tr/Documents/'
 UA = {'User-Agent': 'Mozilla/5.0 (Yasam Rehberi hutbe bilgisi; github.com/emreanduv/yasam-rehberi)'}
 
 
-def al(url, bayt=False, ust=None):
-    r = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(r, timeout=40) as y:
-        b = y.read(ust) if ust else y.read()
-        return (b, y.headers.get('Content-Type', '')) if bayt else b.decode('utf-8', 'replace')
+def al(url, bayt=False, ust=None, deneme=3):
+    import time
+    for i in range(deneme):
+        try:
+            r = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(r, timeout=40) as y:
+                b = y.read(ust) if ust else y.read()
+                return (b, y.headers.get('Content-Type', '')) if bayt else b.decode('utf-8', 'replace')
+        except Exception:
+            if i == deneme - 1:
+                raise
+            time.sleep(5 * (i + 1))
 
 
 def liste():
@@ -89,7 +96,13 @@ def alinti(pdf_url):
 
 
 def main():
-    hl = liste()
+    try:
+        hl = liste()
+    except Exception as e:
+        # e-Devlet yurt dışı (ör. GitHub koşucusu) bağlantılarını kesebilir. Eldeki dosya kalır;
+        # uygulama yalnız "bu haftanın" hutbesini bildirdiği için eski veri yanlış bildirim üretmez.
+        print(f'::warning::Hutbe listesine ulaşılamadı ({type(e).__name__}); eldeki son.json korunuyor.')
+        return
     if not hl:
         sys.exit('Hutbe listesi okunamadı (sayfa yapısı değişmiş olabilir).')
     son = hl[0]
