@@ -1,3 +1,4 @@
+- Dil seçimindeki Türk bayrağı Bayrak Kanunu'nun ölçülerine birebir uyuyor.
 - Cuma hutbesi: her Cuma sabahı o haftanın hutbesinin başlığı ve girişi gelir; dokununca tam metni ve sesi resmî kaynağından açılır.
 - Kendi müziğinle kullan: başka uygulamadaki ses durmaz; sesli meal başlayınca öncelik ona geçer.
 - Küçük düzeltmeler ve iyileştirmeler.
