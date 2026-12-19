@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><script>window.SES_ARKA_PLAN=true/* ekran kilitliyken sesli okuma sürsün (ses koruyucu v5) */</script><script src="../ses-kurtarici.js?v=5"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html lang="tr"><head><script>window.SES_ARKA_PLAN=true/* ekran kilitliyken sesli okuma sürsün (ses koruyucu v5) */</script><script src="../ses-kurtarici.js?v=6"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="../css/modul.css"><script src="../dil-en.js"></script>
 <script src="../dil.js"></script>
 <script src="../js/modul-kopru.js"></script>
@@ -548,8 +548,9 @@ function fire(a){
 /* ============ ses ============ */
 let AC;
 function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state==='suspended')AC.resume();return AC}
-function tone(f,t0,d,type='sine',vol=.3,f2){const a=ac();if(!a)return;const T=a.currentTime+t0,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,T);if(f2)o.frequency.exponentialRampToValueAtTime(f2,T+d);g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(vol,T+.015);g.gain.exponentialRampToValueAtTime(.0001,T+d);o.connect(g).connect(a.destination);o.start(T);o.stop(T+d+.05)}
-function vib(f,t0,d,vol,rate,depth,type='sine',attack=.3){const a=ac();if(!a)return;const T=a.currentTime+t0,o=a.createOscillator(),l=a.createOscillator(),lg=a.createGain(),g=a.createGain();o.type=type;o.frequency.value=f;l.frequency.value=rate;lg.gain.value=depth;l.connect(lg).connect(o.frequency);g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(vol,T+attack);g.gain.setValueAtTime(vol,T+d-.25);g.gain.exponentialRampToValueAtTime(.0001,T+d);o.connect(g).connect(a.destination);o.start(T);l.start(T);o.stop(T+d+.05);l.stop(T+d+.05)}
+function sesAyar(k){try{var a=JSON.parse(localStorage.getItem('mranduv_ses_ayar')||'{}');return a[k]!==false}catch(e){return true}}
+function tone(f,t0,d,type='sine',vol=.3,f2){if(!sesAyar('efekt'))return;const a=ac();if(!a)return;const T=a.currentTime+t0,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,T);if(f2)o.frequency.exponentialRampToValueAtTime(f2,T+d);g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(vol,T+.015);g.gain.exponentialRampToValueAtTime(.0001,T+d);o.connect(g).connect(a.destination);o.start(T);o.stop(T+d+.05)}
+function vib(f,t0,d,vol,rate,depth,type='sine',attack=.3){if(!sesAyar('efekt'))return;const a=ac();if(!a)return;const T=a.currentTime+t0,o=a.createOscillator(),l=a.createOscillator(),lg=a.createGain(),g=a.createGain();o.type=type;o.frequency.value=f;l.frequency.value=rate;lg.gain.value=depth;l.connect(lg).connect(o.frequency);g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(vol,T+attack);g.gain.setValueAtTime(vol,T+d-.25);g.gain.exponentialRampToValueAtTime(.0001,T+d);o.connect(g).connect(a.destination);o.start(T);l.start(T);o.stop(T+d+.05);l.stop(T+d+.05)}
 const SOUNDS={
  zil:{ad:'Zil',f:()=>{for(let i=0;i<3;i++){tone(880,i*.5,.18);tone(1320,i*.5+.2,.22)}}},
  damla:{ad:'Damla',f:()=>{[0,.3,.5].forEach(t=>tone(1500,t,.16,'sine',.35,320))}},
@@ -559,7 +560,7 @@ const SOUNDS={
  kus:{ad:'Kuş',f:()=>{[0,.14,.28,.62,.76].forEach(t=>tone(2800,t,.1,'sine',.14,4600))}}
 };
 function play(k){try{(SOUNDS[k]||SOUNDS.zil).f()}catch(e){}}
-function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function speak(t){if(!sesAyar('konusma'))return;try{const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 
 /* ============ kadran çizimleri ============ */
 const NUMS={roman:['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'],arabic:['12','1','2','3','4','5','6','7','8','9','10','11'],eastern:['١٢','١','٢','٣','٤','٥','٦','٧','٨','٩','١٠','١١'],quarters:['12','','','3','','','6','','','9','','']};
