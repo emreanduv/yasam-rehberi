@@ -79,6 +79,7 @@ export function ayarPanelleri(silOnay) {
   return `
     <section class="panel"><div class="panel-h">Ses</div><div class="rows">
       ${(() => { const SA = window.SesAyar, ac = (k) => !SA || SA[k](); return row("rh-efekt", "♪", "Ses efektleri: " + (ac("efekt") ? "Açık" : "Kapalı"), "Tesbih çıtırtısı, saat sesleri ve dokunuş sesleri") + row("rh-konusma", "🗣", "Konuşmalar: " + (ac("konusma") ? "Açık" : "Kapalı"), "Saatin sesli söylemesi; Dinle'deki sesli meal yine çalar"); })()}</div></section>
+    ${window.GrafikAyar ? `<section class="panel"><div class="panel-h">Görüntü</div><div class="rows">${row("rh-grafik", "🖼", GrafikAyar.etiket(), "Otomatik cihaza göre seçer; Düşük pil ve ısı için hafif çizer")}</div></section>` : ""}
     <section class="panel"><div class="panel-h">Rehber</div><div class="rows">
       <a class="row mn-row" href="#/rehber"><span class="mn-l"><span class="mn-ic">?</span><span><b>Nasıl kullanılır</b><br><span class="mn-hint">Bütün ipuçları, görmediklerin vurgulu</span></span></span><span class="meta">›</span></a>
       ${row("rh-bastan", "↺", "Rehberi baştan göster", "İpucu kartları ekranları ilk açışındaki gibi yeniden çıkar")}</div></section>
