@@ -1548,6 +1548,7 @@ document.addEventListener("click", async (e) => {
   if (act === "kaza-toplu") { const n = Math.min(36500, Math.max(0, parseInt(document.getElementById("kz-gun")?.value, 10) || 0)); if (!n) { toast("Gün sayısını yaz"); return; }
     for (const [k] of KAZA.slice(0, 6)) kaza[k] = (kaza[k] || 0) + n; await store.set("kaza", kaza); toast(`${n} günlük kaza eklendi`); route(); return; }
   if (act === "kaza-sifir") { if (!view.kazaSifir) { view.kazaSifir = true; route(); return; } kaza = {}; view.kazaSifir = false; await store.set("kaza", kaza); toast("Kaza sayıları sıfırlandı"); route(); return; }
+  if (act === "rh-grafik") { if (window.GrafikAyar) GrafikAyar.dongu(); route(); return; }   // G152: Ayarlar › Grafik
   if (act === "rh-efekt" || act === "rh-konusma") { const k = act === "rh-efekt" ? "efekt" : "konusma"; if (window.SesAyar) SesAyar.ayarla(k, !SesAyar[k]()); route(); return; }   // G150: Ayarlar › Ses
   if (act === "rh-bastan") { RH.bastan(); toast("Rehber baştan başladı"); if (location.hash && location.hash !== "#/") location.hash = "#/"; else route(); return; }
   if (act === "rh-oner" || act === "rh-paylas-kart") { RH.puanKartKapat(); RH.paylas(toast); return; }
