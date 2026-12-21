@@ -1,3 +1,5 @@
+Fixed stutter while music is playing; smooth again.
+
 - Readability: no light text on light backgrounds, clear in both themes.
 - Widget: correct times for tomorrow after Isha, refreshes at midnight and with the screen off.
 - Automatic location: your district and province are found by themselves; times and widgets follow when you move.

@@ -1,3 +1,5 @@
+Müzik açıkken yaşanan takılma giderildi, oyun yeniden akıcı.
+
 - Okunurluk: açık zeminde açık yazı kalmadı, iki temada da net.
 - Widget: yatsıdan sonra yarının vakitleri doğru, gece yarısında yenilenir; ekran kapalıyken de güncellenir.
 - Konum otomatik: bulunduğun yer ilçe ve il adıyla kendiliğinden bulunur, yer değişince vakitler ve widget güncellenir.
