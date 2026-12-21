@@ -78,7 +78,9 @@ export function ayarPanelleri(silOnay) {
   const row = (act, ic, title, hint, cls = "") => `<button class="row mn-row rh-row ${cls}" data-act="${act}"><span class="mn-l"><span class="mn-ic">${ic}</span><span><b>${esc(title)}</b><br><span class="mn-hint">${esc(hint)}</span></span></span><span class="meta">›</span></button>`;
   return `
     <section class="panel"><div class="panel-h">Ses</div><div class="rows">
-      ${(() => { const SA = window.SesAyar, ac = (k) => !SA || SA[k](); return row("rh-efekt", "♪", "Ses efektleri: " + (ac("efekt") ? "Açık" : "Kapalı"), "Tesbih çıtırtısı, saat sesleri ve dokunuş sesleri") + row("rh-konusma", "🗣", "Konuşmalar: " + (ac("konusma") ? "Açık" : "Kapalı"), "Saatin sesli söylemesi; Dinle'deki sesli meal yine çalar"); })()}</div></section>
+      ${(() => { const SA = window.SesAyar, ac = (k) => !SA || SA[k](); const en = window.DIL?.kod === "en", ak = (k) => (ac(k) ? (en ? "On" : "Açık") : (en ? "Off" : "Kapalı"));
+        return row("rh-efekt", "♪", (en ? "Sound effects: " : "Ses efektleri: ") + ak("efekt"), en ? "Tesbih clicks, clock sounds and tap sounds" : "Tesbih çıtırtısı, saat sesleri ve dokunuş sesleri")
+          + row("rh-konusma", "🗣", (en ? "Voice lines: " : "Konuşmalar: ") + ak("konusma"), en ? "The clock speaking the time; the audio translation in Listen still plays" : "Saatin sesli söylemesi; Dinle'deki sesli meal yine çalar"); })()}</div></section>
     ${window.GrafikAyar ? `<section class="panel"><div class="panel-h">Görüntü</div><div class="rows">${row("rh-grafik", "🖼", GrafikAyar.etiket(), "Otomatik cihaza göre seçer; Düşük pil ve ısı için hafif çizer")}</div></section>` : ""}
     <section class="panel"><div class="panel-h">Rehber</div><div class="rows">
       <a class="row mn-row" href="#/rehber"><span class="mn-l"><span class="mn-ic">?</span><span><b>Nasıl kullanılır</b><br><span class="mn-hint">Bütün ipuçları, görmediklerin vurgulu</span></span></span><span class="meta">›</span></a>

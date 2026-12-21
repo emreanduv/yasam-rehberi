@@ -57,8 +57,26 @@ jobs:
             <key>application-identifier</key><string>${{ env.APPLE_TEAM_ID }}.$BID</string>
             <key>com.apple.developer.team-identifier</key><string>${{ env.APPLE_TEAM_ID }}</string>
             <key>com.apple.developer.ubiquity-kvstore-identifier</key><string>${{ env.APPLE_TEAM_ID }}.$BID</string>
+            <key>keychain-access-groups</key><array><string>${{ env.APPLE_TEAM_ID }}.com.anduv.yasamrehberi.paylasim</string></array>
           </dict></plist>
           X
+          # Telefon widget'ı: uygulamanın seçtiği konum ve dil ortak anahtarlıktan okunur (tam tarama, 21 Aralık 2026).
+          # Önce iç paket (widget) imzalanır, sonra uygulama.
+          WX="$APP/PlugIns/YasamRehberiWidget.appex"
+          if [ -d "$WX" ]; then
+            WBID=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$WX/Info.plist")
+            cat > "$RUNNER_TEMP/widget.xcent" <<X
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>application-identifier</key><string>${{ env.APPLE_TEAM_ID }}.$WBID</string>
+            <key>com.apple.developer.team-identifier</key><string>${{ env.APPLE_TEAM_ID }}</string>
+            <key>keychain-access-groups</key><array><string>${{ env.APPLE_TEAM_ID }}.com.anduv.yasamrehberi.paylasim</string></array>
+          </dict></plist>
+          X
+            codesign -f -s - --entitlements "$RUNNER_TEMP/widget.xcent" "$WX"
+            codesign -d --entitlements - "$WX" 2>&1 | grep -i paylasim || true
+          fi
           # Arşiv imzasız alındığı için yetkiler ikilide yok; dışa aktarım yetkileri mevcut imzadan okur.
           # Geçici (ad-hoc) imzayla yetkileri ikiliye koy; dışa aktarım asıl dağıtım imzasıyla yeniden imzalar.
           codesign -f -s - --entitlements "$APP/archived-expanded-entitlements.xcent" "$APP"

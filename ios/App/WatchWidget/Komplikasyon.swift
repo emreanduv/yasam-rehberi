@@ -6,6 +6,47 @@ import SwiftUI
 import AppIntents
 import CoreLocation
 
+// MARK: - Uygulamadan gelen ortak veri (tam tarama, 21 Aralık 2026)
+// Uygulama seçili konumu ve dili ortak anahtarlığa yazar (AppDelegate → OrtakVeri). Widget kendi konumunu alamazsa
+// (kullanıcı "Uygulamayı veya Widget'ları Kullanırken" izni vermediyse) uygulamanın konumunu kullanır; artık İstanbul'a düşmez.
+enum OrtakVeri {
+    static let servis = "com.anduv.yasamrehberi.widget"
+    struct Kayit: Codable { var lat: Double?; var lon: Double?; var dil: String? }
+    static func oku() -> Kayit? {
+        var q: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: servis,
+                                kSecAttrAccount as String: "veri", kSecReturnData as String: true, kSecMatchLimit as String: kSecMatchLimitOne]
+        #if os(iOS)
+        q[kSecAttrSynchronizable as String] = kCFBooleanFalse
+        #endif
+        var sonuc: AnyObject?
+        guard SecItemCopyMatching(q as CFDictionary, &sonuc) == errSecSuccess, let d = sonuc as? Data else { return nil }
+        return try? JSONDecoder().decode(Kayit.self, from: d)
+    }
+    private static var onbellek: (an: Date, en: Bool)?
+    /// Dil (anahtarlık okuması bir dakika önbellekte; her metinde yeniden okunmasın)
+    static var en: Bool {
+        if let o = onbellek, Date().timeIntervalSince(o.an) < 60 { return o.en }
+        let e = oku()?.dil == "en"; onbellek = (Date(), e); return e
+    }
+}
+
+/// Dile göre metin
+func tr(_ t: String, _ e: String) -> String { OrtakVeri.en ? e : t }
+let adEN = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"]
+func vakitAdi(_ i: Int) -> String { OrtakVeri.en ? adEN[i] : Vakit.ad[i] }
+
+/// Türkçe saat eki: 12:53'te, 17:46'da, 13:00'te (son okunan sayıya göre)
+func saatEki(_ hhmm: String) -> String {
+    let p = hhmm.split(separator: ":").compactMap { Int($0) }
+    guard p.count == 2 else { return "'de" }
+    let n = p[1] != 0 ? p[1] : p[0]
+    if n == 0 { return "'da" }
+    let b = n % 10
+    if b != 0 { return ["", "'de", "'de", "'te", "'te", "'te", "'da", "'de", "'de", "'da"][b] }
+    return ["", "'da", "'de", "'da", "'ta", "'te"][n / 10]
+}
+func saatte(_ hhmm: String) -> String { OrtakVeri.en ? "at \(hhmm)" : hhmm + saatEki(hhmm) }
+
 // MARK: - İl seçimi (kadran ayarı)
 
 struct IlSecenek: AppEntity {
@@ -87,11 +128,7 @@ struct VakitSaglayici: AppIntentTimelineProvider {
             d.set(lat, forKey: "wSonLat"); d.set(lon, forKey: "wSonLon"); d.set(ad, forKey: "wSonAd")
             return (lat, lon, ad)
         }
-        if let lat = d.object(forKey: "wSonLat") as? Double, let lon = d.object(forKey: "wSonLon") as? Double {
-            return (lat, lon, d.string(forKey: "wSonAd") ?? "Konumum")
-        }
-        let (lat, lon) = Vakit.koord[33]
-        return (lat, lon, "İstanbul")
+        return await TekKonum.yedekYer()
     }
     func timeline(for configuration: VakitAyari, in context: Context) async -> Timeline<VakitKaydi> {
         let y = await yer(configuration)
@@ -115,7 +152,7 @@ struct VakitSaglayici: AppIntentTimelineProvider {
     private func kayit(yer: (lat: Double, lon: Double, ad: String), an: Date) -> VakitKaydi {
         let d = Vakit.durum(lat: yer.lat, lon: yer.lon, an)
         let dk = Int((d.zaman.timeIntervalSince(Vakit.gunBasi(Vakit.trGun(d.zaman))) / 60).rounded())
-        return VakitKaydi(date: an, ad: Vakit.ad[d.siradaki], saat: Vakit.hhmm(dk), zaman: d.zaman, ilAdi: yer.ad,
+        return VakitKaydi(date: an, ad: vakitAdi(d.siradaki), saat: Vakit.hhmm(dk), zaman: d.zaman, ilAdi: yer.ad,
                           bugun: d.bugun, siradaki: d.siradaki, yarin: d.yarin, kalanMod: kalanMod)
     }
 }
@@ -161,7 +198,7 @@ struct VakitGorunum: View {
         default: // accessoryRectangular
             VStack(alignment: .leading, spacing: 1) {
                 Text("\(k.ad) · \(k.saat)").font(.system(size: 15, weight: .bold)).lineLimit(1).minimumScaleFactor(0.6)
-                Text("\(kalan) kaldı").font(.system(size: 20, weight: .bold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
+                Text(tr("\(kalan) kaldı", "\(kalan) left")).font(.system(size: 20, weight: .bold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
                 Text(k.ilAdi).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -238,15 +275,18 @@ struct ArkaPlan: View {
 #if os(iOS)
 struct KucukWidget: View {
     let k: VakitKaydi
+    @Environment(\.widgetRenderingMode) private var mod
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(k.yarin ? "SIRADAKİ · YARIN" : "SIRADAKİ VAKİT").font(.system(size: 10, weight: .heavy)).kerning(1)
-                .foregroundStyle(.white).padding(.horizontal, 6).padding(.vertical, 3).background(Renk.bant)
-            Text(k.ad).font(.system(size: 28, weight: .bold)).foregroundStyle(Renk.murekkep).minimumScaleFactor(0.6).lineLimit(1)
-            Text("\(k.saat)'de").font(.system(size: 13)).foregroundStyle(Renk.soluk)
+            // Renkli/şeffaf (iOS 18 renklendirilmiş) ana ekranda bant zemini kalkar, yazı vurgu rengini alır
+            Text(k.yarin ? tr("SIRADAKİ · YARIN", "NEXT · TOMORROW") : tr("SIRADAKİ VAKİT", "NEXT PRAYER")).font(.system(size: 10, weight: .heavy)).kerning(1)
+                .foregroundStyle(mod == .fullColor ? Color.white : Color.primary).padding(.horizontal, 6).padding(.vertical, 3)
+                .background(mod == .fullColor ? Renk.bant : Color.clear).widgetAccentable()
+            Text(k.ad).font(.system(size: 28, weight: .bold)).foregroundStyle(mod == .fullColor ? Renk.murekkep : Color.primary).minimumScaleFactor(0.6).lineLimit(1)
+            Text(saatte(k.saat)).font(.system(size: 13)).foregroundStyle(mod == .fullColor ? Renk.soluk : Color.secondary)
             Spacer(minLength: 0)
-            Text(k.zaman, style: .timer).font(.system(size: 24, weight: .bold)).monospacedDigit().foregroundStyle(Renk.murekkep)
-            Text(k.ilAdi).font(.system(size: 10, weight: .semibold)).foregroundStyle(Renk.soluk).lineLimit(1)
+            Text(k.zaman, style: .timer).font(.system(size: 24, weight: .bold)).monospacedDigit().foregroundStyle(mod == .fullColor ? Renk.murekkep : Color.primary)
+            Text(k.ilAdi).font(.system(size: 10, weight: .semibold)).foregroundStyle(mod == .fullColor ? Renk.soluk : Color.secondary).lineLimit(1)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
     }
@@ -254,6 +294,7 @@ struct KucukWidget: View {
 
 struct OrtaWidget: View {
     let k: VakitKaydi
+    @Environment(\.widgetRenderingMode) private var mod
     var body: some View {
         HStack(spacing: 12) {
             KucukWidget(k: k)
@@ -261,13 +302,13 @@ struct OrtaWidget: View {
                 ForEach(0..<6, id: \.self) { i in
                     let on = !k.yarin && i == k.siradaki
                     HStack {
-                        Text(Vakit.ad[i]).font(.system(size: 13, weight: on ? .bold : .regular))
+                        Text(vakitAdi(i)).font(.system(size: 13, weight: on ? .bold : .regular))
                         Spacer()
                         Text(k.bugun.count == 6 ? Vakit.hhmm(k.bugun[i]) : "--:--").font(.system(size: 13, weight: .bold)).monospacedDigit().lineLimit(1).fixedSize()
                     }
-                    .foregroundStyle(Renk.murekkep)
+                    .foregroundStyle(mod == .fullColor ? Renk.murekkep : Color.primary)
                     .padding(.horizontal, 8).frame(maxHeight: .infinity)
-                    .background(on ? Renk.altin : (i % 2 == 1 ? Renk.panel.opacity(0.0) : Color.black.opacity(0.04)))
+                    .background(mod != .fullColor ? (on ? Color.primary.opacity(0.18) : Color.clear) : (on ? Renk.altin : (i % 2 == 1 ? Renk.panel.opacity(0.0) : Color.black.opacity(0.04))))
                 }
             }
             .overlay(Rectangle().stroke(Color.black.opacity(0.15), lineWidth: 1))
@@ -354,12 +395,8 @@ struct OrucSaglayici: TimelineProvider {
     /// Konum: tek seferlik, alınamazsa son bilinen, o da yoksa İstanbul (vakit widget'ıyla aynı sıra)
     @MainActor private func yer() async -> (lat: Double, lon: Double, ad: String) {
         let d = UserDefaults.standard
-        if let l = await TekKonum().al() { return (l.coordinate.latitude, l.coordinate.longitude, d.string(forKey: "wSonAd") ?? "Konumum") }
-        if let lat = d.object(forKey: "wSonLat") as? Double, let lon = d.object(forKey: "wSonLon") as? Double {
-            return (lat, lon, d.string(forKey: "wSonAd") ?? "Konumum")
-        }
-        let (lat, lon) = Vakit.koord[33]
-        return (lat, lon, "İstanbul")
+        if let l = await TekKonum().al() { return (l.coordinate.latitude, l.coordinate.longitude, d.string(forKey: "wSonAd") ?? tr("Konumum", "My location")) }
+        return await TekKonum.yedekYer()
     }
 }
 
@@ -372,7 +409,7 @@ struct OrucGorunum: View {
     }
     var body: some View {
         if let o = k.oruc {
-            let etiket = o.iftar ? "İftar" : "Sahur"
+            let etiket = o.iftar ? tr("İftar", "Iftar") : tr("Sahur", "Suhoor")
             switch aile {
             case .accessoryInline:
                 ViewThatFits {
@@ -393,32 +430,32 @@ struct OrucGorunum: View {
             #endif
             default:
                 VStack(alignment: .leading, spacing: 1) {
-                    Text("\(o.iftar ? "İftara" : "Sahura") kalan · \(hedefSaat)").font(.system(size: 14, weight: .bold)).lineLimit(1).minimumScaleFactor(0.6)
+                    Text(o.iftar ? tr("İftara kalan · \(hedefSaat)", "Until iftar · \(hedefSaat)") : tr("Sahura kalan · \(hedefSaat)", "Until suhoor · \(hedefSaat)")).font(.system(size: 14, weight: .bold)).lineLimit(1).minimumScaleFactor(0.6)
                     Text(o.hedef, style: .timer).font(.system(size: 22, weight: .bold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
-                    Text("Ramazan'ın \(o.gun). günü · \(k.ilAdi)").font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
+                    Text(tr("Ramazan'ın \(o.gun). günü · \(k.ilAdi)", "Ramadan day \(o.gun) · \(k.ilAdi)")).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
         } else {
-            let metin = k.kalanGun.map { "Ramazan'a \($0) gün" } ?? "Ramazan"
+            let metin = k.kalanGun.map { tr("Ramazan'a \($0) gün", "\($0) days to Ramadan") } ?? tr("Ramazan", "Ramadan")
             switch aile {
             case .accessoryInline: Text(metin)
             case .accessoryCircular:
                 VStack(spacing: -1) {
-                    Text("Ramazan").font(.system(size: 9, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.6)
+                    Text(tr("Ramazan", "Ramadan")).font(.system(size: 9, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.6)
                     Text(k.kalanGun.map(String.init) ?? "–").font(.system(size: 18, weight: .bold)).monospacedDigit()
-                    Text("gün").font(.system(size: 9)).opacity(0.75)
+                    Text(tr("gün", "days")).font(.system(size: 9)).opacity(0.75)
                 }
             #if os(watchOS)
             case .accessoryCorner:
                 Text(k.kalanGun.map(String.init) ?? "–").font(.system(size: 14, weight: .bold)).monospacedDigit()
-                    .widgetLabel { Text("Ramazan'a") }
+                    .widgetLabel { Text(tr("Ramazan'a", "To Ramadan")) }
             #endif
             default:
                 VStack(alignment: .leading, spacing: 1) {
                     Text("İftar · Sahur").font(.system(size: 14, weight: .bold))
                     Text(metin).font(.system(size: 18, weight: .bold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
-                    Text("Ramazan'da geri sayım burada").font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
+                    Text(tr("Ramazan'da geri sayım burada", "Countdown appears in Ramadan")).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -451,9 +488,13 @@ final class TekKonum: NSObject, CLLocationManagerDelegate {
         let m = CLLocationManager()
         self.m = m
         switch m.authorizationStatus {
-        case .denied, .restricted, .notDetermined: return m.location
+        case .denied, .restricted, .notDetermined: return nil
         default: break
         }
+        #if os(iOS)
+        // "Uygulamayı kullanırken" izninde widget ancak kullanıcı widget'lara da izin verdiyse konum alır
+        if !m.isAuthorizedForWidgetUpdates { return nil }
+        #endif
         if let l = m.location, abs(l.timestamp.timeIntervalSinceNow) < 15 * 60 { return l }
         return await withCheckedContinuation { c in
             bekleyen = c
@@ -474,6 +515,25 @@ final class TekKonum: NSObject, CLLocationManagerDelegate {
         guard let c = bekleyen else { return }
         bekleyen = nil
         c.resume(returning: l)
+    }
+
+    /// Widget kendi konumunu alamadığında: uygulamanın seçtiği konum (ortak anahtarlık) → widget'ın son konumu → İstanbul
+    static func yedekYer() async -> (lat: Double, lon: Double, ad: String) {
+        let d = UserDefaults.standard
+        if let o = OrtakVeri.oku(), let lat = o.lat, let lon = o.lon {
+            let eskiLat = d.object(forKey: "wOrtakLat") as? Double, eskiLon = d.object(forKey: "wOrtakLon") as? Double
+            var ad = d.string(forKey: "wOrtakAd")
+            if ad == nil || eskiLat == nil || abs((eskiLat ?? 0) - lat) + abs((eskiLon ?? 0) - lon) > 0.01 {
+                ad = await sehirAdi(CLLocation(latitude: lat, longitude: lon))
+                if let ad { d.set(ad, forKey: "wOrtakAd"); d.set(lat, forKey: "wOrtakLat"); d.set(lon, forKey: "wOrtakLon") }
+            }
+            return (lat, lon, ad ?? tr("Konumum", "My location"))
+        }
+        if let lat = d.object(forKey: "wSonLat") as? Double, let lon = d.object(forKey: "wSonLon") as? Double {
+            return (lat, lon, d.string(forKey: "wSonAd") ?? tr("Konumum", "My location"))
+        }
+        let (lat, lon) = Vakit.koord[33]
+        return (lat, lon, tr("İstanbul · konumunu uygulamada seç", "Istanbul · set location in app"))
     }
 
     /// Şehir/ilçe adı (CLGeocoder; ağ yoksa nil)

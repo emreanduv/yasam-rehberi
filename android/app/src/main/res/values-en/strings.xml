@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="widget_ad">Next prayer</string>
+    <string name="widget_aciklama">Next prayer time, countdown and today\'s times</string>
+</resources>
