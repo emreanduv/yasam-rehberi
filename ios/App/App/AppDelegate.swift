@@ -258,10 +258,11 @@ enum WidgetOrtak {
         var oku = q; oku[kSecReturnData as String] = true; oku[kSecMatchLimit as String] = kSecMatchLimitOne
         if SecItemCopyMatching(oku as CFDictionary, &eski) == errSecSuccess, (eski as? Data) == veri { return false }
         let g: [String: Any] = [kSecValueData as String: veri, kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlock]
-        if SecItemUpdate(q as CFDictionary, g as CFDictionary) == errSecItemNotFound {
+        let durum = SecItemUpdate(q as CFDictionary, g as CFDictionary)
+        if durum == errSecItemNotFound {
             var ekle = q; ekle.merge(g) { $1 }
-            SecItemAdd(ekle as CFDictionary, nil)
+            return SecItemAdd(ekle as CFDictionary, nil) == errSecSuccess
         }
-        return true
+        return durum == errSecSuccess
     }
 }
