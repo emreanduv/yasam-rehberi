@@ -13,6 +13,7 @@ on:
     inputs:
       kanal: { description: "otomatik (en ileri kanal), production, beta, alpha, internal", default: "otomatik" }
       deneme: { description: "Yalnız bağlantı denemesi (yükleme yok)", type: boolean, default: false }
+      yorumlar: { description: "Yalnız kullanıcı yorumlarını oku (yükleme yok)", type: boolean, default: false }
 permissions:
   contents: read
   id-token: write
@@ -36,7 +37,7 @@ jobs:
           service_account: mranduv-play-yayin@malazgirt-511900.iam.gserviceaccount.com
       - name: İmzalı paket
         id: aab
-        if: steps.auth.outcome == 'success' && github.event.inputs.deneme != 'true'
+        if: steps.auth.outcome == 'success' && github.event.inputs.deneme != 'true' && github.event.inputs.yorumlar != 'true'
         run: |
           git fetch -q --depth 1 origin builds || { echo "::warning::builds dalı yok"; exit 0; }
           AD=$(git ls-tree -r --name-only FETCH_HEAD | grep -E '\.aab$' | grep -vE 'unsigned|wear|quest' | while read f; do b=$(basename "$f" .aab); b=${b%-imzali}; echo "${b##*-} $f"; done | sort -n | tail -1 | cut -d' ' -f2)
@@ -52,7 +53,8 @@ jobs:
         if: steps.auth.outcome == 'success'
         run: |
           pip install -q google-auth requests
-          if [ "${{ github.event.inputs.deneme }}" = true ]; then python3 araclar/play-yukle.py --deneme "$KANAL"
+          if [ "${{ github.event.inputs.yorumlar }}" = true ]; then python3 araclar/play-yorumlar.py
+          elif [ "${{ github.event.inputs.deneme }}" = true ]; then python3 araclar/play-yukle.py --deneme "$KANAL"
           elif [ -n "${{ steps.aab.outputs.yol }}" ]; then python3 araclar/play-yukle.py "${{ steps.aab.outputs.yol }}" "$KANAL" "${{ steps.aab.outputs.surum }}"
           fi
       - if: steps.auth.outcome != 'success'
