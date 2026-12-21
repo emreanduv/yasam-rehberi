@@ -4,6 +4,8 @@
 html[data-tema="gece"]{
   --bg:#0E1428; --bar:#0B1022; --panel:#182241; --panel-alt:#1E2A4F; --panel-line:#2E3F72; --panel-rule:#26355f;
   --head:#22305A; --ink:#EEF1F6; --ink-2:#A9B3CC; --muted:#A9B3CC; --field:#0E1428; --gold-text:#E9C766;
+  --band-text:#7FD1A6; --go-text:#7FD1A6; --accent:#9cc3e6; --sb-tr:#E9C766; --yeni-zemin:#22305A; --tehlike:#ff8a80;
+  --c-rowwad:#5fc9a8; --c-ozek:#79b4e8; --c-saban:#c39be0;
   color-scheme:dark }
 html[data-tema="gece"] body{background:radial-gradient(ellipse at 85% 100%,#14321f 0,transparent 55%),var(--bg) fixed}
 /* bağlantılar: düz metin bağlantıları açık yeşil; satır/kart bağlantıları metin rengini korur */

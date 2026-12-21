@@ -22,7 +22,7 @@ import { RAHLE as RAHLE_CIZIM, BANT, KONU } from "./cizim.js";
 // ---------------------------------------------------------------------------
 const APP_NAME = "Yaşam Rehberi";
 const MAKER = "Bir Mr. Anduv! yapımıdır.";
-const VERSION = "1.7.7";
+const VERSION = "1.7.8";
 const EN = !!(window.DIL && window.DIL.kod === "en");   // dil English: Pickthall (1930, kamu malı) ve Saheeh International (QuranEnc.com, izinli; HUKUK.md H6)
 const QURANENC = { rowwad: "turkish_rwwad", ozek: "turkish_shahin", saban: "turkish_shaban", muhtasar: "turkish_mokhtasar" };
 const SHORT = { rowwad: "Rowwad", ozek: "Ali Özek", saban: "Ş. Britiş", pickthall: "Pickthall", saheeh: "Saheeh Intl." };
@@ -200,7 +200,7 @@ function homeView() {
       <a class="panel-b" href="#/ayet/${ds}/${da}" style="display:flex;gap:10px;text-decoration:none;color:var(--ink)">
         <div style="flex:none;width:38px">${ayetDuragi(da)}</div>
         <div style="min-width:0">
-          <div style="font-size:12px;font-weight:700;color:var(--band)">Günün ayeti · ${esc(dv.title)}</div>
+          <div style="font-size:12px;font-weight:700;color:var(--band-text)">Günün ayeti · ${esc(dv.title)}</div>
           <div style="font-size:15px;line-height:1.45;margin-top:3px">${esc(dv.texts[firstMeal])}</div>
           <div style="font-size:11px;color:var(--ink-2);margin-top:4px">${esc(E.source(firstMeal).credit)}</div>
         </div>
@@ -628,7 +628,7 @@ function summaryView(q) {
   if (ordered.length) {
     body += `<section class="panel"><div class="panel-h">${state === 2 ? "Bulunan ayetler" : "Temel ayetler"}</div><div class="rows">
       ${ordered.map((v) => `<a class="row" href="#/ayet/${v.surah}/${v.ayah}" style="align-items:flex-start">
-        <span style="flex:none;width:58px;font-weight:700;color:var(--band)">${v.surah}:${v.ayah}</span>
+        <span style="flex:none;width:58px;font-weight:700;color:var(--band-text)">${v.surah}:${v.ayah}</span>
         <span style="flex:1;font-size:14px;line-height:1.45">${esc(excerpt(v.texts[first] || ""))}</span></a>`).join("")}
       </div></section>`;
   }
@@ -788,7 +788,7 @@ function savedView() {
   const first = mealsOn()[0];
   return `${topbar()}
   <section class="band"><div class="eyebrow">Senin listen</div><h1>Kaydedilenler</h1></section>
-  <main class="content">${list.length ? `<section class="panel"><div class="rows">${list.map((v) => `<a class="row" href="#/ayet/${v.surah}/${v.ayah}" style="align-items:flex-start"><b style="flex:none;width:92px;color:var(--band);line-height:1.3">${esc(v.surahName)}<br>${v.surah}:${v.ayah}</b><span style="flex:1;font-size:14px;line-height:1.45">${esc(excerpt(v.texts[first]))}</span></a>`).join("")}</div></section>`
+  <main class="content">${list.length ? `<section class="panel"><div class="rows">${list.map((v) => `<a class="row" href="#/ayet/${v.surah}/${v.ayah}" style="align-items:flex-start"><b style="flex:none;width:92px;color:var(--band-text);line-height:1.3">${esc(v.surahName)}<br>${v.surah}:${v.ayah}</b><span style="flex:1;font-size:14px;line-height:1.45">${esc(excerpt(v.texts[first]))}</span></a>`).join("")}</div></section>`
     : `<div class="empty">Henüz kaydedilmiş ayet yok.<br>Bir ayeti açıp “Kaydet”e dokunduğunda burada görünür.</div>`}</main>`;
 }
 
@@ -1460,7 +1460,7 @@ function mirasView() {
       ${stepper(`olmus.${i}.ogul`, c.ogul, 12, "Onun hayattaki oğulları")}${stepper(`olmus.${i}.kiz`, c.kiz, 12, "Onun hayattaki kızları")}</div>`).join("");
   const v = (s, a) => { const x = E.verse(E.indexOf(s, a), mealsOn()); return x; };
   const ayetler = !KURAN ? "" : [[4, 11], [4, 12], [4, 176]].map(([s, a]) => { const x = v(s, a); const t0 = Object.keys(x.texts)[0];
-    return `<a class="row" href="#/ayet/${s}/${a}" style="align-items:flex-start"><span style="flex:none;width:58px;font-weight:700;color:var(--band)">${s}:${a}</span><span style="flex:1;font-size:14px;line-height:1.45">${esc(excerpt(x.texts[t0], 170))}</span></a>`; }).join("");
+    return `<a class="row" href="#/ayet/${s}/${a}" style="align-items:flex-start"><span style="flex:none;width:58px;font-weight:700;color:var(--band-text)">${s}:${a}</span><span style="flex:1;font-size:14px;line-height:1.45">${esc(excerpt(x.texts[t0], 170))}</span></a>`; }).join("");
   return `${topbar()}
   <section class="band cizimli">${BANT.miras}
     <div class="eyebrow">Miras</div>
