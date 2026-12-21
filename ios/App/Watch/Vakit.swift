@@ -184,16 +184,17 @@ enum OrtakVeri {
         if oku() == k { return false }
         guard let veri = try? JSONEncoder().encode(k) else { return false }
         let g: [String: Any] = [kSecValueData as String: veri, kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlock]
-        if SecItemUpdate(sorgu as CFDictionary, g as CFDictionary) == errSecItemNotFound {
+        let durum = SecItemUpdate(sorgu as CFDictionary, g as CFDictionary)
+        if durum == errSecItemNotFound {
             var ekle = sorgu; ekle.merge(g) { $1 }
-            SecItemAdd(ekle as CFDictionary, nil)
+            return SecItemAdd(ekle as CFDictionary, nil) == errSecSuccess
         }
-        return true
+        return durum == errSecSuccess
     }
     private static var onbellek: (an: Date, en: Bool)?
-    /// Dil (bir dakika önbellekte)
     static var en: Bool {
-        if let o = onbellek, Date().timeIntervalSince(o.an) < 60 { return o.en }
-        let e = oku()?.dil == "en"; onbellek = (Date(), e); return e
+        if let o = onbellek, Date().timeIntervalSince(o.an) < 1 { return o.en }
+        if let dil = oku()?.dil { onbellek = (Date(), dil == "en"); return dil == "en" }
+        return Locale.preferredLanguages.first?.split(separator: "-").first == "en"
     }
 }
