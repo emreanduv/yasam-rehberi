@@ -1,0 +1,18 @@
+name: Gerçek görsel adayları (Commons)
+# G153: lisansı uygun gerçek fotoğraf adaylarını bulur, küçük kopyalarını gorsel-aday dalına koyar (inceleme için).
+on:
+  push:
+    branches: [claude/gorsel-tarama]
+    paths: [araclar/gorsel-sorgular.txt]
+permissions: { contents: write }
+jobs:
+  ara:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mapfile -t Q < araclar/gorsel-sorgular.txt
+          python3 araclar/commons_ara.py "$RUNNER_TEMP/aday" "${Q[@]}"
+          cd "$RUNNER_TEMP/aday" && git init -q && git checkout -q -b gorsel-aday && git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "adaylar [skip ci]"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" gorsel-aday
