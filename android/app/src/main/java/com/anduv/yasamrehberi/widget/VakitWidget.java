@@ -80,10 +80,12 @@ public class VakitWidget extends AppWidgetProvider {
             if (w != null) {
                 JSONObject j = new JSONObject(w);
                 v.en = "en".equals(j.optString("dil"));
-                if (!j.isNull("ad") && !j.optString("ad").isEmpty()) v.ad = j.optString("ad");   // uygulamada seçilen il
+
                 // tablo yalnız aynı konum için geçerli (konum değişip tablo yazılmadan önce yanlış vakit göstermesin)
-                if (v.konumVar && j.has("v") && Math.abs(j.optDouble("lat", 999) - v.lat) < 0.001 && Math.abs(j.optDouble("lon", 999) - v.lon) < 0.001)
+                if (v.konumVar && j.has("v") && Math.abs(j.optDouble("lat", 999) - v.lat) < 0.001 && Math.abs(j.optDouble("lon", 999) - v.lon) < 0.001) {
                     v.tablo = j;
+                    if (!j.isNull("ad") && !j.optString("ad").isEmpty()) v.ad = j.optString("ad");
+                }
             }
         } catch (Exception ignored) { }
         return v;
@@ -132,7 +134,7 @@ public class VakitWidget extends AppWidgetProvider {
         if (n == 0) return "'da";
         int b = n % 10;
         if (b != 0) return new String[]{"", "'de", "'de", "'te", "'te", "'te", "'da", "'de", "'de", "'da"}[b];
-        return new String[]{"", "'da", "'de", "'da", "'ta", "'te"}[n / 10];
+        return new String[]{"", "'da", "'de", "'da", "'ta", "'de"}[n / 10];
     }
 
     static void ciz(Context c, AppWidgetManager m, int id) {
@@ -174,10 +176,10 @@ public class VakitWidget extends AppWidgetProvider {
         PendingIntent pi = PendingIntent.getBroadcast(c, 1, new Intent(c, VakitWidget.class).setAction(GUNCELLE),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         try {
-            if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) am.setExactAndAllowWhileIdle(AlarmManager.RTC, zaman, pi);
-            else am.setAndAllowWhileIdle(AlarmManager.RTC, zaman, pi);
+            if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, zaman, pi);
+            else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, zaman, pi);
         } catch (SecurityException e) {
-            am.setAndAllowWhileIdle(AlarmManager.RTC, zaman, pi);
+            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, zaman, pi);
         }
     }
 
@@ -201,8 +203,8 @@ public class VakitWidget extends AppWidgetProvider {
                     Address a = l.get(0);
                     String il = a.getAdminArea(), ilce = a.getSubAdminArea();
                     if (ilce != null) bulunan = ilce;            // ilçe (ör. Bahçelievler), widget'a sığar
-                    else if (il != null) bulunan = il;
                     else if (a.getLocality() != null) bulunan = a.getLocality();
+                    else if (il != null) bulunan = il;
                 }
             } catch (Exception ignored) { }
             SharedPreferences.Editor e = app.getSharedPreferences("YasamRehberiWidget", Context.MODE_PRIVATE).edit();
