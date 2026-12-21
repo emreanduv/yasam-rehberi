@@ -230,8 +230,28 @@ public class VitrinPlugin: CAPPlugin, CAPBridgedPlugin, SKStoreProductViewContro
     }
 }
 
+// Otomatik konum: koordinattan ilçe ve il adı, telefonun kendi haritasıyla (CLGeocoder). JS: kible.js yerAdi()
+import CoreLocation
+@objc(YerAdiPlugin)
+public class YerAdiPlugin: CAPPlugin, CAPBridgedPlugin {
+    public let identifier = "YerAdiPlugin"
+    public let jsName = "YerAdi"
+    public let pluginMethods: [CAPPluginMethod] = [CAPPluginMethod(name: "bul", returnType: CAPPluginReturnPromise)]
+    private let geo = CLGeocoder()
+
+    @objc func bul(_ call: CAPPluginCall) {
+        guard let lat = call.getDouble("lat"), let lon = call.getDouble("lon") else { call.reject("koordinat yok"); return }
+        let dil = call.getString("dil") == "en" ? "en_US" : "tr_TR"
+        geo.reverseGeocodeLocation(CLLocation(latitude: lat, longitude: lon), preferredLocale: Locale(identifier: dil)) { yerler, hata in
+            guard let y = yerler?.first else { call.reject(hata?.localizedDescription ?? "bulunamadı"); return }
+            call.resolve(["ilce": y.subAdministrativeArea ?? y.locality ?? "", "il": y.administrativeArea ?? "", "ulke": y.isoCountryCode ?? ""])
+        }
+    }
+}
+
 class AnaViewController: CAPBridgeViewController {
     override open func capacitorDidLoad() {
+        bridge?.registerPluginInstance(YerAdiPlugin())
         bridge?.registerPluginInstance(EsitlePlugin())
         bridge?.registerPluginInstance(VitrinPlugin())
     }

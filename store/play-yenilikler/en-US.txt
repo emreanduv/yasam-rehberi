@@ -1,3 +1,4 @@
+- Automatic location: your district and province are found by themselves; times and widgets follow when you move.
 - Widget renewed: uses the location you chose in the app, shows the same minute as the app and updates as soon as a prayer time begins; tomorrow's times after Isha.
 - Settings: Graphics (Automatic/Low/Medium/High), separate sound-effect and voice toggles.
 - Remaining Turkish text in the English interface translated.
