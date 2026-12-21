@@ -22,7 +22,7 @@ func saatEki(_ hhmm: String) -> String {
     if n == 0 { return "'da" }
     let b = n % 10
     if b != 0 { return ["", "'de", "'de", "'te", "'te", "'te", "'da", "'de", "'de", "'da"][b] }
-    return ["", "'da", "'de", "'da", "'ta", "'te"][n / 10]
+    return ["", "'da", "'de", "'da", "'ta", "'de"][n / 10]
 }
 func saatte(_ hhmm: String) -> String { OrtakVeri.en ? "at \(hhmm)" : hhmm + saatEki(hhmm) }
 
@@ -65,12 +65,13 @@ struct VakitKaydi: TimelineEntry {
     var siradaki: Int = 2
     var yarin: Bool = false
     var kalanMod: Bool = false   // "Kalan süre" komplikasyonu: AKŞ 00:41
+    var yatsi: Int? = nil
 }
 
 struct VakitSaglayici: AppIntentTimelineProvider {
     var kalanMod = false
     func placeholder(in context: Context) -> VakitKaydi {
-        VakitKaydi(date: .now, ad: "Öğle", saat: "12:53", zaman: .now.addingTimeInterval(2460), ilAdi: "İstanbul", bugun: [370, 457, 773, 932, 1078, 1160], siradaki: 2, kalanMod: kalanMod)
+        VakitKaydi(date: .now, ad: vakitAdi(2), saat: "12:53", zaman: .now.addingTimeInterval(2460), ilAdi: "İstanbul", bugun: [370, 457, 773, 932, 1078, 1160], siradaki: 2, kalanMod: kalanMod)
     }
     #if os(watchOS)
     // watchOS'ta kadran ayarı öneri listesinden seçilir. 81 ilin hepsi listelenince iPhone'daki Watch uygulaması
@@ -102,16 +103,7 @@ struct VakitSaglayici: AppIntentTimelineProvider {
         }
         // Uygulamada (telefon) ya da saat uygulamasında il seçildiyse o; seçim yoksa önce widget'ın kendi konumu
         if let o = OrtakVeri.oku(), o.il == true, let lat = o.lat, let lon = o.lon { return (lat, lon, o.ad ?? tr("Konumum", "My location")) }
-        let d = UserDefaults.standard
-        if let l = await TekKonum().al() {
-            let lat = l.coordinate.latitude, lon = l.coordinate.longitude
-            var ad = d.string(forKey: "wSonAd2") ?? "Konumum"
-            let eskiLat = d.object(forKey: "wSonLat2") as? Double, eskiLon = d.object(forKey: "wSonLon2") as? Double
-            let uzak = eskiLat == nil || abs((eskiLat ?? 0) - lat) + abs((eskiLon ?? 0) - lon) > 0.05
-            if uzak || d.string(forKey: "wSonAd2") == nil { ad = await TekKonum.sehirAdi(l) ?? "Konumum" }
-            d.set(lat, forKey: "wSonLat2"); d.set(lon, forKey: "wSonLon2"); d.set(ad, forKey: "wSonAd2")
-            return (lat, lon, ad)
-        }
+        if let l = await TekKonum().al() { return await TekKonum.canliYer(l) }
         return await TekKonum.yedekYer()
     }
     func timeline(for configuration: VakitAyari, in context: Context) async -> Timeline<VakitKaydi> {
@@ -129,15 +121,22 @@ struct VakitSaglayici: AppIntentTimelineProvider {
         for _ in 0..<7 {
             let k = kayit(yer: y, an: an)
             kayitlar.append(k)
-            an = k.zaman.addingTimeInterval(1)
+            let gece = Vakit.gunBasi(Vakit.trGun(an)).addingTimeInterval(86400)
+            an = min(gece, k.zaman.addingTimeInterval(1))
         }
         return Timeline(entries: kayitlar, policy: .after(an))
     }
     private func kayit(yer: (lat: Double, lon: Double, ad: String), an: Date) -> VakitKaydi {
         let d = Vakit.durum(lat: yer.lat, lon: yer.lon, an)
         let dk = Int((d.zaman.timeIntervalSince(Vakit.gunBasi(Vakit.trGun(d.zaman))) / 60).rounded())
+        var liste = d.bugun
+        if d.yarin && !kalanMod {
+            let g = Vakit.trGun(d.zaman)
+            liste = Vakit.hesapla(g.0, g.1, g.2, lat: yer.lat, lon: yer.lon)
+        }
         return VakitKaydi(date: an, ad: vakitAdi(d.siradaki), saat: Vakit.hhmm(dk), zaman: d.zaman, ilAdi: yer.ad,
-                          bugun: d.bugun, siradaki: d.siradaki, yarin: d.yarin, kalanMod: kalanMod)
+                          bugun: liste, siradaki: d.siradaki, yarin: d.yarin, kalanMod: kalanMod,
+                          yatsi: d.bugun.last)
     }
 }
 
@@ -264,7 +263,8 @@ struct KucukWidget: View {
     private var simdi: String {
         let i = k.yarin ? 5 : k.siradaki - 1
         if i < 0 { return tr("Şimdi: Yatsı vakti", "Now: Isha") }
-        let saat = k.bugun.count == 6 ? " · " + Vakit.hhmm(k.bugun[i]) : ""
+        let dk = k.yarin ? k.yatsi : (k.bugun.count == 6 ? k.bugun[i] : nil)
+        let saat = dk.map { " · " + Vakit.hhmm($0) } ?? ""
         return tr("Şimdi: \(vakitAdi(i)) vakti", "Now: \(vakitAdi(i))") + saat
     }
     var body: some View {
@@ -292,7 +292,7 @@ struct OrtaWidget: View {
             KucukWidget(k: k)
             VStack(spacing: 0) {
                 ForEach(0..<6, id: \.self) { i in
-                    let on = !k.yarin && i == k.siradaki
+                    let on = i == k.siradaki
                     HStack {
                         Text(vakitAdi(i)).font(.system(size: 13, weight: on ? .bold : .regular))
                         Spacer()
@@ -387,9 +387,9 @@ struct OrucSaglayici: TimelineProvider {
     }
     /// Konum: tek seferlik, alınamazsa son bilinen, o da yoksa İstanbul (vakit widget'ıyla aynı sıra)
     @MainActor private func yer() async -> (lat: Double, lon: Double, ad: String) {
-        let d = UserDefaults.standard
+
         if let o = OrtakVeri.oku(), o.il == true, let lat = o.lat, let lon = o.lon { return (lat, lon, o.ad ?? tr("Konumum", "My location")) }
-        if let l = await TekKonum().al() { return (l.coordinate.latitude, l.coordinate.longitude, d.string(forKey: "wSonAd2") ?? tr("Konumum", "My location")) }
+        if let l = await TekKonum().al() { return await TekKonum.canliYer(l) }
         return await TekKonum.yedekYer()
     }
 }
@@ -447,7 +447,7 @@ struct OrucGorunum: View {
             #endif
             default:
                 VStack(alignment: .leading, spacing: 1) {
-                    Text("İftar · Sahur").font(.system(size: 14, weight: .bold))
+                    Text(tr("İftar · Sahur", "Iftar · Suhoor")).font(.system(size: 14, weight: .bold))
                     Text(metin).font(.system(size: 18, weight: .bold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
                     Text(tr("Ramazan'da geri sayım burada", "Countdown appears in Ramadan")).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
                 }
@@ -511,21 +511,42 @@ final class TekKonum: NSObject, CLLocationManagerDelegate {
         c.resume(returning: l)
     }
 
-    /// Widget kendi konumunu alamadığında: uygulamanın seçtiği konum (ortak anahtarlık) → widget'ın son konumu → İstanbul
+    static func canliYer(_ l: CLLocation) async -> (lat: Double, lon: Double, ad: String) {
+        let d = UserDefaults.standard
+        let lat = l.coordinate.latitude, lon = l.coordinate.longitude
+        d.set(lat, forKey: "wSonLat2")
+        d.set(lon, forKey: "wSonLon2")
+        // Etiketin koordinatını son GPS ölçümünden ayrı tut. Başarısız sorguyu kalıcı olarak saklama.
+        if let ad = kayitliAd(lat, lon) { return (lat, lon, ad) }
+        if let ad = await sehirAdi(l), !ad.isEmpty {
+            d.set(["lat": lat, "lon": lon, "ad": ad], forKey: "wIlce3")
+            return (lat, lon, ad)
+        }
+        return (lat, lon, tr("Konumum", "My location"))
+    }
+
+    private static func kayitliAd(_ lat: Double, _ lon: Double) -> String? {
+        guard let k = UserDefaults.standard.dictionary(forKey: "wIlce3"),
+              let x = k["lat"] as? Double, let y = k["lon"] as? Double,
+              abs(x - lat) + abs(y - lon) < 0.002 else { return nil }
+        return k["ad"] as? String
+    }
+
+    /// Uygulama → son GPS → İstanbul
     static func yedekYer() async -> (lat: Double, lon: Double, ad: String) {
         let d = UserDefaults.standard
         if let o = OrtakVeri.oku(), let lat = o.lat, let lon = o.lon {
             if let ad = o.ad, !ad.isEmpty { return (lat, lon, ad) }
-            let eskiLat = d.object(forKey: "wOrtakLat2") as? Double, eskiLon = d.object(forKey: "wOrtakLon2") as? Double
-            var ad = d.string(forKey: "wOrtakAd2")
-            if ad == nil || eskiLat == nil || abs((eskiLat ?? 0) - lat) + abs((eskiLon ?? 0) - lon) > 0.01 {
+            let eskiLat = d.object(forKey: "wOrtakLat3") as? Double, eskiLon = d.object(forKey: "wOrtakLon3") as? Double
+            var ad = d.string(forKey: "wOrtakAd3")
+            if ad == nil || eskiLat == nil || abs((eskiLat ?? 0) - lat) + abs((eskiLon ?? 0) - lon) > 0.002 {
                 ad = await sehirAdi(CLLocation(latitude: lat, longitude: lon))
-                if let ad { d.set(ad, forKey: "wOrtakAd2"); d.set(lat, forKey: "wOrtakLat2"); d.set(lon, forKey: "wOrtakLon2") }
+                if let ad { d.set(ad, forKey: "wOrtakAd3"); d.set(lat, forKey: "wOrtakLat3"); d.set(lon, forKey: "wOrtakLon3") }
             }
             return (lat, lon, ad ?? tr("Konumum", "My location"))
         }
         if let lat = d.object(forKey: "wSonLat2") as? Double, let lon = d.object(forKey: "wSonLon2") as? Double {
-            return (lat, lon, d.string(forKey: "wSonAd2") ?? tr("Konumum", "My location"))
+            return (lat, lon, kayitliAd(lat, lon) ?? tr("Konumum", "My location"))
         }
         let (lat, lon) = Vakit.koord[33]
         return (lat, lon, tr("İstanbul · konumunu uygulamada seç", "Istanbul · set location in app"))
