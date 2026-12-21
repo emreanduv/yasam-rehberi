@@ -1,4 +1,3 @@
-- Dil seçimindeki Türk bayrağı Bayrak Kanunu'nun ölçülerine birebir uyuyor.
-- Cuma hutbesi: her Cuma sabahı o haftanın hutbesinin başlığı ve girişi gelir; dokununca tam metni ve sesi resmî kaynağından açılır.
-- Kendi müziğinle kullan: başka uygulamadaki ses durmaz; sesli meal başlayınca öncelik ona geçer.
-- Küçük düzeltmeler ve iyileştirmeler.
+- Widget yenilendi: uygulamada seçtiğin konumu kullanır, uygulamayla aynı dakikayı gösterir, vakit girince hemen güncellenir; yatsıdan sonra yarının vakitleri.
+- Ayarlar: Grafik (Otomatik/Düşük/Orta/Yüksek), ses efektleri ve konuşmalar ayrı ayrı.
+- İngilizce arayüzde kalan Türkçe yazılar çevrildi.

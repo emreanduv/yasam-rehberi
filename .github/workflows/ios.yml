@@ -57,8 +57,25 @@ jobs:
             <key>application-identifier</key><string>${{ env.APPLE_TEAM_ID }}.$BID</string>
             <key>com.apple.developer.team-identifier</key><string>${{ env.APPLE_TEAM_ID }}</string>
             <key>com.apple.developer.ubiquity-kvstore-identifier</key><string>${{ env.APPLE_TEAM_ID }}.$BID</string>
+            <key>keychain-access-groups</key><array><string>${{ env.APPLE_TEAM_ID }}.com.anduv.yasamrehberi.paylasim</string></array>
           </dict></plist>
           X
+          # İç paketler (telefon widget'ı, saat uygulaması, kadran parçası) ortak anahtarlık grubuyla imzalanır:
+          # uygulama seçili konumu/dili oraya yazar, widget ve kadran parçası okur (tam tarama, 21 Aralık 2026).
+          # Önce en içteki paketler, en son uygulama imzalanır.
+          find "$APP" -mindepth 2 \( -name '*.appex' -o -name '*.app' \) -type d | awk '{ print length($0) " " $0 }' | sort -rn | cut -d' ' -f2- | while IFS= read -r P; do
+            PBID=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$P/Info.plist" 2>/dev/null) || continue
+            cat > "$RUNNER_TEMP/ic.xcent" <<X
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>application-identifier</key><string>${{ env.APPLE_TEAM_ID }}.$PBID</string>
+            <key>com.apple.developer.team-identifier</key><string>${{ env.APPLE_TEAM_ID }}</string>
+            <key>keychain-access-groups</key><array><string>${{ env.APPLE_TEAM_ID }}.com.anduv.yasamrehberi.paylasim</string></array>
+          </dict></plist>
+          X
+            codesign -f -s - --entitlements "$RUNNER_TEMP/ic.xcent" "$P" && echo "ortak anahtarlık: $PBID"
+          done
           # Arşiv imzasız alındığı için yetkiler ikilide yok; dışa aktarım yetkileri mevcut imzadan okur.
           # Geçici (ad-hoc) imzayla yetkileri ikiliye koy; dışa aktarım asıl dağıtım imzasıyla yeniden imzalar.
           codesign -f -s - --entitlements "$APP/archived-expanded-entitlements.xcent" "$APP"

@@ -553,3 +553,7 @@ body.oynatici-acik .toast { bottom: calc(140px + var(--safe-bottom)); }
 .hutbe-alinti { margin: 0; padding: 4px 0 4px 14px; border-left: 3px solid var(--gold-text); font-size: 17px; line-height: 1.5; font-style: italic; }
 .hutbe-dugmeler { display: flex; flex-direction: column; gap: 10px; }
 .hutbe-dugmeler .btn-go, .hutbe-dugmeler .btn-light { text-align: center; text-decoration: none; }
+/* Konum seçimi: konumumu kullan ya da il seç (Aralık 2026) */
+.konum-sec { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 10px; }
+.konum-il { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); }
+.konum-il select { font: inherit; font-size: 16px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--panel-line, #c8bc9a); background: var(--panel, #efe8d4); color: var(--ink, #1f2328); min-width: 170px; }

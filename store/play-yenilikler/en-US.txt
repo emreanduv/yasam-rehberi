@@ -1,4 +1,3 @@
-- The Turkish flag on the language picker now matches the exact proportions of the Turkish Flag Law.
-- Friday sermon: every Friday morning, the title and opening of this week's sermon; tap to open the full text and audio from the official source.
-- Use it with your own audio: other apps keep playing; the audio translation takes priority while it plays.
-- Small fixes and improvements.
+- Widget renewed: uses the location you chose in the app, shows the same minute as the app and updates as soon as a prayer time begins; tomorrow's times after Isha.
+- Settings: Graphics (Automatic/Low/Medium/High), separate sound-effect and voice toggles.
+- Remaining Turkish text in the English interface translated.

@@ -1,6 +1,7 @@
 import UIKit
 import Capacitor
 import WidgetKit
+import Security
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -12,7 +13,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         application.isIdleTimerDisabled = true // ekran uyanık kalsın (maç izlerken kararmasın)
         // Kilit ekranı/ana ekran widget'ı uygulama her öne geldiğinde yenilensin (konum değiştiyse yeni şehir)
         NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { _ in
+            WidgetOrtak.aktar()
             WidgetCenter.shared.reloadAllTimelines()
+        }
+        // Uygulamadan çıkarken: seçili konum ve dil widget'a aktarılır (tam tarama, 21 Aralık 2026)
+        NotificationCenter.default.addObserver(forName: UIApplication.willResignActiveNotification, object: nil, queue: .main) { _ in
+            if WidgetOrtak.aktar() { WidgetCenter.shared.reloadAllTimelines() }
         }
         // Override point for customization after application launch.
         return true
@@ -231,3 +237,31 @@ class AnaViewController: CAPBridgeViewController {
     }
 }
 // MARK: Mr. Anduv! eşitleme (G84) sonu
+
+
+/// Widget ile ortak veri: uygulamanın "widget" kaydındaki (Capacitor Preferences, www/js/widget-veri.js) konum ve dil,
+/// widget'ın da okuyabildiği ortak anahtarlığa yazılır. Ağ yok; veri telefondan çıkmaz, iCloud'a eşitlenmez.
+enum WidgetOrtak {
+    static let servis = "com.anduv.yasamrehberi.widget"
+    /// Değiştiyse yazar ve true döner
+    @discardableResult static func aktar() -> Bool {
+        guard let ham = UserDefaults.standard.string(forKey: "CapacitorStorage.widget"), let d = ham.data(using: .utf8),
+              let j = try? JSONSerialization.jsonObject(with: d) as? [String: Any] else { return false }
+        var kayit: [String: Any] = ["dil": (j["dil"] as? String) ?? "tr"]
+        if let lat = j["lat"] as? Double, let lon = j["lon"] as? Double { kayit["lat"] = lat; kayit["lon"] = lon }
+        // Uygulamada il seçildiyse adı ve "il" işareti: widget o zaman kendi konumunu değil bu seçimi kullanır
+        if let ad = j["ad"] as? String, !ad.isEmpty { kayit["ad"] = ad; kayit["il"] = true }
+        guard let veri = try? JSONSerialization.data(withJSONObject: kayit, options: [.sortedKeys]) else { return false }
+        let q: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: servis, kSecAttrAccount as String: "veri",
+                                kSecAttrSynchronizable as String: kCFBooleanFalse as Any]
+        var eski: AnyObject?
+        var oku = q; oku[kSecReturnData as String] = true; oku[kSecMatchLimit as String] = kSecMatchLimitOne
+        if SecItemCopyMatching(oku as CFDictionary, &eski) == errSecSuccess, (eski as? Data) == veri { return false }
+        let g: [String: Any] = [kSecValueData as String: veri, kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlock]
+        if SecItemUpdate(q as CFDictionary, g as CFDictionary) == errSecItemNotFound {
+            var ekle = q; ekle.merge(g) { $1 }
+            SecItemAdd(ekle as CFDictionary, nil)
+        }
+        return true
+    }
+}

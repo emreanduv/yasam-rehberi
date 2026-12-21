@@ -1,5 +1,6 @@
 // Saat ana ekranı: sıradaki vakit, geri sayım, bugünün vakitleri, tesbihe devam (FM2010 çizgisi)
 import SwiftUI
+import WidgetKit
 import WatchKit
 
 enum Renk {
@@ -132,6 +133,8 @@ struct AnaEkran: View {
         // Saatin kendi ezan bildirimleri: konum, il ya da ayar değişince yeniden kurulur
         .task(id: "\(il)-\(bildirim)-\(once)-\(otomatik)-\(konum.surum)") {
             let y = Yer.simdiki()
+            // Kadran parçası saatteki ayarı izlesin (seçilen il ya da saatin konumu)
+            if OrtakVeri.yaz(.init(lat: y.lat, lon: y.lon, dil: nil, ad: y.ad, il: !y.otomatik)) { WidgetCenter.shared.reloadAllTimelines() }
             await SaatBildirim.kur(lat: y.lat, lon: y.lon, yerAdi: y.ad, acik: bildirim, once: once)
         }
     }

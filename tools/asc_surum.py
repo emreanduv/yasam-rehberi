@@ -2,6 +2,7 @@
 durum   : sürümler, son derlemeler, inceleme gönderimleri
 hazirla : düzenlenebilir iOS sürümü yoksa açar (varsa sürüm numarasını değiştirir); metinler, alt başlık, inceleme notu,
           o sürümün en son işlenmiş derlemesi bağlanır; yayın: onaydan sonra otomatik
+yorumlar: App Store yorumları ve TestFlight geri bildirimleri
 gonder  : hazırlanan sürümü App Review'a gönderir
 Ortam: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH"""
 import json, os, sys, time
@@ -78,6 +79,18 @@ def hazirla(d):
     api("PATCH", f"appStoreVersions/{vid}/relationships/build", json={"data": {"type": "builds", "id": bid}})
     print("derleme bağlandı:", b[0]["attributes"]["version"])
 
+def yorumlar(d):
+    """App Store kullanıcı yorumları (en yeni 50) ve TestFlight geri bildirimleri (ekran görüntülü + çökme)."""
+    r = api("GET", f"apps/{APP}/customerReviews", ok_hata=True, params={"sort": "-createdDate", "limit": 50})
+    for x in (r or {}).get("data", []):
+        a = x["attributes"]
+        print(f"YORUM {a.get('createdDate','')[:10]} ★{a.get('rating')} [{a.get('territory')}] {a.get('title') or ''} :: {(a.get('body') or '').replace(chr(10),' ')}")
+    for tur in ("betaFeedbackScreenshotSubmissions", "betaFeedbackCrashSubmissions"):
+        r = api("GET", f"apps/{APP}/{tur}", ok_hata=True, params={"limit": 30})
+        for x in (r or {}).get("data", []):
+            a = x["attributes"]
+            print(f"TESTFLIGHT {tur[12:-11]} {a.get('createdDate','')[:10]} {a.get('deviceModel','')} iOS {a.get('osVersion','')} :: {(a.get('comment') or '').replace(chr(10),' ')}")
+
 def geri_cek(d):
     """İncelemedeki gönderimi geri çek (yeni derleme bağlamak için)."""
     for sub in api("GET", f"apps/{APP}/reviewSubmissions", params={"filter[state]": "WAITING_FOR_REVIEW,IN_REVIEW", "filter[platform]": "IOS"})["data"]:
@@ -96,5 +109,5 @@ def gonder(d):
 
 if __name__ == "__main__":
     is_ = sys.argv[1]; d = json.load(open(sys.argv[2])) if len(sys.argv) > 2 else None
-    {"durum": lambda: durum(), "hazirla": lambda: hazirla(d), "gonder": lambda: gonder(d), "geri_cek": lambda: geri_cek(d)}[is_]()
+    {"durum": lambda: durum(), "hazirla": lambda: hazirla(d), "gonder": lambda: gonder(d), "geri_cek": lambda: geri_cek(d), "yorumlar": lambda: yorumlar(d)}[is_]()
     durum()
