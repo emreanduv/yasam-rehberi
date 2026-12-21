@@ -1,0 +1,11 @@
+Bugün sahnesi görselleri (safak, gun, aksam, gece; -b 1280 px, -k 800 px WebP)
+
+Yapay zekâyla üretilmiş fotoğraf gerçekliğinde görsellerdir, gerçek bir fotoğraf değildir.
+Kurgu bir kıyı şehri: boğaz, tepede kubbeli camiler ve minareler. Belirli bir yerin birebir görüntüsü değildir.
+- gun: ElevenLabs, ByteDance Seedream 5 Pro, 21 Aralık 2026, Mr. Anduv! hesabı.
+  İstem özeti: "fotoğraf gerçekliğinde, sakin bir boğaz, karşı kıyıda kubbeli camiler ve ince minareler,
+  gündüz; insan, yazı, logo, bayrak, tabela yok".
+- safak, aksam, gece: ElevenLabs, GPT Image 2.5 (gün karesinden düzenleme), 21 Aralık 2026.
+  İstem özeti: "aynı kompozisyon, yalnız günün saati değişsin: şafak / gün batımı / yıldızlı gece".
+Sonra: OpenCV ile hizalandı (ölçek + ECC), 16:9'a kırpıldı, WebP'ye çevrildi.
+Lisans: Mr. Anduv! (ElevenLabs kullanım koşullarıyla); depo lisansıyla dağıtılır. HUKUK 14 ve 19. madde.

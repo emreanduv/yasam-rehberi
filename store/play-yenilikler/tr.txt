@@ -1,3 +1,4 @@
+- Konum otomatik: bulunduğun yer ilçe ve il adıyla kendiliğinden bulunur, yer değişince vakitler ve widget güncellenir.
 - Widget yenilendi: uygulamada seçtiğin konumu kullanır, uygulamayla aynı dakikayı gösterir, vakit girince hemen güncellenir; yatsıdan sonra yarının vakitleri.
 - Ayarlar: Grafik (Otomatik/Düşük/Orta/Yüksek), ses efektleri ve konuşmalar ayrı ayrı.
 - İngilizce arayüzde kalan Türkçe yazılar çevrildi.

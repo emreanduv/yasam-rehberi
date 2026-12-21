@@ -26,6 +26,28 @@ export const yonAdi = (b) => YONLER[Math.round(norm(b) / 45) % 8];
 // ---------------------------------------------------------------------------
 // Konum: Capacitor Geolocation (telefonda), yoksa tarayıcı konumu
 // ---------------------------------------------------------------------------
+/** Konum izni zaten verilmiş mi (sormadan bakar): "granted" | "denied" | "prompt" */
+export async function izinDurumu() {
+  const Geo = window.Capacitor?.Plugins?.Geolocation;
+  try {
+    if (Geo) { const p = await Geo.checkPermissions(); return p.location === "granted" || p.coarseLocation === "granted" ? "granted" : (p.location === "denied" ? "denied" : "prompt"); }
+    if (navigator.permissions) return (await navigator.permissions.query({ name: "geolocation" })).state;
+  } catch (e) { /* bilinmiyor */ }
+  return "prompt";
+}
+
+/** Koordinattan yer adı: telefonun kendi haritası (iOS CLGeocoder, Android Geocoder); sunucu yok, ağ yoksa null */
+export async function yerAdi(lat, lon) {
+  const P = window.Capacitor?.Plugins?.YerAdi;
+  if (!P) return null;
+  try {
+    const r = await P.bul({ lat, lon, dil: document.documentElement.lang === "en" ? "en" : "tr" });
+    const ilce = (r.ilce || "").trim(), il = (r.il || "").trim();
+    if (!ilce && !il) return null;
+    return { ilce, il, ad: ilce && il && ilce !== il ? `${ilce}, ${il}` : (ilce || il) };
+  } catch (e) { return null; }
+}
+
 export async function getPosition() {
   const Geo = window.Capacitor?.Plugins?.Geolocation;
   if (Geo) {

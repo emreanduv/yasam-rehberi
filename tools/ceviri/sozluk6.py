@@ -19,5 +19,12 @@ SOZ = {
   "Konum": "Location",
   "Konum: {0}": "Location: {0}",
   "Bulunduğun yer": "Your location",
-  "Henüz konum yok; vakitler hesaplanmıyor.": "No location yet; times are not calculated."
+  "Henüz konum yok; vakitler hesaplanmıyor.": "No location yet; times are not calculated.",
+  "Konumun yalnızca bu telefonda saklanır ve vakit ile kıble hesabı için kullanılır; bize gönderilmez. İlçe adını telefonun kendi harita hizmeti bulur. Bildirimler telefonun kendisine kurulur.": "Your location is stored only on this phone and used to calculate prayer times and the qibla; it is never sent to us. The phone's own map service finds the district name. Notifications are set up on the phone itself.",
+  "otomatik": "automatic",
+  "Vakitleri ve geri sayımı görmek için bulunduğun yer gerekiyor. Konum yalnızca bu telefonda kullanılır.": "Prayer times and the countdown need your location. It is used only on this phone.",
+  "Konum izni yoksa il seç": "No location permission? Choose a province",
+  "Seçili il": "Chosen province",
+  "{0} · Diyanet yöntemiyle telefonda hesaplanır; resmî takvimle 1–2 dakika fark olabilir.": "{0} · Calculated on the phone with the Diyanet method; may differ from the official calendar by 1–2 minutes.",
+  "Konum alınıyor…": "Finding your location…"
 }

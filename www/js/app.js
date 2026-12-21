@@ -9,7 +9,7 @@ import { initCarsi, carsiRoute } from "./carsi.js";
 import { KURAN } from "./ozellik.js";
 import * as RH from "./rehber.js";
 import { KAVRAM_EN } from "./en-kavram.js";
-import { sahneKur } from "./sahne.js";
+import { fotoSahneKur } from "./fotosahne.js";
 import { gununOgudu, yolPlani, ramazanMi } from "./ogut.js";
 import * as DN from "./dinle.js";
 import * as HB from "./hutbe.js";
@@ -22,7 +22,7 @@ import { RAHLE as RAHLE_CIZIM, BANT, KONU } from "./cizim.js";
 // ---------------------------------------------------------------------------
 const APP_NAME = "Yaşam Rehberi";
 const MAKER = "Bir Mr. Anduv! yapımıdır.";
-const VERSION = "1.7.5";
+const VERSION = "1.7.6";
 const EN = !!(window.DIL && window.DIL.kod === "en");   // dil English: Pickthall (1930, kamu malı) ve Saheeh International (QuranEnc.com, izinli; HUKUK.md H6)
 const QURANENC = { rowwad: "turkish_rwwad", ozek: "turkish_shahin", saban: "turkish_shaban", muhtasar: "turkish_mokhtasar" };
 const SHORT = { rowwad: "Rowwad", ozek: "Ali Özek", saban: "Ş. Britiş", pickthall: "Pickthall", saheeh: "Saheeh Intl." };
@@ -416,8 +416,8 @@ function bugunView() {
   let ust, sahneKart = "";
   if (!pos) {
     ust = `<section class="panel bg-next"><div class="bg-next-h">Sıradaki vakit</div>
-      <div class="panel-b nz-empty"><div>Vakitleri ve geri sayımı görmek için bulunduğun yeri seç. Konum yalnızca bu telefonda kullanılır.</div>
-      <button class="btn-go" data-act="konum">${ICON.compass}Konumumu kullan</button><div class="kb-msg" id="nz-msg"></div></div></section>`;
+      <div class="panel-b nz-empty"><div>Vakitleri ve geri sayımı görmek için bulunduğun yer gerekiyor. Konum yalnızca bu telefonda kullanılır.</div>
+      ${konumSecici()}</div></section>`;
     sahneKart = "";
   } else {
     const t = V.times(pos.lat, pos.lon, now);
@@ -432,7 +432,7 @@ function bugunView() {
         <span class="sk-sol"><span class="sk-etiket">Sıradaki vakit${yarin ? " · yarın" : ""}</span><span class="sk-ad">${esc(nx.ad)}</span><span class="sk-at">${V.hhmm(nx.at)}'de</span></span>
         <span class="sk-sag"><span class="sk-etiket">Kalan</span><span class="sk-sayac" id="nz-count">${V.sayac(nx.at - now)}</span></span></a>`;
     ust = `<section class="panel"><div class="panel-h"><span>Vakitler</span><span>Bugün</span></div>${gunSeridi(t, now)}<div>${rows}</div>
-      <div class="panel-b nz-foot">Diyanet yöntemiyle telefonda hesaplanır; resmî takvimle 1–2 dakika fark olabilir. <a href="#" data-act="konum">Konumu güncelle</a> · <a href="#/imsakiye">İmsakiye</a></div></section>
+      <div class="panel-b nz-foot">${esc(konumAdi(pos))} · Diyanet yöntemiyle telefonda hesaplanır; resmî takvimle 1–2 dakika fark olabilir. <a href="#" data-act="konum">Konumu güncelle</a> · <a href="#/imsakiye">İmsakiye</a></div></section>
     ${kerahatPanel(pos, now)}`;
   }
   let gunAyet = "";
@@ -453,7 +453,7 @@ function bugunView() {
   }
   return `${topbar()}
   <section class="sahne" aria-label="${esc(tarih)}">
-    <canvas id="bg-sahne" aria-hidden="true"></canvas>
+    <div id="bg-sahne" class="fs" aria-hidden="true"></div>
     <div class="sahne-ust"><span class="sahne-tarih">${esc(tarih)}</span>${h ? `<span class="sahne-hicri">${h.gun} ${esc(h.ayAdi)} ${h.yil}</span>` : ""}</div>
     ${sahneKart}
   </section>
@@ -473,7 +473,7 @@ function bugunView() {
     ${kazaPanel()}
     ${pos ? bildirimPanel(pos) : ""}
     <div class="rh-dugmeler"><a class="btn-light" href="#/rehber">? Nasıl kullanılır</a><button class="btn-light" data-act="rh-oner">↗ Arkadaşına öner</button></div>
-    <div class="note">Konumun yalnızca bu telefonda saklanır ve vakit ile kıble hesabı için kullanılır; hiçbir yere gönderilmez. Bildirimler telefonun kendisine kurulur.</div>
+    <div class="note">Konumun yalnızca bu telefonda saklanır ve vakit ile kıble hesabı için kullanılır; bize gönderilmez. İlçe adını telefonun kendi harita hizmeti bulur. Bildirimler telefonun kendisine kurulur.</div>
     <div class="made">${esc(MAKER)}</div>
   </main>`;
 }
@@ -836,7 +836,7 @@ function settingsView() {
   <section class="band"><div class="eyebrow">Ayarlar</div><h1>Kaynaklar ve görünüm</h1></section>
   <main class="content">
     <section class="panel"><div class="panel-h">Konum</div><div class="panel-b">
-      <div>${S.konum ? `${EN ? "Prayer times, notifications and widgets use" : "Vakitler, bildirimler ve widget'lar şu yere göre"}: <b>${esc(konumAdi(S.konum))}</b>` : (EN ? "No location yet; times are not calculated." : "Henüz konum yok; vakitler hesaplanmıyor.")}</div>
+      <div>${S.konum ? `${EN ? "Prayer times, notifications and widgets use" : "Vakitler, bildirimler ve widget'lar şu yere göre"}: <b>${esc(konumAdi(S.konum))}</b>${S.konum.il ? "" : ` <span class="meta">· ${EN ? "automatic" : "otomatik"}</span>`}` : (EN ? "No location yet; times are not calculated." : "Henüz konum yok; vakitler hesaplanmıyor.")}</div>
       ${konumSecici("ay-msg")}</div></section>
     <section class="panel"><div class="panel-h">Gösterilecek mealler</div><div>
       ${E.meals.map((t) => row(esc(E.source(t).name), "meal:" + t, S.meals.includes(t))).join("")}</div></section>
@@ -850,7 +850,7 @@ function settingsView() {
       <div class="panel-b" style="font-size:13px;line-height:1.5;color:#3d382d;border-top:1px solid var(--panel-line)">
         ${EN ? "English translations: Marmaduke Pickthall (1930, public domain; text from Tanzil.net via the open quran-api project) and Saheeh International by the Noor International Center (QuranEnc.com, version 1.1.2), both shown without any change." : `Mealler ve tefsir <a href="https://quranenc.com">QuranEnc.com</a>'dan alınmıştır ve hiçbir değişiklik yapılmadan gösterilir.`}
         ${linkTanzil(E.core.meta.arabic_credit)}
-        <br>${EN ? `Adhan notification sound: <a href="https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg">“Beautiful adhan”</a>, Adam-synagda, Wikimedia Commons (CC0, public domain); first 30 seconds. “Prayer-time announcement” recordings: AI speech synthesis (ElevenLabs, our own voice model). Audio translation: the Turkish translation by the Rowwad Translation Center (QuranEnc), word for word; AI speech synthesis (ElevenLabs, our own voice model); it is not a Qur'an recitation. Friday sermon: the title and a short opening quote, unchanged and credited, from the public sermon list of the Presidency of Religious Affairs of Türkiye; the full text and audio open on its official website.` : `Ezan bildirim sesi: <a href="https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg">“Beautiful adhan”</a>, Adam-synagda, Wikimedia Commons (CC0, kamu malı); ilk 30 saniyesi. "Vakit anonsu" kayıtları: yapay zekâ ses sentezi (ElevenLabs, kendi ses modelimiz). Sesli meal: Rowwad Tercüme Merkezi meali (QuranEnc), kelimesi kelimesine; yapay zekâ ses sentezi (ElevenLabs, kendi ses modelimiz); Kur'an tilaveti değildir. Cuma hutbesi: başlık ve girişten kısa alıntı, Diyanet İşleri Başkanlığı'nın herkese açık hutbe listesinden değiştirilmeden ve kaynak gösterilerek; tam metin ve ses Başkanlığın resmî sitesinde açılır.`}
+        <br>${EN ? `Adhan notification sound: <a href="https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg">“Beautiful adhan”</a>, Adam-synagda, Wikimedia Commons (CC0, public domain); first 30 seconds. “Prayer-time announcement” recordings: AI speech synthesis (ElevenLabs, our own voice model). Audio translation: the Turkish translation by the Rowwad Translation Center (QuranEnc), word for word; AI speech synthesis (ElevenLabs, our own voice model); it is not a Qur'an recitation. Friday sermon: the title and a short opening quote, unchanged and credited, from the public sermon list of the Presidency of Religious Affairs of Türkiye; the full text and audio open on its official website. Today screen background: photorealistic images made with AI (ElevenLabs: Seedream 5 Pro and GPT Image, 21 December 2026) of an imagined seaside city; not a photograph of a real place.` : `Ezan bildirim sesi: <a href="https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg">“Beautiful adhan”</a>, Adam-synagda, Wikimedia Commons (CC0, kamu malı); ilk 30 saniyesi. "Vakit anonsu" kayıtları: yapay zekâ ses sentezi (ElevenLabs, kendi ses modelimiz). Sesli meal: Rowwad Tercüme Merkezi meali (QuranEnc), kelimesi kelimesine; yapay zekâ ses sentezi (ElevenLabs, kendi ses modelimiz); Kur'an tilaveti değildir. Cuma hutbesi: başlık ve girişten kısa alıntı, Diyanet İşleri Başkanlığı'nın herkese açık hutbe listesinden değiştirilmeden ve kaynak gösterilerek; tam metin ve ses Başkanlığın resmî sitesinde açılır. Bugün ekranının arka planı: yapay zekâyla üretilmiş fotoğraf gerçekliğinde görseller (ElevenLabs: Seedream 5 Pro ve GPT Image, 21 Aralık 2026), kurgu bir kıyı şehri; gerçek bir yerin fotoğrafı değildir.`}
       </div>
     </section>
     ${EN ? "" : `<a class="btn-go btn-dark" href="https://quranenc.com/tr/browse/turkish_rwwad">${ICON.note}Mealle ilgili not gönder</a>`}
@@ -923,12 +923,15 @@ function compassSvg() {
 }
 
 // Konum seçimi: telefonun konumu ya da 81 ilden biri (konum izni olmadan da; widget ve bildirimler aynı yeri kullanır)
-function konumAdi(pos) { return pos?.il ? ILLER[pos.il - 1][0] : (EN ? "Your location" : "Bulunduğun yer"); }
+function konumAdi(pos) { return pos?.il ? ILLER[pos.il - 1][0] : (pos?.ad || (EN ? "Your location" : "Bulunduğun yer")); }
+// Otomatik konum (Emre, 21 Aralık 2026: "Tesla çağı"): konum telefondan kendiliğinden alınır, ilçe adıyla yazılır.
+// İl listesi yalnız konum izni verilmediyse yedek olarak görünür.
 function konumSecici(msgId = "nz-msg") {
   const secili = S.konum?.il || "";
-  return `<div class="konum-sec"><button class="btn-go" data-act="konum">${ICON.compass}${EN ? "Use my location" : "Konumumu kullan"}</button>
-    <label class="konum-il"><span>${EN ? "or choose a province" : "ya da il seç"}</span><select data-act="il-sec" aria-label="${EN ? "Province" : "İl"}">
-      <option value="">${secili ? "" : "—"}</option>${ILLER_SIRALI.map(([n, ad]) => `<option value="${n}"${n === secili ? " selected" : ""}>${esc(ad)}</option>`).join("")}</select></label>
+  const izinYok = konumIzni === "denied";
+  return `<div class="konum-sec"><button class="btn-go" data-act="konum">${ICON.compass}${S.konum && !S.konum.il ? (EN ? "Refresh location" : "Konumu yenile") : (EN ? "Use my location" : "Konumumu kullan")}</button>
+    ${izinYok || secili ? `<label class="konum-il"><span>${izinYok ? (EN ? "No location permission? Choose a province" : "Konum izni yoksa il seç") : (EN ? "Chosen province" : "Seçili il")}</span><select data-act="il-sec" aria-label="${EN ? "Province" : "İl"}">
+      <option value="">${secili ? "" : "—"}</option>${ILLER_SIRALI.map(([n, ad]) => `<option value="${n}"${n === secili ? " selected" : ""}>${esc(ad)}</option>`).join("")}</select></label>` : ""}
     <div class="kb-msg" id="${msgId}"></div></div>`;
 }
 
@@ -951,7 +954,7 @@ function vakitPanel(pos) {
   return `<section class="panel"><div class="panel-h">Bugünün vakitleri<span class="nz-date">${esc(dateStr)}${h ? ` · ${h.gun} ${h.ayAdi} ${h.yil}` : ""}</span></div>
     <div class="nz-next"><div class="eyebrow-d">Sıradaki · ${esc(nx.ad)} ${V.hhmm(nx.at)}</div><div class="nz-count" id="nz-count">${V.sayac(nx.at - now)}</div></div>
     <div class="rows">${rows}</div>
-    <div class="panel-b nz-foot">Konum: ${esc(konumAdi(pos))}${pos.il ? "" : ` (${pos.lat.toFixed(2)}, ${pos.lon.toFixed(2)})`} · <a href="#" data-act="konum">Konumu güncelle</a><br>
+    <div class="panel-b nz-foot">Konum: ${esc(konumAdi(pos))}${pos.il || pos.ad ? "" : ` (${pos.lat.toFixed(2)}, ${pos.lon.toFixed(2)})`}${pos.il ? "" : ` · ${EN ? "automatic" : "otomatik"}`} · <a href="#" data-act="konum">Konumu güncelle</a><br>
     Vakitler telefonda Diyanet yöntemiyle hesaplanır; resmî takvimle 1–2 dakikalık fark olabilir.</div></section>`;
 }
 
@@ -1182,7 +1185,7 @@ window.YR = {
     clearTimeout(modYazT[k]);
     modYazT[k] = setTimeout(() => store.set("mod:" + k, v), 400);
   },
-  konum: () => (S.konum ? { lat: S.konum.lat, lon: S.konum.lon, ad: "Bulunduğun yer" } : null),
+  konum: () => (S.konum ? { lat: S.konum.lat, lon: S.konum.lon, ad: konumAdi(S.konum) } : null),
   vakit: (d) => (S.konum ? V.times(S.konum.lat, S.konum.lon, d || new Date()) : null),
   git: (h) => { location.hash = h; },
   surum: VERSION,
@@ -1238,7 +1241,7 @@ function namazView() {
       <div style="font-size:15px;line-height:1.55">${esc(v.texts[t])}</div>
       <div class="credits" style="color:var(--ink-2);margin-top:6px">${esc(E.source(t).credit)} · <a href="#/ayet/2/144">Ayeti aç ›</a></div>
     </div></section>
-    <div class="note">Konumun yalnızca bu telefonda saklanır ve vakit ile kıble hesabı için kullanılır; hiçbir yere gönderilmez. Bildirimler telefonun kendisine kurulur.</div>
+    <div class="note">Konumun yalnızca bu telefonda saklanır ve vakit ile kıble hesabı için kullanılır; bize gönderilmez. İlçe adını telefonun kendi harita hizmeti bulur. Bildirimler telefonun kendisine kurulur.</div>
   </main>`;
 }
 
@@ -1249,7 +1252,7 @@ function namazMount() {
     const now = new Date(), h = V.hicri(now), dini = V.diniGunler(now, 1)[0];
     const kandil = dini && dini.kalanGun === 0 && /Kandil|Kadir/.test(dini.ad);
     const yer = pos || { lat: 41.0086, lon: 28.9802 };   // konum yoksa İstanbul ufku
-    window.__sahne = sahneKur(cv, { lat: yer.lat, lon: yer.lon, hicriGun: h?.gun, mahya: h?.ramazan ? "HOŞ GELDİN RAMAZAN" : kandil ? "KANDİL MÜBAREK" : null });
+    window.__sahne = fotoSahneKur(cv, { lat: yer.lat, lon: yer.lon, hicriGun: h?.gun, mahya: h?.ramazan ? "HOŞ GELDİN RAMAZAN" : kandil ? "KANDİL MÜBAREK" : null });
   }
   if (pos) kibleRender(true);
   bildirimDurum();
@@ -1300,25 +1303,52 @@ document.addEventListener("change", (e) => {
 });
 
 // Widget'lar uygulamayla aynı konumu, dili ve vakitleri göstersin (widget-veri.js)
-function widgetVeri() { WV.yaz(store, S.konum && { ...S.konum, ad: S.konum.il ? ILLER[S.konum.il - 1][0] : null }, EN ? "en" : "tr").catch(() => {}); }
+function widgetVeri() { WV.yaz(store, S.konum && { ...S.konum, ad: S.konum.il ? ILLER[S.konum.il - 1][0] : (S.konum.ad || null) }, EN ? "en" : "tr").catch(() => {}); }
 
-async function konumAl(msgId) {
-  const msg = (t) => { const el = document.getElementById(msgId); if (el) el.textContent = t; };
-  msg("Konum alınıyor…");
+async function konumAl(msgId, sessiz = false) {
+  const msg = (t) => { if (sessiz) return; const el = document.getElementById(msgId); if (el) el.textContent = t; };
+  msg(EN ? "Finding your location…" : "Konum alınıyor…");
   try {
     const p = await K.getPosition();
-    S.konum = { lat: p.lat, lon: p.lon, t: Date.now() };   // GPS (il seçimi varsa kalkar)
+    konumIzni = "granted";
+    const eski = S.konum;
+    const ayni = eski && !eski.il && eski.ad && mesafeKm(eski, p) < 1;
+    const yer = ayni ? { ad: eski.ad } : await K.yerAdi(p.lat, p.lon);
+    S.konum = { lat: p.lat, lon: p.lon, t: Date.now(), ...(yer?.ad ? { ad: yer.ad } : {}) };   // GPS (il seçimi varsa kalkar)
     saglikBildirimKur().catch(() => {});
     saatBildirimKur().catch(() => {});
     await store.set("settings", S);
     widgetVeri();
     return true;
   } catch (e) {
+    if (String(e.message).includes("izin")) konumIzni = "denied";
     msg(String(e.message).includes("izin")
-      ? "Konum izni verilmedi. Telefonun Ayarlar → Yaşam Rehberi → Konum bölümünden “Uygulamayı kullanırken” seçip tekrar dene."
-      : "Konum alınamadı. Konum servisleri açıkken tekrar dene.");
+      ? (EN ? "Location permission was not given. Turn it on in Settings → Yaşam Rehberi → Location, or choose a province below." : "Konum izni verilmedi. Telefonun Ayarlar → Yaşam Rehberi → Konum bölümünden “Uygulamayı kullanırken” seç ya da aşağıdan il seç.")
+      : (EN ? "Could not get your location. Try again with location services on." : "Konum alınamadı. Konum servisleri açıkken tekrar dene."));
+    if (!sessiz && konumIzni === "denied") route();
     return false;
   }
+}
+
+let konumIzni = "prompt";
+function mesafeKm(a, b) {
+  const r = Math.PI / 180, x = (b.lon - a.lon) * r * Math.cos(((a.lat + b.lat) / 2) * r), y = (b.lat - a.lat) * r;
+  return Math.hypot(x, y) * 6371;
+}
+/** Açılışta ve uygulamaya dönünce konum kendiliğinden: izin varsa sormadan tazelenir (1 km'den fazla değiştiyse yazılır),
+ *  hiç konum yoksa dil seçildikten sonra bir kez izin istenir. Elle il seçen kullanıcıya dokunulmaz. */
+async function otoKonum() {
+  try { if (!localStorage.getItem("mranduv.dil")) { setTimeout(otoKonum, 1500); return; } } catch (e) {}
+  if (S.konum?.il) return;
+  konumIzni = await K.izinDurumu();
+  if (konumIzni === "denied") { if (!S.konum && !document.querySelector('select[data-act="il-sec"]') && document.querySelector(".konum-sec")) route(); return; }
+  if (konumIzni !== "granted") { if (S.konum || S.konumSoruldu) return; S.konumSoruldu = true; await store.set("settings", S); }
+  const once = S.konum ? { ...S.konum } : null;
+  if (!(await konumAl("nz-msg", true))) { if (konumIzni === "denied" && !once) route(); return; }
+  const degisti = !once || mesafeKm(once, S.konum) >= 1 || once.ad !== S.konum.ad;
+  if (!degisti) { S.konum = once; S.konum.t = Date.now(); await store.set("settings", S); return; }
+  await bildirimKur().catch(() => {});
+  if (/^(#\/?)?$|^#\/(namaz|kible|ayarlar|imsakiye)/.test(location.hash) && !kible.stop) route();
 }
 
 async function kibleStart() {
@@ -1542,6 +1572,7 @@ function route() {
 // Uygulama arka plandan dönünce: bildirimleri ileriye yenile, Namaz ekranındaysa vakitleri tazele
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState !== "visible" || !E) return;
+  otoKonum().catch(() => {});
   bildirimKur().then(() => saglikBildirimKur()).catch(() => {});
   saatBildirimKur().catch(() => {});
   tesbihBildirimKur().catch(() => {});
@@ -1721,6 +1752,7 @@ async function boot() {
   if (S.acilis === "sofra" && (!location.hash || location.hash === "#/")) history.replaceState(null, "", "#/sofra");
   setTimeout(() => saglikBildirimKur().catch(() => {}), 3000);
   setTimeout(() => widgetVeri(), 1500);
+  setTimeout(() => otoKonum().catch(() => {}), 1200);
   HB.yukle().then(() => { if (!location.hash || location.hash === "#/" || location.hash === "#/hutbe") route(); }).catch(() => {});
   if (bildirimGit) { history.replaceState(null, "", bildirimGit); bildirimGit = null; }
   acildi = true;
