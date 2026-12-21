@@ -42,6 +42,12 @@ if grep -q 'ses-ayar.js' www/index.html && grep -q 'window.SesAyar' www/ses-ayar
 # G152 (Emre, 21 Ara 2026): Ayarlar'da Grafik: Otomatik / Düşük / Orta / Yüksek (ortak grafik-ayar.js)
 _GK="$(git rev-parse --show-toplevel 2>/dev/null || echo .)"; if grep -rqs "grafik-ayar.js" --include=*.html --exclude-dir=node_modules "$_GK" && grep -rqs "window.GrafikAyar" --include=grafik-ayar.js --exclude-dir=node_modules "$_GK"; then echo "✓ grafik ayarı: Otomatik / Düşük / Orta / Yüksek (G152)"; else echo "::error::Grafik ayarı eksik (G152: grafik-ayar.js yüklenmiyor)"; exit 1; fi
 # ses koruyucu sonu
+# Okunurluk (Emre, 21 Ara 2026: "beyaz arka plana beyaz yazıdan vazgeç, genel kural"): her yazı zeminine göre WCAG 4,5 (büyük 3), aydınlık ve gece tema
+if python3 -c "import playwright" 2>/dev/null; then
+  (python3 -m http.server 8799 -d www >/dev/null 2>&1 & echo $! > /tmp/yk-sunucu.pid); sleep 1
+  if sed 's/8765/8799/g' test/kontrast.py > /tmp/yk-kontrast.py && python3 /tmp/yk-kontrast.py >/tmp/yk-kontrast.txt 2>&1; then echo "✓ okunurluk: zemin/yazı kontrastı (iki tema)"; else tail -20 /tmp/yk-kontrast.txt; echo "::error::Okunurluk: zeminine göre okunmayan yazı var (test/kontrast.py)"; HATA=1; hata=1; fi
+  kill "$(cat /tmp/yk-sunucu.pid)" 2>/dev/null
+else echo "• okunurluk denetimi atlandı (playwright yok; yerelde test/kontrast.py)"; fi
 # Tanımsız isim (10 Aralık 2026; Malazgirt dersi: 8 Aralık'ta silinen bir tanım 696 bölümü açılmaz yapmıştı, node --check görmez)
 if bash araclar/tanimsiz-denetimi.sh www; then echo "✓ tanımsız isim yok"; else echo "::error::Tanımsız isim var (araclar/tanimsiz-denetimi.sh)"; HATA=1; hata=1; fi
 [ $HATA = 0 ] && echo "Yayın öncesi kontrol geçti." || { echo "Yayın öncesi kontrol TUTMADI, derleme durdu."; exit 1; }
