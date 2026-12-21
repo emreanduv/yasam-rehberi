@@ -1304,7 +1304,7 @@ function widgetVeri() { WV.yaz(store, S.konum && { ...S.konum, ad: S.konum.il ? 
 
 async function konumAl(msgId) {
   const msg = (t) => { const el = document.getElementById(msgId); if (el) el.textContent = t; };
-  msg("Konum alınıyor…");
+  msg(EN ? "Getting location…" : "Konum alınıyor…");
   try {
     const p = await K.getPosition();
     S.konum = { lat: p.lat, lon: p.lon, t: Date.now() };   // GPS (il seçimi varsa kalkar)
@@ -1314,7 +1314,12 @@ async function konumAl(msgId) {
     widgetVeri();
     return true;
   } catch (e) {
-    msg(String(e.message).includes("izin")
+    const izin = String(e.message).includes("izin");
+    if (EN) {
+      msg(izin ? "Location permission denied. Allow location access in Settings and try again." : "Location unavailable. Turn on location services and try again.");
+      return false;
+    }
+    msg(izin
       ? "Konum izni verilmedi. Telefonun Ayarlar → Yaşam Rehberi → Konum bölümünden “Uygulamayı kullanırken” seçip tekrar dene."
       : "Konum alınamadı. Konum servisleri açıkken tekrar dene.");
     return false;
