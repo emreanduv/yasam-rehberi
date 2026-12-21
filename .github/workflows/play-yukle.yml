@@ -27,7 +27,7 @@ jobs:
       KANAL: ${{ github.event.inputs.kanal || vars.PLAY_KANAL || 'otomatik' }}
     steps:
       - uses: actions/checkout@v4
-        with: { ref: main }
+        with: { ref: "${{ github.event.inputs.yorumlar == 'true' && github.sha || 'main' }}" }
       - name: Google'a anahtarsız giriş
         id: auth
         continue-on-error: true
