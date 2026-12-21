@@ -9,27 +9,6 @@ import CoreLocation
 // MARK: - Uygulamadan gelen ortak veri (tam tarama, 21 Aralık 2026)
 // Uygulama seçili konumu ve dili ortak anahtarlığa yazar (AppDelegate → OrtakVeri). Widget kendi konumunu alamazsa
 // (kullanıcı "Uygulamayı veya Widget'ları Kullanırken" izni vermediyse) uygulamanın konumunu kullanır; artık İstanbul'a düşmez.
-enum OrtakVeri {
-    static let servis = "com.anduv.yasamrehberi.widget"
-    struct Kayit: Codable { var lat: Double?; var lon: Double?; var dil: String? }
-    static func oku() -> Kayit? {
-        var q: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: servis,
-                                kSecAttrAccount as String: "veri", kSecReturnData as String: true, kSecMatchLimit as String: kSecMatchLimitOne]
-        #if os(iOS)
-        q[kSecAttrSynchronizable as String] = kCFBooleanFalse
-        #endif
-        var sonuc: AnyObject?
-        guard SecItemCopyMatching(q as CFDictionary, &sonuc) == errSecSuccess, let d = sonuc as? Data else { return nil }
-        return try? JSONDecoder().decode(Kayit.self, from: d)
-    }
-    private static var onbellek: (an: Date, en: Bool)?
-    /// Dil (anahtarlık okuması bir dakika önbellekte; her metinde yeniden okunmasın)
-    static var en: Bool {
-        if let o = onbellek, Date().timeIntervalSince(o.an) < 60 { return o.en }
-        let e = oku()?.dil == "en"; onbellek = (Date(), e); return e
-    }
-}
-
 /// Dile göre metin
 func tr(_ t: String, _ e: String) -> String { OrtakVeri.en ? e : t }
 let adEN = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"]
@@ -94,19 +73,22 @@ struct VakitSaglayici: AppIntentTimelineProvider {
         VakitKaydi(date: .now, ad: "Öğle", saat: "12:53", zaman: .now.addingTimeInterval(2460), ilAdi: "İstanbul", bugun: [370, 457, 773, 932, 1078, 1160], siradaki: 2, kalanMod: kalanMod)
     }
     #if os(watchOS)
-    // watchOS'ta kadran ayarı öneri listesinden seçilir: her il bir seçenek (alfabetik)
+    // watchOS'ta kadran ayarı öneri listesinden seçilir. 81 ilin hepsi listelenince iPhone'daki Watch uygulaması
+    // listeyi kesiyordu (yalnız A ve B ile başlayan iller görünüyordu; Emre, 21 Aralık 2026). Artık tek seçenek:
+    // kadran parçası saatteki Yaşam Rehberi uygulamasının ayarını izler (Konum: otomatik ya da seçilen il).
     func recommendations() -> [AppIntentRecommendation<VakitAyari>] {
-        [AppIntentRecommendation(intent: VakitAyari(), description: "Konumum (otomatik)")] +
-        (1...81).sorted { Vakit.il[$0 - 1].compare(Vakit.il[$1 - 1], locale: Locale(identifier: "tr_TR")) == .orderedAscending }
-            .map { no in
-                var ayar = VakitAyari()
-                ayar.il = IlSecenek(id: no)
-                return AppIntentRecommendation(intent: ayar, description: Vakit.il[no - 1])
-            }
+        [AppIntentRecommendation(intent: VakitAyari(), description: tr("Saatteki konum ayarına göre", "Follows the watch app's location"))]
     }
     #endif
     func snapshot(for configuration: VakitAyari, in context: Context) async -> VakitKaydi {
-        kayit(yer: await yer(configuration), an: .now)
+        // Galeride konum beklenmez (önizleme boş kalıyordu); kayıtlı/ortak yer ya da İstanbul ile hemen çizilir
+        if context.isPreview { return kayit(yer: hizliYer(configuration), an: .now) }
+        return kayit(yer: await yer(configuration), an: .now)
+    }
+    private func hizliYer(_ c: VakitAyari) -> (lat: Double, lon: Double, ad: String) {
+        if let il = c.il?.id { let (lat, lon) = Vakit.koord[il - 1]; return (lat, lon, Vakit.il[il - 1]) }
+        if let o = OrtakVeri.oku(), let lat = o.lat, let lon = o.lon { return (lat, lon, o.ad ?? tr("Konumum", "My location")) }
+        let (lat, lon) = Vakit.koord[33]; return (lat, lon, "İstanbul")
     }
 
     /// Seçili il varsa o; yoksa cihazın şu anki konumu (widget kendisi bir kez ister, şehir adıyla);
@@ -118,14 +100,16 @@ struct VakitSaglayici: AppIntentTimelineProvider {
             let (lat, lon) = Vakit.koord[il - 1]
             return (lat, lon, Vakit.il[il - 1])
         }
+        // Uygulamada (telefon) ya da saat uygulamasında il seçildiyse o; seçim yoksa önce widget'ın kendi konumu
+        if let o = OrtakVeri.oku(), o.il == true, let lat = o.lat, let lon = o.lon { return (lat, lon, o.ad ?? tr("Konumum", "My location")) }
         let d = UserDefaults.standard
         if let l = await TekKonum().al() {
             let lat = l.coordinate.latitude, lon = l.coordinate.longitude
-            var ad = d.string(forKey: "wSonAd") ?? "Konumum"
-            let eskiLat = d.object(forKey: "wSonLat") as? Double, eskiLon = d.object(forKey: "wSonLon") as? Double
+            var ad = d.string(forKey: "wSonAd2") ?? "Konumum"
+            let eskiLat = d.object(forKey: "wSonLat2") as? Double, eskiLon = d.object(forKey: "wSonLon2") as? Double
             let uzak = eskiLat == nil || abs((eskiLat ?? 0) - lat) + abs((eskiLon ?? 0) - lon) > 0.05
-            if uzak || d.string(forKey: "wSonAd") == nil { ad = await TekKonum.sehirAdi(l) ?? "Konumum" }
-            d.set(lat, forKey: "wSonLat"); d.set(lon, forKey: "wSonLon"); d.set(ad, forKey: "wSonAd")
+            if uzak || d.string(forKey: "wSonAd2") == nil { ad = await TekKonum.sehirAdi(l) ?? "Konumum" }
+            d.set(lat, forKey: "wSonLat2"); d.set(lon, forKey: "wSonLon2"); d.set(ad, forKey: "wSonAd2")
             return (lat, lon, ad)
         }
         return await TekKonum.yedekYer()
@@ -276,6 +260,13 @@ struct ArkaPlan: View {
 struct KucukWidget: View {
     let k: VakitKaydi
     @Environment(\.widgetRenderingMode) private var mod
+    /// İçinde bulunulan vakit (ezan vakti uygulamalarındaki gibi): "Şimdi: Güneş vakti · 08:19"
+    private var simdi: String {
+        let i = k.yarin ? 5 : k.siradaki - 1
+        if i < 0 { return tr("Şimdi: Yatsı vakti", "Now: Isha") }
+        let saat = k.bugun.count == 6 ? " · " + Vakit.hhmm(k.bugun[i]) : ""
+        return tr("Şimdi: \(vakitAdi(i)) vakti", "Now: \(vakitAdi(i))") + saat
+    }
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             // Renkli/şeffaf (iOS 18 renklendirilmiş) ana ekranda bant zemini kalkar, yazı vurgu rengini alır
@@ -283,6 +274,7 @@ struct KucukWidget: View {
                 .foregroundStyle(mod == .fullColor ? Color.white : Color.primary).padding(.horizontal, 6).padding(.vertical, 3)
                 .background(mod == .fullColor ? Renk.bant : Color.clear).widgetAccentable()
             Text(k.ad).font(.system(size: 28, weight: .bold)).foregroundStyle(mod == .fullColor ? Renk.murekkep : Color.primary).minimumScaleFactor(0.6).lineLimit(1)
+            Text(simdi).font(.system(size: 10, weight: .semibold)).foregroundStyle(mod == .fullColor ? Renk.soluk : Color.secondary).lineLimit(1).minimumScaleFactor(0.7)
             Text(saatte(k.saat)).font(.system(size: 13)).foregroundStyle(mod == .fullColor ? Renk.soluk : Color.secondary)
             Spacer(minLength: 0)
             Text(k.zaman, style: .timer).font(.system(size: 24, weight: .bold)).monospacedDigit().foregroundStyle(mod == .fullColor ? Renk.murekkep : Color.primary)
@@ -372,6 +364,7 @@ struct OrucSaglayici: TimelineProvider {
         OrucKaydi(date: .now, oruc: Vakit.Oruc(iftar: true, hedef: .now.addingTimeInterval(5400), gun: 12), kalanGun: 0, ilAdi: "İstanbul")
     }
     func getSnapshot(in context: Context, completion: @escaping (OrucKaydi) -> Void) {
+        if context.isPreview { completion(placeholder(in: context)); return }   // galeride beklemeden
         Task { @MainActor in completion(kayit(await yer(), .now)) }
     }
     func getTimeline(in context: Context, completion: @escaping (Timeline<OrucKaydi>) -> Void) {
@@ -395,7 +388,8 @@ struct OrucSaglayici: TimelineProvider {
     /// Konum: tek seferlik, alınamazsa son bilinen, o da yoksa İstanbul (vakit widget'ıyla aynı sıra)
     @MainActor private func yer() async -> (lat: Double, lon: Double, ad: String) {
         let d = UserDefaults.standard
-        if let l = await TekKonum().al() { return (l.coordinate.latitude, l.coordinate.longitude, d.string(forKey: "wSonAd") ?? tr("Konumum", "My location")) }
+        if let o = OrtakVeri.oku(), o.il == true, let lat = o.lat, let lon = o.lon { return (lat, lon, o.ad ?? tr("Konumum", "My location")) }
+        if let l = await TekKonum().al() { return (l.coordinate.latitude, l.coordinate.longitude, d.string(forKey: "wSonAd2") ?? tr("Konumum", "My location")) }
         return await TekKonum.yedekYer()
     }
 }
@@ -521,16 +515,17 @@ final class TekKonum: NSObject, CLLocationManagerDelegate {
     static func yedekYer() async -> (lat: Double, lon: Double, ad: String) {
         let d = UserDefaults.standard
         if let o = OrtakVeri.oku(), let lat = o.lat, let lon = o.lon {
-            let eskiLat = d.object(forKey: "wOrtakLat") as? Double, eskiLon = d.object(forKey: "wOrtakLon") as? Double
-            var ad = d.string(forKey: "wOrtakAd")
+            if let ad = o.ad, !ad.isEmpty { return (lat, lon, ad) }
+            let eskiLat = d.object(forKey: "wOrtakLat2") as? Double, eskiLon = d.object(forKey: "wOrtakLon2") as? Double
+            var ad = d.string(forKey: "wOrtakAd2")
             if ad == nil || eskiLat == nil || abs((eskiLat ?? 0) - lat) + abs((eskiLon ?? 0) - lon) > 0.01 {
                 ad = await sehirAdi(CLLocation(latitude: lat, longitude: lon))
-                if let ad { d.set(ad, forKey: "wOrtakAd"); d.set(lat, forKey: "wOrtakLat"); d.set(lon, forKey: "wOrtakLon") }
+                if let ad { d.set(ad, forKey: "wOrtakAd2"); d.set(lat, forKey: "wOrtakLat2"); d.set(lon, forKey: "wOrtakLon2") }
             }
             return (lat, lon, ad ?? tr("Konumum", "My location"))
         }
-        if let lat = d.object(forKey: "wSonLat") as? Double, let lon = d.object(forKey: "wSonLon") as? Double {
-            return (lat, lon, d.string(forKey: "wSonAd") ?? tr("Konumum", "My location"))
+        if let lat = d.object(forKey: "wSonLat2") as? Double, let lon = d.object(forKey: "wSonLon2") as? Double {
+            return (lat, lon, d.string(forKey: "wSonAd2") ?? tr("Konumum", "My location"))
         }
         let (lat, lon) = Vakit.koord[33]
         return (lat, lon, tr("İstanbul · konumunu uygulamada seç", "Istanbul · set location in app"))
@@ -539,6 +534,7 @@ final class TekKonum: NSObject, CLLocationManagerDelegate {
     /// Şehir/ilçe adı (CLGeocoder; ağ yoksa nil)
     static func sehirAdi(_ l: CLLocation) async -> String? {
         let p = try? await CLGeocoder().reverseGeocodeLocation(l, preferredLocale: Locale(identifier: "tr_TR")).first
-        return p?.administrativeArea ?? p?.locality ?? p?.subAdministrativeArea
+        // İlçe önce (ör. Bahçelievler); il merkezinde ilçe yoksa il. Eskiden önce il yazılıyordu: hep "İstanbul" görünüyordu.
+        return p?.subAdministrativeArea ?? p?.locality ?? p?.administrativeArea
     }
 }

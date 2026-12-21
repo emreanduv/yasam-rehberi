@@ -14,6 +14,7 @@ import { gununOgudu, yolPlani, ramazanMi } from "./ogut.js";
 import * as DN from "./dinle.js";
 import * as HB from "./hutbe.js";
 import * as WV from "./widget-veri.js";
+import { ILLER, ILLER_SIRALI } from "./iller.js";
 import { RAHLE as RAHLE_CIZIM, BANT, KONU } from "./cizim.js";
 
 // ---------------------------------------------------------------------------
@@ -834,6 +835,9 @@ function settingsView() {
   return `${topbar("Geri")}
   <section class="band"><div class="eyebrow">Ayarlar</div><h1>Kaynaklar ve görünüm</h1></section>
   <main class="content">
+    <section class="panel"><div class="panel-h">Konum</div><div class="panel-b">
+      <div>${S.konum ? `${EN ? "Prayer times, notifications and widgets use" : "Vakitler, bildirimler ve widget'lar şu yere göre"}: <b>${esc(konumAdi(S.konum))}</b>` : (EN ? "No location yet; times are not calculated." : "Henüz konum yok; vakitler hesaplanmıyor.")}</div>
+      ${konumSecici("ay-msg")}</div></section>
     <section class="panel"><div class="panel-h">Gösterilecek mealler</div><div>
       ${E.meals.map((t) => row(esc(E.source(t).name), "meal:" + t, S.meals.includes(t))).join("")}</div></section>
     <section class="panel"><div class="panel-h">Görünüm</div><div>
@@ -918,12 +922,21 @@ function compassSvg() {
   </svg>`;
 }
 
+// Konum seçimi: telefonun konumu ya da 81 ilden biri (konum izni olmadan da; widget ve bildirimler aynı yeri kullanır)
+function konumAdi(pos) { return pos?.il ? ILLER[pos.il - 1][0] : (EN ? "Your location" : "Bulunduğun yer"); }
+function konumSecici(msgId = "nz-msg") {
+  const secili = S.konum?.il || "";
+  return `<div class="konum-sec"><button class="btn-go" data-act="konum">${ICON.compass}${EN ? "Use my location" : "Konumumu kullan"}</button>
+    <label class="konum-il"><span>${EN ? "or choose a province" : "ya da il seç"}</span><select data-act="il-sec" aria-label="${EN ? "Province" : "İl"}">
+      <option value="">${secili ? "" : "—"}</option>${ILLER_SIRALI.map(([n, ad]) => `<option value="${n}"${n === secili ? " selected" : ""}>${esc(ad)}</option>`).join("")}</select></label>
+    <div class="kb-msg" id="${msgId}"></div></div>`;
+}
+
 function vakitPanel(pos) {
   if (!pos) {
     return `<section class="panel"><div class="panel-h">Bugünün vakitleri</div><div class="panel-b nz-empty">
       <div>Vakitleri hesaplamak için bulunduğun yeri bilmemiz gerekiyor. Konum yalnızca bu telefonda kullanılır.</div>
-      <button class="btn-go" data-act="konum">${ICON.compass}Konumumu kullan</button>
-      <div class="kb-msg" id="nz-msg"></div></div></section>`;
+      ${konumSecici()}</div></section>`;
   }
   const now = new Date();
   const t = V.times(pos.lat, pos.lon, now);
@@ -938,7 +951,7 @@ function vakitPanel(pos) {
   return `<section class="panel"><div class="panel-h">Bugünün vakitleri<span class="nz-date">${esc(dateStr)}${h ? ` · ${h.gun} ${h.ayAdi} ${h.yil}` : ""}</span></div>
     <div class="nz-next"><div class="eyebrow-d">Sıradaki · ${esc(nx.ad)} ${V.hhmm(nx.at)}</div><div class="nz-count" id="nz-count">${V.sayac(nx.at - now)}</div></div>
     <div class="rows">${rows}</div>
-    <div class="panel-b nz-foot">Konum: ${pos.lat.toFixed(2)}, ${pos.lon.toFixed(2)} · <a href="#" data-act="konum">Konumu güncelle</a><br>
+    <div class="panel-b nz-foot">Konum: ${esc(konumAdi(pos))}${pos.il ? "" : ` (${pos.lat.toFixed(2)}, ${pos.lon.toFixed(2)})`} · <a href="#" data-act="konum">Konumu güncelle</a><br>
     Vakitler telefonda Diyanet yöntemiyle hesaplanır; resmî takvimle 1–2 dakikalık fark olabilir.</div></section>`;
 }
 
@@ -1271,15 +1284,30 @@ function kibleRender(statik = false) {
   $("kb-msg").textContent = "Yeşil ok yukarıyı gösterdiğinde Kâbe yönündesin.";
 }
 
+/** İl seçildi: il merkezinin koordinatı kullanılır (konum izni gerekmez) */
+async function ilSec(n) {
+  const x = ILLER[n - 1]; if (!x) return;
+  S.konum = { lat: x[1], lon: x[2], il: n, t: Date.now() };
+  await store.set("settings", S);
+  saglikBildirimKur().catch(() => {}); saatBildirimKur().catch(() => {});
+  widgetVeri();
+  await bildirimKur(); route();
+  toast(EN ? `Location: ${x[0]}` : `Konum: ${x[0]}`);
+}
+document.addEventListener("change", (e) => {
+  const el = e.target.closest?.('select[data-act="il-sec"]');
+  if (el && el.value) ilSec(Number(el.value)).catch(() => {});
+});
+
 // Widget'lar uygulamayla aynı konumu, dili ve vakitleri göstersin (widget-veri.js)
-function widgetVeri() { WV.yaz(store, S.konum, EN ? "en" : "tr").catch(() => {}); }
+function widgetVeri() { WV.yaz(store, S.konum && { ...S.konum, ad: S.konum.il ? ILLER[S.konum.il - 1][0] : null }, EN ? "en" : "tr").catch(() => {}); }
 
 async function konumAl(msgId) {
   const msg = (t) => { const el = document.getElementById(msgId); if (el) el.textContent = t; };
   msg("Konum alınıyor…");
   try {
     const p = await K.getPosition();
-    S.konum = { lat: p.lat, lon: p.lon, t: Date.now() };
+    S.konum = { lat: p.lat, lon: p.lon, t: Date.now() };   // GPS (il seçimi varsa kalkar)
     saglikBildirimKur().catch(() => {});
     saatBildirimKur().catch(() => {});
     await store.set("settings", S);
@@ -1581,7 +1609,7 @@ document.addEventListener("click", async (e) => {
     await mirasDegisti();
   }
   else if (act === "kible") { kibleStart(); }
-  else if (act === "konum") { e.preventDefault(); if (await konumAl("nz-msg")) { await bildirimKur(); route(); } }
+  else if (act === "konum") { e.preventDefault(); if (await konumAl(el.closest(".konum-sec")?.querySelector(".kb-msg")?.id || "nz-msg")) { await bildirimKur(); route(); } }
   else if (act === "vdeneme") {
     if (await B.izinIste()) { if (await B.deneme(ayarVakit().ses)) toast("5 saniye içinde deneme bildirimi gelecek"); }
     else toast("Bildirim izni verilmedi");

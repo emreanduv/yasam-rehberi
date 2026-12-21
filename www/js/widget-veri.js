@@ -32,8 +32,9 @@ export async function yaz(store, konum, dil, simdi = Date.now()) {
   const lon = konum && Number.isFinite(konum.lon) ? +konum.lon.toFixed(4) : null;
   const g0 = trGun(simdi), bugun = `${g0.y}-${pad(g0.m)}-${pad(g0.d)}`;
   const yasli = !eski?.gun0 || (Date.parse(bugun) - Date.parse(eski.gun0)) / 864e5 > 30;
-  if (eski && eski.surum === SURUM && eski.lat === lat && eski.lon === lon && eski.dil === dil && !yasli) return false;
-  const veri = { surum: SURUM, lat, lon, dil, yazildi: simdi };
+  const ad = konum?.ad || null;   // il seçildiyse il adı; GPS'te widget adı kendisi bulur
+  if (eski && eski.surum === SURUM && eski.lat === lat && eski.lon === lon && eski.dil === dil && (eski.ad || null) === ad && !yasli) return false;
+  const veri = { surum: SURUM, lat, lon, dil, ad, yazildi: simdi };
   if (lat != null) Object.assign(veri, tablo(lat, lon, simdi));
   await store.set("widget", veri);
   return true;

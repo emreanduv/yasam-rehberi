@@ -62,7 +62,7 @@ public class VakitWidget extends AppWidgetProvider {
     }
 
     /** Uygulamanın kaydettikleri: konum (settings.konum), dil ve vakit tablosu (widget). */
-    static final class Veri { double lat, lon; boolean konumVar, en; JSONObject tablo; }
+    static final class Veri { double lat, lon; boolean konumVar, en; String ad; JSONObject tablo; }
 
     static Veri veri(Context c) {
         Veri v = new Veri();
@@ -80,6 +80,7 @@ public class VakitWidget extends AppWidgetProvider {
             if (w != null) {
                 JSONObject j = new JSONObject(w);
                 v.en = "en".equals(j.optString("dil"));
+                if (!j.isNull("ad") && !j.optString("ad").isEmpty()) v.ad = j.optString("ad");   // uygulamada seçilen il
                 // tablo yalnız aynı konum için geçerli (konum değişip tablo yazılmadan önce yanlış vakit göstermesin)
                 if (v.konumVar && j.has("v") && Math.abs(j.optDouble("lat", 999) - v.lat) < 0.001 && Math.abs(j.optDouble("lon", 999) - v.lon) < 0.001)
                     v.tablo = j;
@@ -143,7 +144,7 @@ public class VakitWidget extends AppWidgetProvider {
         r.setTextViewText(R.id.w_ad, v.en ? AD_EN[d.siradaki] : Vakit.AD[d.siradaki]);
         int dk = d.liste[d.siradaki];
         r.setTextViewText(R.id.w_saat, v.en ? "at " + Vakit.hhmm(dk) : Vakit.hhmm(dk) + ek(dk));
-        String yer = v.konumVar ? yerAdi(c, v) : null;
+        String yer = v.konumVar ? (v.ad != null ? v.ad : yerAdi(c, v)) : null;
         r.setTextViewText(R.id.w_yer, v.konumVar
                 ? (yer != null ? yer : (v.en ? "Your location" : "Konumuna göre"))
                 : (v.en ? "Istanbul · set your location in the app" : "İstanbul · uygulamada konumunu seç"));
@@ -199,7 +200,7 @@ public class VakitWidget extends AppWidgetProvider {
                 if (l != null && !l.isEmpty()) {
                     Address a = l.get(0);
                     String il = a.getAdminArea(), ilce = a.getSubAdminArea();
-                    if (il != null && ilce != null && !ilce.equalsIgnoreCase(il)) bulunan = ilce + ", " + il;
+                    if (ilce != null) bulunan = ilce;            // ilçe (ör. Bahçelievler), widget'a sığar
                     else if (il != null) bulunan = il;
                     else if (a.getLocality() != null) bulunan = a.getLocality();
                 }

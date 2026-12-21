@@ -1,6 +1,7 @@
 import UIKit
 import Capacitor
 import WidgetKit
+import Security
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -248,6 +249,8 @@ enum WidgetOrtak {
               let j = try? JSONSerialization.jsonObject(with: d) as? [String: Any] else { return false }
         var kayit: [String: Any] = ["dil": (j["dil"] as? String) ?? "tr"]
         if let lat = j["lat"] as? Double, let lon = j["lon"] as? Double { kayit["lat"] = lat; kayit["lon"] = lon }
+        // Uygulamada il seçildiyse adı ve "il" işareti: widget o zaman kendi konumunu değil bu seçimi kullanır
+        if let ad = j["ad"] as? String, !ad.isEmpty { kayit["ad"] = ad; kayit["il"] = true }
         guard let veri = try? JSONSerialization.data(withJSONObject: kayit, options: [.sortedKeys]) else { return false }
         let q: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: servis, kSecAttrAccount as String: "veri",
                                 kSecAttrSynchronizable as String: kCFBooleanFalse as Any]

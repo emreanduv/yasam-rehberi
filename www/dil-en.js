@@ -911,5 +911,9 @@ window.DIL_EN = {
 "Görüntü": "Display",
 "Otomatik cihaza göre seçer; Düşük pil ve ısı için hafif çizer": "Automatic picks by device; Low draws lightly to save battery and heat",
 "kuruluş {0}": "founded {0}",
-"İbadet": "Worship"
+"İbadet": "Worship",
+"Konum": "Location",
+"Konum: {0}": "Location: {0}",
+"Bulunduğun yer": "Your location",
+"Henüz konum yok; vakitler hesaplanmıyor.": "No location yet; times are not calculated."
 };

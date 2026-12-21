@@ -3,6 +3,7 @@
 // (Denetim, 14 Aralık 2026: eski elle yazılmış hesap akşam ve yatsıda telefondan 1 dk sapıyordu; artık ikisi aynı.)
 import Adhan
 import Foundation
+import Security
 
 enum Vakit {
     static let ad = ["İmsak", "Güneş", "Öğle", "İkindi", "Akşam", "Yatsı"]
@@ -158,5 +159,41 @@ enum Vakit {
     static func diniGun(_ now: Date = Date()) -> String? {
         let g = trGun(now)
         return diniGunler[String(format: "%04d-%02d-%02d", g.0, g.1, g.2)]
+    }
+}
+
+
+// MARK: - Ortak veri (uygulama ↔ widget / kadran parçası)
+// Uygulama (telefonda AppDelegate.WidgetOrtak, saatte AnaEkran) seçili yeri ve dili ortak anahtarlığa yazar;
+// widget ve kadran parçası buradan okur. Ağ yok, iCloud'a eşitlenmez. (Tam tarama, 21 Aralık 2026)
+enum OrtakVeri {
+    static let servis = "com.anduv.yasamrehberi.widget"
+    struct Kayit: Codable, Equatable { var lat: Double?; var lon: Double?; var dil: String?; var ad: String?; var il: Bool? }
+    private static var sorgu: [String: Any] {
+        [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: servis, kSecAttrAccount as String: "veri",
+         kSecAttrSynchronizable as String: kCFBooleanFalse as Any]
+    }
+    static func oku() -> Kayit? {
+        var q = sorgu; q[kSecReturnData as String] = true; q[kSecMatchLimit as String] = kSecMatchLimitOne
+        var sonuc: AnyObject?
+        guard SecItemCopyMatching(q as CFDictionary, &sonuc) == errSecSuccess, let d = sonuc as? Data else { return nil }
+        return try? JSONDecoder().decode(Kayit.self, from: d)
+    }
+    /// Değiştiyse yazar, true döner
+    @discardableResult static func yaz(_ k: Kayit) -> Bool {
+        if oku() == k { return false }
+        guard let veri = try? JSONEncoder().encode(k) else { return false }
+        let g: [String: Any] = [kSecValueData as String: veri, kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlock]
+        if SecItemUpdate(sorgu as CFDictionary, g as CFDictionary) == errSecItemNotFound {
+            var ekle = sorgu; ekle.merge(g) { $1 }
+            SecItemAdd(ekle as CFDictionary, nil)
+        }
+        return true
+    }
+    private static var onbellek: (an: Date, en: Bool)?
+    /// Dil (bir dakika önbellekte)
+    static var en: Bool {
+        if let o = onbellek, Date().timeIntervalSince(o.an) < 60 { return o.en }
+        let e = oku()?.dil == "en"; onbellek = (Date(), e); return e
     }
 }
