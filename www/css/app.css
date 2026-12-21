@@ -384,6 +384,11 @@ html, body { overflow-x: hidden; }
 /* ── Bugün sahnesi (1.5): canlı çizilmiş ufuk + üstünde sıradaki vakit ── */
 .sahne { position: relative; height: clamp(300px, 46vh, 420px); overflow: hidden; background: #0c1733; border-bottom: 3px solid var(--gold); isolation: isolate; }
 .sahne canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* G153: gerçek görsel sahne; yazılar okunsun diye üstte ve altta koyu örtü */
+.sahne .fs { position: absolute; inset: 0; z-index: 0; }
+.sahne .fs-kat { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; opacity: 0; transition: opacity 2s ease; }
+.sahne .fs::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,10,22,.55) 0%, rgba(6,10,22,0) 22%, rgba(6,10,22,0) 55%, rgba(6,10,22,.45) 100%); }
+.sahne .fs-mahya { position: absolute; left: 0; right: 0; top: 30%; text-align: center; z-index: 1; font-weight: 700; letter-spacing: 3px; font-size: 13px; color: #ffe9a8; text-shadow: 0 0 6px rgba(255,214,120,.9), 0 0 14px rgba(255,190,80,.6); }
 .sahne-ust { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; gap: 8px; padding: 10px 14px; z-index: 1;
   font-size: 13px; color: #f4efe2; text-shadow: 0 1px 3px rgba(0,0,0,.55); }
 .sahne-hicri { font-weight: 700; color: #f1d78a; }

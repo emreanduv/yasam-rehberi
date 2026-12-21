@@ -9,7 +9,7 @@ import { initCarsi, carsiRoute } from "./carsi.js";
 import { KURAN } from "./ozellik.js";
 import * as RH from "./rehber.js";
 import { KAVRAM_EN } from "./en-kavram.js";
-import { sahneKur } from "./sahne.js";
+import { fotoSahneKur } from "./fotosahne.js";
 import { gununOgudu, yolPlani, ramazanMi } from "./ogut.js";
 import * as DN from "./dinle.js";
 import * as HB from "./hutbe.js";
@@ -453,7 +453,7 @@ function bugunView() {
   }
   return `${topbar()}
   <section class="sahne" aria-label="${esc(tarih)}">
-    <canvas id="bg-sahne" aria-hidden="true"></canvas>
+    <div id="bg-sahne" class="fs" aria-hidden="true"></div>
     <div class="sahne-ust"><span class="sahne-tarih">${esc(tarih)}</span>${h ? `<span class="sahne-hicri">${h.gun} ${esc(h.ayAdi)} ${h.yil}</span>` : ""}</div>
     ${sahneKart}
   </section>
@@ -850,7 +850,7 @@ function settingsView() {
       <div class="panel-b" style="font-size:13px;line-height:1.5;color:#3d382d;border-top:1px solid var(--panel-line)">
         ${EN ? "English translations: Marmaduke Pickthall (1930, public domain; text from Tanzil.net via the open quran-api project) and Saheeh International by the Noor International Center (QuranEnc.com, version 1.1.2), both shown without any change." : `Mealler ve tefsir <a href="https://quranenc.com">QuranEnc.com</a>'dan alınmıştır ve hiçbir değişiklik yapılmadan gösterilir.`}
         ${linkTanzil(E.core.meta.arabic_credit)}
-        <br>${EN ? `Adhan notification sound: <a href="https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg">“Beautiful adhan”</a>, Adam-synagda, Wikimedia Commons (CC0, public domain); first 30 seconds. “Prayer-time announcement” recordings: AI speech synthesis (ElevenLabs, our own voice model). Audio translation: the Turkish translation by the Rowwad Translation Center (QuranEnc), word for word; AI speech synthesis (ElevenLabs, our own voice model); it is not a Qur'an recitation. Friday sermon: the title and a short opening quote, unchanged and credited, from the public sermon list of the Presidency of Religious Affairs of Türkiye; the full text and audio open on its official website.` : `Ezan bildirim sesi: <a href="https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg">“Beautiful adhan”</a>, Adam-synagda, Wikimedia Commons (CC0, kamu malı); ilk 30 saniyesi. "Vakit anonsu" kayıtları: yapay zekâ ses sentezi (ElevenLabs, kendi ses modelimiz). Sesli meal: Rowwad Tercüme Merkezi meali (QuranEnc), kelimesi kelimesine; yapay zekâ ses sentezi (ElevenLabs, kendi ses modelimiz); Kur'an tilaveti değildir. Cuma hutbesi: başlık ve girişten kısa alıntı, Diyanet İşleri Başkanlığı'nın herkese açık hutbe listesinden değiştirilmeden ve kaynak gösterilerek; tam metin ve ses Başkanlığın resmî sitesinde açılır.`}
+        <br>${EN ? `Adhan notification sound: <a href="https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg">“Beautiful adhan”</a>, Adam-synagda, Wikimedia Commons (CC0, public domain); first 30 seconds. “Prayer-time announcement” recordings: AI speech synthesis (ElevenLabs, our own voice model). Audio translation: the Turkish translation by the Rowwad Translation Center (QuranEnc), word for word; AI speech synthesis (ElevenLabs, our own voice model); it is not a Qur'an recitation. Friday sermon: the title and a short opening quote, unchanged and credited, from the public sermon list of the Presidency of Religious Affairs of Türkiye; the full text and audio open on its official website. Today screen background: photorealistic images made with AI (ElevenLabs: Seedream 5 Pro and GPT Image, 21 December 2026) of an imagined seaside city; not a photograph of a real place.` : `Ezan bildirim sesi: <a href="https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg">“Beautiful adhan”</a>, Adam-synagda, Wikimedia Commons (CC0, kamu malı); ilk 30 saniyesi. "Vakit anonsu" kayıtları: yapay zekâ ses sentezi (ElevenLabs, kendi ses modelimiz). Sesli meal: Rowwad Tercüme Merkezi meali (QuranEnc), kelimesi kelimesine; yapay zekâ ses sentezi (ElevenLabs, kendi ses modelimiz); Kur'an tilaveti değildir. Cuma hutbesi: başlık ve girişten kısa alıntı, Diyanet İşleri Başkanlığı'nın herkese açık hutbe listesinden değiştirilmeden ve kaynak gösterilerek; tam metin ve ses Başkanlığın resmî sitesinde açılır. Bugün ekranının arka planı: yapay zekâyla üretilmiş fotoğraf gerçekliğinde görseller (ElevenLabs: Seedream 5 Pro ve GPT Image, 21 Aralık 2026), kurgu bir kıyı şehri; gerçek bir yerin fotoğrafı değildir.`}
       </div>
     </section>
     ${EN ? "" : `<a class="btn-go btn-dark" href="https://quranenc.com/tr/browse/turkish_rwwad">${ICON.note}Mealle ilgili not gönder</a>`}
@@ -1252,7 +1252,7 @@ function namazMount() {
     const now = new Date(), h = V.hicri(now), dini = V.diniGunler(now, 1)[0];
     const kandil = dini && dini.kalanGun === 0 && /Kandil|Kadir/.test(dini.ad);
     const yer = pos || { lat: 41.0086, lon: 28.9802 };   // konum yoksa İstanbul ufku
-    window.__sahne = sahneKur(cv, { lat: yer.lat, lon: yer.lon, hicriGun: h?.gun, mahya: h?.ramazan ? "HOŞ GELDİN RAMAZAN" : kandil ? "KANDİL MÜBAREK" : null });
+    window.__sahne = fotoSahneKur(cv, { lat: yer.lat, lon: yer.lon, hicriGun: h?.gun, mahya: h?.ramazan ? "HOŞ GELDİN RAMAZAN" : kandil ? "KANDİL MÜBAREK" : null });
   }
   if (pos) kibleRender(true);
   bildirimDurum();
