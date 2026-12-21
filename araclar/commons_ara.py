@@ -16,9 +16,10 @@ for q in sys.argv[2:]:
     d = json.loads(al(API + urllib.parse.urlencode({"action": "query", "generator": "search", "gsrsearch": q + " filetype:bitmap", "gsrnamespace": 6,
         "gsrlimit": 40, "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiextmetadatafilter": "LicenseShortName|Artist|LicenseUrl",
         "iiurlwidth": 1200, "format": "json"})))
-    for p in d.get("query", {}).get("pages", {}).values():
+    pg = d.get("query", {}).get("pages", {}); print(q, "->", len(pg), "sonuç", list(d.keys()))
+    for p in pg.values():
         ii = p["imageinfo"][0]; m = ii.get("extmetadata", {})
-        lic = m.get("LicenseShortName", {}).get("value", "")
+        lic = m.get("LicenseShortName", {}).get("value", ""); print("  ", ii["width"], lic, p["title"][5:60])
         if not IZIN.match(lic) or YASAK.search(lic.replace("CC BY", "")) or ii["width"] < 2000: continue
         if any(x["baslik"] == p["title"] for x in liste): continue
         ad = f"{len(liste):03d}.jpg"
