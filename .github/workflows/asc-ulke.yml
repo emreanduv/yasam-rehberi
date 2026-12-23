@@ -1,0 +1,24 @@
+name: App Store ülke erişilebilirliği
+# Uygulamanın hangi ülkelerde satışta olduğunu raporlar; "ulkeler" doluysa o ülkeleri açar (hiçbir ülkeyi kapatmaz).
+on:
+  workflow_dispatch:
+    inputs:
+      bundle: { description: "Bundle ID", default: "com.anduv.yasamrehberi" }
+      ulkeler: { description: "Açılacak ülkeler (USA,GBR,... ya da HEPSI; boş = yalnız rapor)", default: "USA" }
+permissions: { contents: read }
+env:
+  ASC_KEY_ID: DJSHKK6T3P
+  ASC_ISSUER_ID: f4943ef8-df6f-42c8-a561-58554097ea35
+jobs:
+  ulke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyjwt cryptography requests
+      - name: App Store Connect anahtarı
+        env: { P8: "${{ secrets.ASC_KEY_P8 }}" }
+        run: printf '%s' "$P8" > $RUNNER_TEMP/asc.p8
+      - name: Ülkeler
+        env: { ASC_KEY_PATH: "${{ runner.temp }}/asc.p8", BUNDLE: "${{ inputs.bundle }}", ULKELER: "${{ inputs.ulkeler }}" }
+        run: python tools/asc_ulke.py "$BUNDLE" "$ULKELER"
