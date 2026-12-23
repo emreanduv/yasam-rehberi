@@ -1,6 +1,5 @@
+- Simpler menu and My basket: scan barcodes and see how much of this month is Türkiye-barcoded. Tips from our table, neighbourhood and bazaar.
 Fixed stutter while music is playing; smooth again.
-
 - Readability: no light text on light backgrounds, clear in both themes.
 - Widget: correct times for tomorrow after Isha, refreshes at midnight and with the screen off.
 - Automatic location: your district and province are found by themselves; times and widgets follow when you move.
-- Widget renewed: uses the location you chose in the app, shows the same minute as the app and updates as soon as a prayer time begins; tomorrow's times after Isha.
