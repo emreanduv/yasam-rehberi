@@ -611,3 +611,6 @@ html[data-tema="gece"] .ims tr.on td small { color: #EEF1F6; }
 .c-k-bir b { text-decoration: line-through; text-decoration-thickness: 1px; }
 .c-kayit-d { display: flex; gap: 6px; }
 .c-muavin .meta { font-weight: 700; color: var(--ink); }
+.c-okut-buyuk { width: 100%; min-height: 56px; font-size: 18px; justify-content: center; margin-bottom: 8px; }
+.c-elle { margin-top: 6px; }
+.c-satir-fiyat { width: 76px; padding: 7px 8px; border-radius: 9px; border: 1px solid var(--line, #d8d0bd); background: var(--field); color: var(--ink); font-size: 15px; text-align: right; }

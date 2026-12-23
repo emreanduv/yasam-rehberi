@@ -17,7 +17,7 @@ const IPUCU = {
   tesbih: ["Tesbih", "Ekrana dokundukça sayar; hedef dolunca sıradaki zikre geçer. Esmâ, serbest zikir ve tesbih atölyesi de burada. Sayın yalnız bu telefonda kalır."],
   saat: ["Saat", "Kadranlar, kadran atölyesi, hatırlatıcılar, zamanlayıcı ve kronometre. Vakit ve konum uygulamadan gelir; hatırlatıcılar telefonun kendi bildirimiyle çalışır."],
   sofra: ["Sofra", "Kalori, su, adım, kilo ve sağlık takibi. Serbest Mod'da hemen başla; Program Modu'nda boyuna, kilona ve hedefine göre kişisel hedef ve diyet listesi. Kayıtlar yalnız bu telefonda ve kendi iCloud'unda."],
-  carsi: ["Çarşı", "Reyon reyon markalar ve kaynaklı künyeleri. Alışverişte barkodu okut; aldıysan “Aldım”, vazgeçtiysen “Rafa bıraktım” de, ay sonunda Sepetim defterin hazır olur."],
+  carsi: ["Çarşı", "Reyon reyon markalar ve kaynaklı künyeleri. Alışverişte Okut'a bas, ürünleri arka arkaya okut; ay sonunda Sepetim defterin kendiliğinden hazır olur."],
   miras: ["Miras", "Adım adım ailedekileri gir: feraiz (Hanefî) ve Türk Medeni Kanunu'na göre paylar kesirle ve TL olarak, dayanaklarıyla çıkar."],
   ayarlar: ["Ayarlar", "Nasıl kullanılır, puan verme, arkadaşına önerme, bize yazma ve Verilerimi sil burada."],
 };

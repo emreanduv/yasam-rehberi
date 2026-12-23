@@ -81,26 +81,58 @@ export function barkodBilgi(raw, tam = false) {
 
 // Kamerayla okutma: @capacitor/barcode-scanner (iOS: Apple Vision, Android: ML Kit — cihaz üzerinde, ücretsiz)
 const Scanner = () => (window.Capacitor?.isNativePlatform?.() ? window.Capacitor?.Plugins?.CapacitorBarcodeScanner : null);
+// Sade akış (Emre, 23 Aralık 2026: "Tesla çağında manuel vites satamayız"): Okut'a bir kez basılır, kamera açık kalır;
+// her okunan barkod kendiliğinden sepete "Aldım" diye girer, adı açık veriden kendiliğinden gelir. Vazgeçilen ürün
+// sonra listede tek dokunuşla "Rafa bıraktım" olur. Kamera kapatılınca okutma biter.
 async function kameraIleOkut() {
   const S = Scanner();
   if (!S) return;
-  try {
-    const r = await S.scanBarcode({
-      hint: 17, scanInstructions: "Barkodu çerçevenin içine hizala", scanButton: false, scanText: " ",
-      cameraDirection: 1, scanOrientation: 3, android: { scanningLibrary: "mlkit" },
-    });
-    const code = String(r?.ScanResult || "").replace(/\D/g, "");
-    if (!code) { ctx.toast("Barkod okunamadı"); return; }
-    ui.barkod = code.length === 12 ? "0" + code : code;
-    ui.barkodTam = true;
-    const inp = document.getElementById("cb"); if (inp) inp.value = ui.barkod;
-    const out = document.getElementById("c-barkod-out"); if (out) out.innerHTML = barkodHtml(barkodBilgi(ui.barkod, true));
-    const ek = document.getElementById("c-sepet-ekle"); if (ek) ek.innerHTML = sepetEkleHtml(barkodBilgi(ui.barkod, true));
+  let say = 0;
+  for (;;) {
+    let code = "";
+    try {
+      const r = await S.scanBarcode({
+        hint: 17, scanInstructions: say ? `${say} ürün eklendi · sıradakini okut` : "Barkodu çerçevenin içine hizala", scanButton: false, scanText: " ",
+        cameraDirection: 1, scanOrientation: 3, android: { scanningLibrary: "mlkit" },
+      });
+      code = String(r?.ScanResult || "").replace(/\D/g, "");
+    } catch (err) {
+      if (!/cancel/i.test(String(err?.message || err))) ctx.toast("Kamera açılamadı. İzin verilmediyse telefonun Ayarlar bölümünden kamera iznini aç.");
+      break;
+    }
+    if (!code) break;
+    if (code.length === 12) code = "0" + code;
+    const b = barkodBilgi(code, true);
+    if (b.tip !== "tr" && b.tip !== "diger") { ctx.toast(b.msg); continue; }
+    await sepeteEkle(code, b);
+    say++;
     navigator.vibrate?.(30);
-  } catch (err) {
-    if (/cancel/i.test(String(err?.message || err))) return;   // kullanıcı vazgeçti
-    ctx.toast("Kamera açılamadı. İzin verilmediyse telefonun Ayarlar bölümünden kamera iznini aç.");
+    await new Promise((r) => setTimeout(r, 450));
   }
+  if (say) ctx.rerender();
+}
+
+// Ürün adı açık veriden: Open Food Facts (ODbL). Yalnız barkod gider, kişisel veri gitmez; bulunamazsa ad boş kalır.
+const adOnbellek = {};
+async function urunAdi(b) {
+  if (b in adOnbellek) return adOnbellek[b];
+  const once = sepet.find((x) => x.b === b && x.ad);
+  if (once) return (adOnbellek[b] = once.ad);
+  try {
+    const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${b}.json?fields=product_name_tr,product_name,brands`, { signal: AbortSignal.timeout?.(6000) });
+    const j = await r.json();
+    const p = j?.product || {};
+    const ad = [String(p.brands || "").split(",")[0].trim(), (p.product_name_tr || p.product_name || "").trim()].filter(Boolean).join(" ").slice(0, 60);
+    return (adOnbellek[b] = ad || "");
+  } catch { return ""; }
+}
+async function sepeteEkle(code, b) {
+  const onceF = sepet.find((x) => x.b === code && fiyatli(x));
+  const k = { b: code, tr: b.tip === "tr", f: onceF ? onceF.f : null, n: 1, d: "a", t: Date.now() };
+  sepet = [k, ...sepet].slice(0, MAX_SEPET);
+  await ctx.store.set("carsi-sepet", sepet);
+  ctx.toast(b.tip === "tr" ? "Sepete eklendi · Türkiye barkodlu" : "Sepete eklendi");
+  urunAdi(code).then(async (ad) => { if (ad && !k.ad) { k.ad = ad; await ctx.store.set("carsi-sepet", sepet); if (/^#\/carsi/.test(location.hash)) ctx.rerender(); } });
 }
 
 
@@ -161,20 +193,14 @@ export function csv(kayitlar) {
 const sv = { tip: "ay", k: null };   // Sepetim ekranında seçili dönem
 function sepetEkleHtml(b) {
   if (!b || (b.tip !== "tr" && b.tip !== "diger")) return "";
-  // Aynı barkod daha önce okutulduysa adı ve son fiyatı hazır gelir
-  const once = sepet.find((x) => x.b === ui.barkod && x.ad), onceF = sepet.find((x) => x.b === ui.barkod && fiyatli(x));
-  return `<div class="c-sepet-form">
-    <label class="c-fiyat"><span>Ürün (isteğe bağlı)</span><input id="ca" maxlength="60" placeholder="Örn. süzme yoğurt" autocomplete="off" value="${ctx.esc(once?.ad || "")}"></label>
-    <div class="c-sepet-ekle"><label class="c-fiyat"><span>Fiyat</span><input id="cf" inputmode="decimal" placeholder="₺" autocomplete="off" value="${onceF ? String(onceF.f).replace(".", ",") : ""}"></label>
-      <label class="c-fiyat"><span>Adet</span><input id="cn" inputmode="numeric" value="1" autocomplete="off"></label></div>
-    <div class="c-karar"><button class="btn-go c-aldim" data-act="c-sepete" data-d="a">✓ Aldım</button><button class="btn-light c-biraktim" data-act="c-sepete" data-d="b">✕ Rafa bıraktım</button></div></div>`;
+  return `<div class="c-karar"><button class="btn-go" data-act="c-sepete">${ctx.ICON.mark}Sepete ekle</button></div>`;
 }
 function sepetOzetPanel() {
   const o = ozet(sepet, "ay", ayAnahtar(Date.now()));
   return `<section class="panel"><div class="panel-h">Sepetim · ${ayAdi(o.k)}</div>
     <a class="panel-b c-sepet-ozet" href="#/carsi/sepet">${o.kayit
       ? `<div class="c-sepet-yuzde"><b>%${o.yuzde}</b><span>Türkiye barkodlu</span></div><div class="c-hint">${o.adet} ürün aldın, ${o.trAdet} tanesi 868–869 önekli${o.toplam ? ` · ${tl(o.toplam)} harcama` : ""}${o.birakAdet ? ` · ${o.birakAdet} rafa bırakıldı` : ""}</div>`
-      : `<div class="c-hint">Alışverişte barkodu okut, aldıysan "Aldım", vazgeçtiysen "Rafa bıraktım" de. Ay sonunda defterin hazır olur; kayıt yalnız bu telefonda.</div>`}
+      : `<div class="c-hint">Alışverişte Okut'a bas, ürünleri arka arkaya okut; ay sonunda defterin kendiliğinden hazır olur. Kayıt yalnız bu telefonda.</div>`}
       <span class="meta">›</span></a></section>`;
 }
 function donemler(tip) {
@@ -190,6 +216,7 @@ function sepetView() {
   return `${ctx.topbar()}
   ${band("Çarşı", "Sepetim", "Alışveriş defterin")}
   <main class="content">
+    ${Scanner() ? `<button class="btn-go c-okut-buyuk" data-act="c-kamera">${ICON_KAMERA}Okut</button>` : ""}
     <section class="panel"><div class="panel-b">
       <div class="seg c-donem-seg">${seg("ay", "Ay")}${seg("ceyrek", "Çeyrek")}${seg("yil", "Yıl")}</div>
       <div class="c-donem-gez"><button class="btn-light" data-act="c-donem" data-k="${liste[i + 1] || ""}" ${liste[i + 1] ? "" : "disabled"} aria-label="Önceki dönem">‹</button>
@@ -216,7 +243,7 @@ function sepetView() {
     <section class="panel"><div class="panel-h">Son okuttukların</div><div class="rows">${sonKayit.length ? sonKayit.map((x) => {
       const j = sepet.indexOf(x), d = new Date(x.t), al = alindi(x);
       return `<div class="row c-sepet-kayit ${al ? "c-k-al" : "c-k-bir"}"><span><span class="c-isaret">${al ? "✓" : "✕"}</span> <b>${ctx.esc(x.ad || x.b)}</b> <span class="${x.tr ? "c-ok-t" : "c-info-t"}">${x.tr ? "868–869" : x.b.slice(0, 3)}</span><br><span class="c-hint">${d.toLocaleDateString("tr-TR", { day: "numeric", month: "long" })}${(x.n || 1) > 1 ? ` · ${x.n} adet` : ""}${fiyatli(x) ? ` · ${tl(tutar(x))}` : ""}</span></span>
-        <span class="c-kayit-d"><button class="btn-light" data-act="c-sepet-cevir" data-i="${j}" aria-label="${al ? "Rafa bıraktım yap" : "Aldım yap"}">${al ? "✕" : "✓"}</button><button class="btn-light" data-act="c-sepet-sil" data-i="${j}" aria-label="Sil">Sil</button></span></div>`; }).join("") : `<div class="c-empty-row">Henüz okutulan ürün yok. Çarşı'da "Barkod bak" bölümünden okut ya da yaz, sonra "Aldım" ya da "Rafa bıraktım"a dokun.</div>`}</div></section>
+        <span class="c-kayit-d"><input class="c-satir-fiyat" data-act="c-fiyat" data-i="${j}" inputmode="decimal" placeholder="₺" aria-label="Fiyat (isteğe bağlı)" value="${fiyatli(x) ? String(x.f).replace(".", ",") : ""}"><button class="btn-light" data-act="c-sepet-cevir" data-i="${j}" aria-label="${al ? "Rafa bıraktım yap" : "Aldım yap"}">${al ? "✕" : "✓"}</button><button class="btn-light" data-act="c-sepet-sil" data-i="${j}" aria-label="Sil">Sil</button></span></div>`; }).join("") : `<div class="c-empty-row">Henüz okutulan ürün yok. Okut'a bas, ürünleri arka arkaya okut; hepsi buraya gelir.</div>`}</div></section>
     <a class="btn-light" href="#/carsi">‹ Çarşı</a>
     <div class="made">${ctx.esc(ctx.MAKER)}</div>
   </main>`;
@@ -254,7 +281,7 @@ function initials(n) {
 }
 
 function credits() {
-  return `<div class="credits">Kaynak: <a href="https://www.wikidata.org">Wikidata</a> (CC0), Türkçe Vikipedi kategorileri ve kaynağı belirtilen elle kayıtlar · Güncelleme ${ctx.esc(D.meta.guncelleme.split("-").reverse().join("."))}. Bilgi eksik ya da yanlışsa markanın Wikidata sayfasından herkes düzeltebilir.</div>`;
+  return `<div class="credits">Kaynak: <a href="https://www.wikidata.org">Wikidata</a> (CC0), Türkçe Vikipedi kategorileri ve kaynağı belirtilen elle kayıtlar · Güncelleme ${ctx.esc(D.meta.guncelleme.split("-").reverse().join("."))}. Bilgi eksik ya da yanlışsa markanın Wikidata sayfasından herkes düzeltebilir. Okuttuğun ürünün adı <a href="https://world.openfoodfacts.org">Open Food Facts</a> açık veritabanından gelir (ODbL); oraya yalnız barkod numarası gider.</div>`;
 }
 
 function homeView() {
@@ -265,6 +292,18 @@ function homeView() {
   return `${ctx.topbar()}
   ${band("Çarşı", "Ne alacaksın?", `${D.items.length} marka · ${REYON.length} reyon · kaynaklı bilgi`).replace('<section class="band">', `<section class="band cizimli">${BANT.carsi}`)}
   <main class="content">
+    <section class="panel">
+      <div class="panel-h">Alışveriş</div>
+      <div class="panel-b">
+        ${Scanner() ? `<button class="btn-go c-okut-buyuk" data-act="c-kamera">${ICON_KAMERA}Okut</button>
+        <div class="c-small">Kamera açık kalır; okuttuğun her ürün sepete girer, adı kendiliğinden gelir. Vazgeçtiğini Sepetim'de rafa bırakırsın.</div>` : ""}
+        <div class="search c-elle"><label for="cb" class="sr">Barkod</label>
+          <input id="cb" inputmode="numeric" maxlength="13" data-act="c-barkod" value="${ctx.esc(ui.barkod)}" placeholder="${Scanner() ? "ya da barkodu yaz" : "13 haneli barkod"}"></div>
+        <div id="c-barkod-out">${barkodHtml(b)}</div>
+        <div id="c-sepet-ekle">${sepetEkleHtml(b)}</div>
+      </div>
+    </section>
+    ${sepetOzetPanel()}
     <section class="panel">
       <div class="panel-h">Marka ara</div>
       <div class="panel-b search"><label for="cq" class="sr">Marka adı</label>
@@ -288,18 +327,6 @@ function homeView() {
         <div class="c-hint">${ctx.esc([pick.m, pick.y && `kuruluş ${pick.y}`].filter(Boolean).join(" · ") || "Ayrıntılar için dokun")}</div></div>
       </a>
     </section>
-    <section class="panel">
-      <div class="panel-h">Barkod bak</div>
-      <div class="panel-b">
-        <div class="search"><label for="cb" class="sr">Barkod</label>
-          <input id="cb" inputmode="numeric" maxlength="13" data-act="c-barkod" value="${ctx.esc(ui.barkod)}" placeholder="13 haneli barkod">
-          ${Scanner() ? `<button class="btn-go" data-act="c-kamera" aria-label="Kamerayla okut">${ICON_KAMERA}Okut</button>` : ""}</div>
-        <div id="c-barkod-out">${barkodHtml(b)}</div>
-        <div id="c-sepet-ekle">${sepetEkleHtml(b)}</div>
-        <div class="c-small">Önek, firmanın barkodu hangi ülkede aldığını söyler; ürünün nerede üretildiğini tek başına kanıtlamaz. Emin olmak için ambalajdaki üretim yeri bilgisine bak.</div>
-      </div>
-    </section>
-    ${sepetOzetPanel()}
     <a class="btn-go btn-dark" href="#/carsi/liste">${ctx.ICON.mark} Listem <span class="count">${liste.length}</span></a>
     ${credits()}
     <div class="made">${ctx.esc(ctx.MAKER)}</div>
@@ -400,6 +427,16 @@ export function carsiRoute(parts) {
 // olaylar
 // ---------------------------------------------------------------------------
 if (typeof document !== "undefined") {
+document.addEventListener("change", async (e) => {
+  if (e.target.dataset?.act !== "c-fiyat") return;
+  const i = Number(e.target.dataset.i); if (!sepet[i]) return;
+  const fs = e.target.value.replace(/\s|₺/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", "."), f = Number(fs);
+  const yeni = fs && Number.isFinite(f) && f > 0 && f < 1e6 ? r2(f) : null, b = sepet[i].b;
+  sepet[i] = { ...sepet[i], f: yeni };
+  // Aynı ürünün fiyatı yazılmamış öbür kayıtları da bu fiyatı alır (bir kez yazmak yeter)
+  if (yeni) sepet = sepet.map((x) => (x.b === b && !fiyatli(x) ? { ...x, f: yeni } : x));
+  await ctx.store.set("carsi-sepet", sepet); ctx.rerender();
+});
 document.addEventListener("input", (e) => {
   const act = e.target.dataset.act;
   if (act === "c-filter") {
@@ -421,18 +458,9 @@ document.addEventListener("click", async (e) => {
   if (!el) return;
   if (el.dataset.act === "c-kamera") { kameraIleOkut(); return; }
   if (el.dataset.act === "c-sepete") {
-    const b = barkodBilgi(ui.barkod, ui.barkodTam || ui.barkod.length === 13);
-    if (!b || (b.tip !== "tr" && b.tip !== "diger")) return;
-    const fs = (document.getElementById("cf")?.value || "").replace(/\s|₺/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".");
-    const f = Number(fs), n = Math.max(1, Math.min(999, parseInt(document.getElementById("cn")?.value, 10) || 1));
-    const ad = (document.getElementById("ca")?.value || "").trim().slice(0, 60);
-    const d = el.dataset.d === "b" ? "b" : "a";
-    const k = { b: ui.barkod, tr: b.tip === "tr", f: fs && Number.isFinite(f) && f > 0 && f < 1e6 ? r2(f) : null, n, d, t: Date.now() };
-    if (ad) k.ad = ad;
-    sepet = [k, ...sepet].slice(0, MAX_SEPET);
-    await ctx.store.set("carsi-sepet", sepet);
-    navigator.vibrate?.(d === "a" ? 20 : [10, 40, 10]);
-    ctx.toast(d === "a" ? (b.tip === "tr" ? "Aldım · Türkiye barkodlu" : "Aldım") : "Rafa bıraktım");
+    const b = barkodBilgi(ui.barkod, true);
+    if (b.tip !== "tr" && b.tip !== "diger") return;
+    await sepeteEkle(ui.barkod, b);
     ui.barkod = ""; ui.barkodTam = false;
     ctx.rerender();
     return;
