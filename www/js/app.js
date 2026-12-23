@@ -119,7 +119,7 @@ function toast(msg) {
   setTimeout(() => t.remove(), 1800);
 }
 
-const mealsOn = () => S.meals.filter((t) => E.meals.includes(t));
+const mealsOn = () => (Array.isArray(S.meals) ? S.meals : E.meals).filter((t) => E.meals.includes(t));   // ilk açılışta (İngilizce) S.meals henüz kurulmamış olabilir
 
 // Ana sayfa dışındaki her ekranda sol üstte geri düğmesi olur (sekmeler değişse de geçerli kalsın diye)
 // Alt menüdeki bölümlerin kendisi "ana sayfa" sayılır (Geri düğmesi yerine uygulama adı)
