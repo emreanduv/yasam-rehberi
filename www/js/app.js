@@ -13,6 +13,7 @@ import { fotoSahneKur } from "./fotosahne.js";
 import { gununOgudu, yolPlani, ramazanMi } from "./ogut.js";
 import * as DN from "./dinle.js";
 import * as HB from "./hutbe.js";
+import * as YB from "./yeni-bolumler.js";
 import * as WV from "./widget-veri.js";
 import { ILLER, ILLER_SIRALI } from "./iller.js";
 import { RAHLE as RAHLE_CIZIM, BANT, KONU } from "./cizim.js";
@@ -22,7 +23,7 @@ import { RAHLE as RAHLE_CIZIM, BANT, KONU } from "./cizim.js";
 // ---------------------------------------------------------------------------
 const APP_NAME = "Yaşam Rehberi";
 const MAKER = "Bir Mr. Anduv! yapımıdır.";
-const VERSION = "1.8.2";
+const VERSION = "1.8.3";
 const EN = !!(window.DIL && window.DIL.kod === "en");   // dil English: Pickthall (1930, kamu malı) ve Saheeh International (QuranEnc.com, izinli; HUKUK.md H6)
 const QURANENC = { rowwad: "turkish_rwwad", ozek: "turkish_shahin", saban: "turkish_shaban", muhtasar: "turkish_mokhtasar" };
 const SHORT = { rowwad: "Rowwad", ozek: "Ali Özek", saban: "Ş. Britiş", pickthall: "Pickthall", saheeh: "Saheeh Intl." };
@@ -161,7 +162,7 @@ function renderNav(active) {
   // Sekmeler bir sıra izler (Emre, 23 Aralık 2026: "bugün, kur'an gibi gidiyorsa önce orada bir ardışıklık, tutarlılık"):
   // vakit (Bugün) → yön (Kıble) → okuma (Kur'an) → zikir (Tesbih). Hayatın gerisi (Sofra, Çarşı, Saat, Miras…) Menü'de.
   const kuranOn = active === "ara" || active === "sure";
-  const menuOn = ["menu", "saat", "miras", "ayar", "sofra", "carsi"].includes(active);
+  const menuOn = ["menu", "saat", "miras", "ayar", "sofra", "carsi", "zekat"].includes(active);
   $nav.innerHTML = item("bugun", "#/", ICON.mosque, "Bugün")
     + item("kible", "#/kible", ICON.compass, "Kıble")
     + (KURAN ? item(kuranOn ? active : "kuran", "#/sureler", ICON.book, "Kur'an") : "")
@@ -240,7 +241,7 @@ function kibleView() {
   return `${topbar()}
   <section class="band"><div class="eyebrow">Kıble</div><h1>Kıble yönü</h1><div class="sub">${pos ? esc(konumAdi(pos)) : "Konum gerekir"}</div></section>
   <main class="content">
-    ${pos ? kiblePanel(pos) : `<section class="panel"><div class="panel-b nz-empty"><div>Kıble yönü için bulunduğun yer gerekiyor. Konum yalnızca bu telefonda kullanılır.</div>${konumSecici("kb-msg")}</div></section>`}
+    ${pos ? kiblePanel(pos) + camiPanel() : `<section class="panel"><div class="panel-b nz-empty"><div>Kıble yönü için bulunduğun yer gerekiyor. Konum yalnızca bu telefonda kullanılır.</div>${konumSecici("kb-msg")}</div></section>`}
     <div class="made">${esc(MAKER)}</div>
   </main>`;
 }
@@ -774,6 +775,7 @@ function surahsView() {
   <section class="band cizimli">${RAHLE.replace('class="cz"', 'class="bant-cizim"')}<div class="eyebrow">Mushaf sırası</div><h1>Sureler</h1></section>
   <main class="content">
     <a class="panel panel-b kuran-sor" href="#/sor">${ICON.search}<span><b>Kur'an'a sor</b><br><span class="mn-hint">Bir konu yaz; üç mealde ayetler yan yana gelsin</span></span><span class="meta">›</span></a>
+    <a class="panel panel-b kuran-sor" href="#/dualar">${ICON.book}<span><b>Kur'an'dan dualar</b><br><span class="mn-hint">Rabbenâ ayetleri: dünya, ahiret, aile, ilim</span></span><span class="meta">›</span></a>
     ${KURAN ? DN.bugunKart() : ""}
     ${hatimKart()}
     <section class="panel"><div class="panel-b search">
@@ -1038,12 +1040,89 @@ function menuView() {
       ${row("#/imsakiye", ICON.clock, "İmsakiye", "Ayın namaz vakitleri")}
       ${row("#/kaza", ICON.mosque, "Kaza namazı", "Yargısız, kendi hızında")}
       ${row("#/hutbe", ICON.book, "Cuma hutbesi", "Bu haftanın hutbesi, kaynağıyla")}
+      ${row("#/zekat", ICON.scale, "Zekât ve fitre", "Nisap, kırkta bir, bu yılın fitresi")}
       ${row("#/saat", ICON.clock, "Saat", "Kadranlar, kadran atölyesi, hatırlatıcılar, zamanlayıcı")}
     </div></section>
+    ${KURAN ? `<section class="panel"><div class="panel-h">Kur'an</div><div class="rows">
+      ${row("#/dualar", ICON.book, "Kur'an'dan dualar", "Rabbenâ ayetleri, mealiyle")}
+      ${row("#/hatim", ICON.kuran || ICON.book, "Hatim", "Kaldığın yer ve hatim sayın")}
+    </div></section>` : ""}
     <section class="panel"><div class="panel-h">Senin</div><div class="rows">
       ${row("#/kaydedilenler", ICON.mark, "Kayıtlı ayetler", "Kaydettiğin ayetler", saved.length ? `<span class="count">${saved.length}</span> ` : "")}
       ${row("#/ayarlar", ICON.gear, "Ayarlar", "Mealler, Arapça metin, tefsir")}
     </div></section>
+    <div class="made">${esc(MAKER)}</div>
+  </main>`;
+}
+
+// ---------------------------------------------------------------------------
+// Kur'an'dan dualar: ayetler uygulamanın kendi verisinden, meal ve kaynağıyla
+// ---------------------------------------------------------------------------
+function duaView() {
+  const tids = mealsOn();
+  const kart = ([s, a]) => {
+    const i = E.indexOf(s, a); if (i === undefined) return "";
+    const v = E.verse(i, tids), [t, txt] = Object.entries(v.texts)[0] || [];
+    return `<a class="row dua-row" href="#/ayet/${s}/${a}">
+      ${S.arabic ? `<div class="arabic dua-ar" lang="ar">${esc(v.arabic)}</div>` : ""}
+      <div class="dua-t">${esc(txt || "")}</div>
+      <div class="dua-k">${esc(v.surahName)} ${s}:${a}${t ? " · " + esc(SHORT[t] || t) : ""}<span class="meta">›</span></div></a>`;
+  };
+  return `${topbar("Geri")}
+  <section class="band"><div class="eyebrow">Kur'an</div><h1>Kur'an'dan dualar</h1><div class="sub">Peygamberlerin ve müminlerin Kur'an'daki duaları</div></section>
+  <main class="content">
+    ${YB.DUALAR.map(([b, l]) => `<section class="panel"><div class="panel-h">${esc(b)}</div><div class="rows">${l.map(kart).join("")}</div></section>`).join("")}
+    <div class="credits">Ayetler ve mealler uygulamadaki Kur'an verisinden gelir; ayete dokununca bütün mealleri ve açıklamasıyla açılır.</div>
+    <div class="made">${esc(MAKER)}</div>
+  </main>`;
+}
+
+// ---------------------------------------------------------------------------
+// Yakındaki camiler (OpenStreetMap)
+// ---------------------------------------------------------------------------
+function camiPanel() {
+  return `<section class="panel" id="cami"><div class="panel-h"><span>Yakındaki camiler</span><span>OpenStreetMap</span></div>
+    <div class="panel-b" id="cami-b">${S.camiAcik ? `<div class="mn-hint">Aranıyor…</div>` : `<div class="mn-hint">En yakın camiler, uzaklığı ve yönüyle. Haritaya yaklaşık konumun gider; mesafe telefonda hesaplanır.</div><button class="btn-go" data-act="cami" style="margin-top:10px">${ICON.mosque}Yakındaki camileri göster</button>`}</div></section>`;
+}
+async function camiYukle() {
+  const box = document.getElementById("cami-b"); if (!box || !S.konum) return;
+  try {
+    const l = await YB.yakinCamiler(S.konum.lat, S.konum.lon);
+    if (!document.getElementById("cami-b")) return;
+    box.innerHTML = l.length ? `<div class="rows">${l.map((c) => `<a class="row mn-row" href="${YB.haritaBag(c)}" target="_blank" rel="noopener"><span class="mn-l"><span class="mn-ic">${ICON.mosque}</span><span><b>${esc(c.ad || "Cami")}</b><br><span class="mn-hint">${YB.mesafeYaz(c.m)} · ${YB.yonAdi(c.yon)}</span></span></span><span class="meta">Harita ›</span></a>`).join("")}</div>
+      <div class="credits">Cami bilgisi: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıcıları (ODbL). Eksik cami varsa haritaya herkes ekleyebilir.</div>`
+      : `<div class="mn-hint">Yakında kayıtlı cami bulunamadı.</div>`;
+  } catch { const b = document.getElementById("cami-b"); if (b) b.innerHTML = `<div class="mn-hint">Camiler şu an yüklenemedi; internet gelince yeniden denenir.</div><button class="btn-light" data-act="cami" style="margin-top:8px">Yeniden dene</button>`; }
+}
+
+// ---------------------------------------------------------------------------
+// Zekât ve fitre
+// ---------------------------------------------------------------------------
+const tlYaz = (x) => Math.round(x).toLocaleString("tr-TR") + " ₺";
+function zekatSonuc(g) {
+  const r = YB.zekatHesap(g);
+  return `<div class="zk-satir"><span>Net varlık</span><b>${tlYaz(r.net)}</b></div>
+    <div class="zk-satir"><span>Nisap (${String(YB.NISAP_GR).replace(".", ",")} gr altın)</span><b>${r.nisapTl ? tlYaz(r.nisapTl) : "altın fiyatını yaz"}</b></div>
+    <div class="zk-sonuc ${r.yukumlu ? "evet" : ""}">${!r.nisapTl ? "Nisabı görmek için gram altın fiyatını yaz." : r.yukumlu ? `Verilecek zekât: <b>${tlYaz(r.zekat)}</b> <small>(kırkta bir)</small>` : "Net varlığın nisabın altında; zekât düşmez."}</div>
+    <div class="zk-satir"><span>Fitre (${YB.FITRE.donem})</span><b>${tlYaz(r.fitre)}</b></div>`;
+}
+function zekatView() {
+  const g = S.zekat || (S.zekat = { kisi: 1 });
+  const alan = (k, ad, ipucu) => `<label class="zk-alan"><span><b>${esc(ad)}</b>${ipucu ? `<br><span class="mn-hint">${esc(ipucu)}</span>` : ""}</span><input inputmode="decimal" data-act="zk" data-k="${k}" value="${g[k] ?? ""}" placeholder="0"></label>`;
+  return `${topbar("Geri")}
+  <section class="band"><div class="eyebrow">Vakit</div><h1>Zekât ve fitre</h1><div class="sub">Hesap yalnız bu telefonda</div></section>
+  <main class="content">
+    <section class="panel"><div class="panel-h">Varlıkların</div><div class="panel-b">
+      ${alan("nakit", "Nakit ve banka (₺)", "Vadesiz, vadeli, döviz hesabının TL karşılığı")}
+      ${alan("altinGr", "Altın (gram)", "Ziynet dahil, 22 ayar karşılığı")}
+      ${alan("altinFiyat", "Gram altın fiyatı (₺)", "Bugünkü fiyat; bir kez yazınca hatırlanır")}
+      ${alan("diger", "Ticari mal, hisse, fon (₺)", "")}
+      ${alan("alacak", "Tahsili umulan alacak (₺)", "")}
+      ${alan("borc", "Borçların (₺)", "Bir yıl içinde ödenecek olanlar")}
+      ${alan("kisi", "Fitre: kişi sayısı", "Kendin ve bakmakla yükümlü olduğun kişiler")}
+    </div></section>
+    <section class="panel"><div class="panel-h">Sonuç</div><div class="panel-b" id="zk-sonuc">${zekatSonuc(g)}</div></section>
+    <div class="credits">Ölçüler Diyanet İşleri Başkanlığı Din İşleri Yüksek Kurulu'nun açıklamasına göredir: nisap ${String(YB.NISAP_GR).replace(".", ",")} gr altın, zekât kırkta bir; fitre ${YB.FITRE.donem} için kişi başı ${YB.FITRE.tl} ₺. Zekât için malın üzerinden bir kamerî yıl geçmiş olması gerekir. Özel durumlar için müftülüğe danışabilirsin.</div>
     <div class="made">${esc(MAKER)}</div>
   </main>`;
 }
@@ -1550,7 +1629,7 @@ function route() {
   const parts = path.split("/").filter(Boolean);
   let html = "", nav = "ara";
   // Kur'an içeriği kapalıyken bu ekranlar yok
-  if (!KURAN && ["sor", "ara", "ayet", "sureler", "sure", "kaydedilenler", "hatim"].includes(parts[0])) { location.replace("#/"); return; }
+  if (!KURAN && ["sor", "ara", "ayet", "sureler", "sure", "kaydedilenler", "hatim", "dualar"].includes(parts[0])) { location.replace("#/"); return; }
   if (parts[0] === "sor") { html = homeView(); }
   if (parts[0] === "ara") {
     const q = (p.get("q") || "").trim();
@@ -1560,6 +1639,8 @@ function route() {
   else if (parts[0] === "ayet") { html = verseView(Number(parts[1]), Number(parts[2])); sonOkunan(Number(parts[1]), Number(parts[2])); }
   else if (parts[0] === "sureler") { html = surahsView(); nav = "sure"; }
   else if (parts[0] === "sure") { html = surahView(Number(parts[1])); nav = "sure"; sonOkunan(Number(parts[1]), Number(p.get("a")) || 1); }
+  else if (parts[0] === "dualar" && KURAN) { html = duaView(); nav = "sure"; }
+  else if (parts[0] === "zekat") { html = zekatView(); nav = "menu"; }
   else if (parts[0] === "hatim") { html = hatimView(); nav = "sure"; }
   else if (parts[0] === "hutbe") { html = HB.hutbeView(topbar, esc, EN); nav = "bugun"; }
   else if (parts[0] === "dinle" && KURAN) { html = DN.dinleView(topbar, (n) => esc(E.surahs[n - 1].name)); nav = "sure"; }
@@ -1581,7 +1662,7 @@ function route() {
   kibleStop();
   $app.innerHTML = html;
   if (!parts[0] || parts[0] === "namaz") namazMount();
-  if (parts[0] === "kible" && S.konum) kibleRender(true);
+  if (parts[0] === "kible" && S.konum) { kibleRender(true); if (S.camiAcik) camiYukle(); }
   renderNav(nav);
   DN.guncelle();
   if (parts[0] !== "kible") window.scrollTo(0, 0);
@@ -1663,6 +1744,7 @@ document.addEventListener("click", async (e) => {
     await mirasDegisti();
   }
   else if (act === "kible") { kibleStart(); }
+  else if (act === "cami") { S.camiAcik = true; await store.set("settings", S); const b = document.getElementById("cami-b"); if (b) b.innerHTML = `<div class="mn-hint">Aranıyor…</div>`; camiYukle(); }
   else if (act === "konum") { e.preventDefault(); if (await konumAl(el.closest(".konum-sec")?.querySelector(".kb-msg")?.id || "nz-msg")) { await bildirimKur(); route(); } }
   else if (act === "vdeneme") {
     if (await B.izinIste()) { if (await B.deneme(ayarVakit().ses)) toast("5 saniye içinde deneme bildirimi gelecek"); }
@@ -1723,6 +1805,13 @@ document.addEventListener("change", async (e) => {
 });
 
 document.addEventListener("input", (e) => {
+  if (e.target.dataset.act === "zk") {
+    const g = S.zekat || (S.zekat = { kisi: 1 });
+    g[e.target.dataset.k] = Number(String(e.target.value).replace(/\./g, "").replace(",", ".")) || 0;
+    const box = document.getElementById("zk-sonuc"); if (box) box.innerHTML = zekatSonuc(g);
+    clearTimeout(window.__zk); window.__zk = setTimeout(() => store.set("settings", S), 400);
+    return;
+  }
   if (e.target.dataset.act === "mr-tutar") {
     const g = mirasGirdi();
     g.tutar = Number(e.target.value.replace(/[^\d]/g, "")) || 0;

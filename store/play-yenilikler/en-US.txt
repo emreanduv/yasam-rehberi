@@ -1,3 +1,4 @@
+- Prayers from the Quran, nearby mosques, zakat and fitra calculator.
 - Tabs follow the day: Today, Qibla, Quran, Tasbih, Menu.
 - Simpler basket: tap Scan once and scan one after another; product names fill in by themselves.
 - Simpler menu and My basket: scan barcodes and see how much of this month is Türkiye-barcoded. Tips from our table, neighbourhood and bazaar.
