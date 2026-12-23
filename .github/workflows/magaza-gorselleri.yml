@@ -4,7 +4,7 @@ on:
     inputs:
       klasor:
         description: "Görsel klasörü (iphone/, ipad/, watch/ içerir)"
-        default: "store/gorseller/v1-vakit"
+        default: "store/gorseller/v17"
       uygulama:
         description: "App Store Connect uygulama no (Yaşam Rehberi 6826874224 · Saat Vitrini 6829435134)"
         default: "6826874224"

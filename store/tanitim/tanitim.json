@@ -1,0 +1,190 @@
+{
+ "kok": "../..",
+ "cikti": "store/tanitim/cikti",
+ "tema": {
+  "arka": "radial-gradient(ellipse at 50% 0%,#1f5a45 0%,#0f3327 55%,#061810 100%)",
+  "baslik": "#f6e7c1",
+  "metin": "#d8ead9",
+  "imza": "#c9a95a",
+  "cerceve": "#c9a95a",
+  "golge": "#041009",
+  "baslikYazi": "Cormorant Garamond",
+  "metinYazi": "PT Sans",
+  "baslikKalin": 700,
+  "boy": 110
+ },
+ "yazi": [
+  [
+   "Cormorant Garamond",
+   700,
+   "www/fonts/cormorant-garamond-latin-700-normal.woff2"
+  ],
+  [
+   "Cormorant Garamond",
+   700,
+   "www/fonts/cormorant-garamond-latin-ext-700-normal.woff2"
+  ],
+  [
+   "PT Sans",
+   600,
+   "www/fonts/pt-sans-latin-700-normal.woff2"
+  ],
+  [
+   "PT Sans",
+   600,
+   "www/fonts/pt-sans-latin-ext-700-normal.woff2"
+  ]
+ ],
+ "kareler": [
+  {
+   "ad": "1-bugun",
+   "tr": [
+    "Namaz vakitleri, konumuna göre",
+    "Sıradaki vakte kalan süre bir bakışta"
+   ],
+   "en": [
+    "Prayer times where you are",
+    "Time left to the next prayer at a glance"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/iphone-tr-1-bugun.png",
+     "en": "store/tanitim/ham/iphone-en-1-bugun.png"
+    },
+    "ipad-13": {
+     "tr": "store/tanitim/ham/ipad-tr-1-bugun.png",
+     "en": "store/tanitim/ham/ipad-en-1-bugun.png"
+    },
+    "play": {
+     "tr": "store/tanitim/ham/iphone-tr-1-bugun.png",
+     "en": "store/tanitim/ham/iphone-en-1-bugun.png"
+    }
+   }
+  },
+  {
+   "ad": "2-sor",
+   "tr": [
+    "Bir kelime yaz, ayetlerde bul",
+    "Birden çok meal yan yana"
+   ],
+   "en": [
+    "Type a word, find it in the verses",
+    "Several translations side by side"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/iphone-tr-2-sor.png",
+     "en": "store/tanitim/ham/iphone-en-2-sor.png"
+    },
+    "ipad-13": {
+     "tr": "store/tanitim/ham/ipad-tr-2-sor.png",
+     "en": "store/tanitim/ham/ipad-en-2-sor.png"
+    },
+    "play": {
+     "tr": "store/tanitim/ham/iphone-tr-2-sor.png",
+     "en": "store/tanitim/ham/iphone-en-2-sor.png"
+    }
+   }
+  },
+  {
+   "ad": "3-sure",
+   "tr": [
+    "114 sure, Arapça ve meal",
+    "Kaldığın yerden okumaya devam et"
+   ],
+   "en": [
+    "All 114 surahs, Arabic and translation",
+    "Pick up reading where you left off"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/iphone-tr-3-sure.png",
+     "en": "store/tanitim/ham/iphone-en-3-sure.png"
+    },
+    "ipad-13": {
+     "tr": "store/tanitim/ham/ipad-tr-3-sure.png",
+     "en": "store/tanitim/ham/ipad-en-3-sure.png"
+    },
+    "play": {
+     "tr": "store/tanitim/ham/iphone-tr-3-sure.png",
+     "en": "store/tanitim/ham/iphone-en-3-sure.png"
+    }
+   }
+  },
+  {
+   "ad": "4-ayet",
+   "tr": [
+    "Her ayet, birden çok mealle",
+    "Arapça metin ve kaynaklı mealler"
+   ],
+   "en": [
+    "Every verse, several translations",
+    "Arabic text and sourced translations"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/iphone-tr-4-ayet.png",
+     "en": "store/tanitim/ham/iphone-en-4-ayet.png"
+    },
+    "ipad-13": {
+     "tr": "store/tanitim/ham/ipad-tr-4-ayet.png",
+     "en": "store/tanitim/ham/ipad-en-4-ayet.png"
+    },
+    "play": {
+     "tr": "store/tanitim/ham/iphone-tr-4-ayet.png",
+     "en": "store/tanitim/ham/iphone-en-4-ayet.png"
+    }
+   }
+  },
+  {
+   "ad": "5-tesbih",
+   "tr": [
+    "Dijital tesbih",
+    "Zikrini say, hedefini koy"
+   ],
+   "en": [
+    "Digital tasbih",
+    "Count your dhikr, set your target"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/iphone-tr-6-tesbih.png",
+     "en": "store/tanitim/ham/iphone-en-6-tesbih.png"
+    },
+    "ipad-13": {
+     "tr": "store/tanitim/ham/ipad-tr-6-tesbih.png",
+     "en": "store/tanitim/ham/ipad-en-6-tesbih.png"
+    },
+    "play": {
+     "tr": "store/tanitim/ham/iphone-tr-6-tesbih.png",
+     "en": "store/tanitim/ham/iphone-en-6-tesbih.png"
+    }
+   }
+  },
+  {
+   "ad": "6-hatim",
+   "tr": [
+    "Hatim takibi",
+    "Okuduğun cüzleri işaretle"
+   ],
+   "en": [
+    "Khatm tracker",
+    "Mark each juz you have read"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/iphone-tr-7-hatim.png",
+     "en": "store/tanitim/ham/iphone-en-7-hatim.png"
+    },
+    "ipad-13": {
+     "tr": "store/tanitim/ham/ipad-tr-7-hatim.png",
+     "en": "store/tanitim/ham/ipad-en-7-hatim.png"
+    },
+    "play": {
+     "tr": "store/tanitim/ham/iphone-tr-7-hatim.png",
+     "en": "store/tanitim/ham/iphone-en-7-hatim.png"
+    }
+   }
+  }
+ ]
+}
