@@ -1,0 +1,21 @@
+{
+  "name": "sofra",
+  "version": "0.1.0",
+  "description": "Sofra — sağlık verisinden form kartı (iOS + Android, Capacitor). Bir Mr. Anduv! yapımıdır.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "python3 -m http.server 8792 --directory www",
+    "test": "node --test test/*.test.js",
+    "sync": "npx cap sync"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.6.9",
+    "@mranduv/saglik": "file:eklenti"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.6.9",
+    "@capacitor/cli": "^7.6.9",
+    "@capacitor/ios": "^7.6.9"
+  }
+}
