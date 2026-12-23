@@ -1,6 +1,5 @@
+- Sade menü ve Sepetim: barkod okut, bu ay ne kadarı Türkiye barkodlu gör. Öğütler sofradan, mahalleden, çarşıdan.
 Müzik açıkken yaşanan takılma giderildi, oyun yeniden akıcı.
-
 - Okunurluk: açık zeminde açık yazı kalmadı, iki temada da net.
 - Widget: yatsıdan sonra yarının vakitleri doğru, gece yarısında yenilenir; ekran kapalıyken de güncellenir.
 - Konum otomatik: bulunduğun yer ilçe ve il adıyla kendiliğinden bulunur, yer değişince vakitler ve widget güncellenir.
-- Widget yenilendi: uygulamada seçtiğin konumu kullanır, uygulamayla aynı dakikayı gösterir, vakit girince hemen güncellenir; yatsıdan sonra yarının vakitleri.

@@ -32,6 +32,8 @@ const ICON_KAMERA = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"
 let D = null;            // { meta, items: [{id,n,r,y,m,w,wp,o,src}] } · src: elle kayıtların kaynağı (Wikidata dışı, id "x-…")
 let loading = null;
 let liste = [];          // kullanıcının listesi (marka kimlikleri)
+let sepet = [];          // okutulan ürünler: {b: barkod, tr: Türkiye öneki mi, f: fiyat ₺ ya da null, t: zaman}
+const MAX_SEPET = 3000;
 let ctx = null;          // app.js'ten gelen yardımcılar
 const ui = { q: "", barkod: "", barkodTam: false };
 
@@ -49,6 +51,7 @@ const isWD = (x) => /^Q\d+$/.test(x.id);   // Wikidata kaydı mı, kaynaklı ell
 export async function initCarsi(c) {
   ctx = c;
   liste = await ctx.store.get("carsi-liste", []);
+  sepet = await ctx.store.get("carsi-sepet", []);
 }
 
 function load() {
@@ -92,11 +95,70 @@ async function kameraIleOkut() {
     ui.barkodTam = true;
     const inp = document.getElementById("cb"); if (inp) inp.value = ui.barkod;
     const out = document.getElementById("c-barkod-out"); if (out) out.innerHTML = barkodHtml(barkodBilgi(ui.barkod, true));
+    const ek = document.getElementById("c-sepet-ekle"); if (ek) ek.innerHTML = sepetEkleHtml(barkodBilgi(ui.barkod, true));
     navigator.vibrate?.(30);
   } catch (err) {
     if (/cancel/i.test(String(err?.message || err))) return;   // kullanıcı vazgeçti
     ctx.toast("Kamera açılamadı. İzin verilmediyse telefonun Ayarlar bölümünden kamera iznini aç.");
   }
+}
+
+
+// ---------------------------------------------------------------------------
+// Sepetim: okutulan ürünler, ay ay (Emre, 23 Aralık 2026: "alışverişlerimizi okutabiliriz, o ay ne kadar destek
+// verdik, paylaşabiliriz"). Dürüst ölçü: 868–869 öneki barkodun Türkiye'deki GS1 kuruluşundan alındığını gösterir,
+// üretim yerini kesin kanıtlamaz; ekranda ve paylaşımda böyle yazar. Veri yalnız cihazda.
+// ---------------------------------------------------------------------------
+const ayAnahtar = (t) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; };
+const AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+const ayAdi = (k) => { const [y, m] = k.split("-").map(Number); return `${AYLAR[m - 1]} ${y}`; };
+const tl = (n) => `${n.toLocaleString("tr-TR", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })} ₺`;
+export function ayOzet(kayitlar, ay) {
+  const a = kayitlar.filter((x) => ayAnahtar(x.t) === ay);
+  const tr = a.filter((x) => x.tr);
+  const fiyatli = a.filter((x) => Number.isFinite(x.f) && x.f > 0);
+  const top = fiyatli.reduce((s, x) => s + x.f, 0), trTop = fiyatli.filter((x) => x.tr).reduce((s, x) => s + x.f, 0);
+  return { ay, adet: a.length, trAdet: tr.length, yuzde: a.length ? Math.round((tr.length / a.length) * 100) : 0,
+    toplam: Math.round(top * 100) / 100, trToplam: Math.round(trTop * 100) / 100, fiyatYuzde: top ? Math.round((trTop / top) * 100) : null, fiyatliAdet: fiyatli.length };
+}
+function sepetEkleHtml(b) {
+  if (!b || (b.tip !== "tr" && b.tip !== "diger")) return "";
+  return `<div class="c-sepet-ekle"><label class="c-fiyat"><span>Fiyat (isteğe bağlı)</span><input id="cf" inputmode="decimal" placeholder="₺" autocomplete="off"></label>
+    <button class="btn-go" data-act="c-sepete">${ctx.ICON.mark}Sepetime ekle</button></div>`;
+}
+function sepetOzetPanel() {
+  const o = ayOzet(sepet, ayAnahtar(Date.now()));
+  return `<section class="panel"><div class="panel-h">Sepetim · ${ayAdi(o.ay)}</div>
+    <a class="panel-b c-sepet-ozet" href="#/carsi/sepet">${o.adet
+      ? `<div class="c-sepet-yuzde"><b>%${o.yuzde}</b><span>Türkiye barkodlu</span></div><div class="c-hint">${o.adet} ürün okuttun, ${o.trAdet} tanesi 868–869 önekli${o.toplam ? ` · ${tl(o.trToplam)} / ${tl(o.toplam)}` : ""}</div>`
+      : `<div class="c-hint">Alışverişte barkodları okut, bu ay ne kadarının Türkiye barkodlu olduğunu gör. Kayıt yalnız bu telefonda kalır.</div>`}
+      <span class="meta">›</span></a></section>`;
+}
+function sepetView() {
+  const buAy = ayAnahtar(Date.now());
+  const aylar = [...new Set([buAy, ...sepet.map((x) => ayAnahtar(x.t))])].sort().reverse();
+  const o = ayOzet(sepet, buAy);
+  const buAyKayit = sepet.filter((x) => ayAnahtar(x.t) === buAy);
+  return `${ctx.topbar()}
+  ${band("Çarşı", "Sepetim", `${ayAdi(buAy)} · ${o.adet} ürün`)}
+  <main class="content">
+    <section class="panel"><div class="panel-h">Bu ay</div><div class="panel-b c-sepet-buyuk">
+      <div class="c-sepet-yuzde buyuk"><b>%${o.yuzde}</b><span>ürünün barkodu Türkiye önekli (868–869)</span></div>
+      ${o.toplam ? `<div class="c-sepet-satir"><span>Fiyatını yazdığın ${o.fiyatliAdet} üründe</span><b>${tl(o.trToplam)} / ${tl(o.toplam)}${o.fiyatYuzde != null ? ` · %${o.fiyatYuzde}` : ""}</b></div>` : ""}
+      <div class="c-small">Önek, barkodun Türkiye'deki GS1 kuruluşundan alındığını gösterir; ürünün nerede üretildiğini tek başına kanıtlamaz. Emin olmak için ambalajdaki üretim yerine bak.</div>
+      ${o.adet ? `<button class="btn-go" data-act="c-sepet-paylas">${ctx.ICON.share || ""}Paylaş</button>` : ""}
+    </div></section>
+    ${aylar.length > 1 ? `<section class="panel"><div class="panel-h">Önceki aylar</div><div class="rows">${aylar.slice(1, 13).map((k) => { const x = ayOzet(sepet, k); return `<div class="row"><span>${ayAdi(k)}</span><span class="meta">${x.adet} ürün · %${x.yuzde}${x.toplam ? ` · ${tl(x.trToplam)}` : ""}</span></div>`; }).join("")}</div></section>` : ""}
+    <section class="panel"><div class="panel-h">Bu ay okuttukların</div><div class="rows">${buAyKayit.length ? buAyKayit.slice(0, 200).map((x) => {
+      const i = sepet.indexOf(x), d = new Date(x.t);
+      return `<div class="row c-sepet-kayit"><span><b>${x.b}</b> <span class="${x.tr ? "c-ok-t" : "c-info-t"}">${x.tr ? "868–869" : x.b.slice(0, 3)}</span><br><span class="c-hint">${d.toLocaleDateString("tr-TR", { day: "numeric", month: "long" })}${Number.isFinite(x.f) && x.f > 0 ? ` · ${tl(x.f)}` : ""}</span></span>
+        <button class="btn-light" data-act="c-sepet-sil" data-i="${i}" aria-label="Sil">Sil</button></div>`; }).join("") : `<div class="c-empty-row">Henüz okutulan ürün yok. Çarşı'da "Barkod bak" bölümünden okut ya da yaz, "Sepetime ekle"ye dokun.</div>`}</div></section>
+    <a class="btn-light" href="#/carsi">‹ Çarşı</a>
+    <div class="made">${ctx.esc(ctx.MAKER)}</div>
+  </main>`;
+}
+export function sepetPaylasMetni(o) {
+  return `${ayAdi(o.ay)} alışverişimde okuttuğum ${o.adet} ürünün %${o.yuzde}'i Türkiye barkodlu (868–869)${o.toplam ? `; harcamamın ${tl(o.trToplam)}'si bu ürünlere gitti` : ""}. Sen de alışverişte barkoda bir bak.\n\n${ctx.APP_NAME}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -161,9 +223,11 @@ function homeView() {
           <input id="cb" inputmode="numeric" maxlength="13" data-act="c-barkod" value="${ctx.esc(ui.barkod)}" placeholder="13 haneli barkod">
           ${Scanner() ? `<button class="btn-go" data-act="c-kamera" aria-label="Kamerayla okut">${ICON_KAMERA}Okut</button>` : ""}</div>
         <div id="c-barkod-out">${barkodHtml(b)}</div>
+        <div id="c-sepet-ekle">${sepetEkleHtml(b)}</div>
         <div class="c-small">Önek, firmanın barkodu hangi ülkede aldığını söyler; ürünün nerede üretildiğini tek başına kanıtlamaz. Emin olmak için ambalajdaki üretim yeri bilgisine bak.</div>
       </div>
     </section>
+    ${sepetOzetPanel()}
     <a class="btn-go btn-dark" href="#/carsi/liste">${ctx.ICON.mark} Listem <span class="count">${liste.length}</span></a>
     ${credits()}
     <div class="made">${ctx.esc(ctx.MAKER)}</div>
@@ -256,6 +320,7 @@ export function carsiRoute(parts) {
   if (parts[1] === "r") return reyonView(parts[2]);
   if (parts[1] === "m") return markaView(parts[2]);
   if (parts[1] === "liste") return listeView();
+  if (parts[1] === "sepet") return sepetView();
   return homeView();
 }
 
@@ -275,6 +340,7 @@ document.addEventListener("input", (e) => {
     ui.barkodTam = false;
     const out = document.getElementById("c-barkod-out");
     if (out) out.innerHTML = barkodHtml(barkodBilgi(ui.barkod));
+    const ek = document.getElementById("c-sepet-ekle"); if (ek) ek.innerHTML = sepetEkleHtml(barkodBilgi(ui.barkod));
   }
 });
 
@@ -282,6 +348,34 @@ document.addEventListener("click", async (e) => {
   const el = e.target.closest("[data-act]");
   if (!el) return;
   if (el.dataset.act === "c-kamera") { kameraIleOkut(); return; }
+  if (el.dataset.act === "c-sepete") {
+    const b = barkodBilgi(ui.barkod, ui.barkodTam || ui.barkod.length === 13);
+    if (!b || (b.tip !== "tr" && b.tip !== "diger")) return;
+    const fs = (document.getElementById("cf")?.value || "").replace(/\s|₺/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".");
+    const f = Number(fs);
+    sepet = [{ b: ui.barkod, tr: b.tip === "tr", f: fs && Number.isFinite(f) && f > 0 && f < 1e6 ? Math.round(f * 100) / 100 : null, t: Date.now() }, ...sepet].slice(0, MAX_SEPET);
+    await ctx.store.set("carsi-sepet", sepet);
+    navigator.vibrate?.(20);
+    ctx.toast(b.tip === "tr" ? "Sepetine eklendi · Türkiye barkodlu" : "Sepetine eklendi");
+    ui.barkod = ""; ui.barkodTam = false;
+    ctx.rerender();
+    return;
+  }
+  if (el.dataset.act === "c-sepet-sil") {
+    const i = Number(el.dataset.i);
+    if (Number.isInteger(i) && sepet[i]) { sepet.splice(i, 1); await ctx.store.set("carsi-sepet", sepet); ctx.rerender(); }
+    return;
+  }
+  if (el.dataset.act === "c-sepet-paylas") {
+    const text = sepetPaylasMetni(ayOzet(sepet, ayAnahtar(Date.now())));
+    const Share = window.Capacitor?.Plugins?.Share;
+    try {
+      if (Share) await Share.share({ title: "Sepetim", text });
+      else if (navigator.share) await navigator.share({ title: "Sepetim", text });
+      else { await navigator.clipboard.writeText(text); ctx.toast("Panoya kopyalandı"); }
+    } catch { /* vazgeçti */ }
+    return;
+  }
   if (el.dataset.act === "c-liste") {
     const id = el.dataset.id;
     liste = liste.includes(id) ? liste.filter((x) => x !== id) : [id, ...liste].slice(0, MAX_LIST);

@@ -22,7 +22,7 @@ import { RAHLE as RAHLE_CIZIM, BANT, KONU } from "./cizim.js";
 // ---------------------------------------------------------------------------
 const APP_NAME = "Yaşam Rehberi";
 const MAKER = "Bir Mr. Anduv! yapımıdır.";
-const VERSION = "1.7.10";
+const VERSION = "1.8.0";
 const EN = !!(window.DIL && window.DIL.kod === "en");   // dil English: Pickthall (1930, kamu malı) ve Saheeh International (QuranEnc.com, izinli; HUKUK.md H6)
 const QURANENC = { rowwad: "turkish_rwwad", ozek: "turkish_shahin", saban: "turkish_shaban", muhtasar: "turkish_mokhtasar" };
 const SHORT = { rowwad: "Rowwad", ozek: "Ali Özek", saban: "Ş. Britiş", pickthall: "Pickthall", saheeh: "Saheeh Intl." };
@@ -78,6 +78,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const enc = encodeURIComponent;
 
 const ICON = {
+  menu: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   sofra: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18"/><path d="M4.5 12a7.5 7.5 0 0 0 15 0"/><path d="M9 20h6"/><path d="M9 8c0-1.5 1-1.5 1-3M13 8c0-1.5 1-1.5 1-3"/></svg>',
   back: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
   next: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
@@ -157,10 +158,14 @@ function verseCard(v, terms) {
 function renderNav(active) {
   const item = (id, href, icon, label) => `<a href="${href}" class="${active === id ? "on" : ""}"${active === id ? ' aria-current="page"' : ""}>${icon}${label}</a>`;
   // Tek menü: her bölüm burada, sırayla
+  // Sade menü (Emre, 23 Aralık 2026: "çok fazla modül, neye hizmet ettiği belli olmadı"): beş ana kapı + Menü.
+  // Gün vakitle çerçevelenir (Bugün), Kur'an, zikir (Tesbih), ata sofrası (Sofra), çarşı ve esnaf (Çarşı); gerisi Menü'de.
+  const kuranOn = active === "ara" || active === "sure";
+  const menuOn = ["menu", "saat", "miras", "ayar"].includes(active);
   $nav.innerHTML = item("bugun", "#/", ICON.mosque, "Bugün")
-    + (KURAN ? item("ara", "#/sor", ICON.search, "Sor") + item("sure", "#/sureler", ICON.book, "Sureler") : "")
-    + item("tesbih", "#/tesbih", ICON.beads, "Tesbih") + item("saat", "#/saat", ICON.clock, "Saat") + item("sofra", "#/sofra", ICON.sofra, "Sofra")
-    + item("carsi", "#/carsi", ICON.bag, "Çarşı") + item("miras", "#/miras", ICON.scale, "Miras");
+    + (KURAN ? item(kuranOn ? active : "kuran", "#/sureler", ICON.book, "Kur'an") : "")
+    + item("tesbih", "#/tesbih", ICON.beads, "Tesbih") + item("sofra", "#/sofra", ICON.sofra, "Sofra")
+    + item("carsi", "#/carsi", ICON.bag, "Çarşı") + item(menuOn ? active : "menu", "#/menu", ICON.menu || ICON.gear, "Menü");
 }
 
 // ---------------------------------------------------------------------------
@@ -758,6 +763,7 @@ function surahsView() {
   return `${topbar()}
   <section class="band cizimli">${RAHLE.replace('class="cz"', 'class="bant-cizim"')}<div class="eyebrow">Mushaf sırası</div><h1>Sureler</h1></section>
   <main class="content">
+    <a class="panel panel-b kuran-sor" href="#/sor">${ICON.search}<span><b>Kur'an'a sor</b><br><span class="mn-hint">Bir konu yaz; üç mealde ayetler yan yana gelsin</span></span><span class="meta">›</span></a>
     ${KURAN ? DN.bugunKart() : ""}
     ${hatimKart()}
     <section class="panel"><div class="panel-b search">
@@ -1013,9 +1019,14 @@ function menuView() {
   return `${topbar()}
   <section class="band"><div class="eyebrow">Menü</div><h1>Rehberin tamamı</h1><div class="sub">Hepsi telefonda çalışır, internet gerekmez</div></section>
   <main class="content">
-    <section class="panel"><div class="panel-h">Günlük</div><div class="rows">
+    <section class="panel"><div class="panel-h">Vakit</div><div class="rows">
+      ${row("#/imsakiye", ICON.clock, "İmsakiye", "Ayın namaz vakitleri")}
+      ${row("#/kaza", ICON.mosque, "Kaza namazı", "Yargısız, kendi hızında")}
+      ${row("#/hutbe", ICON.book, "Cuma hutbesi", "Bu haftanın hutbesi, kaynağıyla")}
       ${row("#/saat", ICON.clock, "Saat", "Kadranlar, kadran atölyesi, hatırlatıcılar, zamanlayıcı")}
-      ${row("#/carsi", ICON.bag, "Çarşı", "Reyon reyon markalar, kaynaklı künye, barkod, listem")}
+    </div></section>
+    <section class="panel"><div class="panel-h">Hayat</div><div class="rows">
+      ${row("#/carsi/sepet", ICON.bag, "Sepetim", "Okuttuğun ürünler, ay ay")}
       ${row("#/miras", ICON.scale, "Miras", "Feraiz ve Türk Medeni Kanunu'na göre paylaşım hesabı")}
     </div></section>
     <section class="panel"><div class="panel-h">Senin</div><div class="rows">
@@ -1542,7 +1553,7 @@ function route() {
   else if (parts[0] === "hutbe") { html = HB.hutbeView(topbar, esc, EN); nav = "bugun"; }
   else if (parts[0] === "dinle" && KURAN) { html = DN.dinleView(topbar, (n) => esc(E.surahs[n - 1].name)); nav = "sure"; }
   else if (parts[0] === "kaydedilenler") { html = savedView(); nav = "ara"; }
-  else if (parts[0] === "menu") { location.replace("#/"); return; }
+  else if (parts[0] === "menu") { html = menuView(); nav = "menu"; }
   else if (parts[0] === "tesbih" || parts[0] === "saat" || parts[0] === "sofra") { html = modulView(parts[0]); nav = parts[0]; }
   else if (parts[0] === "carsi") { html = carsiRoute(parts); nav = "carsi"; if (!html) { location.replace("#/carsi"); return; } }
   else if (parts[0] === "ayarlar") { html = settingsView(); nav = "ayar"; }
