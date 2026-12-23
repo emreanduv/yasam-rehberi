@@ -11,7 +11,8 @@ export const mobil = () => ["ios", "android"].includes(platform());
 export const MAGAZA = () => platform() === "ios" ? "https://apps.apple.com/app/id6826874224" : "https://play.google.com/store/apps/details?id=com.anduv.yasamrehberi";
 
 const IPUCU = {
-  bugun: ["Bugün", "Sıradaki vakit ve geri sayım en üstte; “Konumumu kullan” ile vakitler bulunduğun yere göre telefonda hesaplanır. Altında kıble, son zikrin ve vakit bildirimleri. Sağ üstteki dişli Ayarlar'ı açar."],
+  bugun: ["Bugün", "Sıradaki vakit ve geri sayım en üstte; vakitler bulunduğun yere göre kendiliğinden hesaplanır. Altında günün öğüdü, son zikrin ve vakit bildirimleri. Kıble, Kur'an ve Tesbih alttaki sekmelerde; gerisi Menü'de."],
+  kible: ["Kıble", "Telefonu düz tut, “Pusulayı aç”a dokun; ok Kâbe yönünü gösterir. Yön bulunduğun yerden hesaplanır, internet gerekmez."],
   sor: ["Sor", "Bir soru ya da kelime yaz: ilgili ayetler üç mealde yan yana gelir; kaynak ve sürüm her ayetin altında yazar."],
   sureler: ["Sureler", "114 sure sırayla. Bir sureye dokun, ayetleri meallerle açılsın; ayeti kaydedip paylaşabilirsin. Üstteki Hatim takibi kartında okuduğun cüzleri işaretle, kaldığın yerden devam et."],
   tesbih: ["Tesbih", "Ekrana dokundukça sayar; hedef dolunca sıradaki zikre geçer. Esmâ, serbest zikir ve tesbih atölyesi de burada. Sayın yalnız bu telefonda kalır."],
@@ -66,7 +67,7 @@ export function rehberView(topbar, MAKER) {
   <main class="content">
     <section class="panel"><div class="panel-h">Yaşam Rehberi</div><div class="panel-b" style="font-size:14px;line-height:1.55">
       ${KURAN ? "Kur'an'da arama ve meal karşılaştırma, " : ""}Namaz vakitleri, kıble, tesbih, saat, çarşı ve miras hesabı tek uygulamada. Hepsi telefonda çalışır; internet ve üyelik gerekmez, hiçbir veri toplanmaz.<br>
-      <b>Başlamak için:</b> Bugün ekranında “Konumumu kullan”a dokun; vakitler, geri sayım ve kıble bulunduğun yere göre hesaplanır. Alttaki menüden öbür bölümlere geç.</div></section>
+      <b>Başlamak için:</b> konum iznini ver; vakitler, geri sayım ve kıble bulunduğun yere göre kendiliğinden hesaplanır. Alttaki sekmeler günün sırasını izler: Bugün, Kıble, Kur'an, Tesbih; Sofra, Çarşı ve gerisi Menü'de.</div></section>
     <section class="panel"><div class="panel-h">Bütün ipuçları</div><div class="panel-b rh-liste">${liste}</div></section>
     <div class="rh-dugmeler"><button class="btn-go" data-act="rh-bastan">↺ Rehberi baştan göster</button><button class="btn-light" data-act="rh-oner">Arkadaşına öner</button><button class="btn-light" data-act="rh-yaz">Bize yaz</button></div>
     <div class="made">${esc(MAKER)}</div>

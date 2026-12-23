@@ -22,7 +22,7 @@ import { RAHLE as RAHLE_CIZIM, BANT, KONU } from "./cizim.js";
 // ---------------------------------------------------------------------------
 const APP_NAME = "Yaşam Rehberi";
 const MAKER = "Bir Mr. Anduv! yapımıdır.";
-const VERSION = "1.8.1";
+const VERSION = "1.8.2";
 const EN = !!(window.DIL && window.DIL.kod === "en");   // dil English: Pickthall (1930, kamu malı) ve Saheeh International (QuranEnc.com, izinli; HUKUK.md H6)
 const QURANENC = { rowwad: "turkish_rwwad", ozek: "turkish_shahin", saban: "turkish_shaban", muhtasar: "turkish_mokhtasar" };
 const SHORT = { rowwad: "Rowwad", ozek: "Ali Özek", saban: "Ş. Britiş", pickthall: "Pickthall", saheeh: "Saheeh Intl." };
@@ -158,14 +158,15 @@ function verseCard(v, terms) {
 function renderNav(active) {
   const item = (id, href, icon, label) => `<a href="${href}" class="${active === id ? "on" : ""}"${active === id ? ' aria-current="page"' : ""}>${icon}${label}</a>`;
   // Tek menü: her bölüm burada, sırayla
-  // Sade menü (Emre, 23 Aralık 2026: "çok fazla modül, neye hizmet ettiği belli olmadı"): beş ana kapı + Menü.
-  // Gün vakitle çerçevelenir (Bugün), Kur'an, zikir (Tesbih), ata sofrası (Sofra), çarşı ve esnaf (Çarşı); gerisi Menü'de.
+  // Sekmeler bir sıra izler (Emre, 23 Aralık 2026: "bugün, kur'an gibi gidiyorsa önce orada bir ardışıklık, tutarlılık"):
+  // vakit (Bugün) → yön (Kıble) → okuma (Kur'an) → zikir (Tesbih). Hayatın gerisi (Sofra, Çarşı, Saat, Miras…) Menü'de.
   const kuranOn = active === "ara" || active === "sure";
-  const menuOn = ["menu", "saat", "miras", "ayar"].includes(active);
+  const menuOn = ["menu", "saat", "miras", "ayar", "sofra", "carsi"].includes(active);
   $nav.innerHTML = item("bugun", "#/", ICON.mosque, "Bugün")
+    + item("kible", "#/kible", ICON.compass, "Kıble")
     + (KURAN ? item(kuranOn ? active : "kuran", "#/sureler", ICON.book, "Kur'an") : "")
-    + item("tesbih", "#/tesbih", ICON.beads, "Tesbih") + item("sofra", "#/sofra", ICON.sofra, "Sofra")
-    + item("carsi", "#/carsi", ICON.bag, "Çarşı") + item(menuOn ? active : "menu", "#/menu", ICON.menu || ICON.gear, "Menü");
+    + item("tesbih", "#/tesbih", ICON.beads, "Tesbih")
+    + item(menuOn ? active : "menu", "#/menu", ICON.menu || ICON.gear, "Menü");
 }
 
 // ---------------------------------------------------------------------------
@@ -234,6 +235,16 @@ function tesbihDurum() {
 }
 
 // Kıble pusulası paneli (Bugün ekranında)
+function kibleView() {
+  const pos = S.konum;
+  return `${topbar()}
+  <section class="band"><div class="eyebrow">Kıble</div><h1>Kıble yönü</h1><div class="sub">${pos ? esc(konumAdi(pos)) : "Konum gerekir"}</div></section>
+  <main class="content">
+    ${pos ? kiblePanel(pos) : `<section class="panel"><div class="panel-b nz-empty"><div>Kıble yönü için bulunduğun yer gerekiyor. Konum yalnızca bu telefonda kullanılır.</div>${konumSecici("kb-msg")}</div></section>`}
+    <div class="made">${esc(MAKER)}</div>
+  </main>`;
+}
+
 function kiblePanel(pos) {
   return `<section class="panel kb" id="kible">
       <div class="panel-h" id="kb-h">Kıble pusulası</div>
@@ -465,7 +476,6 @@ function bugunView() {
   <main class="content">
     ${ramazanPanel(pos)}
     ${ust}
-    ${pos ? kiblePanel(pos) : ""}
     ${diniGunPanel(now)}
     ${gunAyet}
     <a class="bg-devam" href="#/tesbih"><span class="bg-devam-r">${tesbihHalka(tz.n, tz.h)}</span><span class="bg-devam-z"><small>Son zikir</small>${esc(tz.ad)}</span>
@@ -1019,15 +1029,16 @@ function menuView() {
   return `${topbar()}
   <section class="band"><div class="eyebrow">Menü</div><h1>Rehberin tamamı</h1><div class="sub">Hepsi telefonda çalışır, internet gerekmez</div></section>
   <main class="content">
+    <section class="panel"><div class="panel-h">Hayat</div><div class="rows">
+      ${row("#/sofra", ICON.sofra, "Sofra", "Ata sofrası, su, yürüyüş, uyku")}
+      ${row("#/carsi", ICON.bag, "Çarşı", "Okut, sepetin ve esnafın; markalar reyon reyon")}
+      ${row("#/miras", ICON.scale, "Miras", "Feraiz ve Türk Medeni Kanunu'na göre paylaşım hesabı")}
+    </div></section>
     <section class="panel"><div class="panel-h">Vakit</div><div class="rows">
       ${row("#/imsakiye", ICON.clock, "İmsakiye", "Ayın namaz vakitleri")}
       ${row("#/kaza", ICON.mosque, "Kaza namazı", "Yargısız, kendi hızında")}
       ${row("#/hutbe", ICON.book, "Cuma hutbesi", "Bu haftanın hutbesi, kaynağıyla")}
       ${row("#/saat", ICON.clock, "Saat", "Kadranlar, kadran atölyesi, hatırlatıcılar, zamanlayıcı")}
-    </div></section>
-    <section class="panel"><div class="panel-h">Hayat</div><div class="rows">
-      ${row("#/carsi/sepet", ICON.bag, "Sepetim", "Okuttuğun ürünler, ay ay")}
-      ${row("#/miras", ICON.scale, "Miras", "Feraiz ve Türk Medeni Kanunu'na göre paylaşım hesabı")}
     </div></section>
     <section class="panel"><div class="panel-h">Senin</div><div class="rows">
       ${row("#/kaydedilenler", ICON.mark, "Kayıtlı ayetler", "Kaydettiğin ayetler", saved.length ? `<span class="count">${saved.length}</span> ` : "")}
@@ -1558,7 +1569,8 @@ function route() {
   else if (parts[0] === "carsi") { html = carsiRoute(parts); nav = "carsi"; if (!html) { location.replace("#/carsi"); return; } }
   else if (parts[0] === "ayarlar") { html = settingsView(); nav = "ayar"; }
   else if (parts[0] === "rehber") { html = RH.rehberView(topbar, MAKER); nav = "ayar"; }
-  else if (parts[0] === "namaz" || parts[0] === "kible") { html = bugunView(); nav = "bugun"; }
+  else if (parts[0] === "kible") { html = kibleView(); nav = "kible"; }
+  else if (parts[0] === "namaz") { html = bugunView(); nav = "bugun"; }
   else if (parts[0] === "miras") { html = mirasView(); nav = "miras"; }
   else if (parts[0] === "imsakiye") { html = imsakiyeView(); nav = "bugun"; }
   else if (parts[0] === "kaza") { html = kazaView(); nav = "bugun"; }
@@ -1568,14 +1580,14 @@ function route() {
   if (parts[0] !== "kaza") view.kazaSifir = false;
   kibleStop();
   $app.innerHTML = html;
-  if (!parts[0] || parts[0] === "namaz" || parts[0] === "kible") namazMount();
-  if (parts[0] === "kible") setTimeout(() => document.getElementById("kible")?.scrollIntoView({ block: "start" }), 50);
+  if (!parts[0] || parts[0] === "namaz") namazMount();
+  if (parts[0] === "kible" && S.konum) kibleRender(true);
   renderNav(nav);
   DN.guncelle();
   if (parts[0] !== "kible") window.scrollTo(0, 0);
   if (parts[0] === "sure" && Number(p.get("a")) > 1) setTimeout(() => document.getElementById("a" + p.get("a"))?.scrollIntoView({ block: "start" }), 50);
   // rehber: ekran ilk kez açılınca ipucu kartı; Bugün'de kullanım eşiğinde nazik puan sorusu
-  const ekran = !parts[0] || parts[0] === "namaz" || parts[0] === "kible" ? "bugun" : parts[0];
+  const ekran = !parts[0] || parts[0] === "namaz" ? "bugun" : parts[0];
   RH.ekranAcildi(ekran);
   if (ekran === "bugun" && RH.puanSorulsunMu()) setTimeout(() => { if (/^(#\/?)?$|^#\/(namaz|kible)/.test(location.hash)) RH.puanKarti(); }, 2500);
 }
