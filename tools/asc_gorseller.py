@@ -58,6 +58,11 @@ def dil_yukle(v, kod, klasor):
     for alt, tur in TURLER.items():
         dosyalar = sorted(glob.glob(os.path.join(klasor, alt, "*.png")))
         if not dosyalar:
+            # Bu ölçü için yerel görsel yoksa, sette işlenemeyip kalmış (FAILED) kareler silinir; incelemeyi tıkamasınlar
+            if tur in setler:
+                for eski in api("GET", f"appScreenshotSets/{setler[tur]}/appScreenshots")["data"]:
+                    if ((eski["attributes"].get("assetDeliveryState") or {}).get("state")) == "FAILED":
+                        api("DELETE", f"appScreenshots/{eski['id']}"); print(f"{tur}: {eski['attributes']['fileName']} (FAILED) silindi")
             continue
         if tur not in setler:
             yeni = api("POST", "appScreenshotSets", json={"data": {"type": "appScreenshotSets",
