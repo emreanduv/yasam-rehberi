@@ -40,8 +40,18 @@ def main(klasor):
         sys.exit("Düzenlenebilir iOS sürümü yok")
     v = duzenlenebilir[0]
     print("Sürüm:", v["attributes"]["versionString"], v["attributes"]["appStoreState"])
-    loc = [l for l in api("GET", f"appStoreVersions/{v['id']}/appStoreVersionLocalizations")["data"]
-           if l["attributes"]["locale"] == "tr"][0]
+    # Türkçe görseller <klasör>/{iphone,ipad,watch}; İngilizce sayfa için varsa <klasör>/en/... (P19, 23 Aralık 2026)
+    for kod, kl in (("tr", klasor), ("en", os.path.join(klasor, "en"))):
+        if os.path.isdir(kl):
+            dil_yukle(v, kod, kl)
+
+
+def dil_yukle(v, kod, klasor):
+    locs = [l for l in api("GET", f"appStoreVersions/{v['id']}/appStoreVersionLocalizations")["data"]
+            if l["attributes"]["locale"].startswith(kod)]
+    if not locs:
+        print(f"::warning::{kod} sayfası yok, görseller atlandı"); return
+    loc = locs[0]; print("Sayfa:", loc["attributes"]["locale"], klasor)
     setler = {s["attributes"]["screenshotDisplayType"]: s["id"]
               for s in api("GET", f"appStoreVersionLocalizations/{loc['id']}/appScreenshotSets")["data"]}
 
