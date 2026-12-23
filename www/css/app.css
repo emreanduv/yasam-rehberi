@@ -587,3 +587,27 @@ html[data-tema="gece"] .ims tr.on td small { color: #EEF1F6; }
 .kuran-sor { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
 .kuran-sor > svg { flex: none; color: var(--band-text); }
 .kuran-sor > span:nth-child(2) { flex: 1; }
+/* Sepetim defteri */
+.c-sepet-form { display: grid; gap: 8px; margin-top: 10px; }
+.c-sepet-form .c-fiyat input#ca { width: 100%; }
+.c-sepet-form .c-fiyat input#cn { width: 64px; }
+.c-karar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.c-karar > * { flex: 1 1 140px; justify-content: center; }
+.c-biraktim { color: var(--tehlike, #9b1c1c) !important; border-color: var(--tehlike, #9b1c1c) !important; font-weight: 700; }
+.c-donem-seg { margin-bottom: 8px; }
+.c-donem-gez { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.c-donem-gez b { font-size: 17px; }
+.c-donem-gez button { min-width: 44px; }
+.c-mizan { width: 100%; border-collapse: collapse; font-size: 14px; }
+.c-mizan th, .c-mizan td { padding: 8px 6px; border-bottom: 1px solid var(--line, #d8d0bd); text-align: right; }
+.c-mizan th:first-child, .c-mizan td:first-child { text-align: left; }
+.c-mizan th { font-size: 12px; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); }
+.c-m-tr td:first-child { color: var(--band-text); font-weight: 700; }
+.c-m-top td { font-weight: 700; border-top: 2px solid var(--ink); }
+.c-m-bir td:first-child { color: var(--tehlike, #9b1c1c); }
+.c-sepet-kayit .c-isaret { display: inline-block; width: 1.3em; font-weight: 800; }
+.c-k-al .c-isaret { color: var(--band-text); }
+.c-k-bir .c-isaret { color: var(--tehlike, #9b1c1c); }
+.c-k-bir b { text-decoration: line-through; text-decoration-thickness: 1px; }
+.c-kayit-d { display: flex; gap: 6px; }
+.c-muavin .meta { font-weight: 700; color: var(--ink); }
