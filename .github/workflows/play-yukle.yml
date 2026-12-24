@@ -28,6 +28,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ github.event.inputs.yorumlar == 'true' && github.sha || 'main' }}" }
+      - name: Marka denetimi (sürüm notu dahil; G162)
+        run: python3 araclar/marka-denetimi.py .
       - name: Google'a anahtarsız giriş
         id: auth
         continue-on-error: true
