@@ -13,12 +13,14 @@ on:
 env:
   ASC_KEY_ID: DJSHKK6T3P
   ASC_ISSUER_ID: f4943ef8-df6f-42c8-a561-58554097ea35
+permissions:
+  contents: read
 jobs:
   kur:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: pip install pyjwt cryptography requests
       - name: App Store Connect anahtarı
         env: { P8: "${{ secrets.ASC_KEY_P8 }}" }

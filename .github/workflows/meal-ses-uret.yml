@@ -14,8 +14,9 @@ concurrency: { group: meal-ses-uret, cancel-in-progress: false }
 jobs:
   uret:
     runs-on: ubuntu-latest
+    timeout-minutes: 180
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with: { ref: main }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
       - name: Seslendir
