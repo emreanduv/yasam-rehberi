@@ -17,9 +17,7 @@ def kullanicilar():
     us = (api("GET", "users", params={"limit": 200}) or {"data": []})["data"]
     sahip = [u for u in us if "ACCOUNT_HOLDER" in (u["attributes"].get("roles") or [])]
     secilen = sahip or us
-    for u in secilen:
-        a = u["attributes"]
-        print(f"Kullanıcı: {a.get('firstName')} {a.get('lastName')} · {a.get('username')} · {','.join(a.get('roles') or [])}")
+    print(f"Hesap kullanıcısı: {len(secilen)}")   # ad ve adres yazılmaz: kayıtlar herkese açık
     return secilen
 
 

@@ -11,11 +11,9 @@ Ortam: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH (.p8)
 """
 import os, re, sys, time
 import jwt, requests
+from test_ekibi import ekip, gizle
 
 API = "https://api.appstoreconnect.apple.com/v1/"
-TESTCILER = ["emreanduv@hotmail.com", "zeynepbayramcavus@icloud.com", "mbayramcavus@icloud.com", "mebayramcavus@icloud.com"]
-if os.environ.get("TESTCILER"):   # iş akışından: virgülle ayrılmış özel liste
-    TESTCILER = [e.strip().lower() for e in os.environ["TESTCILER"].split(",") if e.strip()]
 KATEGORI = (os.environ.get("KATEGORI") or "SHOPPING,LIFESTYLE").split(",")
 GRUP = "Mr. Anduv! Test"
 S = requests.Session()
@@ -32,7 +30,7 @@ def api(method, path, ok=(), **kw):
     S.headers["Authorization"] = "Bearer " + token()
     r = S.request(method, path if path.startswith("http") else API + path, timeout=120, **kw)
     if r.status_code >= 400 and r.status_code not in ok:
-        print(f"::warning::{method} {path} → {r.status_code} {r.text[:500]}")
+        print(f"::warning::{method} {path} → {r.status_code} {gizle(r.text[:500])}")
         return None
     return r.json() if r.content else {}
 
@@ -97,12 +95,12 @@ def main(bundle, klasor):
         g = y and y["data"]
     if g:
         var = {t["attributes"]["email"].lower() for t in (api("GET", f"betaGroups/{g['id']}/betaTesters", params={"limit": 200}) or {"data": []})["data"]}
-        for e in TESTCILER:
-            if e in var:
-                continue
+        # yalnız boş grup doldurulur: kişisi elle seçilmiş grup (Gezi Pasaportu gibi) olduğu gibi kalır
+        yeni = [] if var else ekip(lambda p: api("GET", API[:-4] + p))[0]
+        for e in yeni:
             api("POST", "betaTesters", ok=(409,), json={"data": {"type": "betaTesters", "attributes": {"email": e},
                 "relationships": {"betaGroups": {"data": [{"type": "betaGroups", "id": g["id"]}]}}}})
-        print(f"TestFlight: '{GRUP}' grubu · {len(TESTCILER)} test kullanıcısı (derleme gelince gruba eklenir)")
+        print(f"TestFlight: '{GRUP}' grubu · {len(var) + len(yeni)} test kullanıcısı (derleme gelince gruba eklenir)")
     # 5) Dahili test: hesap sahibi her derlemeyi incelemesiz alır
     try:
         import asc_dahili
@@ -135,7 +133,7 @@ def testflight(bundle, klasor):
     locs = (api("GET", f"apps/{app['id']}/betaAppLocalizations") or {"data": []})["data"]
     if not [l for l in locs if l["attributes"]["locale"] == "tr"]:
         api("POST", "betaAppLocalizations", json={"data": {"type": "betaAppLocalizations", "attributes": {"locale": "tr",
-            "description": M["tanitim"], "feedbackEmail": ref.get("contactEmail") or TESTCILER[0], "privacyPolicyUrl": M["gizlilik"]},
+            "description": M["tanitim"], "feedbackEmail": ref.get("contactEmail") or "emreanduvart@gmail.com", "privacyPolicyUrl": M["gizlilik"]},
             "relationships": {"app": {"data": {"type": "apps", "id": app["id"]}}}}})
     # son derleme işlenene kadar bekle (en çok ~40 dk)
     for _ in range(80):
