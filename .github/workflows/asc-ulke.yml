@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: pip install pyjwt cryptography requests
       - name: App Store Connect anahtarı
         env: { P8: "${{ secrets.ASC_KEY_P8 }}" }

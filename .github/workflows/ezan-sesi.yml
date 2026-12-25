@@ -9,8 +9,9 @@ permissions: { contents: write }
 jobs:
   is:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: İncelemek için indir
         if: ${{ inputs.incele != '' }}
         env: { INCELE: "${{ inputs.incele }}" }
@@ -37,7 +38,7 @@ jobs:
             # 1 sn'lik dilimlerde RMS (sesin nerede yoğun olduğunu görmek için)
             ffmpeg -hide_banner -nostats -i "$f" -vn -af "asetnsamples=n=44100,astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level" -ar 44100 -f null - 2>&1 | grep -oE "RMS_level=-?[0-9.]+|inf" | sed 's/RMS_level=//' | awk '{printf "%d ", $1} END {print ""}'
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: ${{ inputs.incele != '' }}
         with: { name: ezan-incele, path: incele/ }
       - name: Adayları listele

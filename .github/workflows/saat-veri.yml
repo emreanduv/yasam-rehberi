@@ -13,11 +13,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Önceki turun verisi (ulaşılamayan kaynakların son iyi ürünleri için)
         run: |
           git fetch --depth=1 origin saat-veri:saat-veri 2>/dev/null && git worktree add veri saat-veri || { mkdir -p veri; }
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - name: Tara
         env: { PYTHONUNBUFFERED: "1" }
