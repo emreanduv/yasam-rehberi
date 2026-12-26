@@ -113,10 +113,15 @@ function excerpt(text, n = 120) {
   return text.slice(0, cut > 60 ? cut : n) + "…";
 }
 
-function toast(msg) {
+function toast(msg, geriAl) {
   const t = document.createElement("div");
   t.className = "toast"; t.textContent = msg; document.body.appendChild(t);
-  setTimeout(() => t.remove(), 1800);
+  if (geriAl) {   // silinen kayıt 7 saniye boyunca tek dokunuşla geri gelir
+    document.querySelectorAll(".toast").forEach((x) => x !== t && x.remove());
+    t.classList.add("geri"); const b = document.createElement("button"); b.type = "button"; b.textContent = "↩ Geri al";
+    b.onclick = () => { t.remove(); geriAl(); }; t.append(" ", b);
+  }
+  setTimeout(() => t.remove(), geriAl ? 7000 : 1800);
 }
 
 const mealsOn = () => (Array.isArray(S.meals) ? S.meals : E.meals).filter((t) => E.meals.includes(t));   // ilk açılışta (İngilizce) S.meals henüz kurulmamış olabilir

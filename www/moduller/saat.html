@@ -1071,7 +1071,7 @@ function renderGallery(){
   const order=groups.flatMap(g=>g[1]);thumbs=$$('#gallery canvas').map((cv,i)=>({ctx:fit(cv,130),f:order[i]}));drawThumbs();
 }
 function drawThumbs(){const n=new Date();thumbs.forEach(t=>{try{drawFace(t.ctx,130,t.f,n)}catch(e){}})}
-$('#gallery').onclick=e=>{const d=e.target.closest('[data-del]');if(d){e.stopPropagation();S.faces=S.faces.filter(f=>f.id!==d.dataset.del);if(S.faceId===d.dataset.del)S.faceId='klasik';save();renderGallery();return}
+$('#gallery').onclick=e=>{const d=e.target.closest('[data-del]');if(d){e.stopPropagation();const id=d.dataset.del,i=S.faces.findIndex(f=>f.id===id),x=S.faces[i],secili=S.faceId===id;S.faces=S.faces.filter(f=>f.id!==id);if(secili)S.faceId='klasik';save();renderGallery();if(x)silindi(()=>{S.faces.splice(i,0,x);if(secili)S.faceId=id;renderGallery()});return}
   const b=e.target.closest('[data-face]');if(!b)return;S.faceId=b.dataset.face;save();toast(`${activeFace().name} kadranı seçildi.`);go('saat')};
 
 /* ============ atölye ============ */
@@ -1166,7 +1166,7 @@ function openEditor(r){
     if(t.dataset.day){const d=+t.dataset.day;r.days=r.days||[];r.days=r.days.includes(d)?r.days.filter(x=>x!==d):[...r.days,d];t.classList.toggle('on')}
     if(t.id==='e-test')play(r.sound);
     if(t.id==='e-cancel'||t===ov)ov.remove();
-    if(t.id==='e-del'){S.reminders=S.reminders.filter(x=>x.id!==r.id);save();ov.remove();renderRems();toast('Silindi.')}
+    if(t.id==='e-del'){const i=S.reminders.findIndex(x=>x.id===r.id),x=S.reminders[i];S.reminders=S.reminders.filter(x=>x.id!==r.id);save();ov.remove();renderRems();if(x)silindi(()=>{S.reminders.splice(i,0,x);renderRems()});else toast('Silindi.')}
     if(t.id==='e-save'){if(r.mode==='once'&&!r.date){toast('Bir tarih seç.');return}if(r.mode==='yearly'&&!r.date){toast('Tarihi gir.');return}
       if(!r.id){r.id=uid();S.reminders.unshift(r)}else S.reminders=S.reminders.map(x=>x.id===r.id?r:x);save();ov.remove();renderRems();renderToday();toast(`${remTitle(r)} kaydedildi.`)}
   });
@@ -1288,6 +1288,8 @@ let resetArm=0;$('#bkReset').onclick=e=>{if(Date.now()-resetArm>4000){resetArm=D
 
 /* ============ toast ============ */
 let toastT;function toast(t){let el=$('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,2600)}
+// Silinen hatırlatma ya da kadran 7 saniye boyunca tek dokunuşla geri gelir
+function silindi(geriKoy){toast('Silindi.');const el=$('.toast'),b=document.createElement('button');b.type='button';b.className='btn';b.style.marginLeft='10px';b.textContent='↩ Geri al';b.onclick=()=>{clearTimeout(toastT);el.hidden=true;geriKoy();save()};el.append(b);clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,7000)}
 
 /* ============ döngüler ============ */
 let lastSec=-1,lastMin=-1;
