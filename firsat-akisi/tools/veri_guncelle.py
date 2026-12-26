@@ -9,9 +9,10 @@
 Bir kaynak o tur ulaşılamazsa önceki turun başlıkları korunur; bu tur çok az canlı başlık geldiyse
 (siteler GitHub'ı engelledi vb.) önceki turun canlı başlıkları kullanılır, uygulama boşalmaz.
 
-"dogru" alanı: kampanyanın bu turda mağazanın sayfasında görüldüğü an. Uygulama, bitiş tarihi yazmayan kampanyayı
-yalnız son turda doğrulandıysa gösterir. Canlı başlıklar bu turda okunduğu için doğrudur; elle seçilmişlerin sayfası
-yeniden okunur (robots.txt'ye uyularak), başlığı ve oranı sayfada yazıyorsa doğrulanmış sayılır.
+"dogru" alanı: kampanyanın mağazanın sayfasında en son görüldüğü an. Uygulama, bitiş tarihi yazmayan kampanyayı
+son 7 gün içinde doğrulandıysa gösterir. Canlı başlıklar ve kataloglar bu turda okunduğu için doğrudur; elle seçilmişlerin
+sayfası yeniden okunur (robots.txt'ye uyularak), başlığı ve oranı sayfada yazıyorsa ve sayfa "sona erdi" demiyorsa doğrulanmış
+sayılır. Sayfa bu tur okunamadıysa önceki doğrulama anı kalır; okunup bulunamadıysa silinir.
 Kullanım: python3 tools/veri_guncelle.py [hedef_klasör]
 """
 from __future__ import annotations
@@ -81,8 +82,14 @@ def sayfa(url):
     return f" {duz(html.unescape(re.sub(r'<[^>]+>', ' ', m)))} "
 
 
+# "31 Aralık'ta sona erecektir" geçerlidir; bitmiş diyen sayfa doğrulama sayılmaz
+BITTI = re.compile(r" (?:sona er(?:di|mis)|(?:bitti|bitmistir)|sonlan(?:di|mis)|sonlandirildi|sonlandirilmis|suresi (?:gecti|gecmis|doldu|dolmus)|yayindan kaldiril(?:di|mis))")
+
+
 def yaziyor(d, metin):
-    """Başlıktaki anlamlı sözcüklerin en az dörtte üçü ve teklifteki bütün sayılar sayfada geçiyor mu?"""
+    """Başlıktaki anlamlı sözcüklerin en az dörtte üçü ve teklifteki bütün sayılar sayfada geçiyor, sayfa bittiğini söylemiyor mu?"""
+    if BITTI.search(metin):
+        return False
     sozler = {w for w in duz(d["title"]).split() if len(w) >= 4 and not w.isdigit()}
     sayilar = set(re.findall(r"\d+", duz(f"{d['title']} {d.get('offer', '')}")))
     # sözcük kökten aranır ("kahvelerde" → "kahveler…"); kısa sözcük tam
@@ -90,29 +97,40 @@ def yaziyor(d, metin):
     return bool(sozler) and bulunan >= 0.75 * len(sozler) and all(f" {n} " in metin for n in sayilar)
 
 
-def secilmisleri_dogrula(liste):
-    adresler = sorted({d["url"] for d in liste if not d.get("end") and d.get("url")})
+def secilmisleri_dogrula(liste, onceki_dogru):
+    adresler = sorted({d["url"] for d in liste if d.get("url")})
     with ThreadPoolExecutor(max_workers=8) as havuz:
         metinler = dict(zip(adresler, havuz.map(sayfa, adresler)))
     say = 0
     for d in liste:
         m = metinler.get(d.get("url"))
-        if m and not d.get("end") and yaziyor(d, m):
+        if m and yaziyor(d, m):
             d["dogru"] = simdi
-            say += 1
-    bitissiz = sum(1 for d in liste if not d.get("end"))
-    print(f"Seçilmişler: bitişi yazmayan {bitissiz} kampanyadan {say} tanesi sayfasında doğrulandı "
-          f"({sum(1 for m in metinler.values() if m)}/{len(adresler)} sayfa okundu)", flush=True)
+            say += not d.get("end")
+        elif not m and d.get("id") in onceki_dogru:
+            d["dogru"] = onceki_dogru[d["id"]]
+    print(f"Seçilmişler: bitişi yazmayan {sum(1 for d in liste if not d.get('end'))} kampanyadan {say} tanesi sayfasında doğrulandı "
+          f"({sum(1 for m in metinler.values() if m)}/{len(adresler)} sayfa okundu, {sum(1 for m in metinler.values() if m and BITTI.search(m))} sayfa bittiğini söylüyor)", flush=True)
 
 
 # ── 2) canlı tarama ──
-secilmisleri_dogrula(secili["deals"])
+onceki_yol = hedef / "firsat.json"
+if not onceki_yol.exists():
+    onceki_yol = KOK / "www" / "data" / "firsat.json"
+try:
+    onceki = json.loads(onceki_yol.read_text(encoding="utf-8"))
+except Exception:
+    onceki = {}
+onceki_dogru = {x["id"]: x["dogru"] for x in onceki.get("items", []) if x.get("id") and x.get("dogru")}
+secilmisleri_dogrula(secili["deals"], onceki_dogru)
 print("Canlı tarama…", flush=True)
 S.refresh()
 canli = [d for d in S._cache.get("deals", []) if d.get("title") and str(d.get("url", "")).startswith("https://")]
 for d in canli:
     if not d.get("cached"):      # cached: kaynak bu turda yanıt vermedi, eski başlık taşındı
         d["dogru"] = simdi
+    elif d.get("id") in onceki_dogru:
+        d["dogru"] = onceki_dogru[d["id"]]
 kaynaklar = list(S._cache.get("sources", []))
 print(f"  {len(canli)} canlı başlık · {sum(1 for s in kaynaklar if s.get('ok'))}/{len(kaynaklar)} kaynak", flush=True)
 
@@ -122,17 +140,12 @@ try:
     kataloglar, kdurum = katalog.tara(S.HEADERS, S.robots_allows, bugun, log=lambda m: print(m, flush=True))
 except Exception as e:  # noqa: BLE001
     kataloglar, kdurum = [], {"name": "Market katalogları", "ok": False, "items": 0, "error": str(e)[:160]}
+for d in kataloglar:
+    d["dogru"] = simdi
 kaynaklar.append(kdurum)
 print(f"  {len(kataloglar)} katalog · {kdurum.get('error', 'tamam')}", flush=True)
 
 # güvenlik: bu tur canlı başlık çok azsa önceki turunkiler kullanılır
-onceki_yol = hedef / "firsat.json"
-if not onceki_yol.exists():
-    onceki_yol = KOK / "www" / "data" / "firsat.json"
-try:
-    onceki = json.loads(onceki_yol.read_text(encoding="utf-8"))
-except Exception:
-    onceki = {}
 onceki_canli = [x for x in onceki.get("items", []) if x.get("live")]
 if onceki_canli and len(canli) < len(onceki_canli) * 0.4:
     print(f"::warning::Bu tur {len(canli)} canlı başlık geldi (önceki {len(onceki_canli)}); önceki turunkiler korunuyor")

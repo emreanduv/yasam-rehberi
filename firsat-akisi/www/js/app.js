@@ -13,16 +13,18 @@
   const AYK = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
   const GUN = ['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
   const iki = (n) => String(n).padStart(2, '0');
-  const tarih = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : `${d.getDate()} ${AY[d.getMonth()]} ${iki(d.getHours())}:${iki(d.getMinutes())}`; };
-  const gunAy = (iso) => { if(!iso) return ''; const [y, m, g] = iso.split('-').map(Number); return `${g} ${AYK[m - 1]}`; };
-  const bugun = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
-  const gunDate = (iso) => { const [y, m, g] = iso.split('-').map(Number); return new Date(y, m - 1, g); };
+  // Türkiye saati (yıl boyu UTC+3): gün ve saat, cihaz hangi ülkede olursa olsun Türkiye'ninki; UTC alıcılarıyla okunur
+  const trt = (ms = Date.now()) => new Date(ms + 3 * 3600e3);
+  const tarih = (iso) => { const d = trt(Date.parse(iso)); return isNaN(d) ? '' : `${d.getUTCDate()} ${AY[d.getUTCMonth()]} ${iki(d.getUTCHours())}:${iki(d.getUTCMinutes())}`; };
+  const gunAy = (iso) => { if(!iso) return ''; const [, m, g] = iso.split('-').map(Number); return `${g} ${AYK[m - 1]}`; };
+  const bugun = () => { const d = trt(); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); };
+  const gunDate = (iso) => { const [y, m, g] = iso.split('-').map(Number); return Date.UTC(y, m - 1, g); };
   const kalan = (k) => k.end ? Math.round((gunDate(k.end) - bugun()) / 864e5) : null;
   const baslamadi = (k) => k.start && gunDate(k.start) > bugun();
   const tazelik = (k) => { const t = Date.parse(k.t || ''); return Number.isFinite(t) ? Math.min(t, Date.now()) : 0; };
   const yeni = (k) => Date.now() - tazelik(k) < 6 * 3600e3;
   const yuzde = (k) => { const m = String(k.offer || '').match(/%\s?(\d{1,2})\b/); return m ? Number(m[1]) : 0; };
-  const TAKMA = { 'Cepte ŞOK':'ŞOK', 'Şok':'ŞOK', 'Bim':'BİM', 'File Market':'File', 'getirbüyük':'GetirBüyük', 'Domino’s':"Domino's" };
+  const TAKMA = { __proto__: null, 'Cepte ŞOK':'ŞOK', 'Şok':'ŞOK', 'Bim':'BİM', 'File Market':'File', 'getirbüyük':'GetirBüyük', 'Domino’s':"Domino's" };
   const magaza = (k) => { const m = String(k.store || '').replace(/\s+×\s.*$/, ''); return TAKMA[m] || m; };
   // zincir şeridinde önce bunlar (her kesimin alışveriş yaptığı zincirler), sonra kampanya sayısına göre
   const ONCELIK = ['BİM', 'A101', 'ŞOK', 'Migros', 'File', 'Tarım Kredi', 'CarrefourSA', 'Metro', 'Bizim Toptan', 'Hakmar', 'Hakmar Express', 'Macrocenter', 'Fiskomar', 'Gratis', 'Watsons', 'Rossmann'];
@@ -31,11 +33,16 @@
   // ── dışarıdan gelen veri: yalnız https bağlantı; bozuk kayıt atlanır, önbelleğe de yazılmaz ──
   const https = (u) => { try { return typeof u === 'string' && new URL(u).protocol === 'https:'; } catch(e){ return false; } };
   const yazi = (v) => typeof v === 'string' && v.trim() !== '';
-  const dizi = (v) => v === undefined || (Array.isArray(v) && v.every((x) => typeof x === 'string'));
-  const gun = (v) => v === undefined || /^\d{4}-\d\d-\d\d$/.test(v);
-  const gecerli = (k) => !!k && typeof k === 'object' && yazi(k.id) && yazi(k.store) && yazi(k.title) && https(k.url) && gun(k.start) && gun(k.end) &&
-    ['offer', 'detail', 'headline', 'source', 'emoji', 't', 'dogru'].every((a) => k[a] === undefined || typeof k[a] === 'string') && ['cards', 'channels', 'how', 'conditions'].every((a) => dizi(k[a]));
-  const temiz = (v) => { const items = Array.isArray(v?.items) ? v.items.filter(gecerli) : []; return items.length ? { ...v, items } : null; };
+  const varMi = (o, a) => Object.prototype.hasOwnProperty.call(o, a);
+  const metin = (v) => typeof v === 'string', dizi = (v) => Array.isArray(v) && v.every(metin), isaret = (v) => typeof v === 'boolean' || typeof v === 'number', an = (v) => metin(v) && Number.isFinite(Date.parse(v));
+  const gun = (v) => metin(v) && /^\d{4}-\d\d-\d\d$/.test(v) && new Date(v + 'T00:00:00Z').toJSON()?.slice(0, 10) === v;
+  // kullanılan alanlar ve türleri: türü tutmayan kayıt atlanır, listede olmayan alan alınmaz
+  const ALAN = { id: yazi, store: yazi, title: yazi, url: https, bolum: metin, offer: metin, detail: metin, headline: metin, source: metin, emoji: metin, t: metin, start: gun, end: gun, dogru: an,
+    cards: dizi, channels: dizi, how: dizi, conditions: dizi, yerli: isaret, katalog: isaret, live: isaret, endGuess: isaret };
+  const kayitAl = (k) => { if(!k || typeof k !== 'object' || ['id', 'store', 'title', 'url'].some((a) => !varMi(k, a))) return null;
+    const o = {}; for(const a in ALAN) if(varMi(k, a)){ if(!ALAN[a](k[a])) return null; o[a] = k[a]; } return o; };
+  const temiz = (v) => { if(!an(v?.checkedAt) || !Array.isArray(v.items)) return null; const items = v.items.map(kayitAl).filter(Boolean), { ok, toplam } = v.kaynak || {};
+    return items.length ? { checkedAt: v.checkedAt, kaynak: Number.isInteger(ok) && Number.isInteger(toplam) ? { ok, toplam } : {}, items } : null; };
   // marka/bölüm rengi yazıda da kullanılıyor: açık zeminde en az 4,5:1 olana dek koyulaştırılır
   const parlak = (h) => { const [r, g, b] = [1, 3, 5].map((i) => { const c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
   const koyu = (h) => { if(!/^#[0-9a-f]{6}$/i.test(h)) return '#173b40'; while((parlak('#fbf7ef') + .05) / (parlak(h) + .05) < 4.6) h = '#' + [1, 3, 5].map((i) => Math.floor(parseInt(h.slice(i, i + 2), 16) * .94).toString(16).padStart(2, '0')).join(''); return h; };
@@ -51,7 +58,7 @@
   const GUNLUK = [['market', '🛒 Market'], ['bakim', '🧴 Bakım & Temizlik'], ['yemek', '🍽️ Yeme-İçme']];
   const DIGER = [['tumu', 'Tümü'], ['ev', '🏠 Ev'], ['giyim', '👕 Giyim & Spor'], ['teknoloji', '⚡ Teknoloji'], ['kart', '💳 Kart & Banka'], ['gezi', '✈️ Gezi & Yol'], ['eglence', '🎟️ Eğlence'], ['cocuk', '🧸 Çocuk']];
   const GUNLUK_SET = new Set(GUNLUK.map(([k]) => k));
-  const RENK = { market:'#1f8a70', bakim:'#d0517a', yemek:'#d9481c', ev:'#a2672b', giyim:'#c2417a', teknoloji:'#3d6fd8', kart:'#2c4a63', gezi:'#1f8fb3', eglence:'#b5367a', cocuk:'#e3a21a', diger:'#36505a' };
+  const RENK = { __proto__: null, market:'#1f8a70', bakim:'#d0517a', yemek:'#d9481c', ev:'#a2672b', giyim:'#c2417a', teknoloji:'#3d6fd8', kart:'#2c4a63', gezi:'#1f8fb3', eglence:'#b5367a', cocuk:'#e3a21a', diger:'#36505a' };
   for(const b in RENK) RENK[b] = koyu(RENK[b]);
   // Kart programları (Cüzdan)
   const KARTLAR = [['Bonus', 'Garanti BBVA'], ['Maximum', 'İş Bankası'], ['World', 'Yapı Kredi'], ['Axess', 'Akbank'], ['Bankkart', 'Ziraat Bankası'], ['Paraf', 'Halkbank'],
@@ -67,22 +74,17 @@
   async function zamanli(url, ms){ const c = new AbortController(); const t = setTimeout(() => c.abort(), ms);
     try { const r = await fetch(url, { signal: c.signal, cache: 'no-store' }); if(!r.ok) throw new Error(r.status); return await r.json(); } finally { clearTimeout(t); } }
   let guncel = true;   // son denemede internetten taze veri alındı mı
-  async function veriYukle(){
-    let v = null;
-    try { v = temiz(await zamanli(VERI_URL, 12000)); if(v) kayit.koy('firsat', v); } catch(e){}
-    guncel = !!v;
-    if(!v) v = temiz(await kayit.al('firsat', null));
-    if(!v) v = temiz(await zamanli('data/firsat.json', 15000));
-    return v;
-  }
+  // son taramanın yaşı bugüne göre ölçülür: 48 saati geçtiyse üstte uyarı çıkar
+  const yasGun = (iso) => (Date.now() - Date.parse(iso)) / 864e5;
   function agNotu(){
-    const n = $('#agNot'); n.hidden = guncel;
-    if(!guncel) n.innerHTML = `<span>Güncel veri için internet gerekir. Gösterilen: ${esc(tarih(V.checkedAt))}</span><button data-yenile>Yeniden dene</button>`;
+    const g = Math.floor(yasGun(V.checkedAt)), n = $('#agNot'); n.hidden = guncel && yasGun(V.checkedAt) <= 2;
+    if(n.hidden) return;
+    const metin = guncel ? `Bu liste ${g} gün önce tarandı (kampanyalar değişmiş olabilir): ${tarih(V.checkedAt)}` : `Güncel veri için internet gerekir. Gösterilen: ${tarih(V.checkedAt)}${g >= 2 ? ` (${g} gün önce)` : ''}`;
+    n.innerHTML = `<span>${esc(metin)}</span><button data-yenile>Yeniden dene</button>`;
   }
   function hazirla(v){
-    // bitişi yazan kampanya günü geçince düşer; bitişi yazmayan yalnız son taramada kendi sayfasında görüldüyse (dogru) gösterilir
-    const son = Date.parse(v.checkedAt);
-    v.items = v.items.filter((k) => k.end ? kalan(k) >= 0 : Date.parse(k.dogru) >= son);
+    // bitişi yazan kampanya günü geçince düşer; bitişi yazmayan, mağazanın sayfasında son 7 gün içinde görüldüyse gösterilir
+    v.items = v.items.filter((k) => k.end ? kalan(k) >= 0 : yasGun(k.dogru) <= 7);
     v.byId = new Map(v.items.map((k) => [k.id, k]));
     return v;
   }
@@ -122,7 +124,7 @@
   function sureYazi(k){
     if(baslamadi(k)){ const n = Math.round((gunDate(k.start) - bugun()) / 864e5); return [`${n === 1 ? 'Yarın' : gunAy(k.start)} başlıyor`, 'bas']; }
     const n = kalan(k);
-    if(n === null) return [k.dogru ? `Son doğrulama ${gunAy(k.dogru.slice(0, 10))}` : 'Bitiş yazmıyor', ''];
+    if(n === null) return [k.dogru ? `Son doğrulama ${gunAy(trt(Date.parse(k.dogru)).toJSON().slice(0, 10))}` : 'Bitiş yazmıyor', ''];
     if(n === 0) return ['⏰ SON GÜN', 'son'];
     if(n === 1) return ['⏰ Yarın bitiyor', 'son'];
     return [`${gunAy(k.end)}'e kadar · ${n} gün${k.endGuess ? ' (tahmini)' : ''}`, n <= 3 ? 'yakin' : ''];
@@ -145,16 +147,16 @@
   // ── ekranlar ──
   function liste(gunluk){
     const l = suz(gunluk), fs = filtreSayisi(), bolumler = gunluk ? GUNLUK : DIGER, aktif = gunluk ? durum.gbolum : durum.dbolum;
-    const say = {}; V.items.forEach((k) => { say[k.bolum] = (say[k.bolum] || 0) + 1; });
+    const say = Object.create(null); V.items.forEach((k) => { say[k.bolum] = (say[k.bolum] || 0) + 1; });
     const toplam = V.items.filter((k) => !GUNLUK_SET.has(k.bolum)).length;
     let ust = '';
     if(gunluk){
       const gun = V.items.filter((k) => GUNLUK_SET.has(k.bolum));
       const biten = gun.filter((k) => kalan(k) === 0).length, kat = gun.filter((k) => k.katalog && !baslamadi(k)).length;
-      const d = new Date();
-      ust = fistik(`<b>${d.getDate()} ${AY[d.getMonth()]} ${GUN[d.getDay()]}</b> · günlük ihtiyaçta ${gun.length} kampanya${kat ? `, ${kat} katalog yayında` : ''}${biten ? ` · <span class="kirmizi">${biten} tanesi bugün bitiyor</span>` : ''}`);
+      const d = trt();
+      ust = fistik(`<b>${d.getUTCDate()} ${AY[d.getUTCMonth()]} ${GUN[d.getUTCDay()]}</b> · günlük ihtiyaçta ${gun.length} kampanya${kat ? `, ${kat} katalog yayında` : ''}${biten ? ` · <span class="kirmizi">${biten} tanesi bugün bitiyor</span>` : ''}`);
       // zincir şeridi: o bölümdeki mağazalar, en çok kampanyası olan önde; ☆ ile mağaza takibi
-      const z = {}; V.items.filter((k) => k.bolum === durum.gbolum).forEach((k) => { const m = magaza(k); z[m] = (z[m] || 0) + 1; });
+      const z = Object.create(null); V.items.filter((k) => k.bolum === durum.gbolum).forEach((k) => { const m = magaza(k); z[m] = (z[m] || 0) + 1; });
       const zl = Object.entries(z).sort((a, b) => (magazaTakip[b[0]] ? 1 : 0) - (magazaTakip[a[0]] ? 1 : 0) || onc(a[0]) - onc(b[0]) || b[1] - a[1] || a[0].localeCompare(b[0], 'tr'));
       if(zl.length > 1) ust += `<div class="zincir">${zl.map(([m, n]) => `<button data-zincir="${esc(m)}" class="${durum.zincir === m ? 'on' : ''}">${magazaTakip[m] ? '★ ' : ''}${esc(m)}<em>${n}</em></button>`).join('')}</div>`;
     }
@@ -186,7 +188,7 @@
   }
 
   function cuzdanEkrani(){
-    const veride = {}; V.items.forEach((k) => (k.cards || []).forEach((c) => { veride[c] = (veride[c] || 0) + 1; }));
+    const veride = Object.create(null); V.items.forEach((k) => (k.cards || []).forEach((c) => { veride[c] = (veride[c] || 0) + 1; }));
     const liste = [...KARTLAR, ...Object.keys(veride).filter((c) => !KARTLAR.some(([n]) => n === c)).map((c) => [c, ''])];
     $('#ekran').innerHTML = `<div class="ara-baslik">CÜZDANIM · ${cuzdan.length} KART</div>
       <div class="bilgi-kutu"><p>Hangi kartların var? Seç; kampanyalarda <b>"Kartıma uyanlar"</b> süzgeci yalnız kartsız ya da senin kartınla geçerli olanları gösterir. Seçimin yalnız bu cihazda tutulur; kart numarası istenmez.</p></div>
@@ -200,8 +202,8 @@
       <div class="bilgi-kutu"><h4>Fırsat Vitrini nedir?</h4><p>Market kataloglarını, mağaza ve kart kampanyalarını tek yerde, tarihi ve koşuluyla gösteren bir pano. En yeni kampanya her zaman en üstte.</p>
         <p><b>Satış bizde değil.</b> "Kampanya sayfasında aç" seni mağazanın ya da bankanın kendi sayfasına götürür; fiyat, stok ve koşullar oradadır.</p></div>
       <div class="bilgi-kutu"><h4>Pano şu an</h4><p>${V.items.length} kampanya · ${mk.size} mağaza · ${kat} katalog · ${can} canlı başlık<br>Son güncelleme: ${esc(tarih(V.checkedAt))}${kn.toplam ? `<br>Tarama: ${kn.ok}/${kn.toplam} kaynak yanıt verdi` : ''}</p></div>
-      <div class="bilgi-kutu"><h4>Kurallarımız</h4><ul><li>Kampanyalar mağazaların, bankaların ve katalog dizininin herkese açık sayfalarından alınır; sitelerin robots.txt kurallarına uyulur.</li><li>Kaynağında yazmayan iddia gösterilmez; bitiş tarihi geçen kampanya listeden kendiliğinden düşer.</li><li>Bitiş tarihi yazmayan kampanya, yalnız son taramada mağazanın sayfasında görüldüyse gösterilir; yanında son doğrulama günü yazar.</li><li>Marka logosu kullanılmaz; adlar bilgi amaçlıdır. Gösterilen mağaza ve bankalarla ücretli iş birliği yoktur.</li><li>Kişisel verin toplanmaz; takip listen ve cüzdanın yalnız cihazında tutulur.</li></ul></div>
-      <div class="bilgi-kutu"><h4>Yazı tipleri</h4><p>DM Sans, Barlow Condensed ve Pacifico, SIL Open Font License 1.1 ile kullanılır. <button class="bag" data-lisans>Telif satırları ve lisans metni</button></p></div>
+      <div class="bilgi-kutu"><h4>Kurallarımız</h4><ul><li>Kampanyalar mağazaların, bankaların ve katalog dizininin herkese açık sayfalarından alınır; sitelerin robots.txt kurallarına uyulur.</li><li>Kaynağında yazmayan iddia gösterilmez; bitiş tarihi (Türkiye saatiyle) geçen kampanya listeden kendiliğinden düşer.</li><li>Bitiş tarihi yazmayan kampanya, yalnız son 7 gün içinde mağazanın sayfasında görüldüyse gösterilir; yanında son doğrulama günü yazar.</li><li>Marka logosu kullanılmaz; adlar bilgi amaçlıdır. Gösterilen mağaza ve bankalarla ücretli iş birliği yoktur.</li><li>Kişisel verin toplanmaz; takip listen ve cüzdanın yalnız cihazında tutulur.</li></ul></div>
+      <div class="bilgi-kutu"><h4>Yazı tipleri ve çizimler</h4><p>DM Sans, Barlow Condensed ve Pacifico, SIL Open Font License 1.1 ile kullanılır. <button class="bag" data-lisans>Telif satırları ve lisans metni</button></p><p>Uygulama simgesi ve sincap Fıstık: Mr. Anduv! çizimi.</p></div>
       <div class="bilgi-kutu" style="text-align:center"><span class="imza" style="color:var(--ink);max-width:none;font-size:13px">Bir <b style="display:inline;font-size:20px;color:var(--turuncu)">Mr. Anduv!</b> yapımıdır.</span></div>`;
   }
 
@@ -221,7 +223,7 @@
     sheet(`<div class="s-bas"><h2>${k.yerli ? '🇹🇷 ' : ''}${esc(magaza(k))}</h2><button data-kapat aria-label="Kapat">✕</button></div>
       <div class="d-in" style="--bc:${RENK[k.bolum] || RENK.diger}"><span class="marka">${esc(k.emoji || '🛍️')} ${esc(magaza(k).toLocaleUpperCase('tr-TR'))}</span><h3>${esc(k.headline || k.title)}</h3>
         ${k.headline && k.headline !== k.title ? `<p class="d-alt">${esc(k.title)}</p>` : ''}
-        <div class="sonfiyat"><span class="kick">${k.katalog ? 'KATALOG' : 'KAMPANYA'}</span>${k.end || baslamadi(k) ? `<span class="damga ${sc}">${esc(s.replace('⏰ ', ''))}</span>` : ''}<div class="sf">${esc(k.offer || 'Kampanya')}</div><small>${esc(k.source || '')} · ${esc(tarih(V.checkedAt))} itibarıyla · koşullar değişmiş olabilir</small></div>
+        <div class="sonfiyat"><span class="kick">${k.katalog ? 'KATALOG' : 'KAMPANYA'}</span>${k.end || baslamadi(k) ? `<span class="damga ${sc}">${esc(s.replace('⏰ ', ''))}</span>` : ''}<div class="sf">${esc(k.offer || 'Kampanya')}</div><small>${esc(k.source || k.store)} · ${k.dogru ? `${esc(tarih(k.dogru))} itibarıyla` : 'bitiş tarihi kaynağından; sonradan doğrulanmadı'} · koşullar değişmiş olabilir</small></div>
         ${aciklama ? `<p class="d-ac">${esc(aciklama)}</p>` : ''}
         <div class="tablo">${satirlar.map(([a, b]) => `<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>
         ${(k.how || []).length ? `<h4 class="d-h">NASIL KATILIRIM?</h4><ol class="d-ol">${k.how.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
@@ -262,8 +264,7 @@
       const plan = [];
       for(const [id, t] of Object.entries(takip)){
         const k = V.byId.get(id) || t; if(!k.end) continue;
-        const son = gunDate(k.end); son.setHours(10, 0, 0, 0);
-        const once = new Date(son); once.setDate(son.getDate() - 1);
+        const son = new Date(gunDate(k.end) + 7 * 3600e3), once = new Date(son - 864e5);   // Türkiye saatiyle 10:00
         if(once > new Date()) plan.push({ id: nid(id + 'o'), title: '⏰ Yarın bitiyor', body: `${magaza(k)} · ${k.title}`, schedule: { at: once }, extra: { tur: 'son', id } });
         if(son > new Date()) plan.push({ id: nid(id + 's'), title: '⏰ Bugün son gün', body: `${magaza(k)} · ${k.title}`, schedule: { at: son }, extra: { tur: 'son', id } });
       }
@@ -271,8 +272,8 @@
     } catch(e){}
   }
   async function magazaYenileri(){
-    const gorulen = await kayit.al('gorulen', null);
-    const simdi = {}; V.items.forEach((k) => { if(magazaTakip[magaza(k)]) (simdi[magaza(k)] = simdi[magaza(k)] || []).push(k.id); });
+    let gorulen = await kayit.al('gorulen', null); if(gorulen) gorulen = Object.assign(Object.create(null), gorulen);
+    const simdi = Object.create(null); V.items.forEach((k) => { if(magazaTakip[magaza(k)]) (simdi[magaza(k)] = simdi[magaza(k)] || []).push(k.id); });
     if(gorulen){
       const yeniler = [];
       for(const [m, ids] of Object.entries(simdi)){ const eski = new Set(gorulen[m] || []); if(gorulen[m]) ids.filter((i) => !eski.has(i)).forEach((i) => yeniler.push(V.byId.get(i))); }
@@ -338,17 +339,24 @@
   });
 
   // ── açılış ──
+  // Sırayla denenir: internetteki veri, cihazdaki kayıt, uygulamayla gelen dosya. Çizilemeyen veri atlanır; cihaza yalnız çizilebilen yazılır
   async function yenile(){
-    const v = await veriYukle(); if(!v) return;
-    V = hazirla(v);
-    $('#hAlt').textContent = `${V.items.length} kampanya · ${guncel ? 'güncel' : 'eski veri'}: ${tarih(V.checkedAt)}`;
-    agNotu();
-    if($('#sheet').hidden) goster();
+    const once = V, onceG = guncel; let oldu = false;
+    for(const [al, ag] of [[() => zamanli(VERI_URL, 12000), true], [() => kayit.al('firsat', null), false], [() => zamanli('data/firsat.json', 15000), false]]){
+      try { const v = temiz(await al()); if(!v) continue; guncel = ag; V = hazirla({ ...v }); ciz(); oldu = true; if(ag) kayit.koy('firsat', v); break; }
+      catch(e){ V = once; guncel = onceG; }
+    }
+    if(!oldu){ if(!V) return; ciz(); }
     magazaYenileri(); hatirlatmalar();
   }
+  function ciz(){
+    $('#hAlt').textContent = `${V.items.length} kampanya · ${guncel && yasGun(V.checkedAt) <= 2 ? 'güncel' : 'eski veri'}: ${tarih(V.checkedAt)}`;
+    agNotu();
+    if($('#sheet').hidden) goster();
+  }
   (async () => {
-    takip = await kayit.al('takip', {});
-    magazaTakip = await kayit.al('magazaTakip', {});
+    takip = Object.assign(Object.create(null), await kayit.al('takip', {}));
+    magazaTakip = Object.assign(Object.create(null), await kayit.al('magazaTakip', {}));
     cuzdan = await kayit.al('cuzdan', []);
     await yenile();
     document.addEventListener('visibilitychange', () => { if(!document.hidden) yenile(); });

@@ -11,16 +11,21 @@
   const tl = (n) => '₺' + NF.format(Math.round(n));
   const katla = (s) => String(s || '').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i');
   const AY = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
-  const tarih = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : `${d.getDate()} ${AY[d.getMonth()]} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; };
+  // Türkiye saati (yıl boyu UTC+3): gün ve saat, cihaz hangi ülkede olursa olsun Türkiye'ninki; UTC alıcılarıyla okunur
+  const trt = (ms = Date.now()) => new Date(ms + 3 * 3600e3);
+  const tarih = (iso) => { const d = trt(Date.parse(iso)); return isNaN(d) ? '' : `${d.getUTCDate()} ${AY[d.getUTCMonth()]} ${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}`; };
 
   // ── dışarıdan gelen veri: yalnız https bağlantı; bozuk kayıt atlanır, önbelleğe de yazılmaz ──
   const https = (u) => { try { return typeof u === 'string' && new URL(u).protocol === 'https:'; } catch(e){ return false; } };
   const yazi = (v) => typeof v === 'string' && v.trim() !== '';
-  const dizi = (v) => v === undefined || (Array.isArray(v) && v.every((x) => typeof x === 'string'));
-  const sayi = (v) => typeof v === 'number' && Number.isFinite(v);
-  const gecerli = (u) => !!u && typeof u === 'object' && ['id', 'marka', 'ad', 'satici', 'site'].every((a) => yazi(u[a])) && sayi(u.fiyat) && u.fiyat > 0 && https(u.url) &&
-    ['eski', 'indirim'].every((a) => u[a] === undefined || u[a] === null || sayi(u[a])) && ['model', 'cins', 'tur'].every((a) => u[a] === undefined || u[a] === null || typeof u[a] === 'string') && dizi(u.ozellik);
-  const temiz = (v) => { const items = Array.isArray(v?.items) ? v.items.filter(gecerli) : []; return items.length ? { ...v, items } : null; };
+  const varMi = (o, a) => Object.prototype.hasOwnProperty.call(o, a);
+  const metin = (v) => typeof v === 'string', dizi = (v) => Array.isArray(v) && v.every(metin), sayi = (v) => typeof v === 'number' && Number.isFinite(v), an = (v) => metin(v) && Number.isFinite(Date.parse(v));
+  // kullanılan alanlar ve türleri: türü tutmayan kayıt atlanır, listede olmayan alan (satıcının fotoğraf adresi gibi) alınmaz
+  const ALAN = { id: yazi, marka: yazi, ad: yazi, satici: yazi, site: yazi, url: https, fiyat: (v) => sayi(v) && v > 0, eski: sayi, indirim: sayi, model: metin, cins: metin, tur: metin, ozellik: dizi, stok: (v) => typeof v === 'boolean' };
+  const BOS = new Set(['eski', 'indirim', 'model', 'cins', 'tur']);   // boş (null) gelebilenler
+  const kayitAl = (u) => { if(!u || typeof u !== 'object' || ['id', 'marka', 'ad', 'satici', 'site', 'url', 'fiyat'].some((a) => !varMi(u, a))) return null;
+    const o = {}; for(const a in ALAN) if(varMi(u, a) && (u[a] !== null || !BOS.has(a))){ if(!ALAN[a](u[a])) return null; o[a] = u[a]; } return o; };
+  const temiz = (v) => { if(!an(v?.checkedAt) || !Array.isArray(v.items)) return null; const items = v.items.map(kayitAl).filter(Boolean); return items.length ? { checkedAt: v.checkedAt, items } : null; };
   // marka/bölüm rengi yazıda da kullanılıyor: açık zeminde en az 4,5:1 olana dek koyulaştırılır
   const parlak = (h) => { const [r, g, b] = [1, 3, 5].map((i) => { const c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
   const koyu = (h) => { if(!/^#[0-9a-f]{6}$/i.test(h)) return '#173b40'; while((parlak('#fbf7ef') + .05) / (parlak(h) + .05) < 4.6) h = '#' + [1, 3, 5].map((i) => Math.floor(parseInt(h.slice(i, i + 2), 16) * .94).toString(16).padStart(2, '0')).join(''); return h; };
@@ -36,8 +41,8 @@
   let takip = {};                       // id → { fiyat (eklendiğindeki), t, ad, marka, img }
   const durum = { ekran: 'vitrin', bolum: 'tumu', ara: '', markalar: new Set(), min: '', max: '', cins: '', indirimli: false, sira: 'karisik', goster: SAYFA };
 
-  const renk = (m) => koyu(KOSE.renk[m] || '#173b40');
-  const tur = (u) => u.tur || 'saat';
+  const renk = (m) => koyu(varMi(KOSE.renk, m) ? KOSE.renk[m] : '#173b40');
+  const tur = (u) => ['akilli', 'aksesuar', 'kulup'].includes(u.tur) ? u.tur : 'saat';
   const BOLUM = [['tumu','Tümü'], ['saat','Saat'], ['akilli','Akıllı Saat'], ['aksesuar','Aksesuar'], ['kulup','Kulüp']];
 
   // ── karışık sıra: her marka güne göre karışır; uygun · orta · pahalı sırayla, yan yana aynı marka gelmez ──
@@ -45,7 +50,7 @@
   function karistir(a, t){ t >>>= 0; const r = () => { t += 0x6D2B79F5; let x = Math.imul(t ^ t >>> 15, 1 | t); x ^= x + Math.imul(x ^ x >>> 7, 61 | x); return ((x ^ x >>> 14) >>> 0) / 4294967296; };
     for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   function karisikSira(list){
-    const by = {}; list.forEach((u) => (by[u.marka] = by[u.marka] || []).push(u));
+    const by = Object.create(null); list.forEach((u) => (by[u.marka] = by[u.marka] || []).push(u));
     const ms = Object.keys(by); ms.forEach((m, i) => karistir(by[m], gunTohum() * 31 + i)); karistir(ms, gunTohum());
     const out = []; while(ms.some((m) => by[m].length)) for(const m of ms) if(by[m].length) out.push(by[m].shift());
     if(out.length < 6) return out;
@@ -61,17 +66,13 @@
   async function zamanli(url, ms){ const c = new AbortController(); const t = setTimeout(() => c.abort(), ms);
     try { const r = await fetch(url, { signal: c.signal, cache: 'no-store' }); if(!r.ok) throw new Error(r.status); return await r.json(); } finally { clearTimeout(t); } }
   let guncel = true;   // son denemede internetten taze veri alındı mı
-  async function veriYukle(){
-    let v = null;
-    try { v = temiz(await zamanli(VERI_URL, 12000)); if(v) kayit.koy('vitrin', v); } catch(e){}
-    guncel = !!v;
-    if(!v) v = temiz(await kayit.al('vitrin', null));
-    if(!v) v = temiz(await zamanli('data/vitrin.json', 15000));
-    return v;
-  }
+  // son taramanın yaşı bugüne göre ölçülür: 48 saati geçtiyse üstte uyarı çıkar
+  const yasGun = (iso) => (Date.now() - Date.parse(iso)) / 864e5;
   function agNotu(){
-    const n = $('#agNot'); n.hidden = guncel;
-    if(!guncel) n.innerHTML = `<span>Güncel veri için internet gerekir. Gösterilen: ${esc(tarih(V.checkedAt))}</span><button data-yenile>Yeniden dene</button>`;
+    const g = Math.floor(yasGun(V.checkedAt)), n = $('#agNot'); n.hidden = guncel && yasGun(V.checkedAt) <= 2;
+    if(n.hidden) return;
+    const metin = guncel ? `Bu liste ${g} gün önce tarandı (fiyatlar değişmiş olabilir): ${tarih(V.checkedAt)}` : `Güncel veri için internet gerekir. Gösterilen: ${tarih(V.checkedAt)}${g >= 2 ? ` (${g} gün önce)` : ''}`;
+    n.innerHTML = `<span>${esc(metin)}</span><button data-yenile>Yeniden dene</button>`;
   }
   function hazirla(v){
     v.byId = new Map(v.items.map((u) => [u.id, u]));
@@ -128,7 +129,7 @@
 
   // ── ekranlar ──
   function vitrin(){
-    const say = {}; V.items.forEach((u) => { say[tur(u)] = (say[tur(u)] || 0) + 1; });
+    const say = Object.create(null); V.items.forEach((u) => { say[tur(u)] = (say[tur(u)] || 0) + 1; });
     const l = suz(), fs = filtreSayisi(), f = durum.ara || fs || durum.bolum !== 'tumu' ? null : saatinFirsati();
     const etk = [...durum.markalar].map((m) => `<span>${esc(m)}<i data-markasil="${esc(m)}">✕</i></span>`).join('');
     $('#ekran').innerHTML = `
@@ -163,15 +164,15 @@
   }
 
   function bilgiEkrani(){
-    const sat = {}; V.items.forEach((u) => { sat[u.satici] = (sat[u.satici] || 0) + 1; });
-    const mk = {}; V.items.forEach((u) => { mk[u.marka] = (mk[u.marka] || 0) + 1; });
+    const sat = Object.create(null); V.items.forEach((u) => { sat[u.satici] = (sat[u.satici] || 0) + 1; });
+    const mk = Object.create(null); V.items.forEach((u) => { mk[u.marka] = (mk[u.marka] || 0) + 1; });
     $('#ekran').innerHTML = `
       <div class="bilgi-kutu"><h4>Saat Vitrini nedir?</h4><p>Türkiye'de markaların kendi mağazalarında ve kurumsal saatçilerde satılan saatleri, aksesuarları ve kulüp ürünlerini tek yerde gösteren bir vitrin.</p>
         <p><b>Satış bizde değil.</b> Her ürünün "Satıcının sitesinde aç" düğmesi seni o satıcının kendi sayfasına götürür; fiyat ve stok satıcının sitesindekidir, son kontrol zamanı kartta yazar.</p></div>
       <div class="bilgi-kutu"><h4>Vitrin şu an</h4><p>${NF.format(V.items.length)} ürün · ${Object.keys(mk).length} marka · ${Object.keys(sat).length} satıcı<br>Son güncelleme: ${esc(tarih(V.checkedAt))}</p>
         <p><b>Satıcılar:</b> ${Object.entries(sat).sort((a, b) => b[1] - a[1]).map(([s, n]) => `${esc(s)} (${n})`).join(' · ')}</p></div>
       <div class="bilgi-kutu"><h4>Kurallarımız</h4><ul><li>Yalnız markaların kendi mağazaları ve kurumsal satıcılar; pazar yerleri yok.</li><li>Sitelerin robots.txt kurallarına uyulur.</li><li>Satıcıların fotoğrafları kullanılmaz; ürünler kendi çizimlerimizle gösterilir, fotoğraf satıcının sitesindedir.</li><li>Kişisel verin toplanmaz; takip listen yalnız cihazında tutulur.</li></ul></div>
-      <div class="bilgi-kutu"><h4>Yazı tipleri</h4><p>DM Sans, Barlow Condensed ve Pacifico, SIL Open Font License 1.1 ile kullanılır. <button class="bag" data-lisans>Telif satırları ve lisans metni</button></p></div>
+      <div class="bilgi-kutu"><h4>Yazı tipleri ve çizimler</h4><p>DM Sans, Barlow Condensed ve Pacifico, SIL Open Font License 1.1 ile kullanılır. <button class="bag" data-lisans>Telif satırları ve lisans metni</button></p><p>Saat, akıllı saat, kayış, arma ve uygulama simgesi: Mr. Anduv! çizimi.</p></div>
       <div class="bilgi-kutu" style="text-align:center"><span class="imza" style="color:var(--ink);max-width:none;font-size:13px">Bir <b style="display:inline;font-size:20px;color:var(--turuncu)">Mr. Anduv!</b> yapımıdır.</span></div>`;
   }
 
@@ -198,7 +199,7 @@
   }
 
   function filtre(){
-    const markalar = {}; V.items.filter((u) => durum.bolum === 'tumu' || tur(u) === durum.bolum).forEach((u) => { markalar[u.marka] = (markalar[u.marka] || 0) + 1; });
+    const markalar = Object.create(null); V.items.filter((u) => durum.bolum === 'tumu' || tur(u) === durum.bolum).forEach((u) => { markalar[u.marka] = (markalar[u.marka] || 0) + 1; });
     const sec = (ad, deger, aktif) => `<button data-${ad}="${esc(deger)}" class="${aktif ? 'on' : ''}">`;
     sheet(`<div class="s-bas"><h2>Filtre</h2><button data-kapat aria-label="Kapat">✕</button></div>
       <div class="f-grup"><h4>SIRALAMA</h4><div class="secenek">${[['karisik','Karışık'],['ucuz','Önce uygun'],['pahali','Önce pahalı'],['indirim','En çok indirim']].map(([k, a]) => sec('sira', k, durum.sira === k) + a + '</button>').join('')}</div></div>
@@ -230,7 +231,7 @@
   const LN = window.Capacitor?.Plugins?.LocalNotifications;
   async function bildirimIzni(){ try { if(LN){ const p = await LN.checkPermissions(); if(p.display !== 'granted') await LN.requestPermissions(); } } catch(e){} }
   async function dususKontrol(){
-    const haber = await kayit.al('haber', {});       // aynı düşüş için iki kez bildirim gönderme
+    const haber = Object.assign(Object.create(null), await kayit.al('haber', {}));       // aynı düşüş için iki kez bildirim gönderme
     const dusen = [];
     for(const [id, t] of Object.entries(takip)){ const u = V.byId.get(id);
       if(u && u.fiyat < t.fiyat - 0.5 && (!haber[id] || u.fiyat < haber[id] - 0.5)){ dusen.push(u); haber[id] = u.fiyat; } }
@@ -273,15 +274,23 @@
   });
 
   // ── açılış ──
+  // Sırayla denenir: internetteki veri, cihazdaki kayıt, uygulamayla gelen dosya. Çizilemeyen veri atlanır; cihaza yalnız çizilebilen yazılır
   async function yenile(){
-    const v = await veriYukle(); if(!v) return;
-    V = hazirla(v);
-    $('#hAlt').textContent = `${NF.format(V.items.length)} ürün · ${guncel ? 'güncel' : 'eski veri'}: ${tarih(V.checkedAt)}`;
+    const once = V, onceG = guncel; let oldu = false;
+    for(const [al, ag] of [[() => zamanli(VERI_URL, 12000), true], [() => kayit.al('vitrin', null), false], [() => zamanli('data/vitrin.json', 15000), false]]){
+      try { const v = temiz(await al()); if(!v) continue; guncel = ag; V = hazirla({ ...v }); ciz(); oldu = true; if(ag) kayit.koy('vitrin', v); break; }
+      catch(e){ V = once; guncel = onceG; }
+    }
+    if(!oldu){ if(!V) return; ciz(); }
+    dususKontrol();
+  }
+  function ciz(){
+    $('#hAlt').textContent = `${NF.format(V.items.length)} ürün · ${guncel && yasGun(V.checkedAt) <= 2 ? 'güncel' : 'eski veri'}: ${tarih(V.checkedAt)}`;
     agNotu();
-    goster(); dususKontrol();
+    if($('#sheet').hidden) goster();
   }
   (async () => {
-    takip = await kayit.al('takip', {});
+    takip = Object.assign(Object.create(null), await kayit.al('takip', {}));
     try { KOSE = await zamanli('data/kose.json', 8000); } catch(e){}
     await yenile();
     document.addEventListener('visibilitychange', () => { if(!document.hidden) yenile(); });
