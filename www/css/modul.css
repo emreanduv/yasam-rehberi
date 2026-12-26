@@ -21,4 +21,4 @@
    iOS env(safe-area-inset-*) değerlerini iframe'e de verdiği için modül sayfasında sıfırlanır. */
 .gomulu body::before { display: none !important; content: none !important; }
 .gomulu .top { position: static !important; top: 0 !important; }
-.gomulu button { color: inherit; }
+button { color: inherit; }   /* sınıfsız yazılır: .gomulu ile yazılınca .btn, .fcard gibi düğmelerin kendi yazı rengini eziyordu */
