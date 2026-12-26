@@ -1,0 +1,13 @@
+name: Fırsat Vitrini · doğrulama testi
+on:
+  pull_request:
+    paths: ["firsat-akisi/tools/**", "test/firsat_dogrula.py", ".github/workflows/firsat-test.yml"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 test/firsat_dogrula.py

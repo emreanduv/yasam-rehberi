@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Fırsat Vitrini: kampanya sayfası "bitti" mi diyor? (python3 test/firsat_dogrula.py; ağ gerekmez)"""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "firsat-akisi" / "tools"))
+from dogrula import BITTI, bitti, duz, sayfa_oku, yaziyor  # noqa: E402
+
+BITMIS = ["Kampanya sona erdi.", "Bu kampanya sona ermiştir.", "Süresi doldu", "Kampanyanın süresi dolmuştur.", "SÜRESİ GEÇMİŞ", "Kampanya bitti!", "Kampanyamız 30 Kasım'da bitmiştir.",
+          "Kampanya sonlandırılmıştır.", "İlan yayından kaldırıldı.", "Bu kampanya artık geçerli değildir.", "Bu teklif artık geçerli değil", "Kampanya tamamlanmıştır.", "Kampanyamız başarıyla tamamlandı.",
+          "Teklif geçerliliğini yitirmiştir."]
+SUREN = ["Kampanya bittikten sonra puanlar yüklenir.", "Kampanya sona erdiğinde kalan haklar silinir.", "Süresi dolduktan sonra kupon kullanılamaz.", "Kampanya 31 Aralık'ta sona erecektir.",
+         "Stoklar bitmeden al.", "Stoklar bittiğinde kampanya sona ermiş sayılır.", "Kampanya bitti mi?", "Süresi geçmiş kuponlar kullanılamaz.", "Süresi dolmuş kartlar katılamaz.", "Kampanya bitiminde",
+         "Siparişiniz tamamlandı.", "Kampanya diğer indirimlerle birlikte geçerli değildir.", "Stoklar tükenirse kampanya sona ermiş olacaktır.", "Süresi dolan puanlar silinir.", "Kampanya süresince geçerlidir."]
+hata = 0
+
+
+def bak(ad, sonuc, beklenen):
+    global hata
+    if sonuc != beklenen:
+        hata += 1
+        print("✘", ad, "→", sonuc)
+
+
+for c in BITMIS + SUREN:
+    bak(c, bool(BITTI.search(f" {duz(c)} ")), c in BITMIS)
+
+D = {"title": "Kahvelerde ikinci bardak hediye", "offer": "%50 indirim"}
+dolgu = "<p>" + "Kampanya koşulları mağazada yazar. " * 20 + "</p>"
+kart = lambda ad, not_="": f"<div><h3>{ad}</h3><p>%50 indirim</p><span>{not_}</span></div>"  # noqa: E731
+kendi = lambda govde: sayfa_oku(f"<title>Kahvelerde ikinci bardak hediye | Mağaza</title><h1>Kahvelerde ikinci bardak hediye</h1><p>%50 indirim</p>{govde}")  # noqa: E731
+liste = lambda *k: sayfa_oku("<title>Kampanyalar</title><h1>Kampanyalar</h1>" + dolgu.join(k))  # noqa: E731
+BIZIM, BASKA = "Kahvelerde ikinci bardak hediye", "Spor ayakkabıda sepette fırsat"
+for ad, s, b in [
+    ("kendi sayfası, sürüyor", kendi(dolgu), False),
+    ("kendi sayfası, altta bitti yazıyor", kendi(dolgu * 3 + "<p>Bu kampanya sona ermiştir.</p>"), True),
+    ("kendi sayfası, başka kampanya bitmiş", kendi(dolgu + "<h2>Diğer kampanyalar</h2>" + kart(BASKA, "Süresi doldu")), False),
+    ("liste, bizimki bitmiş", liste(kart(BASKA), kart(BIZIM, "Süresi doldu")), True),
+    ("liste, uzaktaki başka kampanya bitmiş", liste(kart(BIZIM), kart(BASKA, "Süresi doldu")), False),
+    ("başlık bir arada geçmiyor, sayfa bitti diyor", sayfa_oku("<h1>Duyuru</h1><p>Kahveler</p>" + dolgu + "<p>ikinci bardak</p>" + dolgu + "<p>hediye. Kampanya sona erdi.</p>"), True),
+]:
+    bak(ad + " (bitti)", bitti(D, s), b)
+    if ad[0] in "kl":
+        bak(ad + " (yazıyor)", yaziyor(D, s), not b)
+bak("oran sayfada yok", yaziyor({**D, "offer": "%70 indirim"}, kendi(dolgu)), False)
+bak("başlık sayfada yok", yaziyor({**D, "title": "Tatil otellerinde erken rezervasyon"}, kendi(dolgu)), False)
+bak("betik içindeki yazı sayılmaz", bitti(D, kendi("<script>var m='Kampanya sona erdi';</script>")), False)
+print("SONUÇ", f"KALDI ({hata})" if hata else f"GEÇTİ ({len(BITMIS) + len(SUREN) + 14} deneme)")
+sys.exit(bool(hata))
