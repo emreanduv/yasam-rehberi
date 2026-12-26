@@ -3,14 +3,16 @@
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "firsat-akisi" / "tools"))
-from dogrula import BITTI, bitti, duz, sayfa_oku, yaziyor  # noqa: E402
+from dogrula import bitti, sayfa_oku, yaziyor  # noqa: E402
 
 BITMIS = ["Kampanya sona erdi.", "Bu kampanya sona ermiştir.", "Süresi doldu", "Kampanyanın süresi dolmuştur.", "SÜRESİ GEÇMİŞ", "Kampanya bitti!", "Kampanya katılım: kampanya bitti", "Stoklar bitti", "Kampanyamız 30 Kasım'da bitmiştir.",
           "Kampanya sonlandırılmıştır.", "İlan yayından kaldırıldı.", "Bu kampanya artık geçerli değildir.", "Bu teklif artık geçerli değil", "Kampanya tamamlanmıştır.", "Kampanyamız başarıyla tamamlandı.",
-          "Teklif geçerliliğini yitirmiştir."]
+          "Teklif geçerliliğini yitirmiştir.", "Kampanya sona erdi. Kuponlar hesabında kalır.", "Süresi doldu. Kartınıza yüklenen puanlar kullanılabilir.", "Kampanya bitti. Ürünlerimizi inceleyin.",
+          "<span>Süresi doldu</span><div>Kartlar</div>", "Bu kampanya geçerli değildir.", "Kampanya artık aktif değildir.", "Kampanyamız kapanmıştır.", "Başvurular kapandı.", "Kampanya sona erdirilmiştir.", "Kampanya durdurulmuştur.",
+          "Kampanyaya katılım tarihi geçmiştir.", "Kampanya kontenjanı dolmuştur.", "Kampanya sona er<b>di</b>.", "Kampanya sona er<wbr>miştir.", "Kampanya sona er&shy;di.", "<div>Kampanyanın süresi</div><div>doldu</div>"]
 SUREN = ["Kampanya bittikten sonra puanlar yüklenir.", "Kampanya sona erdiğinde kalan haklar silinir.", "Süresi dolduktan sonra kupon kullanılamaz.", "Kampanya 31 Aralık'ta sona erecektir.",
          "Stoklar bitmeden al.", "Parazit, Oyun Bitti, Muhteşem Yedili", "Stoklar bittiğinde kampanya sona ermiş sayılır.", "Kampanya bitti mi?", "Süresi geçmiş kuponlar kullanılamaz.", "Süresi dolmuş kartlar katılamaz.", "Kampanya bitiminde",
-         "Siparişiniz tamamlandı.", "Kampanya diğer indirimlerle birlikte geçerli değildir.", "Stoklar tükenirse kampanya sona ermiş olacaktır.", "Süresi dolan puanlar silinir.", "Kampanya süresince geçerlidir."]
+         "Siparişiniz tamamlandı.", "Kampanya diğer indirimlerle birlikte geçerli değildir.", "Stoklar tükenirse kampanya sona ermiş olacaktır.", "Süresi dolan puanlar silinir.", "Banka kampanyayı durdurma hakkını saklı tutar.", "Kontenjan dolduğunda kampanya biter.", "Bu kart şubelerde geçerli değildir.", "Kampanya süresince geçerlidir."]
 hata = 0
 
 
@@ -22,7 +24,7 @@ def bak(ad, sonuc, beklenen):
 
 
 for c in BITMIS + SUREN:
-    bak(c, bool(BITTI.search(f" {duz(c)} ")), c in BITMIS)
+    bak(c, bitti({"title": "Yazlık gömleklerde fırsat"}, sayfa_oku(f"<p>{c}</p>")), c in BITMIS)
 
 D = {"title": "Kahvelerde ikinci bardak hediye", "offer": "%50 indirim"}
 dolgu = "<p>" + "Kampanya koşulları mağazada yazar. " * 20 + "</p>"
@@ -34,15 +36,17 @@ for ad, s, b in [
     ("kendi sayfası, sürüyor", kendi(dolgu), False),
     ("kendi sayfası, altta bitti yazıyor", kendi(dolgu * 3 + "<p>Bu kampanya sona ermiştir.</p>"), True),
     ("kendi sayfası, başka kampanya bitmiş", kendi(dolgu + "<h2>Diğer kampanyalar</h2>" + kart(BASKA, "Süresi doldu")), False),
+    ("menüde geçmiş kampanyalar, altta bitti yazıyor", sayfa_oku("<title>Kahvelerde ikinci bardak hediye</title><nav>Kahvelerde ikinci bardak hediye " + dolgu + "<a>Geçmiş kampanyalar</a><a>Diğer kampanyalar</a></nav><h1>Kahvelerde ikinci bardak hediye</h1><p>%50 indirim</p>" + dolgu + "<p>Kampanya sona erdi.</p>"), True),
+    ("h1 yok, menüden sonra bitti yazıyor", sayfa_oku("<title>Kahvelerde ikinci bardak hediye</title><a>Diğer kampanyalar</a>" + dolgu + "<p>%50 indirim. Kampanya sona erdi.</p>"), True),
     ("liste, bizimki bitmiş", liste(kart(BASKA), kart(BIZIM, "Süresi doldu")), True),
     ("liste, uzaktaki başka kampanya bitmiş", liste(kart(BIZIM), kart(BASKA, "Süresi doldu")), False),
     ("başlık bir arada geçmiyor, sayfa bitti diyor", sayfa_oku("<h1>Duyuru</h1><p>Kahveler</p>" + dolgu + "<p>ikinci bardak</p>" + dolgu + "<p>hediye. Kampanya sona erdi.</p>"), True),
 ]:
     bak(ad + " (bitti)", bitti(D, s), b)
-    if ad[0] in "kl":
+    if ad[:4] in ("kend", "list"):
         bak(ad + " (yazıyor)", yaziyor(D, s), not b)
 bak("oran sayfada yok", yaziyor({**D, "offer": "%70 indirim"}, kendi(dolgu)), False)
 bak("başlık sayfada yok", yaziyor({**D, "title": "Tatil otellerinde erken rezervasyon"}, kendi(dolgu)), False)
 bak("betik içindeki yazı sayılmaz", bitti(D, kendi("<script>var m='Kampanya sona erdi';</script>")), False)
-print("SONUÇ", f"KALDI ({hata})" if hata else f"GEÇTİ ({len(BITMIS) + len(SUREN) + 14} deneme)")
+print("SONUÇ", f"KALDI ({hata})" if hata else f"GEÇTİ ({len(BITMIS) + len(SUREN) + 16} deneme)")
 sys.exit(bool(hata))
