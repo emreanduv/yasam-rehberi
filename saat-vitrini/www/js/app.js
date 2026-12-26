@@ -106,6 +106,10 @@
   }
 
   // ── ürün çizimi: satıcı fotoğrafı kullanılmaz (izin kaydımız yok); türüne göre kendi simgemiz, marka renginde ──
+  // çizim ürünün adına göre: yüzük, tespih, çakmak kayış gibi; güneş gözlüğü saat gibi görünmesin. Adından anlaşılmayan aksesuar hediye kutusu
+  const cins = (u) => { const a = katla(u.ad), t = tur(u); if(/gozlu[kg]/.test(a)) return 'gozluk'; if(t !== 'aksesuar' && t !== 'kulup') return t;
+    if(/yuzu[kg]/.test(a)) return 'yuzuk'; if(/bileklik|kunye/.test(a)) return 'bileklik'; if(/tes[bp]ih/.test(a)) return 'tespih'; if(/kol dugme/.test(a)) return 'dugme'; if(/kalem/.test(a)) return 'kalem';
+    if(/kilif/.test(a)) return 'aksesuar'; if(/cakmak/.test(a) || u.marka === 'Zippo') return 'cakmak'; return t === 'kulup' && /saat/.test(a) ? 'saat' : t; };
   function simge(u){
     const c = renk(u.marka); let h = 7; for(const x of u.id || u.ad || '') h = (h * 31 + x.charCodeAt(0)) >>> 0;
     const kol = (aci, boy, en) => { const r = aci * Math.PI / 180; return `<path d="M60 60L${(60 + Math.sin(r) * boy).toFixed(1)} ${(60 - Math.cos(r) * boy).toFixed(1)}" stroke="#173b40" stroke-width="${en}" stroke-linecap="round"/>`; };
@@ -113,10 +117,17 @@
     const CIZ = {
       saat: () => `${kayis}<circle cx="60" cy="60" r="33" fill="#fffdf8" stroke="#173b40" stroke-width="6"/><rect x="95" y="55" width="6" height="10" rx="2" fill="#173b40"/>${[0, 90, 180, 270].map((d) => `<path d="M60 34v6" stroke="${c}" stroke-width="4" stroke-linecap="round" transform="rotate(${d} 60 60)"/>`).join('')}${kol(h % 12 * 30 + (h >> 4) % 12 * 2.5, 13, 5)}${kol((h >> 4) % 12 * 30, 20, 3.5)}<circle cx="60" cy="60" r="3.5" fill="#ed713c"/>`,
       akilli: () => `${kayis}<rect x="32" y="28" width="56" height="64" rx="15" fill="#123036" stroke="#173b40" stroke-width="5"/><circle cx="60" cy="60" r="18" fill="none" stroke="#ffffff30" stroke-width="6"/><path d="M60 42a18 18 0 1 1-17 12" fill="none" stroke="#ffd23f" stroke-width="6" stroke-linecap="round"/>`,
-      aksesuar: () => `<rect x="47" y="6" width="26" height="52" rx="6" fill="${c}"/><rect x="42" y="52" width="36" height="14" rx="4" fill="none" stroke="#173b40" stroke-width="5"/><path d="M60 52v14" stroke="#173b40" stroke-width="4"/><path d="M47 70h26v30l-13 14-13-14z" fill="${c}"/>${[80, 90, 100].map((y) => `<circle cx="60" cy="${y}" r="2.6" fill="#fffdf8"/>`).join('')}`,
+      gozluk: () => `<path d="M12 50l8-10h20M108 50l-8-10H80" fill="none" stroke="#173b40" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 50h40v12a18 18 0 0 1-18 18h-4a18 18 0 0 1-18-18zM66 50h40v12a18 18 0 0 1-18 18h-4a18 18 0 0 1-18-18z" fill="${c}" stroke="#173b40" stroke-width="5" stroke-linejoin="round"/><path d="M54 56q6-6 12 0" fill="none" stroke="#173b40" stroke-width="5"/><path d="M24 58l8 12M76 58l8 12" stroke="#ffffff80" stroke-width="4" stroke-linecap="round"/>`,
+      yuzuk: () => `<circle cx="60" cy="74" r="32" fill="none" stroke="#173b40" stroke-width="15"/><circle cx="60" cy="74" r="32" fill="none" stroke="#d9a441" stroke-width="8"/><path d="M42 26h36l10 13-28 26-28-26z" fill="${c}" stroke="#173b40" stroke-width="5" stroke-linejoin="round"/><path d="M32 39h56M52 39l8 24 8-24" fill="none" stroke="#ffffff80" stroke-width="2.5"/>`,
+      bileklik: () => `<ellipse cx="60" cy="62" rx="46" ry="32" fill="none" stroke="#173b40" stroke-width="16"/><ellipse cx="60" cy="62" rx="46" ry="32" fill="none" stroke="${c}" stroke-width="9"/><rect x="40" y="82" width="40" height="22" rx="6" fill="#fffdf8" stroke="#173b40" stroke-width="5"/><path d="M50 93h20" stroke="#ed713c" stroke-width="4" stroke-linecap="round"/>`,
+      tespih: () => `${Array.from({ length: 19 }, (_, i) => { const a = (i + .5) / 19 * 2 * Math.PI; return `<circle cx="${(60 + Math.sin(a) * 38).toFixed(1)}" cy="${(46 + Math.cos(a) * 36).toFixed(1)}" r="6" fill="${c}" stroke="#173b40" stroke-width="2"/>`; }).join('')}<rect x="56" y="82" width="8" height="14" rx="4" fill="#d9a441" stroke="#173b40" stroke-width="2"/><path d="M60 96v18M55 97l-3 16M65 97l3 16" stroke="#173b40" stroke-width="3" stroke-linecap="round"/>`,
+      cakmak: () => `<path d="M60 6c12 13 14 20 7 28a10 10 0 0 1-15-1C46 24 57 20 60 6z" fill="#ed713c" stroke="#173b40" stroke-width="3"/><rect x="42" y="38" width="36" height="18" fill="#dfe6e4" stroke="#173b40" stroke-width="5" stroke-linejoin="round"/><path d="M51 47h1M60 47h1M69 47h1" stroke="#173b40" stroke-width="5" stroke-linecap="round"/><rect x="34" y="56" width="52" height="56" rx="7" fill="${c}" stroke="#173b40" stroke-width="5"/><path d="M45 68v32" stroke="#ffffff80" stroke-width="4" stroke-linecap="round"/>`,
+      dugme: () => `${[[36, 44], [84, 76]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="26" fill="#d9a441" stroke="#173b40" stroke-width="5"/><circle cx="${x}" cy="${y}" r="15" fill="${c}"/>`).join('')}`,
+      kalem: () => `<g transform="rotate(38 60 60)"><rect x="50" y="6" width="20" height="72" rx="6" fill="${c}" stroke="#173b40" stroke-width="5"/><path d="M50 78h20l-10 32z" fill="#dfe6e4" stroke="#173b40" stroke-width="5" stroke-linejoin="round"/><path d="M50 46h20" stroke="#d9a441" stroke-width="6"/><path d="M75 14v30" stroke="#173b40" stroke-width="5" stroke-linecap="round"/></g>`,
+      aksesuar: () => `<rect x="18" y="50" width="84" height="58" rx="8" fill="${c}" stroke="#173b40" stroke-width="5"/><rect x="12" y="34" width="96" height="22" rx="6" fill="#fffdf8" stroke="#173b40" stroke-width="5"/><path d="M60 34v74" stroke="#d9a441" stroke-width="9"/><path d="M60 32c-8-22-32-20-28-6 2 7 16 8 28 6 12 2 26 1 28-6 4-14-20-16-28 6z" fill="none" stroke="#d9a441" stroke-width="6" stroke-linejoin="round"/>`,
       kulup: () => `<path d="M60 8l42 14v32c0 28-18 46-42 58-24-12-42-30-42-58V22z" fill="${c}" stroke="#173b40" stroke-width="5" stroke-linejoin="round"/><circle cx="60" cy="56" r="20" fill="#fffdf8"/>${kol(300, 9, 4)}${kol(60, 14, 3)}`,
     };
-    return `<svg class="simge" viewBox="0 0 120 120" aria-hidden="true">${(CIZ[tur(u)] || CIZ.saat)()}</svg>`;
+    return `<svg class="simge" viewBox="0 0 120 120" aria-hidden="true">${CIZ[cins(u)]()}</svg>`;
   }
 
   function kartHTML(u){
@@ -172,7 +183,7 @@
       <div class="bilgi-kutu"><h4>Vitrin şu an</h4><p>${NF.format(V.items.length)} ürün · ${Object.keys(mk).length} marka · ${Object.keys(sat).length} satıcı<br>Son güncelleme: ${esc(tarih(V.checkedAt))}</p>
         <p><b>Satıcılar:</b> ${Object.entries(sat).sort((a, b) => b[1] - a[1]).map(([s, n]) => `${esc(s)} (${n})`).join(' · ')}</p></div>
       <div class="bilgi-kutu"><h4>Kurallarımız</h4><ul><li>Yalnız markaların kendi mağazaları ve kurumsal satıcılar; pazar yerleri yok.</li><li>Sitelerin robots.txt kurallarına uyulur.</li><li>Satıcıların fotoğrafları kullanılmaz; ürünler kendi çizimlerimizle gösterilir, fotoğraf satıcının sitesindedir.</li><li>Kişisel verin toplanmaz; takip listen yalnız cihazında tutulur.</li></ul></div>
-      <div class="bilgi-kutu"><h4>Yazı tipleri ve çizimler</h4><p>DM Sans, Barlow Condensed ve Pacifico, SIL Open Font License 1.1 ile kullanılır. <button class="bag" data-lisans>Telif satırları ve lisans metni</button></p><p>Saat, akıllı saat, kayış, arma ve uygulama simgesi: Mr. Anduv! çizimi.</p></div>
+      <div class="bilgi-kutu"><h4>Yazı tipleri ve çizimler</h4><p>DM Sans, Barlow Condensed ve Pacifico, SIL Open Font License 1.1 ile kullanılır. <button class="bag" data-lisans>Telif satırları ve lisans metni</button></p><p>Ürün çizimleri ve uygulama simgesi: Mr. Anduv! çizimi.</p></div>
       <div class="bilgi-kutu" style="text-align:center"><span class="imza" style="color:var(--ink);max-width:none;font-size:13px">Bir <b style="display:inline;font-size:20px;color:var(--turuncu)">Mr. Anduv!</b> yapımıdır.</span></div>`;
   }
 
