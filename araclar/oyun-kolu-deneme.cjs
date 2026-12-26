@@ -43,8 +43,8 @@ let hata = 0; const h = (ok, m) => { console.log((ok ? 'tamam  ' : 'HATA   ') + 
   for (let i = 0; i < 3 && await s.evaluate(() => UygulamaKolu.icinde()); i++) { await bas('b'); await bekle(200); } h(!(await s.evaluate(() => UygulamaKolu.icinde())), 'B modülden çıktı');
   await bas('rb'); await bekle(500); h(await sekme() === 'Menü', 'Menü sekmesi'); await sec('main a[href="#/sofra"]', 'Sofra açıldı'); await bekle(1500); if (await s.$('[data-act=rh-tamam]')) await sec('[data-act=rh-tamam]', 'Sofra ipucu kapatıldı'); await bekle(300); await foto('5-sofra'); h(!!(await cer().$('.kol-odak')), 'kol Sofra içinde geziyor');
   { // Esc ve B yalnız pencere kapatır, kayıt silmez (✕ aynı zamanda silme düğmesidir)
-    const y = cer(), say = () => y.evaluate(() => { const d = day(U.date); return [d.ex.length, S.weights.length, d.wlog.length].join(); });
-    await y.evaluate(() => { U.screen = 'app'; day(U.date).ex.push({ id: 'x', name: 'Deneme', min: 10, kcal: 50 }); S.weights.push({ d: U.date, w: 80 }); const g = {}; TABS.forEach((t) => { g[t[0]] = 1; }); localStorage.setItem(LS + '.tips', JSON.stringify(g)); });
+    const y = cer(), say = () => y.evaluate(() => { const d = day(U.date); return [d.ex.length, S.weights.length, d.wlog.length, orucMu(addDays(U.date, 1))].join(); });   // yarınki oruç: "Vazgeç" düğmesi kaydı siler
+    await y.evaluate(() => { U.screen = 'app'; day(U.date).ex.push({ id: 'x', name: 'Deneme', min: 10, kcal: 50 }); S.weights.push({ d: U.date, w: 80 }); day(addDays(U.date, 1)).oruc = true; const g = {}; TABS.forEach((t) => { g[t[0]] = 1; }); localStorage.setItem(LS + '.tips', JSON.stringify(g)); });
     const once = await say(); let gez = 0;
     for (const t of await y.evaluate(() => TABS.map((x) => x[0]))) {
       await y.evaluate((t) => { closeModal(); U.tab = t; render(); document.getElementById('tip').innerHTML = ''; if (document.activeElement) document.activeElement.blur(); }, t);
