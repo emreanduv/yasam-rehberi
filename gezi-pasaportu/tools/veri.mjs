@@ -69,6 +69,8 @@ for (const c of cities) {
   if (c.country === 'CY' && c.name !== 'Nicosia' && kktcte(lng, lat)) continue;   // kuzeydekiler KKTC listesinde
   (sehir[c.country] ||= []).push([TR_AD[c.name] || c.name, +lat.toFixed(2), +lng.toFixed(2), c.population, TR_AD[c.name] ? c.name : '', c.altName && c.altName !== c.name ? c.altName : '']);
 }
+// kaynak listede olmayan il merkezleri (nüfus bilinmiyor: 0)
+for (const [ad, la, lo] of [['Çankırı', 40.60, 33.61], ['Gümüşhane', 40.46, 39.48]]) if (!sehir.TR.some((c) => c[0] === ad)) sehir.TR.push([ad, la, lo, 0, '', '']);
 sehir.XN = KKTC_SEHIR.map(([tr, en, la, lo, p]) => [tr, la, lo, p, en, '']);
 for (const k in sehir) sehir[k] = sehir[k].sort((a, b) => b[3] - a[3]).map(x => [x[0], x[1], x[2], Math.round(x[3] / 1000), x[4], x[5]]);
 const ULKE = [];
