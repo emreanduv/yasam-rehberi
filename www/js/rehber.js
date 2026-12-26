@@ -10,6 +10,7 @@ export const platform = () => { try { const p = window.Capacitor?.getPlatform?.(
 export const mobil = () => ["ios", "android"].includes(platform());
 export const MAGAZA = () => platform() === "ios" ? "https://apps.apple.com/app/id6826874224" : "https://play.google.com/store/apps/details?id=com.anduv.yasamrehberi";
 
+const MASAUSTU = location.protocol === "uygulama:";   // masaüstü paketinde konum yok, il seçilir
 const IPUCU = {
   bugun: ["Bugün", "Sıradaki vakit ve geri sayım en üstte; vakitler bulunduğun yere göre kendiliğinden hesaplanır. Altında günün öğüdü, son zikrin ve vakit bildirimleri. Kıble, Kur'an ve Tesbih alttaki sekmelerde; gerisi Menü'de."],
   kible: ["Kıble", "Telefonu düz tut, “Pusulayı aç”a dokun; ok Kâbe yönünü gösterir. Yön bulunduğun yerden hesaplanır, internet gerekmez."],
@@ -22,6 +23,7 @@ const IPUCU = {
   miras: ["Miras", "Adım adım ailedekileri gir: feraiz (Hanefî) ve Türk Medeni Kanunu'na göre paylar kesirle ve TL olarak, dayanaklarıyla çıkar."],
   ayarlar: ["Ayarlar", "Nasıl kullanılır, puan verme, arkadaşına önerme, bize yazma ve Verilerimi sil burada."],
 };
+if (MASAUSTU) IPUCU.bugun[1] = IPUCU.bugun[1].replace("vakitler bulunduğun yere göre kendiliğinden hesaplanır", "vakitler seçtiğin ile göre hesaplanır");
 const SIRA = () => ["bugun", ...(KURAN ? ["sor", "sureler"] : []), "tesbih", "saat", "sofra", "carsi", "miras", "ayarlar"];
 const ANAHTAR = "yr.rehber", PUAN = "yr.puan", GUN = "yr.gunler";
 const PUAN_ANI = [3, 10];   // farklı kullanım günü eşikleri
@@ -67,7 +69,7 @@ export function rehberView(topbar, MAKER) {
   <main class="content">
     <section class="panel"><div class="panel-h">Yaşam Rehberi</div><div class="panel-b" style="font-size:14px;line-height:1.55">
       ${KURAN ? "Kur'an'da arama ve meal karşılaştırma, " : ""}Namaz vakitleri, kıble, tesbih, saat, çarşı ve miras hesabı tek uygulamada. Hepsi telefonda çalışır; internet ve üyelik gerekmez, hiçbir veri toplanmaz.<br>
-      <b>Başlamak için:</b> konum iznini ver; vakitler, geri sayım ve kıble bulunduğun yere göre kendiliğinden hesaplanır. Alttaki sekmeler günün sırasını izler: Bugün, Kıble, Kur'an, Tesbih; Sofra, Çarşı ve gerisi Menü'de.</div></section>
+      <b>Başlamak için:</b> ${MASAUSTU ? "Bugün sayfasından ilini seç; vakitler, geri sayım ve kıble seçtiğin ile göre hesaplanır." : "konum iznini ver; vakitler, geri sayım ve kıble bulunduğun yere göre kendiliğinden hesaplanır."} Alttaki sekmeler günün sırasını izler: Bugün, Kıble, Kur'an, Tesbih; Sofra, Çarşı ve gerisi Menü'de.</div></section>
     <section class="panel"><div class="panel-h">Bütün ipuçları</div><div class="panel-b rh-liste">${liste}</div></section>
     <section class="panel"><div class="panel-h">Klavye ve oyun kolu</div><div class="panel-b" style="font-size:14px;line-height:1.55">Bilgisayarda: Tab ve Enter ile gez, Esc açık pencereyi kapatır, F11 tam ekran yapar (Mac'te Ctrl+Cmd+F). Oyun kolu: yön tuşu ya da sol çubukla gez, A seçer, B geri döner, LB ve RB sekme değiştirir, sağ çubuk kaydırır.</div></section>
     <div class="rh-dugmeler"><button class="btn-go" data-act="rh-bastan">↺ Rehberi baştan göster</button><button class="btn-light" data-act="rh-oner">Arkadaşına öner</button><button class="btn-light" data-act="rh-yaz">Bize yaz</button></div>
