@@ -443,6 +443,7 @@
         + (q.length >= 2 ? ulkeAra(q, new Set(), 2).map((u) => `<button data-d-ulke="${u.k}"><span><span class="bayrak" style="font-size:18px">${bayrak(u.k)}</span> ${esc(ua(u))} <small style="display:inline">${T('(yalnız ülke)', '(country only)')}</small></span><small>${T('ülke', 'country')}</small></button>`).join('') : '');
     };
     inp.oninput = ciz;
+    inp.onkeydown = (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); on.querySelector('button')?.click(); } };   // Enter ilk öneriyi ekler
     on.onclick = (e) => {
       const b = e.target.closest('button'); if (!b) return;
       let k, ad;
