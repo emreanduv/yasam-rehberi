@@ -1,0 +1,12 @@
+{
+  "ad": "Yaşam Rehberi",
+  "tur": "uygulama",
+  "klasor": "YasamRehberi",
+  "zemin": "#1e2226",
+  "en": 1280,
+  "boy": 800,
+  "enAz": [
+    420,
+    480
+  ]
+}

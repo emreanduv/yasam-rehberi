@@ -1031,5 +1031,7 @@ window.DIL_EN = {
 "Vakitleri ve geri sayımı görmek için bulunduğun yer gerekiyor. Konum yalnızca bu telefonda kullanılır.": "Prayer times and the countdown need your location. It is used only on this phone.",
 "Konum izni yoksa il seç": "No location permission? Choose a province",
 "Seçili il": "Chosen province",
-"{0} · Diyanet yöntemiyle telefonda hesaplanır; resmî takvimle 1–2 dakika fark olabilir.": "{0} · Calculated on the phone with the Diyanet method; may differ from the official calendar by 1–2 minutes."
+"{0} · Diyanet yöntemiyle telefonda hesaplanır; resmî takvimle 1–2 dakika fark olabilir.": "{0} · Calculated on the phone with the Diyanet method; may differ from the official calendar by 1–2 minutes.",
+"Klavye ve oyun kolu": "Keyboard and controller",
+"Bilgisayarda: Tab ve Enter ile gez, Esc açık pencereyi kapatır, F11 tam ekran yapar (Mac'te Ctrl+Cmd+F). Oyun kolu: yön tuşu ya da sol çubukla gez, A seçer, B geri döner, LB ve RB sekme değiştirir, sağ çubuk kaydırır.": "On a computer: move with Tab and Enter, Esc closes the open window, F11 is full screen (Ctrl+Cmd+F on a Mac). Controller: move with the D-pad or left stick, A selects, B goes back, LB and RB switch tabs, the right stick scrolls.",
 };

@@ -295,7 +295,7 @@ function diniGunPanel(now) {
 function imsakiyeView() {
   const pos = S.konum, now = new Date();
   const gunAd = ["Pz", "Pt", "Sa", "Ça", "Pe", "Cu", "Ct"];
-  let tablo = `<div class="panel-b nz-empty"><div>İmsakiye için konum gerekir.</div><button class="btn-go" data-act="konum">${ICON.compass}Konumumu kullan</button><div class="kb-msg" id="nz-msg"></div></div>`;
+  let tablo = `<div class="panel-b nz-empty"><div>İmsakiye için konum gerekir.</div>${MASAUSTU ? konumSecici() : `<button class="btn-go" data-act="konum">${ICON.compass}Konumumu kullan</button><div class="kb-msg" id="nz-msg"></div>`}</div>`;
   if (pos) {
     const qa = K.qiblaBearing(pos.lat, pos.lon);
     const satir = V.imsakiye(pos.lat, pos.lon, now, 30).map((r, i) => {
@@ -949,7 +949,7 @@ function konumSecici(msgId = "nz-msg") {
   const secili = S.konum?.il || "";
   const izinYok = konumIzni === "denied";
   return `<div class="konum-sec"><button class="btn-go" data-act="konum">${ICON.compass}${S.konum && !S.konum.il ? (EN ? "Refresh location" : "Konumu yenile") : (EN ? "Use my location" : "Konumumu kullan")}</button>
-    ${izinYok || secili ? `<label class="konum-il"><span>${izinYok ? (EN ? "No location permission? Choose a province" : "Konum izni yoksa il seç") : (EN ? "Chosen province" : "Seçili il")}</span><select data-act="il-sec" aria-label="${EN ? "Province" : "İl"}">
+    ${izinYok || secili ? `<label class="konum-il"><span>${MASAUSTU ? (EN ? "Choose a province" : "İl seç") : izinYok ? (EN ? "No location permission? Choose a province" : "Konum izni yoksa il seç") : (EN ? "Chosen province" : "Seçili il")}</span><select data-act="il-sec" aria-label="${EN ? "Province" : "İl"}">
       <option value="">${secili ? "" : "—"}</option>${ILLER_SIRALI.map(([n, ad]) => `<option value="${n}"${n === secili ? " selected" : ""}>${esc(ad)}</option>`).join("")}</select></label>` : ""}
     <div class="kb-msg" id="${msgId}"></div></div>`;
 }
@@ -1432,7 +1432,10 @@ async function konumAl(msgId, sessiz = false) {
   }
 }
 
-let konumIzni = "prompt";
+// Masaüstü paketinde (desktop/) konum yoktur: konum düğmeleri gizlenir, il listeden seçilir
+const MASAUSTU = location.protocol === "uygulama:";
+if (MASAUSTU) document.head.insertAdjacentHTML("beforeend", "<style>[data-act=konum]{display:none!important}</style>");
+let konumIzni = MASAUSTU ? "denied" : "prompt";
 function mesafeKm(a, b) {
   const r = Math.PI / 180, x = (b.lon - a.lon) * r * Math.cos(((a.lat + b.lat) / 2) * r), y = (b.lat - a.lat) * r;
   return Math.hypot(x, y) * 6371;

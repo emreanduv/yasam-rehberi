@@ -1,0 +1,97 @@
+{
+  "name": "yasam-rehberi-desktop",
+  "productName": "Yasam Rehberi",
+  "version": "1.8.3",
+  "description": "Yaşam Rehberi, vakitler, Kuran mealleri, tesbih ve günlük araçlar",
+  "author": "Mr. Anduv!",
+  "homepage": "https://github.com/emreanduv",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win --x64 --publish never",
+    "dist:mac": "electron-builder --mac --universal --publish never",
+    "dist:linux": "electron-builder --linux --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.anduv.yasamrehberi.desktop",
+    "productName": "Yasam Rehberi",
+    "copyright": "© 2026 Mr. Anduv!",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "oyun.json",
+      "build/icon.png",
+      "www/**/*",
+      "!www/**/*.map"
+    ],
+    "electronLanguages": [
+      "tr",
+      "en-US"
+    ],
+    "icon": "build/icon.png",
+    "win": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "executableName": "YasamRehberi",
+      "artifactName": "windows-${version}.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.lifestyle",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "artifactName": "macos-${version}.${ext}",
+      "extendInfo": {
+        "CFBundleDisplayName": "Yaşam Rehberi"
+      }
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "tar.gz",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "executableName": "YasamRehberi",
+      "category": "Utility",
+      "artifactName": "linux-${version}.${ext}",
+      "desktop": {
+        "entry": {
+          "Name": "Yaşam Rehberi",
+          "Categories": "Utility;"
+        }
+      }
+    }
+  }
+}
