@@ -221,7 +221,7 @@
     sheet(`<div class="s-bas"><h2>${k.yerli ? '🇹🇷 ' : ''}${esc(magaza(k))}</h2><button data-kapat aria-label="Kapat">✕</button></div>
       <div class="d-in" style="--bc:${RENK[k.bolum] || RENK.diger}"><span class="marka">${esc(k.emoji || '🛍️')} ${esc(magaza(k).toLocaleUpperCase('tr-TR'))}</span><h3>${esc(k.headline || k.title)}</h3>
         ${k.headline && k.headline !== k.title ? `<p class="d-alt">${esc(k.title)}</p>` : ''}
-        <div class="sonfiyat"><span class="kick">${k.katalog ? 'KATALOG' : 'KAMPANYA'}</span><span class="damga ${sc}">${esc(s.replace('⏰ ', ''))}</span><div class="sf">${esc(k.offer || 'Kampanya')}</div><small>${esc(k.source || '')} · ${esc(tarih(V.checkedAt))} itibarıyla · koşullar değişmiş olabilir</small></div>
+        <div class="sonfiyat"><span class="kick">${k.katalog ? 'KATALOG' : 'KAMPANYA'}</span>${k.end || baslamadi(k) ? `<span class="damga ${sc}">${esc(s.replace('⏰ ', ''))}</span>` : ''}<div class="sf">${esc(k.offer || 'Kampanya')}</div><small>${esc(k.source || '')} · ${esc(tarih(V.checkedAt))} itibarıyla · koşullar değişmiş olabilir</small></div>
         ${aciklama ? `<p class="d-ac">${esc(aciklama)}</p>` : ''}
         <div class="tablo">${satirlar.map(([a, b]) => `<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>
         ${(k.how || []).length ? `<h4 class="d-h">NASIL KATILIRIM?</h4><ol class="d-ol">${k.how.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
