@@ -115,7 +115,9 @@ function excerpt(text, n = 120) {
 
 function toast(msg, geriAl) {
   const t = document.createElement("div");
-  t.className = "toast"; t.textContent = msg; document.body.appendChild(t);
+  t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg;
+  if (!geriAl && document.querySelector(".toast.geri")) t.classList.add("ust");   // Geri al düğmesinin üstünü örtmesin
+  document.body.appendChild(t);
   if (geriAl) {   // silinen kayıt 7 saniye boyunca tek dokunuşla geri gelir
     document.querySelectorAll(".toast").forEach((x) => x !== t && x.remove());
     t.classList.add("geri"); const b = document.createElement("button"); b.type = "button"; b.textContent = "↩ Geri al";
@@ -1744,7 +1746,10 @@ document.addEventListener("click", async (e) => {
     const g = mirasGirdi();
     if (act === "mr-olen") { g.olen = el.dataset.v; g.es = 0; }
     else if (act === "mr-olmus") { if (g.olmus.length < 8) g.olmus.push({ cins: el.dataset.v, ogul: 0, kiz: 0 }); }
-    else if (act === "mr-del") g.olmus.splice(Number(el.dataset.i), 1);
+    else if (act === "mr-del") {
+      const i = Number(el.dataset.i), [x] = g.olmus.splice(i, 1);
+      if (x) toast("Silindi.", async () => { g.olmus.splice(Math.min(i, g.olmus.length), 0, x); await mirasDegisti(); });
+    }
     else {
       const path = el.dataset.k.split("."), d = Number(el.dataset.d);
       let o = g; for (const p of path.slice(0, -1)) o = o[p];

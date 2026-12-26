@@ -1195,7 +1195,7 @@ function renderInbox(){
 }
 $('#inbox').onclick=e=>{const b=e.target.closest('[data-mail]');if(!b)return;const m=S.inbox.find(x=>x.id===b.dataset.mail);openMail=openMail===m.id?null:m.id;if(!m.read){m.read=true;save()}renderInbox();renderBadges()};
 $('#readAll').onclick=()=>{S.inbox.forEach(m=>m.read=true);save();renderInbox();renderBadges()};
-$('#clearInbox').onclick=()=>{S.inbox=[];save();renderInbox();renderBadges()};
+$('#clearInbox').onclick=()=>{const x=S.inbox;S.inbox=[];save();renderInbox();renderBadges();if(x.length)silindi(()=>{S.inbox=[...S.inbox,...x].slice(0,200);renderInbox();renderBadges()})};
 function renderBadges(){const n=S.inbox.filter(m=>!m.read).length;$$('[data-unread]').forEach(e=>{e.hidden=!n;e.textContent=n});const d=$('#devamDot');d.hidden=!n;d.textContent=n}
 $('#devamBtn').onclick=()=>{ac();const al=$('.ov.alarm [data-a="ok"]');if(al){al.click();return}
   const m=S.inbox.find(x=>!x.read);if(m){go('gelen');openMail=m.id;m.read=true;save();renderInbox();renderBadges();return}
@@ -1230,7 +1230,7 @@ function renderTools(){
 }
 function renderWorld(){const n=new Date();$('#wcList').innerHTML=S.world.map(z=>{let t='';try{t=n.toLocaleTimeString('tr-TR',{timeZone:z,hour:'2-digit',minute:'2-digit'})}catch(e){}let diff='';try{const o=new Date(n.toLocaleString('en-US',{timeZone:z})),l=new Date(n.toLocaleString('en-US',{timeZone:'Europe/Istanbul'}));const h=Math.round((o-l)/36e5);diff=h===0?'aynı':(h>0?'+':'')+h+' sa'}catch(e){}return `<tr><td>${WC[z]||z}</td><td class="t" data-wc="${z}">${t}</td><td class="muted">${diff}</td><td style="width:1%"><button class="btn s" data-wrm="${z}" aria-label="Kaldır">×</button></td></tr>`}).join('')}
 $('#wcAdd').onclick=()=>{const v=$('#wcSel').value;if(v&&!S.world.includes(v)){S.world.push(v);save();renderTools()}};
-$('#wcList').onclick=e=>{const z=e.target.dataset.wrm;if(z){S.world=S.world.filter(x=>x!==z);save();renderTools()}};
+$('#wcList').onclick=e=>{const z=e.target.dataset.wrm;if(z){const i=S.world.indexOf(z);S.world=S.world.filter(x=>x!==z);save();renderTools();silindi(()=>{if(!S.world.includes(z))S.world.splice(i,0,z);renderTools()})}};
 /* güneş konumu: kuzeyden azimut ve yükseklik */
 function sunAt(d){const L=loc(),ut=d.getUTCHours()+d.getUTCMinutes()/60+d.getUTCSeconds()/3600,jd=julian(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate())+ut/24,{decl,eqt}=sunPos(jd),H=15*(ut-(12-eqt-L.lng/15));
   return{az:fixA(deg(Math.atan2(dsin(H),dcos(H)*dsin(L.lat)-dtan(decl)*dcos(L.lat)))+180),alt:dasin(dsin(L.lat)*dsin(decl)+dcos(L.lat)*dcos(decl)*dcos(H))}}
@@ -1289,7 +1289,7 @@ let resetArm=0;$('#bkReset').onclick=e=>{if(Date.now()-resetArm>4000){resetArm=D
 /* ============ toast ============ */
 let toastT;function toast(t){let el=$('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,2600)}
 // Silinen hatırlatma ya da kadran 7 saniye boyunca tek dokunuşla geri gelir
-function silindi(geriKoy){toast('Silindi.');const el=$('.toast'),b=document.createElement('button');b.type='button';b.className='btn';b.style.marginLeft='10px';b.textContent='↩ Geri al';b.onclick=()=>{clearTimeout(toastT);el.hidden=true;geriKoy();save()};el.append(b);clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,7000)}
+function silindi(geriKoy){toast('Silindi.');const el=$('.toast'),b=document.createElement('button');b.type='button';b.className='btn';b.style.cssText='margin-left:10px;min-height:44px';b.textContent='↩ Geri al';b.onclick=()=>{clearTimeout(toastT);el.hidden=true;geriKoy();save()};el.append(b);clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,7000)}
 
 /* ============ döngüler ============ */
 let lastSec=-1,lastMin=-1;

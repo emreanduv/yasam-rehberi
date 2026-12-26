@@ -150,7 +150,8 @@ table.src tr:nth-child(even) td { background: var(--panel-alt); }
 .toast { position: fixed; left: 50%; bottom: calc(76px + var(--safe-bottom)); transform: translateX(-50%); background: #000d;
   color: #fff; padding: 9px 14px; border-radius: 18px; font-size: 13px; z-index: 9; pointer-events: none; }
 .toast.geri { pointer-events: auto; }
-.toast.geri button { margin-left: 10px; background: none; border: 1px solid #ffffff80; border-radius: 12px; color: #fff; font: inherit; font-weight: 600; padding: 6px 12px; }
+.toast.ust { margin-bottom: 64px; }
+.toast.geri button { margin-left: 10px; background: none; border: 1px solid #ffffff80; border-radius: 12px; color: #fff; font: inherit; font-weight: 600; padding: 8px 14px; min-height: 44px; }
 .sr { position: absolute; left: -9999px; }
 .loading { color: #c4cbd1; text-align: center; padding: 60px 20px; font-size: 14px; }
 
