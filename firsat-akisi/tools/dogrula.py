@@ -24,9 +24,10 @@ def sayfa_oku(ham):
 
 
 # Yalnız bitmiş diyen cümle: "sona erdi", "süresi dolmuştur", "artık geçerli değildir". Sözcük sonu aranır; "sona erdiğinde", "bittikten sonra",
-# "süresi dolduktan sonra", "sona erecektir" süren kampanyanın koşuludur. Ardından gelen söz de koşula çevirebilir ("sona ermiş sayılır", "bitti mi").
+# "süresi dolduktan sonra", "sona erecektir" süren kampanyanın koşuludur. "Bitti" tek başına yetmez (film adı olabilir).
+# Ardından gelen söz de koşula çevirebilir ("sona ermiş sayılır", "bitti mi").
 BITTI = re.compile(
-    r" (?:sona er(?:di|mis|mistir)|(?:bitti|bitmistir)|sonlan(?:di|mis|mistir)|sonlandiril(?:di|mis|mistir)|suresi (?:gecti|gecmis|gecmistir|doldu|dolmus|dolmustur)"
+    r" (?:sona er(?:di|mis|mistir)|(?:kampanya|firsat|indirim|teklif|stok|sure|basvuru|katilim)\w*(?: \w+){0,3} (?:bitti|bitmistir)|sonlan(?:di|mis|mistir)|sonlandiril(?:di|mis|mistir)|suresi (?:gecti|gecmis|gecmistir|doldu|dolmus|dolmustur)"
     r"|yayindan kaldiril(?:di|mis|mistir)|artik gecerli degil(?:dir)?|gecerliligini (?:yitirdi|yitirmistir|kaybetti|kaybetmistir)"
     r"|kampanya(?:miz|si|mizin suresi)?(?: \w+){0,3} tamamlan(?:di|mistir))"
     r"(?= )(?! (?:mi|ise|gibi|say\w*|kabul|ol(?:sa|ur|acak|mas|dug)\w*|kupon\w*|kod\w*|urun\w*|kart\w*|puan\w*|cek\w*) )")

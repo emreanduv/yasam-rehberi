@@ -5,11 +5,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "firsat-akisi" / "tools"))
 from dogrula import BITTI, bitti, duz, sayfa_oku, yaziyor  # noqa: E402
 
-BITMIS = ["Kampanya sona erdi.", "Bu kampanya sona ermiştir.", "Süresi doldu", "Kampanyanın süresi dolmuştur.", "SÜRESİ GEÇMİŞ", "Kampanya bitti!", "Kampanyamız 30 Kasım'da bitmiştir.",
+BITMIS = ["Kampanya sona erdi.", "Bu kampanya sona ermiştir.", "Süresi doldu", "Kampanyanın süresi dolmuştur.", "SÜRESİ GEÇMİŞ", "Kampanya bitti!", "Kampanya katılım: kampanya bitti", "Stoklar bitti", "Kampanyamız 30 Kasım'da bitmiştir.",
           "Kampanya sonlandırılmıştır.", "İlan yayından kaldırıldı.", "Bu kampanya artık geçerli değildir.", "Bu teklif artık geçerli değil", "Kampanya tamamlanmıştır.", "Kampanyamız başarıyla tamamlandı.",
           "Teklif geçerliliğini yitirmiştir."]
 SUREN = ["Kampanya bittikten sonra puanlar yüklenir.", "Kampanya sona erdiğinde kalan haklar silinir.", "Süresi dolduktan sonra kupon kullanılamaz.", "Kampanya 31 Aralık'ta sona erecektir.",
-         "Stoklar bitmeden al.", "Stoklar bittiğinde kampanya sona ermiş sayılır.", "Kampanya bitti mi?", "Süresi geçmiş kuponlar kullanılamaz.", "Süresi dolmuş kartlar katılamaz.", "Kampanya bitiminde",
+         "Stoklar bitmeden al.", "Parazit, Oyun Bitti, Muhteşem Yedili", "Stoklar bittiğinde kampanya sona ermiş sayılır.", "Kampanya bitti mi?", "Süresi geçmiş kuponlar kullanılamaz.", "Süresi dolmuş kartlar katılamaz.", "Kampanya bitiminde",
          "Siparişiniz tamamlandı.", "Kampanya diğer indirimlerle birlikte geçerli değildir.", "Stoklar tükenirse kampanya sona ermiş olacaktır.", "Süresi dolan puanlar silinir.", "Kampanya süresince geçerlidir."]
 hata = 0
 
