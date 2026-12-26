@@ -405,6 +405,8 @@
     DIZIN.sort((a, b) => b[3] - a[3]);   // kalabalık şehir önce: "Paris" yazınca önce Fransa'daki Paris
     return DIZIN;
   };
+  // aynı adlı şehirlerde Türkçe kullanımda il adı Türkiye'den gelir ("Sinop": Brezilya'daki daha kalabalık)
+  const IL = new Set(EN ? [] : 'adana adıyaman afyonkarahisar ağrı aksaray amasya ankara antalya ardahan artvin aydın balıkesir bartın batman bayburt bilecik bingöl bitlis bolu burdur bursa çanakkale çankırı çorum denizli diyarbakır düzce edirne elazığ erzincan erzurum eskişehir gaziantep giresun gümüşhane hakkâri hatay ığdır isparta istanbul izmir kahramanmaraş karabük karaman kars kastamonu kayseri kilis kırıkkale kırklareli kırşehir kocaeli konya kütahya malatya manisa mardin mersin muğla muş nevşehir niğde ordu osmaniye rize sakarya samsun şanlıurfa siirt sinop şırnak sivas tekirdağ tokat trabzon tunceli uşak van yalova yozgat zonguldak'.split(' ').map(katla));
   function dunyaAra(q, n = 8) {
     const a = katla(q.trim()); if (a.length < 2 || !dizin()) return [];
     // sıra: harfi harfine aynı ad ("Muş", "Of") → harf farkıyla aynı ("Mus") → böyle başlayan ("Muscat") → içinde geçen; hepsinde kalabalık önce
@@ -414,6 +416,7 @@
       const anahtar = x[2] + '|' + x[1], once = sira.get(anahtar) ?? 4;
       if (s < once) { sira.set(anahtar, s); kume[s].push(x); }
     }
+    if (IL.has(a)) for (const i of [0, 1]) kume[i].sort((x, y) => (y[2] === 'TR') - (x[2] === 'TR'));
     return kume.flatMap((L, s) => L.filter((x) => sira.get(x[2] + '|' + x[1]) === s)).slice(0, n);
   }
   const ulkeAra = (q, haric = new Set(), n = 4) => {
