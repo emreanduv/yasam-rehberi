@@ -1,5 +1,5 @@
 """Saat Vitrini mağaza görselleri: python3 tools/magaza_saat.py [çıkış kökü]   (playwright ve Chrome/Chromium ister; TARAYICI ile yol verilebilir)
-Ekranlar uygulamanın kendisinden çekilir. Mağaza karesinde gerçek marka ve satıcı adı görünmez: canlı taramanın fiyatları ve türleri kalır,
+Ekranlar uygulamanın kendisinden çekilir. Mağaza karesinde gerçek marka ve satıcı adı görünmez: canlı taramanın saat fiyatları ve ürün türleri kalır,
 marka, satıcı ve ürün adları burada örnek adlarla değişir (ornekle). Uygulama ve gerçek verisi değişmez. Her karede gerçek ad araması yapılır, bulunursa durur."""
 import base64, functools, http.server, json, os, re, sys, threading, urllib.request
 from datetime import datetime
@@ -24,11 +24,18 @@ MARKA = {m: f'Örnek Marka {"ABCDEFGHIJKL"[i % 12]}' for i, m in enumerate(sorte
 SATICI = {m: f'Örnek Satıcı {i % 9 + 1}' for i, m in enumerate(sorted({u['satici'] for u in canli['items']}))}
 TUR_AD = [('gözlü', ['Güneş gözlüğü']), ('yüzü', ['Gümüş yüzük', 'Taşlı yüzük']), ('bileklik', ['Gümüş bileklik', 'Deri bileklik']), ('künye', ['Çelik künye']), ('tesbih', ['Doğal taş tespih']), ('tespih', ['Doğal taş tespih']), ('kol düğme', ['Kol düğmesi']), ('kalem', ['Tükenmez kalem']), ('kılıf', ['Deri kılıf']), ('çakmak', ['Metal çakmak'])]
 SAAT_AD = ['Çelik kordonlu kol saati', 'Deri kordonlu kol saati', 'Klasik kol saati', 'Spor kol saati', 'Takvimli kol saati', 'Hasır kordonlu kol saati']
+# aksesuarda gerçek fiyat örnek adla birlikte inandırıcı durmuyor (altın bir ürünün fiyatı "Deri bileklik"te görünüyordu): türüne göre aralık
+FIYAT = {'Güneş gözlüğü': (1200, 4500), 'Gümüş yüzük': (900, 3200), 'Taşlı yüzük': (1200, 4800), 'Gümüş bileklik': (1100, 3900), 'Deri bileklik': (450, 1400), 'Çelik künye': (500, 1500), 'Doğal taş tespih': (600, 2800),
+         'Kol düğmesi': (700, 2600), 'Tükenmez kalem': (600, 2400), 'Deri kılıf': (400, 1300), 'Metal çakmak': (900, 3200), 'Hediyelik aksesuar': (300, 1200)}
 def ornekle(u):
     n, t, h = kucuk(u['ad']), u.get('tur'), int(u['id'][:6], 16)
     if t in ('aksesuar', 'kulup') or 'gözlü' in n: adlar = next((a for k, a in TUR_AD if k in n), ['Metal çakmak'] if u['marka'] == 'Zippo' else ['Kol saati'] if 'saat' in n else ['Hediyelik aksesuar'])
     else: adlar = ['Akıllı saat', 'GPS\'li akıllı saat'] if t == 'akilli' else SAAT_AD
-    return {**u, 'marka': MARKA[u['marka']], 'satici': SATICI[u['satici']], 'ad': adlar[h % len(adlar)], 'model': '', 'ozellik': [], 'site': 'örnek mağaza', 'url': 'https://example.com/'}
+    ad = adlar[h % len(adlar)]; fiyat = {}
+    if ad in FIYAT:
+        az, cok = FIYAT[ad]; y = round((az + h % (cok - az)) / 50) * 50 - 1; fiyat = {'fiyat': y}
+        if u.get('eski') and u.get('indirim'): fiyat['eski'] = round(y / (1 - u['indirim'] / 100) / 10) * 10 - 1
+    return {**u, **fiyat, 'marka': MARKA[u['marka']], 'satici': SATICI[u['satici']], 'ad': ad, 'model': '', 'ozellik': [], 'site': 'örnek mağaza', 'url': 'https://example.com/'}
 canli = {**canli, 'items': [ornekle(u) for u in canli['items']], **{k: [] for k in ('markalar', 'aksesuar', 'akilli', 'kulup') if k in canli}}
 yeni = {u['id']: u for u in canli['items']}; takip = {i: {**t, 'ad': yeni[i]['ad'], 'marka': yeni[i]['marka']} for i, t in takip.items()}
 kose = json.loads((WWW / 'data/kose.json').read_text())   # Köşe'de uygulamanın gerçek kartlarından marka adı geçmeyenler
@@ -47,6 +54,8 @@ with sync_playwright() as p:
         c.route('https://raw.githubusercontent.com/**', lambda r: r.fulfill(body=json.dumps(canli), content_type='application/json'))
         c.route('**/data/kose.json', lambda r: r.fulfill(body=json.dumps(kose), content_type='application/json')); c.route('**/data/vitrin.json', lambda r: r.fulfill(body=json.dumps(canli), content_type='application/json'))
         c.add_init_script(f"{{const O=Date;Date=class extends O{{constructor(...a){{a.length?super(...a):super({an})}}static now(){{return {an}}}}}}}")
+        # telefondaki uygulama gibi: bildirim eklentisi var, ekrandaki yazılar da telefondakiler
+        c.add_init_script("window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>'ios',Plugins:{LocalNotifications:new Proxy({},{get:(_, a)=>a==='then'?undefined:async()=>({display:'granted',notifications:[]})})}}")
         s = c.new_page(); hata = []; s.on('pageerror', lambda e: hata.append(str(e)))
         def ac(tk):
             s.goto(adres); s.evaluate("t=>{localStorage.setItem('sv.rehber',JSON.stringify({gor:{},kapali:true}));localStorage.setItem('takip',JSON.stringify(t));localStorage.setItem('haber',JSON.stringify(Object.fromEntries(Object.keys(t).map(k=>[k,1]))))}", tk); s.reload(); s.wait_for_selector('.kart'); s.evaluate('document.fonts.ready'); s.wait_for_timeout(500)
@@ -57,7 +66,7 @@ with sync_playwright() as p:
         s.click('[data-bolum=saat]'); s.locator('.kart').first.click(position={'x': 40, 'y': 60}); cek('2-detay'); s.keyboard.press('Escape')
         s.click('#filtreAc'); cek('3-filtre'); s.keyboard.press('Escape')
         s.click('[data-bolum=aksesuar]'); cek('4-aksesuar')
-        ac(takip); s.click('#tabbar [data-s=takip]'); cek('5-takip'); assert s.locator('.dustu').count() == 3
+        ac(takip); s.click('#tabbar [data-s=takip]'); cek('5-takip'); assert s.locator('.dustu').count() == 3 and 'bildirim gönderir' in s.inner_text('#ekran'), 'takip karesi telefondaki yazıyı göstermiyor'
         s.click('#tabbar [data-s=kose]'); cek('6-kose'); assert not hata, hata; c.close()
     # Google Play öne çıkan görseli
     v = lambda y, t: f'data:{t};base64,' + base64.b64encode(Path(y).read_bytes()).decode()
