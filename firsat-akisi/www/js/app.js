@@ -28,6 +28,18 @@
   const ONCELIK = ['BİM', 'A101', 'ŞOK', 'Migros', 'File', 'Tarım Kredi', 'CarrefourSA', 'Metro', 'Bizim Toptan', 'Hakmar', 'Hakmar Express', 'Macrocenter', 'Fiskomar', 'Gratis', 'Watsons', 'Rossmann'];
   const onc = (m) => { const i = ONCELIK.indexOf(m); return i < 0 ? 99 : i; };
 
+  // ── dışarıdan gelen veri: yalnız https bağlantı; bozuk kayıt atlanır, önbelleğe de yazılmaz ──
+  const https = (u) => { try { return typeof u === 'string' && new URL(u).protocol === 'https:'; } catch(e){ return false; } };
+  const yazi = (v) => typeof v === 'string' && v.trim() !== '';
+  const dizi = (v) => v === undefined || (Array.isArray(v) && v.every((x) => typeof x === 'string'));
+  const gun = (v) => v === undefined || /^\d{4}-\d\d-\d\d$/.test(v);
+  const gecerli = (k) => !!k && typeof k === 'object' && yazi(k.id) && yazi(k.store) && yazi(k.title) && https(k.url) && gun(k.start) && gun(k.end) &&
+    ['offer', 'detail', 'headline', 'source', 'emoji', 't', 'dogru'].every((a) => k[a] === undefined || typeof k[a] === 'string') && ['cards', 'channels', 'how', 'conditions'].every((a) => dizi(k[a]));
+  const temiz = (v) => { const items = Array.isArray(v?.items) ? v.items.filter(gecerli) : []; return items.length ? { ...v, items } : null; };
+  // marka/bölüm rengi yazıda da kullanılıyor: açık zeminde en az 4,5:1 olana dek koyulaştırılır
+  const parlak = (h) => { const [r, g, b] = [1, 3, 5].map((i) => { const c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+  const koyu = (h) => { if(!/^#[0-9a-f]{6}$/i.test(h)) return '#173b40'; while((parlak('#fbf7ef') + .05) / (parlak(h) + .05) < 4.6) h = '#' + [1, 3, 5].map((i) => Math.floor(parseInt(h.slice(i, i + 2), 16) * .94).toString(16).padStart(2, '0')).join(''); return h; };
+
   // ── kalıcı kayıt (Capacitor Preferences varsa o, yoksa localStorage) ──
   const Pref = window.Capacitor?.Plugins?.Preferences;
   const kayit = {
@@ -40,6 +52,7 @@
   const DIGER = [['tumu', 'Tümü'], ['ev', '🏠 Ev'], ['giyim', '👕 Giyim & Spor'], ['teknoloji', '⚡ Teknoloji'], ['kart', '💳 Kart & Banka'], ['gezi', '✈️ Gezi & Yol'], ['eglence', '🎟️ Eğlence'], ['cocuk', '🧸 Çocuk']];
   const GUNLUK_SET = new Set(GUNLUK.map(([k]) => k));
   const RENK = { market:'#1f8a70', bakim:'#d0517a', yemek:'#d9481c', ev:'#a2672b', giyim:'#c2417a', teknoloji:'#3d6fd8', kart:'#2c4a63', gezi:'#1f8fb3', eglence:'#b5367a', cocuk:'#e3a21a', diger:'#36505a' };
+  for(const b in RENK) RENK[b] = koyu(RENK[b]);
   // Kart programları (Cüzdan)
   const KARTLAR = [['Bonus', 'Garanti BBVA'], ['Maximum', 'İş Bankası'], ['World', 'Yapı Kredi'], ['Axess', 'Akbank'], ['Bankkart', 'Ziraat Bankası'], ['Paraf', 'Halkbank'],
     ['VakıfBank', 'VakıfBank Worldcard'], ['CardFinans', 'QNB'], ['QNB Card', 'QNB'], ['Advantage', 'HSBC'], ['Wings', 'Akbank'], ['TROY', 'TROY logolu kartlar'], ['Money Kart', 'Migros'], ['Hopi', 'Hopi']];
@@ -56,10 +69,10 @@
   let guncel = true;   // son denemede internetten taze veri alındı mı
   async function veriYukle(){
     let v = null;
-    try { v = await zamanli(VERI_URL, 12000); if(v?.items?.length) kayit.koy('firsat', v); else v = null; } catch(e){}
+    try { v = temiz(await zamanli(VERI_URL, 12000)); if(v) kayit.koy('firsat', v); } catch(e){}
     guncel = !!v;
-    if(!v) v = await kayit.al('firsat', null);
-    if(!v?.items?.length) v = await zamanli('data/firsat.json', 15000);
+    if(!v) v = temiz(await kayit.al('firsat', null));
+    if(!v) v = temiz(await zamanli('data/firsat.json', 15000));
     return v;
   }
   function agNotu(){
@@ -67,7 +80,9 @@
     if(!guncel) n.innerHTML = `<span>Güncel veri için internet gerekir. Gösterilen: ${esc(tarih(V.checkedAt))}</span><button data-yenile>Yeniden dene</button>`;
   }
   function hazirla(v){
-    v.items = v.items.filter((k) => k.title && !(kalan(k) !== null && kalan(k) < 0));
+    // bitişi yazan kampanya günü geçince düşer; bitişi yazmayan yalnız son taramada kendi sayfasında görüldüyse (dogru) gösterilir
+    const son = Date.parse(v.checkedAt);
+    v.items = v.items.filter((k) => k.end ? kalan(k) >= 0 : Date.parse(k.dogru) >= son);
     v.byId = new Map(v.items.map((k) => [k.id, k]));
     return v;
   }
@@ -107,7 +122,7 @@
   function sureYazi(k){
     if(baslamadi(k)){ const n = Math.round((gunDate(k.start) - bugun()) / 864e5); return [`${n === 1 ? 'Yarın' : gunAy(k.start)} başlıyor`, 'bas']; }
     const n = kalan(k);
-    if(n === null) return [k.live ? 'Canlı tarama' : 'Bitiş yazmıyor', ''];
+    if(n === null) return [k.dogru ? `Son doğrulama ${gunAy(k.dogru.slice(0, 10))}` : 'Bitiş yazmıyor', ''];
     if(n === 0) return ['⏰ SON GÜN', 'son'];
     if(n === 1) return ['⏰ Yarın bitiyor', 'son'];
     return [`${gunAy(k.end)}'e kadar · ${n} gün${k.endGuess ? ' (tahmini)' : ''}`, n <= 3 ? 'yakin' : ''];
@@ -184,7 +199,8 @@
       <div class="bilgi-kutu"><h4>Fırsat Vitrini nedir?</h4><p>Market kataloglarını, mağaza ve kart kampanyalarını tek yerde, tarihi ve koşuluyla gösteren bir pano. En yeni kampanya her zaman en üstte.</p>
         <p><b>Satış bizde değil.</b> "Kampanya sayfasında aç" seni mağazanın ya da bankanın kendi sayfasına götürür; fiyat, stok ve koşullar oradadır.</p></div>
       <div class="bilgi-kutu"><h4>Pano şu an</h4><p>${V.items.length} kampanya · ${mk.size} mağaza · ${kat} katalog · ${can} canlı başlık<br>Son güncelleme: ${esc(tarih(V.checkedAt))}${kn.toplam ? `<br>Tarama: ${kn.ok}/${kn.toplam} kaynak yanıt verdi` : ''}</p></div>
-      <div class="bilgi-kutu"><h4>Kurallarımız</h4><ul><li>Kampanyalar mağazaların, bankaların ve katalog dizininin herkese açık sayfalarından alınır; sitelerin robots.txt kurallarına uyulur.</li><li>Kaynağında yazmayan iddia gösterilmez; bitiş tarihi geçen kampanya listeden kendiliğinden düşer.</li><li>Marka logosu kullanılmaz; adlar bilgi amaçlıdır. Gösterilen mağaza ve bankalarla ücretli iş birliği yoktur.</li><li>Kişisel verin toplanmaz; takip listen ve cüzdanın yalnız cihazında tutulur.</li></ul></div>
+      <div class="bilgi-kutu"><h4>Kurallarımız</h4><ul><li>Kampanyalar mağazaların, bankaların ve katalog dizininin herkese açık sayfalarından alınır; sitelerin robots.txt kurallarına uyulur.</li><li>Kaynağında yazmayan iddia gösterilmez; bitiş tarihi geçen kampanya listeden kendiliğinden düşer.</li><li>Bitiş tarihi yazmayan kampanya, yalnız son taramada mağazanın sayfasında görüldüyse gösterilir; yanında son doğrulama günü yazar.</li><li>Marka logosu kullanılmaz; adlar bilgi amaçlıdır. Gösterilen mağaza ve bankalarla ücretli iş birliği yoktur.</li><li>Kişisel verin toplanmaz; takip listen ve cüzdanın yalnız cihazında tutulur.</li></ul></div>
+      <div class="bilgi-kutu"><h4>Yazı tipleri</h4><p>DM Sans, Barlow Condensed ve Pacifico, SIL Open Font License 1.1 ile kullanılır. <button class="bag" data-lisans>Telif satırları ve lisans metni</button></p></div>
       <div class="bilgi-kutu" style="text-align:center"><span class="imza" style="color:var(--ink);max-width:none;font-size:13px">Bir <b style="display:inline;font-size:20px;color:#ed713c">Mr. Anduv!</b> yapımıdır.</span></div>`;
   }
 
@@ -199,7 +215,7 @@
     const k = V.byId.get(id); if(!k) return;
     const [s, sc] = sureYazi(k);
     const satirlar = [['Mağaza', k.store], k.start && ['Başlangıç', gunAy(k.start)], ['Bitiş', k.end ? `${gunAy(k.end)}${k.endGuess ? ' (tahmini)' : ''}` : 'Kaynakta yazmıyor'],
-      k.end && ['Durum', s], (k.cards || []).length && ['Kart', k.cards.join(', ')], (k.channels || []).length && ['Nerede', k.channels.join(', ')], ['Kaynak', k.source || k.store]].filter(Boolean);
+      k.dogru && ['Son doğrulama', tarih(k.dogru)], k.end && ['Durum', s], (k.cards || []).length && ['Kart', k.cards.join(', ')], (k.channels || []).length && ['Nerede', k.channels.join(', ')], ['Kaynak', k.source || k.store]].filter(Boolean);
     const aciklama = k.detail || (k.live ? `${magaza(k)} kampanya sayfasından alınan başlık. Güncel fiyat, stok ve koşulları kampanya sayfasında doğrula.` : '');
     sheet(`<div class="s-bas"><h2>${k.yerli ? '🇹🇷 ' : ''}${esc(magaza(k))}</h2><button data-kapat aria-label="Kapat">✕</button></div>
       <div class="d-in" style="--bc:${RENK[k.bolum] || RENK.diger}"><span class="marka">${esc(k.emoji || '🛍️')} ${esc(magaza(k).toLocaleUpperCase('tr-TR'))}</span><h3>${esc(k.headline || k.title)}</h3>
@@ -220,6 +236,12 @@
       <div class="f-grup"><h4>SIRALAMA</h4><div class="secenek">${[['yeni','En yeni'],['bitis','Bitişi yakın'],['indirim','En çok indirim'],['magaza','Mağaza']].map(([k, a]) => sec('sira', k, durum.sira === k) + a + '</button>').join('')}</div></div>
       <div class="f-grup"><h4>SÜZ</h4><div class="secenek">${sec('yerli', 1, durum.yerliOnce)}🇹🇷 önce</button>${sec('kartim', 1, durum.kartim)}💳 Kartıma uyanlar${cuzdan.length ? '' : ' (Cüzdan boş)'}</button>${sec('songun', 1, durum.sonGun)}⏰ Son 3 gün</button></div></div>
       <div class="f-alt"><button class="btn sec" id="fTemizle">Temizle</button><button class="btn" id="fUygula">Göster</button></div>`);
+  }
+
+  // yazı tipi lisansı uygulamanın içinde durur (OFL: metin yazı tipiyle birlikte dağıtılır)
+  async function lisans(){
+    let m = ''; try { m = await (await fetch('fonts/OFL.txt')).text(); } catch(e){}
+    sheet(`<div class="s-bas"><h2>Yazı tipi lisansı</h2><button data-kapat aria-label="Kapat">✕</button></div><pre class="lisans">${esc(m || 'Lisans metni açılamadı: https://openfontlicense.org')}</pre>`);
   }
 
   function sheet(html){ $('#sheetIn').innerHTML = html; $('#sheet').hidden = false; $('#sheetIn').scrollTop = 0; }
@@ -288,7 +310,8 @@
     if('kapat' in d){ kapat(); return; }
     if('yenile' in d){ t.disabled = true; t.textContent = 'Deneniyor…'; await yenile(); return; }
     if(d.kalp){ e.stopPropagation(); await kalp(d.kalp); const acik = !$('#sheet').hidden; goster(); if(acik) detay(d.kalp); return; }
-    if(d.git){ window.open(d.git, '_blank', 'noopener'); return; }   // kampanya sayfası telefonun kendi tarayıcısında açılır
+    if('lisans' in d){ lisans(); return; }
+    if(d.git){ if(https(d.git)) window.open(d.git, '_blank', 'noopener'); return; }   // kampanya sayfası telefonun kendi tarayıcısında açılır
     if(d.paylas){ paylas(d.paylas); return; }
     if(d.mtakip){ await mTakip(d.mtakip); goster(); return; }
     if('zincirsil' in d){ durum.zincir = ''; durum.goster = SAYFA; goster(); return; }

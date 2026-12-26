@@ -8,16 +8,25 @@
 
 Bir kaynak o tur ulaşılamazsa önceki turun başlıkları korunur; bu tur çok az canlı başlık geldiyse
 (siteler GitHub'ı engelledi vb.) önceki turun canlı başlıkları kullanılır, uygulama boşalmaz.
+
+"dogru" alanı: kampanyanın bu turda mağazanın sayfasında görüldüğü an. Uygulama, bitiş tarihi yazmayan kampanyayı
+yalnız son turda doğrulandıysa gösterir. Canlı başlıklar bu turda okunduğu için doğrudur; elle seçilmişlerin sayfası
+yeniden okunur (robots.txt'ye uyularak), başlığı ve oranı sayfada yazıyorsa doğrulanmış sayılır.
 Kullanım: python3 tools/veri_guncelle.py [hedef_klasör]
 """
 from __future__ import annotations
 
+import gzip
+import html
 import json
 import re
 import sys
 import types
+import unicodedata
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, date
 from pathlib import Path
+from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 ARAC = Path(__file__).resolve().parent
@@ -46,10 +55,64 @@ simdi = datetime.now(TR).isoformat(timespec="seconds")
 # ── 1) seçilmiş kampanyalar ──
 secili = json.loads((ARAC / "secili.json").read_text(encoding="utf-8"))
 
+
+def trl(s):
+    return str(s or "").replace("I", "ı").replace("İ", "i").lower()
+
+
+def duz(metin):
+    """Karşılaştırma için: küçük harf, işaretsiz, yalnız harf ve rakam."""
+    m = unicodedata.normalize("NFD", trl(metin)).replace("ı", "i")
+    return " ".join(re.findall(r"[a-z0-9]+", "".join(c for c in m if not unicodedata.combining(c))))
+
+
+def sayfa(url):
+    if not url.startswith("https://") or not S.robots_allows(url):
+        return None
+    try:
+        with urlopen(Request(url, headers=S.HEADERS), timeout=12) as r:
+            ham = r.read(3_000_000)
+            if r.headers.get("Content-Encoding", "").lower() == "gzip":
+                ham = gzip.decompress(ham)
+            m = ham.decode(r.headers.get_content_charset() or "utf-8", "replace")
+    except Exception:  # noqa: BLE001
+        return None
+    m = re.sub(r"<(script|style)\b.*?</\1>", " ", m, flags=re.S | re.I)
+    return f" {duz(html.unescape(re.sub(r'<[^>]+>', ' ', m)))} "
+
+
+def yaziyor(d, metin):
+    """Başlıktaki anlamlı sözcüklerin en az dörtte üçü ve teklifteki bütün sayılar sayfada geçiyor mu?"""
+    sozler = {w for w in duz(d["title"]).split() if len(w) >= 4 and not w.isdigit()}
+    sayilar = set(re.findall(r"\d+", duz(f"{d['title']} {d.get('offer', '')}")))
+    # sözcük kökten aranır ("kahvelerde" → "kahveler…"); kısa sözcük tam
+    bulunan = sum(1 for w in sozler if (" " + w[:max(4, len(w) - 3)]) in metin)
+    return bool(sozler) and bulunan >= 0.75 * len(sozler) and all(f" {n} " in metin for n in sayilar)
+
+
+def secilmisleri_dogrula(liste):
+    adresler = sorted({d["url"] for d in liste if not d.get("end") and d.get("url")})
+    with ThreadPoolExecutor(max_workers=8) as havuz:
+        metinler = dict(zip(adresler, havuz.map(sayfa, adresler)))
+    say = 0
+    for d in liste:
+        m = metinler.get(d.get("url"))
+        if m and not d.get("end") and yaziyor(d, m):
+            d["dogru"] = simdi
+            say += 1
+    bitissiz = sum(1 for d in liste if not d.get("end"))
+    print(f"Seçilmişler: bitişi yazmayan {bitissiz} kampanyadan {say} tanesi sayfasında doğrulandı "
+          f"({sum(1 for m in metinler.values() if m)}/{len(adresler)} sayfa okundu)", flush=True)
+
+
 # ── 2) canlı tarama ──
+secilmisleri_dogrula(secili["deals"])
 print("Canlı tarama…", flush=True)
 S.refresh()
-canli = [d for d in S._cache.get("deals", []) if d.get("title")]
+canli = [d for d in S._cache.get("deals", []) if d.get("title") and str(d.get("url", "")).startswith("https://")]
+for d in canli:
+    if not d.get("cached"):      # cached: kaynak bu turda yanıt vermedi, eski başlık taşındı
+        d["dogru"] = simdi
 kaynaklar = list(S._cache.get("sources", []))
 print(f"  {len(canli)} canlı başlık · {sum(1 for s in kaynaklar if s.get('ok'))}/{len(kaynaklar)} kaynak", flush=True)
 
@@ -79,10 +142,6 @@ if not kataloglar and onceki_kat:
     kataloglar = None
 
 # ── yerli / yabancı (yayındaki app.js ile aynı kural) ──
-def trl(s):
-    return str(s or "").replace("I", "ı").replace("İ", "i").lower()
-
-
 def kelime(adlar):
     adlar = sorted({trl(a) for a in adlar if a}, key=len, reverse=True)
     return re.compile(r"(?:^|[^\w])(" + "|".join(re.escape(a) for a in adlar) + r")(?=$|[^\w])") if adlar else None
@@ -107,7 +166,7 @@ BOLUM = {"Market": "market", "Kişisel Bakım": "bakim", "Yemek": "yemek", "Ev &
          "Anne & Bebek": "cocuk", "Evcil Hayvan": "ev"}
 GENEL = re.compile(r"FIRSAT\s*·\s*KOŞULLARI AÇ", re.I)
 ALAN = ("id", "store", "title", "headline", "offer", "detail", "category", "start", "end", "endGuess", "cards", "channels", "how", "conditions",
-        "url", "source", "emoji", "oldPrice", "newPrice", "katalog")
+        "url", "source", "emoji", "oldPrice", "newPrice", "katalog", "dogru")
 
 
 TEMA = re.compile(r"\b(?:yerli|Yerli|YERLİ)(?:\s+ve\s+(?:milli|Milli))?\s+(?=\w)")
