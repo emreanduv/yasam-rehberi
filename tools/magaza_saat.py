@@ -1,7 +1,7 @@
 """Saat Vitrini mağaza görselleri: python3 tools/magaza_saat.py [çıkış kökü]   (playwright ve Chrome/Chromium ister; TARAYICI ile yol verilebilir)
-Ekranlar uygulamanın kendisinden, canlı veriyle çekilir; satıcı fotoğrafı yoktur, çizimler bizimdir.
-Takip ekranındaki "düştü" yazıları gerçektir: "eklerken" fiyatı uygulamayla gelen eski veriden (www/data/vitrin.json), bugünkü fiyat canlı veriden gelir."""
-import base64, functools, http.server, json, os, sys, threading, urllib.request
+Ekranlar uygulamanın kendisinden çekilir. Mağaza karesinde gerçek marka ve satıcı adı görünmez: canlı taramanın fiyatları ve türleri kalır,
+marka, satıcı ve ürün adları burada örnek adlarla değişir (ornekle). Uygulama ve gerçek verisi değişmez. Her karede gerçek ad araması yapılır, bulunursa durur."""
+import base64, functools, http.server, json, os, re, sys, threading, urllib.request
 from datetime import datetime
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -16,6 +16,25 @@ for u in sorted(canli['items'], key=lambda u: u['id']):
     if e and u['marka'] not in marka and e['ad'] == u['ad'] and u.get('tur') == 'saat' and 0.75 <= u['fiyat'] / e['fiyat'] <= 0.97: dusen.append((u, e)); marka.add(u['marka'])
 assert len(dusen) >= 3, 'fiyatı düşen üç ürün yok'
 takip = {u['id']: {'fiyat': e['fiyat'], 't': an, 'ad': u['ad'], 'marka': u['marka'], 'tur': 'saat'} for u, e in dusen[:3]}
+# ── örnek adlar
+GERCEK = {a for u in [*canli['items'], *eski.values()] for a in (u['marka'], u['satici'])} | {'Rolex', 'Patek', 'Breguet', 'Omega', 'Cartier', 'Audemars', 'Jacob & Co', "Sotheby's", "Christie's", 'Phillips'}
+kucuk = lambda t: t.replace('İ', 'i').replace('I', 'ı').lower()
+ARA = re.compile(r'(?<!\w)(' + '|'.join(sorted((re.escape(kucuk(a)) for a in GERCEK), key=len, reverse=True)) + r')(?!\w)')
+MARKA = {m: f'Örnek Marka {"ABCDEFGHIJKL"[i % 12]}' for i, m in enumerate(sorted({u['marka'] for u in canli['items']}))}
+SATICI = {m: f'Örnek Satıcı {i % 9 + 1}' for i, m in enumerate(sorted({u['satici'] for u in canli['items']}))}
+TUR_AD = [('gözlü', ['Güneş gözlüğü']), ('yüzü', ['Gümüş yüzük', 'Taşlı yüzük']), ('bileklik', ['Gümüş bileklik', 'Deri bileklik']), ('künye', ['Çelik künye']), ('tesbih', ['Doğal taş tespih']), ('tespih', ['Doğal taş tespih']), ('kol düğme', ['Kol düğmesi']), ('kalem', ['Tükenmez kalem']), ('kılıf', ['Deri kılıf']), ('çakmak', ['Metal çakmak'])]
+SAAT_AD = ['Çelik kordonlu kol saati', 'Deri kordonlu kol saati', 'Klasik kol saati', 'Spor kol saati', 'Takvimli kol saati', 'Hasır kordonlu kol saati']
+def ornekle(u):
+    n, t, h = kucuk(u['ad']), u.get('tur'), int(u['id'][:6], 16)
+    if t in ('aksesuar', 'kulup') or 'gözlü' in n: adlar = next((a for k, a in TUR_AD if k in n), ['Metal çakmak'] if u['marka'] == 'Zippo' else ['Kol saati'] if 'saat' in n else ['Hediyelik aksesuar'])
+    else: adlar = ['Akıllı saat', 'GPS\'li akıllı saat'] if t == 'akilli' else SAAT_AD
+    return {**u, 'marka': MARKA[u['marka']], 'satici': SATICI[u['satici']], 'ad': adlar[h % len(adlar)], 'model': '', 'ozellik': [], 'site': 'örnek mağaza', 'url': 'https://example.com/'}
+canli = {**canli, 'items': [ornekle(u) for u in canli['items']], **{k: [] for k in ('markalar', 'aksesuar', 'akilli', 'kulup') if k in canli}}
+yeni = {u['id']: u for u in canli['items']}; takip = {i: {**t, 'ad': yeni[i]['ad'], 'marka': yeni[i]['marka']} for i, t in takip.items()}
+kose = json.loads((WWW / 'data/kose.json').read_text())   # Köşe'de uygulamanın gerçek kartlarından marka adı geçmeyenler
+KART = ['Takiyüddin er-Râsıd', 'Ahmed Eflâkî Dede', 'İzmir Saat Kulesi', 'Topkapı Sarayı · Saat Koleksiyonu']
+kose = {'koleksiyon': sorted((k for k in kose['koleksiyon'] if k['ad'] in KART), key=lambda k: KART.index(k['ad'])), 'ustalar': [], 'renk': {f'Örnek Marka {h}': r for h, r in zip('ABCDEFGHIJKL', ['#28555c', '#b4451f', '#2b4c7e', '#7a1f46', '#3f6b3a', '#5a4a8a', '#8a6a24', '#1f6f78', '#4a4f57', '#a33b3b', '#34608f', '#6b4a35'])}}
+assert len(kose['koleksiyon']) == len(KART)
 class S(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 sv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(S, directory=str(WWW))); threading.Thread(target=sv.serve_forever, daemon=True).start(); adres = f'http://127.0.0.1:{sv.server_port}/'
@@ -26,11 +45,14 @@ with sync_playwright() as p:
         (CIK / yer).mkdir(parents=True, exist_ok=True)
         c = b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=k, locale='tr-TR', timezone_id='Europe/Istanbul')
         c.route('https://raw.githubusercontent.com/**', lambda r: r.fulfill(body=json.dumps(canli), content_type='application/json'))
+        c.route('**/data/kose.json', lambda r: r.fulfill(body=json.dumps(kose), content_type='application/json')); c.route('**/data/vitrin.json', lambda r: r.fulfill(body=json.dumps(canli), content_type='application/json'))
         c.add_init_script(f"{{const O=Date;Date=class extends O{{constructor(...a){{a.length?super(...a):super({an})}}static now(){{return {an}}}}}}}")
         s = c.new_page(); hata = []; s.on('pageerror', lambda e: hata.append(str(e)))
         def ac(tk):
             s.goto(adres); s.evaluate("t=>{localStorage.setItem('sv.rehber',JSON.stringify({gor:{},kapali:true}));localStorage.setItem('takip',JSON.stringify(t));localStorage.setItem('haber',JSON.stringify(Object.fromEntries(Object.keys(t).map(k=>[k,1]))))}", tk); s.reload(); s.wait_for_selector('.kart'); s.evaluate('document.fonts.ready'); s.wait_for_timeout(500)
-        def cek(ad): s.wait_for_timeout(450); s.screenshot(path=str(CIK / yer / f'{ad}.png'))
+        def cek(ad):
+            s.wait_for_timeout(450); kacak = set(ARA.findall(kucuk(s.evaluate("document.body.innerText")))); assert not kacak, f'{ad}: gerçek ad görünüyor {kacak}'
+            s.screenshot(path=str(CIK / yer / f'{ad}.png'))
         ac({}); assert s.locator('#ekran img').count() == 0; cek('1-vitrin')
         s.click('[data-bolum=saat]'); s.locator('.kart').first.click(position={'x': 40, 'y': 60}); cek('2-detay'); s.keyboard.press('Escape')
         s.click('#filtreAc'); cek('3-filtre'); s.keyboard.press('Escape')
@@ -45,4 +67,4 @@ with sync_playwright() as p:
       <img class="s" style="position:absolute;left:64px;top:128px;width:244px;height:244px;border-radius:48px" src="{v(KOK / 'store/saat-vitrini/play/simge-512.png', 'image/png')}"><div class="m"><h1>Saat Vitrini</h1><p>Saatçilerin ve markaların vitrini · fiyat takibi</p><span class="i">Bir <i>Mr. Anduv!</i> yapımıdır.</span></div><img class="t" src="{v(CIK / 'play/1-vitrin.png', 'image/png')}">"""
     s.route(adres + 'one-cikan', lambda r: r.fulfill(body=govde, content_type='text/html')); s.goto(adres + 'one-cikan')
     s.evaluate('document.fonts.ready'); assert s.evaluate("[...document.fonts].some(f=>f.family.includes('Pacifico')&&f.status=='loaded')"), 'yazı tipi yüklenmedi'; s.wait_for_timeout(300); s.screenshot(path=str(CIK / 'play/one-cikan-1024x500.png')); b.close()
-print('takip:', [(u['marka'], u['ad'][:40], e['fiyat'], '→', u['fiyat']) for u, e in dusen[:3]], '| veri', canli['checkedAt'])
+print('takip:', list(takip.values()), '| veri', canli['checkedAt'], '| aranan gerçek ad', len(GERCEK))
