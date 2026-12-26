@@ -44,7 +44,7 @@ BITTI = re.compile(
     r"|(?:kampanya|basvuru|katilim|teklif|firsat|kayit)\w*(?: \w+){0,3} kapa(?:ndi|nmis|nmistir|tildi|tilmis|tilmistir)|tarihi (?:gecti|gecmistir)|kontenjan\w* (?:doldu|dolmus|dolmustur)|gecerliligini (?:yitirdi|yitirmistir|kaybetti|kaybetmistir)"
     r"|kampanya(?:miz|si|mizin suresi)?(?: \w+){0,3} tamamlan(?:di|mistir))"
     r"(?= )(?! (?:mi|ise|gibi|say\w*|kabul|ol(?:sa|ur|acak|mas|dug)\w*|kupon\w*|kod\w*|urun\w*|kart\w*|puan\w*|cek\w*) )")
-BASKA = re.compile(r" (?:(?:diger|benzer|ilgili|onerilen|populer|biten|gecmis|sona eren) (?:kampanya|firsat)lar\w*|ilgini(?:zi)? cekebilir) ")
+BASKA = re.compile(r"(?<= \. )(?:(?:diger|benzer|ilgili|onerilen|populer|biten|gecmis|sona eren) (?:kampanya|firsat)lar(?:imiz)?|ilgini(?:zi)? cekebilir)(?= \. )")      # yalnız tek başına duran başlık; "Diğer kampanyalarla birleştirilemez" kesmez
 
 
 def _sozler(d):

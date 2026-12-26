@@ -38,6 +38,8 @@ for ad, s, b in [
     ("kendi sayfası, başka kampanya bitmiş", kendi(dolgu + "<h2>Diğer kampanyalar</h2>" + kart(BASKA, "Süresi doldu")), False),
     ("menüde geçmiş kampanyalar, altta bitti yazıyor", sayfa_oku("<title>Kahvelerde ikinci bardak hediye</title><nav>Kahvelerde ikinci bardak hediye " + dolgu + "<a>Geçmiş kampanyalar</a><a>Diğer kampanyalar</a></nav><h1>Kahvelerde ikinci bardak hediye</h1><p>%50 indirim</p>" + dolgu + "<p>Kampanya sona erdi.</p>"), True),
     ("h1 yok, menüden sonra bitti yazıyor", sayfa_oku("<title>Kahvelerde ikinci bardak hediye</title><a>Diğer kampanyalar</a>" + dolgu + "<p>%50 indirim. Kampanya sona erdi.</p>"), True),
+    ("kendi sayfası, diğer kampanyalarla birleştirilemez cümlesinden sonra bitti", kendi(dolgu + "<p>Diğer kampanyalarla birleştirilemez. Bu kampanya sona ermiştir.</p>"), True),
+    ("kendi sayfası, diğer kampanyalarımız başlığı altında başkası bitmiş", kendi(dolgu + "<h2>Diğer kampanyalarımız</h2>" + kart(BASKA, "Süresi doldu")), False),
     ("liste, bizimki bitmiş", liste(kart(BASKA), kart(BIZIM, "Süresi doldu")), True),
     ("liste, uzaktaki başka kampanya bitmiş", liste(kart(BIZIM), kart(BASKA, "Süresi doldu")), False),
     ("başlık bir arada geçmiyor, sayfa bitti diyor", sayfa_oku("<h1>Duyuru</h1><p>Kahveler</p>" + dolgu + "<p>ikinci bardak</p>" + dolgu + "<p>hediye. Kampanya sona erdi.</p>"), True),
@@ -48,5 +50,5 @@ for ad, s, b in [
 bak("oran sayfada yok", yaziyor({**D, "offer": "%70 indirim"}, kendi(dolgu)), False)
 bak("başlık sayfada yok", yaziyor({**D, "title": "Tatil otellerinde erken rezervasyon"}, kendi(dolgu)), False)
 bak("betik içindeki yazı sayılmaz", bitti(D, kendi("<script>var m='Kampanya sona erdi';</script>")), False)
-print("SONUÇ", f"KALDI ({hata})" if hata else f"GEÇTİ ({len(BITMIS) + len(SUREN) + 16} deneme)")
+print("SONUÇ", f"KALDI ({hata})" if hata else f"GEÇTİ ({len(BITMIS) + len(SUREN) + 20} deneme)")
 sys.exit(bool(hata))
