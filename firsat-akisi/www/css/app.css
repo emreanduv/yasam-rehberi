@@ -29,9 +29,9 @@ main{padding:0 0 calc(76px + var(--bot))}
 .bolum button.on{background:var(--paper);color:var(--ink)}
 
 .arac{display:flex;gap:8px;padding:10px 12px 4px}
-.ara{flex:1;display:flex;align-items:center;gap:8px;padding:0 12px;height:42px;border-radius:12px;background:#fff;box-shadow:0 0 0 2px var(--line)}
-.ara input{flex:1;border:0;outline:0;background:none;min-width:0}
-.btn{border:0;height:42px;padding:0 14px;border-radius:12px;background:var(--ink);color:#fff;font-weight:800;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.ara{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:0 12px;height:42px;border-radius:12px;background:#fff;box-shadow:0 0 0 2px var(--line)}
+.ara input{flex:1;width:100%;border:0;outline:0;background:none;min-width:0}
+.btn{border:0;flex-shrink:0;min-height:42px;padding:4px 14px;border-radius:12px;background:var(--ink);color:#fff;font-weight:800;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .btn.sec{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--line)}
 .btn.tur{background:var(--turuncu)}
 .btn b{background:var(--gold);color:var(--ink);border-radius:8px;padding:1px 6px;font-size:12px}
@@ -95,7 +95,7 @@ main{padding:0 0 calc(76px + var(--bot))}
 .tablo div{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;font-size:14px}
 .tablo div:nth-child(even){background:#f8f3e9}
 .tablo div span{color:var(--mute)}
-.tablo div b{text-align:right}
+.tablo div b{text-align:right;min-width:0;overflow-wrap:anywhere}
 .sonfiyat{margin:12px 0;border-radius:14px;padding:12px 14px;background:linear-gradient(135deg,#123036,#0b1e22);color:#fff;position:relative;overflow:hidden}
 .sonfiyat .kick{background:var(--turuncu);color:#fff}
 .sonfiyat .sf{font:900 44px/1 'Barlow Condensed',sans-serif;color:var(--gold);margin:8px 0 4px}
@@ -103,7 +103,7 @@ main{padding:0 0 calc(76px + var(--bot))}
 .sonfiyat small{color:#cfe3df;font-size:11.5px}
 .sonfiyat .damga{position:absolute;right:12px;top:14px;transform:rotate(-8deg);border:3px solid var(--gold);border-radius:8px;padding:3px 8px;color:var(--gold);font:900 15px/1 'DM Sans',sans-serif;letter-spacing:1.5px}
 .d-btn{display:flex;gap:8px;margin-top:4px}
-.d-btn .btn{flex:1;justify-content:center;height:48px}
+.d-btn .btn{flex:1;min-width:0;justify-content:center;min-height:48px}
 .not{margin:10px 0 0;font-size:12px;color:var(--mute);text-align:center}
 
 /* filtre */
@@ -170,9 +170,9 @@ main{padding:0 0 calc(76px + var(--bot))}
 .kmp-ust em{font-style:normal;font:900 10.5px/1 'DM Sans',sans-serif;padding:3px 6px;border-radius:6px}
 .e-yeni{background:#1d7a43;color:#fff}.e-kat{background:var(--gold);color:var(--ink)}.e-kart{background:#e8eef6;color:#2c4a63}.e-kart.yok{background:#f6e3e3;color:#a92a2a;text-decoration:line-through}
 .kmp-ad{margin:4px 0 6px;font-size:14px;font-weight:700;line-height:1.3;color:#24363b;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.kmp-alt{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.kmp-alt{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
 .kmp-teklif{font:900 20px/1.05 'Barlow Condensed',sans-serif;color:var(--turuncu);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.kmp-sure{flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--mute)}
+.kmp-sure{flex:0 1 auto;font-size:11.5px;font-weight:800;color:var(--mute)}
 .kmp-sure.son{color:var(--red);font-weight:900}.kmp-sure.yakin{color:#c2410c}.kmp-sure.bas{color:var(--teal)}
 .kmp .kalp{top:50%;transform:translateY(-50%);right:8px}
 .satir2{position:relative;display:flex;align-items:center;gap:10px;padding:10px 48px 10px 12px;border-radius:12px;background:var(--card);box-shadow:0 0 0 2px var(--line);border-left:5px solid var(--bc);cursor:pointer}
@@ -285,3 +285,5 @@ input::placeholder{color:#566a6d;opacity:1}
   .kmp,.satir2,.kartlar button{transition:box-shadow .12s}
   .kmp:hover,.satir2:hover,.kartlar button:hover{box-shadow:0 0 0 2px var(--orange),0 6px 16px #0b1e2230}
 }
+/* telefonda büyük yazı seçiliyken: satır sığmazsa alta iner, hiçbir şey sağdan taşmaz */
+#tabbar button{min-width:0}.f-fy s{display:inline-block}.etiketler{flex-wrap:wrap}.kart,.kartlar button{min-width:0;overflow-wrap:anywhere}.k-fy{display:flex;flex-wrap:wrap;align-items:baseline}

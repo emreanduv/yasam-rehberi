@@ -29,9 +29,9 @@ main{padding:0 0 calc(76px + var(--bot))}
 .bolum button.on{background:var(--paper);color:var(--ink)}
 
 .arac{display:flex;gap:8px;padding:10px 12px 4px}
-.ara{flex:1;display:flex;align-items:center;gap:8px;padding:0 12px;height:42px;border-radius:12px;background:#fff;box-shadow:0 0 0 2px var(--line)}
-.ara input{flex:1;border:0;outline:0;background:none;min-width:0}
-.btn{border:0;height:42px;padding:0 14px;border-radius:12px;background:var(--ink);color:#fff;font-weight:800;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.ara{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:0 12px;height:42px;border-radius:12px;background:#fff;box-shadow:0 0 0 2px var(--line)}
+.ara input{flex:1;width:100%;border:0;outline:0;background:none;min-width:0}
+.btn{border:0;flex-shrink:0;min-height:42px;padding:4px 14px;border-radius:12px;background:var(--ink);color:#fff;font-weight:800;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .btn.sec{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--line)}
 .btn.tur{background:var(--turuncu)}
 .btn b{background:var(--gold);color:var(--ink);border-radius:8px;padding:1px 6px;font-size:12px}
@@ -84,7 +84,7 @@ main{padding:0 0 calc(76px + var(--bot))}
 .s-bas button{border:0;background:#ffffff18;color:#fff;width:34px;height:34px;border-radius:10px;font-size:18px;cursor:pointer}
 .d-foto{background:#fff;aspect-ratio:1.15;position:relative;box-shadow:0 2px 0 var(--line)}
 .d-foto .simge{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:contain}
-.d-foto small{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:11px;color:var(--mute)}
+.d-foto small{position:absolute;left:0;right:0;bottom:0;padding:4px 12px 6px;background:#fff;text-align:center;font-size:11px;color:var(--mute)}
 .d-in{padding:12px 14px}
 .marka{display:inline-block;font:900 15px/1 'DM Sans',sans-serif;letter-spacing:.8px;padding:7px 11px;border-radius:8px;background:var(--bc,#173b40);color:#fff}
 .d-in h3{margin:8px 0;font:900 20px/1.2 'DM Sans',sans-serif}
@@ -95,7 +95,7 @@ main{padding:0 0 calc(76px + var(--bot))}
 .tablo div{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;font-size:14px}
 .tablo div:nth-child(even){background:#f8f3e9}
 .tablo div span{color:var(--mute)}
-.tablo div b{text-align:right}
+.tablo div b{text-align:right;min-width:0;overflow-wrap:anywhere}
 .sonfiyat{margin:12px 0;border-radius:14px;padding:12px 14px;background:linear-gradient(135deg,#123036,#0b1e22);color:#fff;position:relative;overflow:hidden}
 .sonfiyat .kick{background:var(--turuncu);color:#fff}
 .sonfiyat .sf{font:900 44px/1 'Barlow Condensed',sans-serif;color:var(--gold);margin:8px 0 4px}
@@ -103,7 +103,7 @@ main{padding:0 0 calc(76px + var(--bot))}
 .sonfiyat small{color:#cfe3df;font-size:11.5px}
 .sonfiyat .damga{position:absolute;right:12px;top:14px;transform:rotate(-8deg);border:3px solid var(--gold);border-radius:8px;padding:3px 8px;color:var(--gold);font:900 15px/1 'DM Sans',sans-serif;letter-spacing:1.5px}
 .d-btn{display:flex;gap:8px;margin-top:4px}
-.d-btn .btn{flex:1;justify-content:center;height:48px}
+.d-btn .btn{flex:1;min-width:0;justify-content:center;min-height:48px}
 .not{margin:10px 0 0;font-size:12px;color:var(--mute);text-align:center}
 
 /* filtre */
@@ -222,3 +222,5 @@ input::placeholder{color:#566a6d;opacity:1}
 }
 @keyframes belir{from{opacity:.3}}
 @media (prefers-reduced-motion:reduce){.sheet-in{animation:none}}
+/* telefonda büyük yazı seçiliyken: satır sığmazsa alta iner, hiçbir şey sağdan taşmaz */
+#tabbar button{min-width:0}.f-fy s{display:inline-block}.etiketler{flex-wrap:wrap}.kart,.kartlar button{min-width:0;overflow-wrap:anywhere}.k-fy{display:flex;flex-wrap:wrap;align-items:baseline}
