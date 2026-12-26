@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <meta name="theme-color" content="#0b1e22">
 <title>Gezi Pasaportu</title>
+<script>/* Tema: 'aydinlik' | 'koyu' | yoksa Otomatik (cihazı izler). Boyama başlamadan kurulur, sayfa yanlış renkte açılmaz. */
+window.TEMA = (function () {
+  var koyu = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : { matches: false };
+  function secim() { var s = ''; try { s = (localStorage.getItem('gp.tema') || '').replace(/"/g, ''); } catch (e) {} return s === 'koyu' || s === 'aydinlik' ? s : 'oto'; }
+  function uygula() { var s = secim(), t = s === 'oto' ? (koyu.matches ? 'koyu' : 'aydinlik') : s; document.documentElement.dataset.tema = t; return t; }
+  uygula();
+  function degisti() { uygula(); document.dispatchEvent(new Event('gp-tema')); }
+  if (koyu.addEventListener) koyu.addEventListener('change', degisti); else if (koyu.addListener) koyu.addListener(degisti);
+  return { secim: secim, uygula: uygula, sec: function (t) { try { if (t === 'oto') localStorage.removeItem('gp.tema'); else localStorage.setItem('gp.tema', t); } catch (e) {} degisti(); } };
+})();</script>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/gezi.css">
