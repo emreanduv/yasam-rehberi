@@ -1,0 +1,18 @@
+bim-aktuel       200 robots:evet      55044 bayt  → https://www.bim.com.tr/Categories/254/aktuel_urunler.aspx
+bim-ana          200 robots:evet     256434 bayt  → https://www.bim.com.tr/
+a101-kampanya    HATA robots:evet   HTTP Error 403: Forbidden
+a101-aldin       HATA robots:evet   HTTP Error 403: Forbidden
+sok-kampanya     HATA robots:robots okunamadı (HTTP Error 403: Forbidden) HTTP Error 403: Forbidden
+migros-kampanya  200 robots:evet     160202 bayt  → https://www.migros.com.tr/kampanyalar
+file-ana         200 robots:evet      22239 bayt  → https://www.file.com.tr/
+file-kampanya    200 robots:evet      22239 bayt  → https://www.file.com.tr/
+tkk-ana          200 robots:evet     106061 bayt  → https://www.tkkoop.com.tr/
+tkk-market       200 robots:evet      42100 bayt  → https://tarimkredi.org.tr/
+macro-kampanya   200 robots:evet      74732 bayt  → https://www.macrocenter.com.tr/kampanyalar
+metro-ana        HATA robots:robots okunamadı (HTTP Error 403: Forbidden) HTTP Error 403: Forbidden
+fisko-ana        HATA robots:robots okunamadı (<urlopen error [SSL: CERTIFICATE_VERIFY_) <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has
+fiskomar-ana     200 robots:robots okunamadı (HTTP Error 404: Not Found)   326544 bayt  → https://www.fiskomar.com.tr/
+hakmar-ana       200 robots:evet     941790 bayt  → https://hakmarexpress.com.tr/
+onur-ana         200 robots:evet      87538 bayt  → https://onurmarket.com/
+akakce-brosur    200 robots:evet     311452 bayt  → https://www.akakce.com/brosurler/
+akakce-file      200 robots:evet     230033 bayt  → https://www.akakce.com/brosurler/filemarket
