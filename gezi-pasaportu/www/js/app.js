@@ -10,7 +10,7 @@
   const EN = DIL === 'en';
   const T = (tr, en) => (EN ? en : tr);
   document.documentElement.lang = EN ? 'en' : 'tr';
-  const katla = (s) => String(s || '').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i');
+  const katla = (s) => String(s || '').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i').replace(/ß/g, 'ss');
   const buyuk = (s) => String(s || '').toLocaleUpperCase(EN ? 'en-US' : 'tr-TR');
   const NF = new Intl.NumberFormat(EN ? 'en-US' : 'tr-TR');
   const AY = EN ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
@@ -429,23 +429,34 @@
   const dizin = () => {
     if (DIZIN || !window.SEHIRLER) return DIZIN;
     DIZIN = [];
-    for (const [k, L] of Object.entries(window.SEHIRLER)) if (U[k]) for (const c of L) { DIZIN.push([katla(c[0]), c[0], k, c[3]]); for (const o of [c[4], ...(c[5] ? c[5].split(',').slice(0, 3) : [])]) if (o && o.trim() && katla(o) !== katla(c[0])) DIZIN.push([katla(o.trim()), c[0], k, c[3]]); }
+    for (const [k, L] of Object.entries(window.SEHIRLER)) if (U[k]) for (const c of L) { DIZIN.push([katla(c[0]), c[0], k, c[3], c[0].toLocaleLowerCase('tr-TR')]); for (const o of [c[4], ...(c[5] ? c[5].split(',').slice(0, 3) : [])]) if (o && o.trim() && katla(o) !== katla(c[0])) DIZIN.push([katla(o.trim()), c[0], k, c[3], o.trim().toLocaleLowerCase('tr-TR')]); }
+    for (const [ad, asil] of Object.entries(TAKMA)) { const c = (window.SEHIRLER.TR || []).find((x) => x[0] === asil); if (c) DIZIN.push([katla(ad), c[0], 'TR', c[3], ad.toLocaleLowerCase('tr-TR')]); }
     DIZIN.sort((a, b) => b[3] - a[3]);   // kalabalık şehir önce: "Paris" yazınca önce Fransa'daki Paris
     return DIZIN;
   };
+  // aynı adlı şehirlerde Türkçe kullanımda il adı Türkiye'den gelir ("Sinop": Brezilya'daki daha kalabalık)
+  const IL = new Set(EN ? [] : 'adana adıyaman afyonkarahisar ağrı aksaray amasya ankara antalya ardahan artvin aydın balıkesir bartın batman bayburt bilecik bingöl bitlis bolu burdur bursa çanakkale çankırı çorum denizli diyarbakır düzce edirne elazığ erzincan erzurum eskişehir gaziantep giresun gümüşhane hakkâri hatay ığdır isparta istanbul izmir kahramanmaraş karabük karaman kars kastamonu kayseri kilis kırıkkale kırklareli kırşehir kocaeli konya kütahya malatya manisa mardin mersin muğla muş nevşehir niğde ordu osmaniye rize sakarya samsun şanlıurfa siirt sinop şırnak sivas tekirdağ tokat trabzon tunceli uşak van yalova yozgat zonguldak'.split(' ').map(katla));
+  // merkezi başka adla geçen iller ve kısa adlar → listedeki şehir
+  const TAKMA = { Hatay: 'Antakya', Kocaeli: 'İzmit', Sakarya: 'Adapazarı', Maraş: 'Kahramanmaraş', Antep: 'Gaziantep', Urfa: 'Şanlıurfa' };
+  const ulkeTam = (u, a) => [u.a, u.en, u.ks, u.kse].some((x) => x && katla(x) === a);
+  // satırın 6. alanı: yalnız içinde geçiyorsa 1 (Enter bunu eklemez)
   function dunyaAra(q, n = 8) {
     const a = katla(q.trim()); if (a.length < 2 || !dizin()) return [];
-    const bas = [], ic = [], gor = new Set();
+    // sıra: harfi harfine aynı ad ("Muş", "Of") → harf farkıyla aynı ("Mus") → böyle başlayan ("Muscat") → içinde geçen; hepsinde kalabalık önce
+    const h = q.trim().toLocaleLowerCase('tr-TR'), kume = [[], [], [], []], gor = kume.map(() => new Set());
     for (const x of DIZIN) {
-      const anahtar = x[2] + '|' + x[1]; if (gor.has(anahtar)) continue;
-      if (x[0].startsWith(a)) { bas.push(x); gor.add(anahtar); if (bas.length >= n) break; }
-      else if (ic.length < n && a.length >= 3 && x[0].includes(a)) { ic.push(x); gor.add(anahtar); }
+      const s = x[0] === a ? (x[4] === h ? 0 : 1) : kume[2].length < n && x[0].startsWith(a) ? 2 : a.length >= 3 && kume[3].length < n && x[0].includes(a) ? 3 : 4;
+      if (s > 3) continue;
+      const anahtar = x[2] + '|' + x[1]; if (!gor[s].has(anahtar)) { gor[s].add(anahtar); kume[s].push(x); }
     }
-    return [...bas, ...ic].slice(0, n);
+    // il adı Türkiye'den, ülke adı o ülkenin şehrinden ("Lüksemburg") başlar
+    const onde = (x) => (IL.has(a) && x[2] === 'TR') || ulkeTam(U[x[2]], a);
+    for (const i of [0, 1]) kume[i].sort((x, y) => onde(y) - onde(x));
+    return kume.flatMap((L, s) => L.filter((x) => { const k = x[2] + '|' + x[1]; for (let i = 0; i < s; ++i) if (gor[i].has(k)) return false; return true; }).map((x) => [...x.slice(0, 5), s === 3 ? 1 : 0])).slice(0, n);
   }
   const ulkeAra = (q, haric = new Set(), n = 4) => {
     const a = katla(q.trim()); if (!a) return [];
-    return UL.filter((u) => !haric.has(u.k) && (katla(u.a).startsWith(a) || katla(u.en).startsWith(a))).slice(0, n);
+    return UL.filter((u) => !haric.has(u.k) && [u.a, u.en, u.ks, u.kse].some((x) => x && katla(x).startsWith(a))).sort((x, y) => ulkeTam(y, a) - ulkeTam(x, a)).slice(0, n);
   };
   function sehirEkle(k, ad) {
     const y = (V.ulkeler[k] ||= {});
@@ -467,10 +478,15 @@
     const inp = $('#dSehir'), on = $('#dOneri');
     const ciz = () => {
       const q = inp.value.trim(), L = dunyaAra(q);
-      on.innerHTML = L.map((x) => `<button data-d-ekle="${x[2]}|${esc(x[1])}"><span><span class="bayrak" style="font-size:18px">${bayrak(x[2])}</span> <b>${esc(sehirAdi(x[2], x[1]))}</b> · ${esc(ua(U[x[2]]))}</span><small>${nufus(x[3])}</small></button>`).join('')
-        + (q.length >= 2 ? ulkeAra(q, new Set(), 2).map((u) => `<button data-d-ulke="${u.k}"><span><span class="bayrak" style="font-size:18px">${bayrak(u.k)}</span> ${esc(ua(u))} <small style="display:inline">${T('(yalnız ülke)', '(country only)')}</small></span><small>${T('ülke', 'country')}</small></button>`).join('') : '');
+      const satir = (x) => `<button${x[5] ? ' data-ic' : ''} data-d-ekle="${x[2]}|${esc(x[1])}"><span><span class="bayrak" style="font-size:18px">${bayrak(x[2])}</span> <b>${esc(sehirAdi(x[2], x[1]))}</b> · ${esc(ua(U[x[2]]))}</span><small>${nufus(x[3])}</small></button>`;
+      const U2 = q.length >= 2 ? ulkeAra(q, new Set(), 2) : [], ulkeler = U2.map((u) => `<button data-d-ulke="${u.k}"><span><span class="bayrak" style="font-size:18px">${bayrak(u.k)}</span> ${esc(ua(u))} <small style="display:inline">${T('(yalnız ülke)', '(country only)')}</small></span><small>${T('ülke', 'country')}</small></button>`).join('');
+      // tam yazılan ülke adı ("Çin", "Peru") başka ülkedeki şehirden önce; aynı ülkenin adaş şehri varsa ("Lüksemburg") şehir önce. İçinde geçenler en sonda
+      const a = katla(q), tam = U2.filter((u) => ulkeTam(u, a)), ulkeOnce = tam.length && !(L[0]?.[0] === a && tam.some((u) => u.k === L[0][2]));
+      const yakin = L.filter((x) => !x[5]).map(satir).join(''), uzak = L.filter((x) => x[5]).map(satir).join('');
+      on.innerHTML = (ulkeOnce ? ulkeler + yakin : yakin + ulkeler) + uzak;
     };
     inp.oninput = ciz;
+    inp.onkeydown = (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); on.querySelector('button:not([data-ic])')?.click(); } };   // Enter ilk öneriyi ekler; adı yalnız içinde geçeni eklemez
     on.onclick = (e) => {
       const b = e.target.closest('button'); if (!b) return;
       let k, ad;
