@@ -401,23 +401,25 @@
   const dizin = () => {
     if (DIZIN || !window.SEHIRLER) return DIZIN;
     DIZIN = [];
-    for (const [k, L] of Object.entries(window.SEHIRLER)) if (U[k]) for (const c of L) { DIZIN.push([katla(c[0]), c[0], k, c[3]]); for (const o of [c[4], ...(c[5] ? c[5].split(',').slice(0, 3) : [])]) if (o && o.trim() && katla(o) !== katla(c[0])) DIZIN.push([katla(o.trim()), c[0], k, c[3]]); }
+    for (const [k, L] of Object.entries(window.SEHIRLER)) if (U[k]) for (const c of L) { DIZIN.push([katla(c[0]), c[0], k, c[3], c[0].toLocaleLowerCase('tr-TR')]); for (const o of [c[4], ...(c[5] ? c[5].split(',').slice(0, 3) : [])]) if (o && o.trim() && katla(o) !== katla(c[0])) DIZIN.push([katla(o.trim()), c[0], k, c[3], o.trim().toLocaleLowerCase('tr-TR')]); }
     DIZIN.sort((a, b) => b[3] - a[3]);   // kalabalık şehir önce: "Paris" yazınca önce Fransa'daki Paris
     return DIZIN;
   };
   function dunyaAra(q, n = 8) {
     const a = katla(q.trim()); if (a.length < 2 || !dizin()) return [];
-    const bas = [], ic = [], gor = new Set();
+    // sıra: harfi harfine aynı ad ("Muş", "Of") → harf farkıyla aynı ("Mus") → böyle başlayan ("Muscat") → içinde geçen; hepsinde kalabalık önce
+    const h = q.trim().toLocaleLowerCase('tr-TR'), kume = [[], [], [], []], sira = new Map();
     for (const x of DIZIN) {
-      const anahtar = x[2] + '|' + x[1]; if (gor.has(anahtar)) continue;
-      if (x[0].startsWith(a)) { bas.push(x); gor.add(anahtar); if (bas.length >= n) break; }
-      else if (ic.length < n && a.length >= 3 && x[0].includes(a)) { ic.push(x); gor.add(anahtar); }
+      const s = x[0] === a ? (x[4] === h ? 0 : 1) : x[0].startsWith(a) ? 2 : a.length >= 3 && x[0].includes(a) ? 3 : 4;
+      const anahtar = x[2] + '|' + x[1], once = sira.get(anahtar) ?? 4;
+      if (s < once) { sira.set(anahtar, s); kume[s].push(x); }
     }
-    return [...bas, ...ic].slice(0, n);
+    return kume.flatMap((L, s) => L.filter((x) => sira.get(x[2] + '|' + x[1]) === s)).slice(0, n);
   }
   const ulkeAra = (q, haric = new Set(), n = 4) => {
     const a = katla(q.trim()); if (!a) return [];
-    return UL.filter((u) => !haric.has(u.k) && (katla(u.a).startsWith(a) || katla(u.en).startsWith(a))).slice(0, n);
+    const tam = (u) => katla(u.a) === a || katla(u.en) === a;
+    return UL.filter((u) => !haric.has(u.k) && (katla(u.a).startsWith(a) || katla(u.en).startsWith(a))).sort((x, y) => tam(y) - tam(x)).slice(0, n);
   };
   function sehirEkle(k, ad) {
     const y = (V.ulkeler[k] ||= {});
@@ -439,8 +441,11 @@
     const inp = $('#dSehir'), on = $('#dOneri');
     const ciz = () => {
       const q = inp.value.trim(), L = dunyaAra(q);
-      on.innerHTML = L.map((x) => `<button data-d-ekle="${x[2]}|${esc(x[1])}"><span><span class="bayrak" style="font-size:18px">${bayrak(x[2])}</span> <b>${esc(sehirAdi(x[2], x[1]))}</b> · ${esc(ua(U[x[2]]))}</span><small>${nufus(x[3])}</small></button>`).join('')
-        + (q.length >= 2 ? ulkeAra(q, new Set(), 2).map((u) => `<button data-d-ulke="${u.k}"><span><span class="bayrak" style="font-size:18px">${bayrak(u.k)}</span> ${esc(ua(u))} <small style="display:inline">${T('(yalnız ülke)', '(country only)')}</small></span><small>${T('ülke', 'country')}</small></button>`).join('') : '');
+      const sehirler = L.map((x) => `<button data-d-ekle="${x[2]}|${esc(x[1])}"><span><span class="bayrak" style="font-size:18px">${bayrak(x[2])}</span> <b>${esc(sehirAdi(x[2], x[1]))}</b> · ${esc(ua(U[x[2]]))}</span><small>${nufus(x[3])}</small></button>`).join('');
+      const U2 = q.length >= 2 ? ulkeAra(q, new Set(), 2) : [], ulkeler = U2.map((u) => `<button data-d-ulke="${u.k}"><span><span class="bayrak" style="font-size:18px">${bayrak(u.k)}</span> ${esc(ua(u))} <small style="display:inline">${T('(yalnız ülke)', '(country only)')}</small></span><small>${T('ülke', 'country')}</small></button>`).join('');
+      // tam yazılan ülke adı ("Çin", "Küba") yalnız benzeyen bir şehre (Cincinnati, Tsukuba) yenilmesin
+      const a = katla(q), ulkeOnce = U2.some((u) => katla(u.a) === a || katla(u.en) === a) && L[0]?.[0] !== a;
+      on.innerHTML = ulkeOnce ? ulkeler + sehirler : sehirler + ulkeler;
     };
     inp.oninput = ciz;
     inp.onkeydown = (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); on.querySelector('button')?.click(); } };   // Enter ilk öneriyi ekler
