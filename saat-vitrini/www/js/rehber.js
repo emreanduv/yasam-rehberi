@@ -11,6 +11,7 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const platform = () => { try { const p = window.Capacitor?.getPlatform?.(); if (p && p !== 'web') return p; } catch (e) {} return 'web'; };
   const mobil = () => ['ios', 'android'].includes(platform());
+  const TANITIM = 'https://emreanduv.github.io/';   // bilgisayarda mağaza yok; uygulamalar yayınlanınca kendi sayfalarına çevrilir
   const MAGAZA = () => platform() === 'ios' ? 'https://apps.apple.com/app/id' + A.appleId : 'https://play.google.com/store/apps/details?id=' + A.paket;
   const Pref = window.Capacitor?.Plugins?.Preferences;
   const kayit = {
@@ -49,7 +50,7 @@
       ${sat('nasil', '?', 'Nasıl kullanılır', 'Bütün ipuçları, görmediklerin vurgulu')}
       ${sat('bastan', '↺', 'Rehberi baştan göster', 'İpucu kartları sekmeleri ilk açışındaki gibi yeniden çıkar')}
       ${mobil() ? sat('puan', '★', 'Puan ver', 'Mağazanın kendi puan ekranı açılır') : ''}
-      ${sat('oner', '↗', 'Arkadaşına öner', 'Telefonun paylaşım menüsüyle')}
+      ${sat('oner', '↗', 'Arkadaşına öner', mobil() ? 'Telefonun paylaşım menüsüyle' : 'Bağlantıyı paylaş ya da kopyala')}
       ${sat('yaz', '✉', 'Bize yaz', 'emreanduvart@gmail.com · sürüm ve cihaz bilgisi hazır gelir')}
       ${sat('sil', '×', silOnay ? 'Emin misin? Bir daha dokun, silinsin' : 'Verilerimi sil', A.silMetni + ' Bizde senin hakkında hiçbir kayıt yok.', 'rh-sil' + (silOnay ? ' onay' : ''))}
       <p class="rh-alt">Uygulama hiçbir kişisel veri toplamaz. <a href="${esc(A.gizlilik)}">Gizlilik politikası</a> · Sürüm ${esc(A.surum)}</p></div>`;
@@ -84,7 +85,7 @@
     try { window.open(MAGAZA(), '_blank'); } catch (e) { location.href = MAGAZA(); }
   }
   async function paylas() {
-    const url = MAGAZA(), S = window.Capacitor?.Plugins?.Share;
+    const url = mobil() ? MAGAZA() : TANITIM, S = window.Capacitor?.Plugins?.Share;
     try {
       if (S?.share) { await S.share({ title: A.ad, text: A.paylasMetni, url, dialogTitle: 'Arkadaşına öner' }); return; }
       if (navigator.share) { await navigator.share({ title: A.ad, text: A.paylasMetni, url }); return; }

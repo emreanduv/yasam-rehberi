@@ -8,16 +8,24 @@
 
 Bir kaynak o tur ulaşılamazsa önceki turun başlıkları korunur; bu tur çok az canlı başlık geldiyse
 (siteler GitHub'ı engelledi vb.) önceki turun canlı başlıkları kullanılır, uygulama boşalmaz.
+
+"dogru" alanı: kampanyanın mağazanın sayfasında en son görüldüğü an. Uygulama, bitiş tarihi yazmayan kampanyayı
+son 7 gün içinde doğrulandıysa gösterir. Canlı başlıklar ve kataloglar bu turda okunduğu için doğrudur; elle seçilmişlerin
+sayfası yeniden okunur (robots.txt'ye uyularak), başlığı ve oranı sayfada yazıyorsa ve sayfa "sona erdi" demiyorsa doğrulanmış
+sayılır; o kampanya için bitti diyorsa listeden çıkar (kural: dogrula.py, test: test/firsat_dogrula.py). Sayfa bu tur okunamadıysa önceki doğrulama anı kalır; okunup bulunamadıysa silinir.
 Kullanım: python3 tools/veri_guncelle.py [hedef_klasör]
 """
 from __future__ import annotations
 
+import gzip
 import json
 import re
 import sys
 import types
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, date
 from pathlib import Path
+from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 ARAC = Path(__file__).resolve().parent
@@ -32,6 +40,7 @@ sys.path.insert(0, str(ARAC / "akis"))
 sys.path.insert(0, str(ARAC))
 import server as S  # noqa: E402
 import katalog  # noqa: E402
+from dogrula import bitti, sayfa_oku, trl, yaziyor  # noqa: E402
 
 S.FIRST_SEEN_FILE = hedef / "first_seen.json"
 try:
@@ -46,10 +55,64 @@ simdi = datetime.now(TR).isoformat(timespec="seconds")
 # ── 1) seçilmiş kampanyalar ──
 secili = json.loads((ARAC / "secili.json").read_text(encoding="utf-8"))
 
+
+def sayfa(url):
+    if not url.startswith("https://") or not S.robots_allows(url):
+        return None
+    try:
+        with urlopen(Request(url, headers=S.HEADERS), timeout=12) as r:
+            ham = r.read(3_000_000)
+            if r.headers.get("Content-Encoding", "").lower() == "gzip":
+                ham = gzip.decompress(ham)
+            m = ham.decode(r.headers.get_content_charset() or "utf-8", "replace")
+    except Exception:  # noqa: BLE001
+        return None
+    return sayfa_oku(m)
+
+
+def secilmisleri_dogrula(liste, onceki_dogru, onceki_biten):
+    """Sayfası "bitti" diyen kampanya (bitiş tarihi ileride olsa da) listeden çıkar; sayfa sonraki turda okunamazsa çıkmış kalır."""
+    adresler = sorted({d["url"] for d in liste if d.get("url")})
+    with ThreadPoolExecutor(max_workers=8) as havuz:
+        sayfalar = dict(zip(adresler, havuz.map(sayfa, adresler)))
+    kalan, biten, say = [], {}, 0
+    for d in liste:
+        m = sayfalar.get(d.get("url"))
+        if bitti(d, m) if m else d.get("id") in onceki_biten:
+            biten[d["id"]] = simdi if m else onceki_biten[d["id"]]
+            continue
+        kalan.append(d)
+        if m and yaziyor(d, m):
+            d["dogru"] = simdi
+            say += not d.get("end")
+        elif not m and d.get("id") in onceki_dogru:
+            d["dogru"] = onceki_dogru[d["id"]]
+    print(f"Seçilmişler: bitişi yazmayan {sum(1 for d in kalan if not d.get('end'))} kampanyadan {say} tanesi sayfasında doğrulandı "
+          f"({sum(1 for m in sayfalar.values() if m)}/{len(adresler)} sayfa okundu)", flush=True)
+    for d in liste:
+        if d.get("id") in biten:
+            print(f"  bitmiş, çıkarıldı: {d.get('store')} · {d['title']} (yazan bitiş: {d.get('end') or 'yok'})", flush=True)
+    return kalan, biten
+
+
 # ── 2) canlı tarama ──
+onceki_yol = hedef / "firsat.json"
+if not onceki_yol.exists():
+    onceki_yol = KOK / "www" / "data" / "firsat.json"
+try:
+    onceki = json.loads(onceki_yol.read_text(encoding="utf-8"))
+except Exception:
+    onceki = {}
+onceki_dogru = {x["id"]: x["dogru"] for x in onceki.get("items", []) if x.get("id") and x.get("dogru")}
+secili["deals"], biten = secilmisleri_dogrula(secili["deals"], onceki_dogru, onceki.get("biten") or {})
 print("Canlı tarama…", flush=True)
 S.refresh()
-canli = [d for d in S._cache.get("deals", []) if d.get("title")]
+canli = [d for d in S._cache.get("deals", []) if d.get("title") and str(d.get("url", "")).startswith("https://")]
+for d in canli:
+    if not d.get("cached"):      # cached: kaynak bu turda yanıt vermedi, eski başlık taşındı
+        d["dogru"] = simdi
+    elif d.get("id") in onceki_dogru:
+        d["dogru"] = onceki_dogru[d["id"]]
 kaynaklar = list(S._cache.get("sources", []))
 print(f"  {len(canli)} canlı başlık · {sum(1 for s in kaynaklar if s.get('ok'))}/{len(kaynaklar)} kaynak", flush=True)
 
@@ -59,17 +122,12 @@ try:
     kataloglar, kdurum = katalog.tara(S.HEADERS, S.robots_allows, bugun, log=lambda m: print(m, flush=True))
 except Exception as e:  # noqa: BLE001
     kataloglar, kdurum = [], {"name": "Market katalogları", "ok": False, "items": 0, "error": str(e)[:160]}
+for d in kataloglar:
+    d["dogru"] = simdi
 kaynaklar.append(kdurum)
 print(f"  {len(kataloglar)} katalog · {kdurum.get('error', 'tamam')}", flush=True)
 
 # güvenlik: bu tur canlı başlık çok azsa önceki turunkiler kullanılır
-onceki_yol = hedef / "firsat.json"
-if not onceki_yol.exists():
-    onceki_yol = KOK / "www" / "data" / "firsat.json"
-try:
-    onceki = json.loads(onceki_yol.read_text(encoding="utf-8"))
-except Exception:
-    onceki = {}
 onceki_canli = [x for x in onceki.get("items", []) if x.get("live")]
 if onceki_canli and len(canli) < len(onceki_canli) * 0.4:
     print(f"::warning::Bu tur {len(canli)} canlı başlık geldi (önceki {len(onceki_canli)}); önceki turunkiler korunuyor")
@@ -79,10 +137,6 @@ if not kataloglar and onceki_kat:
     kataloglar = None
 
 # ── yerli / yabancı (yayındaki app.js ile aynı kural) ──
-def trl(s):
-    return str(s or "").replace("I", "ı").replace("İ", "i").lower()
-
-
 def kelime(adlar):
     adlar = sorted({trl(a) for a in adlar if a}, key=len, reverse=True)
     return re.compile(r"(?:^|[^\w])(" + "|".join(re.escape(a) for a in adlar) + r")(?=$|[^\w])") if adlar else None
@@ -107,7 +161,7 @@ BOLUM = {"Market": "market", "Kişisel Bakım": "bakim", "Yemek": "yemek", "Ev &
          "Anne & Bebek": "cocuk", "Evcil Hayvan": "ev"}
 GENEL = re.compile(r"FIRSAT\s*·\s*KOŞULLARI AÇ", re.I)
 ALAN = ("id", "store", "title", "headline", "offer", "detail", "category", "start", "end", "endGuess", "cards", "channels", "how", "conditions",
-        "url", "source", "emoji", "oldPrice", "newPrice", "katalog")
+        "url", "source", "emoji", "oldPrice", "newPrice", "katalog", "dogru")
 
 
 TEMA = re.compile(r"\b(?:yerli|Yerli|YERLİ)(?:\s+ve\s+(?:milli|Milli))?\s+(?=\w)")
@@ -170,6 +224,7 @@ cikti = {
     "checkedAt": simdi,
     "kaynak": {"ok": sum(1 for s in kaynaklar if s.get("ok")), "toplam": len(kaynaklar),
                "yanit_yok": sorted({s["name"] for s in kaynaklar if not s.get("ok")})[:40]},
+    "biten": biten,
     "items": items,
 }
 (hedef / "firsat.json").write_text(json.dumps(cikti, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

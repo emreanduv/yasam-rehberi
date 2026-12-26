@@ -21,7 +21,7 @@
 
 ## Sunma zamanı gelince (Emre'nin onayı)
 1. App Store Connect → App Privacy → **Publish**
-2. App Information → **Content Rights** (üçüncü taraf içerik: satıcıların herkese açık ürün bilgileri/fotoğrafları)
+2. App Information → **Content Rights** (üçüncü taraf içerik: satıcıların herkese açık ürün bilgileri; fotoğrafları kullanılmıyor)
 3. Sürüm sayfası → App Review iletişim bilgileri (ad, telefon, e-posta) → derleme seç → **Add for Review / Submit**
 4. Play Console → yeni uygulama formu hazır: iki beyan kutusu → **Uygulama oluştur**
 5. Play: AAB'yi Mac'teki yükleme anahtarıyla imzala (Yaşam Rehberi'ndeki `imzala.sh` yolu), dahili teste yükle
