@@ -69,6 +69,7 @@ export function rehberView(topbar, MAKER) {
       ${KURAN ? "Kur'an'da arama ve meal karşılaştırma, " : ""}Namaz vakitleri, kıble, tesbih, saat, çarşı ve miras hesabı tek uygulamada. Hepsi telefonda çalışır; internet ve üyelik gerekmez, hiçbir veri toplanmaz.<br>
       <b>Başlamak için:</b> konum iznini ver; vakitler, geri sayım ve kıble bulunduğun yere göre kendiliğinden hesaplanır. Alttaki sekmeler günün sırasını izler: Bugün, Kıble, Kur'an, Tesbih; Sofra, Çarşı ve gerisi Menü'de.</div></section>
     <section class="panel"><div class="panel-h">Bütün ipuçları</div><div class="panel-b rh-liste">${liste}</div></section>
+    <section class="panel"><div class="panel-h">Klavye ve oyun kolu</div><div class="panel-b" style="font-size:14px;line-height:1.55">Bilgisayarda: Tab ve Enter ile gez, Esc açık pencereyi kapatır, F11 tam ekran yapar (Mac'te Ctrl+Cmd+F). Oyun kolu: yön tuşu ya da sol çubukla gez, A seçer, B geri döner, LB ve RB sekme değiştirir, sağ çubuk kaydırır.</div></section>
     <div class="rh-dugmeler"><button class="btn-go" data-act="rh-bastan">↺ Rehberi baştan göster</button><button class="btn-light" data-act="rh-oner">Arkadaşına öner</button><button class="btn-light" data-act="rh-yaz">Bize yaz</button></div>
     <div class="made">${esc(MAKER)}</div>
   </main>`;
