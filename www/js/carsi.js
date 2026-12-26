@@ -468,7 +468,10 @@ document.addEventListener("click", async (e) => {
   if (el.dataset.act === "c-sepet-sil" || el.dataset.act === "c-sepet-cevir") {
     const i = Number(el.dataset.i);
     if (!Number.isInteger(i) || !sepet[i]) return;
-    if (el.dataset.act === "c-sepet-sil") sepet.splice(i, 1); else sepet[i] = { ...sepet[i], d: alindi(sepet[i]) ? "b" : "a" };
+    if (el.dataset.act === "c-sepet-sil") {
+      const [x] = sepet.splice(i, 1);
+      ctx.toast("Sepetten silindi", async () => { sepet.splice(Math.min(i, sepet.length), 0, x); await ctx.store.set("carsi-sepet", sepet); ctx.rerender(); });
+    } else sepet[i] = { ...sepet[i], d: alindi(sepet[i]) ? "b" : "a" };
     await ctx.store.set("carsi-sepet", sepet); ctx.rerender();
     return;
   }
