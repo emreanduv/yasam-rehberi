@@ -4,7 +4,7 @@
 html[data-tema="gece"]{
   --bg:#0E1428; --bar:#0B1022; --panel:#182241; --panel-alt:#1E2A4F; --panel-line:#2E3F72; --panel-rule:#26355f;
   --head:#22305A; --ink:#EEF1F6; --ink-2:#A9B3CC; --muted:#A9B3CC; --field:#0E1428; --gold-text:#E9C766;
-  --band-text:#7FD1A6; --go-text:#7FD1A6; --accent:#9cc3e6; --sb-tr:#E9C766; --yeni-zemin:#22305A; --tehlike:#ff8a80;
+  --band-text:#7FD1A6; --go-text:#7FD1A6; --accent:#9cc3e6; --altin-yazi:#E9C766; --yeni-zemin:#22305A; --onay-zemin:#4a1f24; --tehlike:#ff8a80;
   --c-rowwad:#5fc9a8; --c-ozek:#79b4e8; --c-saban:#c39be0;
   color-scheme:dark }
 html[data-tema="gece"] body{background:radial-gradient(ellipse at 85% 100%,#14321f 0,transparent 55%),var(--bg) fixed}
@@ -12,14 +12,16 @@ html[data-tema="gece"] body{background:radial-gradient(ellipse at 85% 100%,#1432
 html[data-tema="gece"] .panel-b a:not([class]),html[data-tema="gece"] .credits a,html[data-tema="gece"] p a{color:#7FD1A6}
 html[data-tema="gece"] a.row,html[data-tema="gece"] a.panel-b,html[data-tema="gece"] a.panel{color:var(--ink)}
 html[data-tema="gece"] .panel-b[style]{color:#C9D1E3 !important}
-html[data-tema="gece"] .row .meta,html[data-tema="gece"] .status span,html[data-tema="gece"] .mn-hint,
+html[data-tema="gece"] .row .meta,html[data-tema="gece"] .mn-hint,
 html[data-tema="gece"] .c-hint,html[data-tema="gece"] .bg-row.past,html[data-tema="gece"] .ims td small,
 html[data-tema="gece"] .bg-row.dini span small{color:#A9B3CC}
+html[data-tema="gece"] .bg-row.on span small{color:#EEF1F6}
+html[data-tema="gece"] ::placeholder{color:#A9B3CC;opacity:1}
 html[data-tema="gece"] .mr-not{color:#C9D1E3}
 html[data-tema="gece"] .kw span,html[data-tema="gece"] .c-ok{background:#1d4d36;color:#D7ECDF}
 html[data-tema="gece"] .kw span.no,html[data-tema="gece"] .c-flag,html[data-tema="gece"] .c-bad{background:#4a2410;color:#F3DCC9}
 html[data-tema="gece"] .bg-row.on,html[data-tema="gece"] .ims tr.on td{background:#5a4a12 !important;color:#FFF3C4}
-html[data-tema="gece"] .bg-dini-a,html[data-tema="gece"] .sb-ar{color:#7FD1A6}
+html[data-tema="gece"] .bg-dini-a{color:#7FD1A6}
 html[data-tema="gece"] .kz-toplu-d input,html[data-tema="gece"] .konu,html[data-tema="gece"] .reyon-ik{background:#0E1428;color:var(--ink)}
 /* Arapça metin çerçevesi: gece için koyu, Amiri yazısı açık */
 html[data-tema="gece"] .ar-cerceve{background:radial-gradient(ellipse at 50% 0%,#1E2A4F,#141c38 70%)}

@@ -79,10 +79,20 @@
 
   // ---- sayfa (DOM) ----
   var ATTR = ['title', 'aria-label', 'placeholder', 'alt'];
+  // Bizim yazdığımız çeviri yeniden çevrilmez: İngilizce sonuç başka bir Türkçe anahtarla aynı olabilir ("Pz" → "Su" → "Water").
+  // Düğüm ya da özellik en son yazdığımız değeri taşıyorsa atlanır; uygulama başka bir yazı koyarsa yine çevrilir.
+  var YAZILAN = new WeakMap();
+  function cevir(n, ad, v) {
+    var m = YAZILAN.get(n);
+    if (m && m[ad] === v) return v;
+    var y = t(v);
+    if (y !== v) { if (!m) YAZILAN.set(n, m = {}); m[ad] = y; } else if (m) delete m[ad];
+    return y;
+  }
   function dugum(n) {
-    if (n.nodeType === 3) { var y = t(n.nodeValue); if (y !== n.nodeValue) n.nodeValue = y; return; }
+    if (n.nodeType === 3) { var y = cevir(n, '#', n.nodeValue); if (y !== n.nodeValue) n.nodeValue = y; return; }
     if (n.nodeType !== 1 || n.tagName === 'SCRIPT' || n.tagName === 'STYLE') return;
-    ATTR.forEach(function (a) { var v = n.getAttribute && n.getAttribute(a); if (v) { var y = t(v); if (y !== v) n.setAttribute(a, y); } });
+    ATTR.forEach(function (a) { var v = n.getAttribute && n.getAttribute(a); if (v) { var y = cevir(n, a, v); if (y !== v) n.setAttribute(a, y); } });
     for (var c = n.firstChild; c; c = c.nextSibling) dugum(c);
   }
   function sayfaCevir() {

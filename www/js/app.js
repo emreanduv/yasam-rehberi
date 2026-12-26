@@ -723,7 +723,7 @@ function hatimGulu(done, sayi) {
     const ok = done.includes(i + 1);
     return `<path d="M100 18 C106 30 106 42 100 52 C94 42 94 30 100 18Z" transform="rotate(${i * 12} 100 100)" fill="${ok ? "url(#hg-a)" : "#fffaf0"}" stroke="${ok ? "#7a5a10" : "#c9b78a"}" stroke-width="1"/>`;
   }).join("");
-  const no = Array.from({ length: 30 }, (_, i) => { const a = (i * 12 - 90) * Math.PI / 180; return `<text x="${(100 + Math.cos(a) * 92).toFixed(1)}" y="${(103 + Math.sin(a) * 92).toFixed(1)}" text-anchor="middle" font-size="7.5" font-weight="700" fill="${done.includes(i + 1) ? "#1d4d36" : "#a89a78"}" font-family="PT Sans Narrow, PT Sans, sans-serif">${i + 1}</text>`; }).join("");
+  const no = Array.from({ length: 30 }, (_, i) => { const a = (i * 12 - 90) * Math.PI / 180; return `<text x="${(100 + Math.cos(a) * 92).toFixed(1)}" y="${(103 + Math.sin(a) * 92).toFixed(1)}" text-anchor="middle" font-size="7.5" font-weight="700" style="fill:var(${done.includes(i + 1) ? "--band-text" : "--ink-2"})" font-family="PT Sans Narrow, PT Sans, sans-serif">${i + 1}</text>`; }).join("");
   return `<svg viewBox="0 0 200 200" class="hatim-gul" aria-hidden="true"><defs><radialGradient id="hg-a" cx="40%" cy="30%"><stop offset="0" stop-color="#fff1bf"/><stop offset="1" stop-color="#c9a227"/></radialGradient>
     <radialGradient id="hg-m" cx="45%" cy="40%"><stop offset="0" stop-color="#2e7d56"/><stop offset="1" stop-color="#123522"/></radialGradient></defs>
     <circle cx="100" cy="100" r="84" fill="none" stroke="#c9a227" stroke-width=".8" stroke-dasharray="2 3"/>${y}${no}

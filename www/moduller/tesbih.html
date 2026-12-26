@@ -205,7 +205,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .atolye .cond { font-size: 12px; color: var(--muted); }
 .atolye li.sel .cond { color: #cfd6e4; }
 .atolye .st { font: 600 12px var(--f-head); letter-spacing: .05em; text-transform: uppercase; font-variant-numeric: tabular-nums; color: var(--muted); }
-.atolye .st.own { color: var(--go); }
+.atolye .st.own { color: var(--go-2); }
 .atolye li.sel .st { color: #a8e0a3; }
 .atolye .prog { height: 4px; background: var(--cream-2); border-radius: 2px; margin-top: 4px; overflow: hidden; }
 .atolye .prog div { height: 100%; background: var(--gold); }
@@ -291,6 +291,7 @@ body, body::before { background: #1e2226; }
 .top { background: #1d4d36; border-bottom: 3px solid var(--gold); }
 .foot { font-style: italic; color: #d4a017; font-size: 13px; letter-spacing: 0; }
 .uSign { font-style: italic; color: #8a6d12; }
+@media (max-height: 520px) { body.focus .ring .big { font-size: 56px; } body.focus .ring .hint { display: none; } }  /* yatay telefonda halka küçülür: yazı boncukların üstüne taşmasın */
 .gomulu .top { position: static; padding-block: 10px; padding-left: 16px; padding-right: 16px; }
 .gomulu .wrap { padding-left: 16px; padding-right: 16px; }
 .gomulu body.focus .counter-panel .body { min-height: calc(100vh - 60px); }
