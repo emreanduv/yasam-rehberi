@@ -1,0 +1,7 @@
+www/data/carsi.json                        # Çarşı: gerçek Türk şirketleri rehberi (Wikidata), bilgi amaçlı veri
+tools/carsi_veri.mjs                       # Çarşı verisini üreten araç
+firsat-akisi/kaynak/carsi-markalar.js      # Fırsat Akışı: gerçek mağaza/marka fırsat verisi
+firsat-akisi/kaynak/deals-gezi.js          # Fırsat Akışı: gerçek gezi fırsatı verisi
+firsat-akisi/tools/akis/*.json             # Fırsat Akışı veri dosyaları
+gezi-pasaportu/www/data/sehirler.js        # Gezi Pasaportu: gerçek şehir adları (Mercedes, Toyota, Komatsu şehirleri)
+saat-vitrini/www/data/kose.json            # Saat Vitrini: gerçek saat verisi
