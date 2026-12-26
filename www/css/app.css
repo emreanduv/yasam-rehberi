@@ -359,6 +359,7 @@ html, body { overflow-x: hidden; }
 .ims td small { display: block; font-size: 10px; color: #4f4838; }
 .ims tr.on td { background: #e9c766; font-weight: 700; }
 .ims tr.cuma td:first-child b { color: var(--go-text); }
+html:not([data-tema="gece"]) .ims tr.on.cuma td:first-child b { color: #1d4d36; }  /* bugün cumaysa zemin altın: yeşil koyulaşır (Gece'de zemin zaten koyu) */
 .ims td.ks { color: var(--ink-2); }
 .bg-row.dini { min-height: 54px; font-size: 16px; }
 .bg-row.dini span small { display: block; font-size: 12px; color: #4f4838; font-weight: 400; }

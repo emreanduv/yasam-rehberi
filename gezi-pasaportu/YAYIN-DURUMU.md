@@ -7,7 +7,7 @@
 - Veri derleme: `npm run veri` → www/data (ülkeler, Natural Earth harita yolları, GeoNames şehirleri ≥5.000 nüfus; yaygın şehirlerin Türkçe adları tools/veri.mjs içinde)
 
 ## İlk kullanıcı
-- Emre'nin eşi (20–25 ülke gezmiş). TestFlight testçileri: emreanduv@hotmail.com, mebayramcavus@icloud.com ("Mr. Anduv! Test" grubu).
+- Emre'nin eşi (20–25 ülke gezmiş). TestFlight testçileri: iki kişi (Emre ve eşi) ("Mr. Anduv! Test" grubu).
 
 ## Yapıldı (4 Kasım 2026)
 - [x] Bundle ID kaydı (asc-kurulum iş akışı) ve App Store Connect uygulama kaydı
@@ -22,7 +22,7 @@ Bir Mr. Anduv! yapımıdır.
 ## 4 Kasım 2026 · TestFlight
 - iOS 1.0.0 (3) App Store Connect'e yüklendi (macOS arm64 kuyruğu dolu olduğundan ilk deneme iptal oldu; iş akışına `runner` seçeneği eklendi).
 - "Mr. Anduv! Dahili" grubu: Emre (hesap sahibi) her derlemeyi incelemesiz alır.
-- "Mr. Anduv! Test" dış grubu: emreanduv@hotmail.com, mebayramcavus@icloud.com · derleme 3 TestFlight beta incelemesine gönderildi; onaylanınca davet e-postası gider.
+- "Mr. Anduv! Test" dış grubu: iki kişi (Emre ve eşi) · derleme 3 TestFlight beta incelemesine gönderildi; onaylanınca davet e-postası gider.
 - Android imzasız AAB → `builds-gezi-pasaportu` dalı (Play'de uygulama henüz açılmadı).
 
 ## 5 Kasım 2026 · Harita düzeltmesi + şehirden ülkeye
