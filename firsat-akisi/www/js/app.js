@@ -167,6 +167,7 @@
       <div class="sira-bas">${{ yeni: 'EN YENİ KAMPANYA EN ÜSTTE', bitis: 'BİTİŞİ YAKIN OLAN ÜSTTE', indirim: 'EN ÇOK İNDİRİM ÜSTTE', magaza: 'MAĞAZA SIRASIYLA' }[durum.sira]} · ${l.length}</div>
       ${l.length ? `<div class="liste">${l.slice(0, durum.goster).map(kampanyaHTML).join('')}</div>
         ${l.length > durum.goster ? `<button class="btn sec daha" id="daha">Daha fazla göster (${l.length - durum.goster} kampanya daha)</button>` : ''}`
+        : !guncel && !fs && !durum.ara && !durum.zincir ? '<div class="bos"><b>Kayıtlı kampanyaların süresi geçmiş</b>İnternete bağlanınca güncel kampanyalar gelir.</div>'
         : `<div class="bos"><b>Bu süzgeçte kampanya yok</b>Filtreleri gevşetmeyi ya da başka bir arama yapmayı dene.</div>`}`;
     const a = $('#ara');
     a.addEventListener('input', () => { durum.ara = a.value; durum.goster = SAYFA; clearTimeout(a._t); a._t = setTimeout(() => { const p = a.selectionStart; goster(); const b = $('#ara'); b.focus(); b.setSelectionRange(p, p); }, 250); });
@@ -201,7 +202,7 @@
       <div class="bilgi-kutu"><h4>Pano şu an</h4><p>${V.items.length} kampanya · ${mk.size} mağaza · ${kat} katalog · ${can} canlı başlık<br>Son güncelleme: ${esc(tarih(V.checkedAt))}${kn.toplam ? `<br>Tarama: ${kn.ok}/${kn.toplam} kaynak yanıt verdi` : ''}</p></div>
       <div class="bilgi-kutu"><h4>Kurallarımız</h4><ul><li>Kampanyalar mağazaların, bankaların ve katalog dizininin herkese açık sayfalarından alınır; sitelerin robots.txt kurallarına uyulur.</li><li>Kaynağında yazmayan iddia gösterilmez; bitiş tarihi geçen kampanya listeden kendiliğinden düşer.</li><li>Bitiş tarihi yazmayan kampanya, yalnız son taramada mağazanın sayfasında görüldüyse gösterilir; yanında son doğrulama günü yazar.</li><li>Marka logosu kullanılmaz; adlar bilgi amaçlıdır. Gösterilen mağaza ve bankalarla ücretli iş birliği yoktur.</li><li>Kişisel verin toplanmaz; takip listen ve cüzdanın yalnız cihazında tutulur.</li></ul></div>
       <div class="bilgi-kutu"><h4>Yazı tipleri</h4><p>DM Sans, Barlow Condensed ve Pacifico, SIL Open Font License 1.1 ile kullanılır. <button class="bag" data-lisans>Telif satırları ve lisans metni</button></p></div>
-      <div class="bilgi-kutu" style="text-align:center"><span class="imza" style="color:var(--ink);max-width:none;font-size:13px">Bir <b style="display:inline;font-size:20px;color:#ed713c">Mr. Anduv!</b> yapımıdır.</span></div>`;
+      <div class="bilgi-kutu" style="text-align:center"><span class="imza" style="color:var(--ink);max-width:none;font-size:13px">Bir <b style="display:inline;font-size:20px;color:var(--turuncu)">Mr. Anduv!</b> yapımıdır.</span></div>`;
   }
 
   function goster(){
