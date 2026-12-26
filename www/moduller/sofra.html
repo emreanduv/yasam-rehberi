@@ -266,7 +266,7 @@ const YR_DIL=()=>{try{return (window.parent&&window.parent.DIL&&window.parent.DI
 let S={lang:"tr",mode:null,profile:null,days:{},weights:[],inbox:[],plan:null,hlog:{bp:[],glu:[],sleep:[],waist:[]},updatedAt:0};
 const U={screen:"menu",tab:"ov",date:dk(new Date()),menuTab:"free",onb:0,draft:null,busy:false};
 try{const raw=localStorage.getItem(LS);if(raw){const o=JSON.parse(raw);S=Object.assign(S,o);S.hlog=Object.assign({bp:[],glu:[],sleep:[],waist:[]},S.hlog||{});}}catch(e){}
-/* öğün fotoğrafları (küçük önizleme) yalnız bu cihazda: iCloud eşitlemesi 1 MB ile sınırlı, yazılı kayıtlar eşitlenir */
+/* öğün fotoğrafları (küçük önizleme) ayrı anahtarda; Sofra kaydının hiçbiri iCloud'a eşitlenmez (saglik-cihazda.js) */
 try{const f=JSON.parse(localStorage.getItem(LSF)||"{}");for(const k in f){if(S.days[k])S.days[k].photos=f[k];}}catch(e){}
 S.lang=YR_DIL()==="en"?"en":"tr";if(S.mode)U.screen="app";
 const L=(tr,en)=>S.lang==="en"?en:tr;

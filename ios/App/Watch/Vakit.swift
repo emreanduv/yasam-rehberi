@@ -168,7 +168,7 @@ enum Vakit {
 // widget ve kadran parçası buradan okur. Ağ yok, iCloud'a eşitlenmez. (Tam tarama, 21 Aralık 2026)
 enum OrtakVeri {
     static let servis = "com.anduv.yasamrehberi.widget"
-    struct Kayit: Codable, Equatable { var lat: Double?; var lon: Double?; var dil: String?; var ad: String?; var il: Bool? }
+    struct Kayit: Codable, Equatable { var lat: Double?; var lon: Double?; var dil: String?; var ad: String?; var il: Bool?; var sil: Double? = nil }
     private static var sorgu: [String: Any] {
         [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: servis, kSecAttrAccount as String: "veri",
          kSecAttrSynchronizable as String: kCFBooleanFalse as Any]
@@ -177,7 +177,14 @@ enum OrtakVeri {
         var q = sorgu; q[kSecReturnData as String] = true; q[kSecMatchLimit as String] = kSecMatchLimitOne
         var sonuc: AnyObject?
         guard SecItemCopyMatching(q as CFDictionary, &sonuc) == errSecSuccess, let d = sonuc as? Data else { return nil }
-        return try? JSONDecoder().decode(Kayit.self, from: d)
+        guard let k = try? JSONDecoder().decode(Kayit.self, from: d) else { return nil }
+        // Uygulamada "Verilerimi sil" denmişse widget'ın kendi son konumu da silinir (her damga bir kez)
+        let u = UserDefaults.standard
+        if let s = k.sil, s > u.double(forKey: "wSilindi") {
+            for a in ["wSonLat2", "wSonLon2", "wIlce3", "wOrtakAd3", "wOrtakLat3", "wOrtakLon3"] { u.removeObject(forKey: a) }
+            u.set(s, forKey: "wSilindi")
+        }
+        return k
     }
     /// Değiştiyse yazar, true döner
     @discardableResult static func yaz(_ k: Kayit) -> Bool {

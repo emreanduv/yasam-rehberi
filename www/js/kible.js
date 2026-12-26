@@ -1,4 +1,4 @@
-// Kıble: konum + pusula ile Kâbe yönü. Hepsi cihazda hesaplanır; konum hiçbir yere gönderilmez.
+// Kıble: konum + pusula ile Kâbe yönü. Hepsi cihazda hesaplanır; yalnız ilçe adı için koordinat telefonun harita hizmetine sorulur (yerAdi).
 import { declination } from "./vendor/wmm.js";
 
 export const KABE = { lat: 21.422487, lon: 39.826206 };
@@ -36,7 +36,7 @@ export async function izinDurumu() {
   return "prompt";
 }
 
-/** Koordinattan yer adı: telefonun kendi haritası (iOS CLGeocoder, Android Geocoder); sunucu yok, ağ yoksa null */
+/** Koordinattan yer adı: telefonun kendi haritası (iOS CLGeocoder, Android Geocoder; koordinat Apple ya da Google hizmetine gider); ağ yoksa null */
 export async function yerAdi(lat, lon) {
   const P = window.Capacitor?.Plugins?.YerAdi;
   if (!P) return null;

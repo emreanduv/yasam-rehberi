@@ -248,7 +248,7 @@ function kibleView() {
   return `${topbar()}
   <section class="band"><div class="eyebrow">Kıble</div><h1>Kıble yönü</h1><div class="sub">${pos ? esc(konumAdi(pos)) : "Konum gerekir"}</div></section>
   <main class="content">
-    ${pos ? kiblePanel(pos) + camiPanel() : `<section class="panel"><div class="panel-b nz-empty"><div>Kıble yönü için bulunduğun yer gerekiyor. Konum yalnızca bu telefonda kullanılır.</div>${konumSecici("kb-msg")}</div></section>`}
+    ${pos ? kiblePanel(pos) + camiPanel() : `<section class="panel"><div class="panel-b nz-empty"><div>Kıble yönü için bulunduğun yer gerekiyor. Konum bize gönderilmez; ilçe adını telefonun harita hizmeti bulur.</div>${konumSecici("kb-msg")}</div></section>`}
     <div class="made">${esc(MAKER)}</div>
   </main>`;
 }
@@ -440,7 +440,7 @@ function bugunView() {
   let ust, sahneKart = "";
   if (!pos) {
     ust = `<section class="panel bg-next"><div class="bg-next-h">Sıradaki vakit</div>
-      <div class="panel-b nz-empty"><div>Vakitleri ve geri sayımı görmek için bulunduğun yer gerekiyor. Konum yalnızca bu telefonda kullanılır.</div>
+      <div class="panel-b nz-empty"><div>Vakitleri ve geri sayımı görmek için bulunduğun yer gerekiyor. Konum bize gönderilmez; ilçe adını telefonun harita hizmeti bulur.</div>
       ${konumSecici()}</div></section>`;
     sahneKart = "";
   } else {
@@ -496,7 +496,7 @@ function bugunView() {
     ${kazaPanel()}
     ${pos ? bildirimPanel(pos) : ""}
     <div class="rh-dugmeler"><a class="btn-light" href="#/rehber">? Nasıl kullanılır</a><button class="btn-light" data-act="rh-oner">↗ Arkadaşına öner</button></div>
-    <div class="note">Konumun yalnızca bu telefonda saklanır ve vakit ile kıble hesabı için kullanılır; bize gönderilmez. İlçe adını telefonun kendi harita hizmeti bulur. Bildirimler telefonun kendisine kurulur.</div>
+    <div class="note">Konumun vakit ve kıble hesabı için telefonda saklanır; bize gönderilmez. İlçe adını telefonun harita hizmeti (Apple ya da Google) bulur. Bildirimler telefonun kendisine kurulur.</div>
     <div class="made">${esc(MAKER)}</div>
   </main>`;
 }
@@ -964,7 +964,7 @@ function konumSecici(msgId = "nz-msg") {
 function vakitPanel(pos) {
   if (!pos) {
     return `<section class="panel"><div class="panel-h">Bugünün vakitleri</div><div class="panel-b nz-empty">
-      <div>Vakitleri hesaplamak için bulunduğun yeri bilmemiz gerekiyor. Konum yalnızca bu telefonda kullanılır.</div>
+      <div>Vakitleri hesaplamak için bulunduğun yeri bilmemiz gerekiyor. Konum bize gönderilmez; ilçe adını telefonun harita hizmeti bulur.</div>
       ${konumSecici()}</div></section>`;
   }
   const now = new Date();
@@ -1350,7 +1350,7 @@ function namazView() {
       <div style="font-size:15px;line-height:1.55">${esc(v.texts[t])}</div>
       <div class="credits" style="color:var(--ink-2);margin-top:6px">${esc(E.source(t).credit)} · <a href="#/ayet/2/144">Ayeti aç ›</a></div>
     </div></section>
-    <div class="note">Konumun yalnızca bu telefonda saklanır ve vakit ile kıble hesabı için kullanılır; bize gönderilmez. İlçe adını telefonun kendi harita hizmeti bulur. Bildirimler telefonun kendisine kurulur.</div>
+    <div class="note">Konumun vakit ve kıble hesabı için telefonda saklanır; bize gönderilmez. İlçe adını telefonun harita hizmeti (Apple ya da Google) bulur. Bildirimler telefonun kendisine kurulur.</div>
   </main>`;
 }
 
