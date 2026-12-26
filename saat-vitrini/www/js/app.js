@@ -48,12 +48,18 @@
   // ── veri ──
   async function zamanli(url, ms){ const c = new AbortController(); const t = setTimeout(() => c.abort(), ms);
     try { const r = await fetch(url, { signal: c.signal, cache: 'no-store' }); if(!r.ok) throw new Error(r.status); return await r.json(); } finally { clearTimeout(t); } }
+  let guncel = true;   // son denemede internetten taze veri alındı mı
   async function veriYukle(){
     let v = null;
     try { v = await zamanli(VERI_URL, 12000); if(v?.items?.length) kayit.koy('vitrin', v); else v = null; } catch(e){}
+    guncel = !!v;
     if(!v) v = await kayit.al('vitrin', null);
     if(!v?.items?.length) v = await zamanli('data/vitrin.json', 15000);
     return v;
+  }
+  function agNotu(){
+    const n = $('#agNot'); n.hidden = guncel;
+    if(!guncel) n.innerHTML = `<span>Güncel veri için internet gerekir. Gösterilen: ${esc(tarih(V.checkedAt))}</span><button data-yenile>Yeniden dene</button>`;
   }
   function hazirla(v){
     v.items = v.items.filter((u) => u.fiyat > 0 && u.img);
@@ -88,11 +94,11 @@
   }
 
   const img = (u, cls = '') => `<img class="${cls}" src="${esc(u.img)}" data-yedek="${esc(u.img2 || '')}" alt="" loading="lazy" decoding="async">`;
-  document.addEventListener('error', (e) => { const t = e.target; if(t.tagName === 'IMG' && t.dataset.yedek && t.src !== t.dataset.yedek){ t.src = t.dataset.yedek; t.dataset.yedek = ''; } }, true);
+  document.addEventListener('error', (e) => { const t = e.target; if(t.tagName === 'IMG' && t.dataset.yedek && t.src !== t.dataset.yedek){ t.src = t.dataset.yedek; t.dataset.yedek = ''; } else if(t.tagName === 'IMG') t.style.visibility = 'hidden'; }, true);   // resim gelmezse (internet yok) kırık simge yerine boş kalır
 
   function kartHTML(u){
     const on = takip[u.id] ? ' on' : '';
-    return `<article class="kart" data-id="${esc(u.id)}" style="--bc:${renk(u.marka)}">
+    return `<article class="kart" tabindex="0" data-id="${esc(u.id)}" style="--bc:${renk(u.marka)}">
       <div class="k-img">${u.indirim > 0 ? `<span class="rozet">%${u.indirim}</span>` : ''}<button class="kalp${on}" data-kalp="${esc(u.id)}" aria-label="Takibe al">♥</button>${img(u)}</div>
       <div class="k-in"><div class="k-m">${esc(u.marka.toUpperCase())}</div><div class="k-ad">${esc(u.ad)}</div>
       <div class="k-fy">${tl(u.fiyat)}${u.eski ? `<s>${tl(u.eski)}</s>` : ''}</div><div class="k-st">${esc(u.satici)}</div></div></article>`;
@@ -108,7 +114,7 @@
       <div class="arac"><label class="ara">🔎<input id="ara" type="search" placeholder="Marka, model, satıcı ara" value="${esc(durum.ara)}" enterkeyhint="search"></label>
         <button class="btn sec" id="filtreAc">Filtre${fs ? ` <b>${fs}</b>` : ''}</button></div>
       ${etk ? `<div class="etiketler">${etk}</div>` : ''}
-      ${f ? `<div class="firsat" data-id="${esc(f.id)}"><div class="f-img">${img(f)}</div><div class="f-in"><span class="kick">⏰ SAATİN FIRSATI</span><h3>${esc(f.marka)} · ${esc(f.ad)}</h3><div class="f-fy">${tl(f.fiyat)}<s>${tl(f.eski)}</s></div></div></div>` : ''}
+      ${f ? `<div class="firsat" tabindex="0" data-id="${esc(f.id)}"><div class="f-img">${img(f)}</div><div class="f-in"><span class="kick">⏰ SAATİN FIRSATI</span><h3>${esc(f.marka)} · ${esc(f.ad)}</h3><div class="f-fy">${tl(f.fiyat)}<s>${tl(f.eski)}</s></div></div></div>` : ''}
       ${l.length ? `<div class="grid">${l.slice(0, durum.goster).map(kartHTML).join('')}</div>
         ${l.length > durum.goster ? `<button class="btn sec daha" id="daha">Daha fazla göster (${NF.format(l.length - durum.goster)} ürün daha)</button>` : ''}`
         : `<div class="bos"><b>Bu süzgeçte ürün yok</b>Filtreleri gevşetmeyi ya da başka bir arama yapmayı dene.</div>`}`;
@@ -121,11 +127,11 @@
     const satirlar = ids.map((id) => { const t = takip[id], u = V.byId.get(id);
       const fark = u ? u.fiyat - t.fiyat : null;
       const durumYazi = !u ? '<small class="yok">Vitrinde şu an yok</small>' : fark < -0.5 ? `<small class="dustu">▼ ${tl(-fark)} düştü</small>` : fark > 0.5 ? `<small class="artti">▲ ${tl(fark)} arttı</small>` : '<small class="yok">Fiyat aynı</small>';
-      return `<div class="satir" data-id="${esc(id)}" style="--bc:${renk(t.marka)}"><img src="${esc(u ? u.img : t.img)}" data-yedek="${esc(u?.img2 || '')}" alt=""><div class="s-in"><b>${esc(t.marka.toUpperCase())}</b><span>${esc(t.ad)}</span>${durumYazi}</div>
+      return `<div class="satir" tabindex="0" data-id="${esc(id)}" style="--bc:${renk(t.marka)}"><img src="${esc(u ? u.img : t.img)}" data-yedek="${esc(u?.img2 || '')}" alt=""><div class="s-in"><b>${esc(t.marka.toUpperCase())}</b><span>${esc(t.ad)}</span>${durumYazi}</div>
         <div class="s-fy">${u ? tl(u.fiyat) : '—'}<br><small class="yok" style="font:700 11px 'DM Sans'">eklerken ${tl(t.fiyat)}</small></div></div>`; }).join('');
     $('#ekran').innerHTML = `<div class="ara-baslik">TAKİP LİSTEN · ${ids.length} ÜRÜN</div>
-      ${ids.length ? `<div class="liste">${satirlar}</div>` : `<div class="bos"><b>Henüz takip ettiğin ürün yok</b>Vitrinde beğendiğin ürünün ♥ simgesine dokun. Fiyatı düşünce uygulama sana haber verir.</div>`}
-      <div class="bilgi-kutu"><h4>🔔 Fiyat düşünce haber</h4><p>Uygulama her açıldığında ve vitrin yenilendiğinde takip ettiğin ürünlerin fiyatına bakar; düşen olursa bildirim gönderir.</p></div>`;
+      ${ids.length ? `<div class="liste">${satirlar}</div>` : `<div class="bos"><b>Henüz takip ettiğin ürün yok</b>Vitrinde beğendiğin ürünün ♥ simgesine dokun. ${LN ? 'Fiyatı düşünce uygulama sana haber verir.' : 'Fiyatı düşerse uygulamayı açtığında söyler.'}</div>`}
+      <div class="bilgi-kutu"><h4>🔔 Fiyat düşünce haber</h4><p>Uygulama her açıldığında ve vitrin yenilendiğinde takip ettiğin ürünlerin fiyatına bakar; düşen olursa ${LN ? 'bildirim gönderir' : 'ekranda söyler'}.</p></div>`;
   }
 
   function koseEkrani(){
@@ -142,7 +148,7 @@
         <p><b>Satış bizde değil.</b> Her ürünün "Satıcının sitesinde aç" düğmesi seni o satıcının kendi sayfasına götürür; fiyat ve stok satıcının sitesindekidir, son kontrol zamanı kartta yazar.</p></div>
       <div class="bilgi-kutu"><h4>Vitrin şu an</h4><p>${NF.format(V.items.length)} ürün · ${Object.keys(mk).length} marka · ${Object.keys(sat).length} satıcı<br>Son güncelleme: ${esc(tarih(V.checkedAt))}</p>
         <p><b>Satıcılar:</b> ${Object.entries(sat).sort((a, b) => b[1] - a[1]).map(([s, n]) => `${esc(s)} (${n})`).join(' · ')}</p></div>
-      <div class="bilgi-kutu"><h4>Kurallarımız</h4><ul><li>Yalnız markaların kendi mağazaları ve kurumsal satıcılar; pazar yerleri yok.</li><li>Sitelerin robots.txt kurallarına uyulur.</li><li>Fotoğraflar satıcının kendi sitesinden gösterilir, kaynağı kartta yazar.</li><li>Kişisel verin toplanmaz; takip listen yalnız telefonunda tutulur.</li></ul></div>
+      <div class="bilgi-kutu"><h4>Kurallarımız</h4><ul><li>Yalnız markaların kendi mağazaları ve kurumsal satıcılar; pazar yerleri yok.</li><li>Sitelerin robots.txt kurallarına uyulur.</li><li>Fotoğraflar satıcının kendi sitesinden gösterilir, kaynağı kartta yazar.</li><li>Kişisel verin toplanmaz; takip listen yalnız cihazında tutulur.</li></ul></div>
       <div class="bilgi-kutu" style="text-align:center"><span class="imza" style="color:var(--ink);max-width:none;font-size:13px">Bir <b style="display:inline;font-size:20px;color:#ed713c">Mr. Anduv!</b> yapımıdır.</span></div>`;
   }
 
@@ -187,7 +193,7 @@
   async function kalp(id){
     const u = V.byId.get(id); if(!u) return;
     if(takip[id]){ delete takip[id]; toast('Takipten çıkarıldı'); }
-    else { takip[id] = { fiyat: u.fiyat, t: Date.now(), ad: u.ad, marka: u.marka, img: u.img }; toast('Takibe alındı · fiyatı düşünce haber vereceğiz'); bildirimIzni(); }
+    else { takip[id] = { fiyat: u.fiyat, t: Date.now(), ad: u.ad, marka: u.marka, img: u.img }; toast(LN ? 'Takibe alındı · fiyatı düşünce haber vereceğiz' : 'Takibe alındı'); bildirimIzni(); }
     await kayit.koy('takip', takip);
   }
 
@@ -211,6 +217,7 @@
     const t = e.target.closest('button, .kart, .firsat, .satir, [data-kapat], [data-markasil]'); if(!t) return;
     const d = t.dataset;
     if('kapat' in d){ kapat(); return; }
+    if('yenile' in d){ t.disabled = true; t.textContent = 'Deneniyor…'; await yenile(); return; }
     if(d.kalp){ e.stopPropagation(); await kalp(d.kalp); const acik = !$('#sheet').hidden; goster(); if(acik) detay(d.kalp); return; }
     if(d.git){ window.open(d.git, '_blank', 'noopener'); return; }   // satıcının sitesi telefonun kendi tarayıcısında açılır (uygulama içi tarayıcı yok)
     if(d.markasil){ durum.markalar.delete(d.markasil); durum.goster = SAYFA; goster(); return; }
@@ -229,11 +236,18 @@
   });
   document.addEventListener('change', (e) => { if(e.target.id === 'fMin') durum.min = e.target.value.replace(/\D/g, ''); if(e.target.id === 'fMax') durum.max = e.target.value.replace(/\D/g, ''); });
 
+  // ── klavye: Esc pencereyi kapatır; Tab ile gelinen kart Enter / Boşluk ile açılır ──
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape' && !$('#sheet').hidden){ e.preventDefault(); kapat(); return; }
+    if((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.kart, .firsat, .satir')){ e.preventDefault(); detay(e.target.dataset.id); }
+  });
+
   // ── açılış ──
   async function yenile(){
     const v = await veriYukle(); if(!v) return;
     V = hazirla(v);
-    $('#hAlt').textContent = `${NF.format(V.items.length)} ürün · güncel: ${tarih(V.checkedAt)}`;
+    $('#hAlt').textContent = `${NF.format(V.items.length)} ürün · ${guncel ? 'güncel' : 'eski veri'}: ${tarih(V.checkedAt)}`;
+    agNotu();
     goster(); dususKontrol();
   }
   (async () => {
@@ -241,6 +255,7 @@
     try { KOSE = await zamanli('data/kose.json', 8000); } catch(e){}
     await yenile();
     document.addEventListener('visibilitychange', () => { if(!document.hidden) yenile(); });
+    window.addEventListener('online', yenile);
     window.Capacitor?.Plugins?.App?.addListener?.('resume', yenile);
   })();
 })();

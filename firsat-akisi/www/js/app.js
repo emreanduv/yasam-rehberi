@@ -53,12 +53,18 @@
   // ── veri ──
   async function zamanli(url, ms){ const c = new AbortController(); const t = setTimeout(() => c.abort(), ms);
     try { const r = await fetch(url, { signal: c.signal, cache: 'no-store' }); if(!r.ok) throw new Error(r.status); return await r.json(); } finally { clearTimeout(t); } }
+  let guncel = true;   // son denemede internetten taze veri alındı mı
   async function veriYukle(){
     let v = null;
     try { v = await zamanli(VERI_URL, 12000); if(v?.items?.length) kayit.koy('firsat', v); else v = null; } catch(e){}
+    guncel = !!v;
     if(!v) v = await kayit.al('firsat', null);
     if(!v?.items?.length) v = await zamanli('data/firsat.json', 15000);
     return v;
+  }
+  function agNotu(){
+    const n = $('#agNot'); n.hidden = guncel;
+    if(!guncel) n.innerHTML = `<span>Güncel veri için internet gerekir. Gösterilen: ${esc(tarih(V.checkedAt))}</span><button data-yenile>Yeniden dene</button>`;
   }
   function hazirla(v){
     v.items = v.items.filter((k) => k.title && !(kalan(k) !== null && kalan(k) < 0));
@@ -110,7 +116,7 @@
     const [sure, sc] = sureYazi(k), on = takip[k.id] ? ' on' : '', renk = RENK[k.bolum] || RENK.diger;
     const etiket = [k.katalog ? '<em class="e-kat">📖 KATALOG</em>' : '', yeni(k) ? '<em class="e-yeni">🆕 YENİ</em>' : '',
       (k.cards || []).length ? `<em class="e-kart${kartUyar(k) || !cuzdan.length ? '' : ' yok'}">💳 ${esc(k.cards.slice(0, 2).join(' · '))}</em>` : ''].join('');
-    return `<article class="kmp" data-id="${esc(k.id)}" style="--bc:${renk}">
+    return `<article class="kmp" tabindex="0" data-id="${esc(k.id)}" style="--bc:${renk}">
       <div class="kmp-sol"><span>${esc(k.emoji || '🛍️')}</span></div>
       <div class="kmp-in">
         <div class="kmp-ust"><b class="kmp-m">${k.yerli ? '🇹🇷 ' : ''}${esc(magaza(k).toLocaleUpperCase('tr-TR'))}</b>${etiket}</div>
@@ -142,7 +148,7 @@
       ${ust}
       <div class="arac"><label class="ara">🔎<input id="ara" type="search" placeholder="${gunluk ? 'Market, ürün, katalog ara' : 'Mağaza, kampanya, kart ara'}" value="${esc(durum.ara)}" enterkeyhint="search"></label>
         <button class="btn sec" id="filtreAc">Filtre${fs ? ` <b>${fs}</b>` : ''}</button></div>
-      ${gunluk && durum.zincir ? `<div class="etiketler"><span>${esc(durum.zincir)}<i data-zincirsil>✕</i></span><span class="mt" data-mtakip="${esc(durum.zincir)}">${magazaTakip[durum.zincir] ? '★ Takipte · yeni kampanyada haber' : '☆ Bu mağazayı takip et'}</span></div>` : ''}
+      ${gunluk && durum.zincir ? `<div class="etiketler"><span>${esc(durum.zincir)}<i data-zincirsil>✕</i></span><span class="mt" data-mtakip="${esc(durum.zincir)}">${magazaTakip[durum.zincir] ? (LN ? '★ Takipte · yeni kampanyada haber' : '★ Takipte') : '☆ Bu mağazayı takip et'}</span></div>` : ''}
       <div class="sira-bas">${{ yeni: 'EN YENİ KAMPANYA EN ÜSTTE', bitis: 'BİTİŞİ YAKIN OLAN ÜSTTE', indirim: 'EN ÇOK İNDİRİM ÜSTTE', magaza: 'MAĞAZA SIRASIYLA' }[durum.sira]} · ${l.length}</div>
       ${l.length ? `<div class="liste">${l.slice(0, durum.goster).map(kampanyaHTML).join('')}</div>
         ${l.length > durum.goster ? `<button class="btn sec daha" id="daha">Daha fazla göster (${l.length - durum.goster} kampanya daha)</button>` : ''}`
@@ -154,20 +160,20 @@
   function takipEkrani(){
     const ids = Object.keys(takip).sort((a, b) => (kalan(V.byId.get(a) || takip[a]) ?? 999) - (kalan(V.byId.get(b) || takip[b]) ?? 999));
     const satir = ids.map((id) => { const k = V.byId.get(id) || takip[id]; const [s, sc] = sureYazi(k);
-      return `<div class="satir2" data-id="${esc(id)}" style="--bc:${RENK[k.bolum] || RENK.diger}"><div class="s-in"><b>${esc(magaza(k).toLocaleUpperCase('tr-TR'))}</b><span>${esc(k.title)}</span><small class="kmp-sure ${sc}">${V.byId.get(id) ? esc(s) : 'Listeden kalktı (bitmiş olabilir)'}</small></div><button class="kalp on" data-kalp="${esc(id)}" aria-label="Takipten çıkar">♥</button></div>`; }).join('');
+      return `<div class="satir2" tabindex="0" data-id="${esc(id)}" style="--bc:${RENK[k.bolum] || RENK.diger}"><div class="s-in"><b>${esc(magaza(k).toLocaleUpperCase('tr-TR'))}</b><span>${esc(k.title)}</span><small class="kmp-sure ${sc}">${V.byId.get(id) ? esc(s) : 'Listeden kalktı (bitmiş olabilir)'}</small></div><button class="kalp on" data-kalp="${esc(id)}" aria-label="Takipten çıkar">♥</button></div>`; }).join('');
     const mt = Object.keys(magazaTakip).sort((a, b) => a.localeCompare(b, 'tr'));
     $('#ekran').innerHTML = `<div class="ara-baslik">TAKİP ETTİĞİN KAMPANYALAR · ${ids.length}</div>
-      ${ids.length ? `<div class="liste">${satir}</div>` : `<div class="bos"><b>Henüz takip ettiğin kampanya yok</b>Bir kampanyanın ♥ simgesine dokun; bitmeden bir gün önce ve son gün sabahı haber verelim.</div>`}
+      ${ids.length ? `<div class="liste">${satir}</div>` : `<div class="bos"><b>Henüz takip ettiğin kampanya yok</b>Bir kampanyanın ♥ simgesine dokun; ${LN ? 'bitmeden bir gün önce ve son gün sabahı haber verelim' : 'burada bitiş sırasıyla dursun'}.</div>`}
       <div class="ara-baslik">TAKİP ETTİĞİN MAĞAZALAR · ${mt.length}</div>
       ${mt.length ? `<div class="secenek" style="padding:10px 12px">${mt.map((m) => `<button class="on" data-mtakip="${esc(m)}">★ ${esc(m)} ✕</button>`).join('')}</div>` : `<div class="bos" style="padding:16px 24px">Market sekmesinde bir mağazayı seçip <b style="display:inline;font-size:inherit">☆ Bu mağazayı takip et</b>'e dokun; yeni kampanyası gelince haber verelim.</div>`}
-      <div class="bilgi-kutu"><h4>🔔 Ne zaman haber veririz?</h4><ul><li>Takip ettiğin kampanya bitmeden bir gün önce ve son gün sabahı 10:00'da.</li><li>Takip ettiğin mağazaya yeni kampanya ya da katalog düşünce (uygulama açıldığında ve veri yenilendiğinde bakılır).</li></ul></div>`;
+      <div class="bilgi-kutu"><h4>🔔 Ne zaman haber veririz?</h4><ul>${LN ? "<li>Takip ettiğin kampanya bitmeden bir gün önce ve son gün sabahı 10:00'da.</li>" : ''}<li>Takip ettiğin mağazaya yeni kampanya ya da katalog düşünce (uygulama açıldığında ve veri yenilendiğinde bakılır).</li></ul></div>`;
   }
 
   function cuzdanEkrani(){
     const veride = {}; V.items.forEach((k) => (k.cards || []).forEach((c) => { veride[c] = (veride[c] || 0) + 1; }));
     const liste = [...KARTLAR, ...Object.keys(veride).filter((c) => !KARTLAR.some(([n]) => n === c)).map((c) => [c, ''])];
     $('#ekran').innerHTML = `<div class="ara-baslik">CÜZDANIM · ${cuzdan.length} KART</div>
-      <div class="bilgi-kutu"><p>Hangi kartların var? Seç; kampanyalarda <b>"Kartıma uyanlar"</b> süzgeci yalnız kartsız ya da senin kartınla geçerli olanları gösterir. Seçimin yalnız bu telefonda tutulur; kart numarası istenmez.</p></div>
+      <div class="bilgi-kutu"><p>Hangi kartların var? Seç; kampanyalarda <b>"Kartıma uyanlar"</b> süzgeci yalnız kartsız ya da senin kartınla geçerli olanları gösterir. Seçimin yalnız bu cihazda tutulur; kart numarası istenmez.</p></div>
       <div class="kartlar">${liste.map(([n, b]) => `<button data-kart="${esc(n)}" class="${cuzdan.includes(n) ? 'on' : ''}"><b>${esc(n)}</b><small>${esc(b)}</small><em>${veride[n] ? `${veride[n]} kampanya` : '—'}</em></button>`).join('')}</div>`;
   }
 
@@ -178,7 +184,7 @@
       <div class="bilgi-kutu"><h4>Fırsat Vitrini nedir?</h4><p>Market kataloglarını, mağaza ve kart kampanyalarını tek yerde, tarihi ve koşuluyla gösteren bir pano. En yeni kampanya her zaman en üstte.</p>
         <p><b>Satış bizde değil.</b> "Kampanya sayfasında aç" seni mağazanın ya da bankanın kendi sayfasına götürür; fiyat, stok ve koşullar oradadır.</p></div>
       <div class="bilgi-kutu"><h4>Pano şu an</h4><p>${V.items.length} kampanya · ${mk.size} mağaza · ${kat} katalog · ${can} canlı başlık<br>Son güncelleme: ${esc(tarih(V.checkedAt))}${kn.toplam ? `<br>Tarama: ${kn.ok}/${kn.toplam} kaynak yanıt verdi` : ''}</p></div>
-      <div class="bilgi-kutu"><h4>Kurallarımız</h4><ul><li>Kampanyalar mağazaların, bankaların ve katalog dizininin herkese açık sayfalarından alınır; sitelerin robots.txt kurallarına uyulur.</li><li>Kaynağında yazmayan iddia gösterilmez; bitiş tarihi geçen kampanya listeden kendiliğinden düşer.</li><li>Marka logosu kullanılmaz; adlar bilgi amaçlıdır. Gösterilen mağaza ve bankalarla ücretli iş birliği yoktur.</li><li>Kişisel verin toplanmaz; takip listen ve cüzdanın yalnız telefonunda tutulur.</li></ul></div>
+      <div class="bilgi-kutu"><h4>Kurallarımız</h4><ul><li>Kampanyalar mağazaların, bankaların ve katalog dizininin herkese açık sayfalarından alınır; sitelerin robots.txt kurallarına uyulur.</li><li>Kaynağında yazmayan iddia gösterilmez; bitiş tarihi geçen kampanya listeden kendiliğinden düşer.</li><li>Marka logosu kullanılmaz; adlar bilgi amaçlıdır. Gösterilen mağaza ve bankalarla ücretli iş birliği yoktur.</li><li>Kişisel verin toplanmaz; takip listen ve cüzdanın yalnız cihazında tutulur.</li></ul></div>
       <div class="bilgi-kutu" style="text-align:center"><span class="imza" style="color:var(--ink);max-width:none;font-size:13px">Bir <b style="display:inline;font-size:20px;color:#ed713c">Mr. Anduv!</b> yapımıdır.</span></div>`;
   }
 
@@ -260,12 +266,12 @@
     const k = V.byId.get(id) || takip[id]; if(!k) return;
     if(takip[id]){ delete takip[id]; toast('Takipten çıkarıldı'); }
     else { takip[id] = { t: Date.now(), store: k.store, title: k.title, end: k.end, url: k.url, bolum: k.bolum };
-      toast(k.end ? 'Takibe alındı · bitmeden haber vereceğiz' : 'Takibe alındı'); bildirimIzni(); }
+      toast(k.end && LN ? 'Takibe alındı · bitmeden haber vereceğiz' : 'Takibe alındı'); bildirimIzni(); }
     await kayit.koy('takip', takip); hatirlatmalar();
   }
   async function mTakip(m){
     if(magazaTakip[m]){ delete magazaTakip[m]; toast(`${m} takipten çıkarıldı`); }
-    else { magazaTakip[m] = true; toast(`★ ${m} takipte · yeni kampanyada haber vereceğiz`); bildirimIzni(); }
+    else { magazaTakip[m] = true; toast(`★ ${m} takipte${LN ? ' · yeni kampanyada haber vereceğiz' : ''}`); bildirimIzni(); }
     await kayit.koy('magazaTakip', magazaTakip); await magazaYenileri();
   }
   async function paylas(id){
@@ -280,6 +286,7 @@
     const t = e.target.closest('button, .kmp, .satir2, [data-kapat], [data-zincirsil], [data-mtakip]'); if(!t) return;
     const d = t.dataset;
     if('kapat' in d){ kapat(); return; }
+    if('yenile' in d){ t.disabled = true; t.textContent = 'Deneniyor…'; await yenile(); return; }
     if(d.kalp){ e.stopPropagation(); await kalp(d.kalp); const acik = !$('#sheet').hidden; goster(); if(acik) detay(d.kalp); return; }
     if(d.git){ window.open(d.git, '_blank', 'noopener'); return; }   // kampanya sayfası telefonun kendi tarayıcısında açılır
     if(d.paylas){ paylas(d.paylas); return; }
@@ -300,11 +307,18 @@
     if(d.id){ detay(d.id); }
   });
 
+  // ── klavye: Esc pencereyi kapatır; Tab ile gelinen kart Enter / Boşluk ile açılır ──
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape' && !$('#sheet').hidden){ e.preventDefault(); kapat(); return; }
+    if((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.kmp, .satir2')){ e.preventDefault(); detay(e.target.dataset.id); }
+  });
+
   // ── açılış ──
   async function yenile(){
     const v = await veriYukle(); if(!v) return;
     V = hazirla(v);
-    $('#hAlt').textContent = `${V.items.length} kampanya · güncel: ${tarih(V.checkedAt)}`;
+    $('#hAlt').textContent = `${V.items.length} kampanya · ${guncel ? 'güncel' : 'eski veri'}: ${tarih(V.checkedAt)}`;
+    agNotu();
     if($('#sheet').hidden) goster();
     magazaYenileri(); hatirlatmalar();
   }
@@ -314,6 +328,7 @@
     cuzdan = await kayit.al('cuzdan', []);
     await yenile();
     document.addEventListener('visibilitychange', () => { if(!document.hidden) yenile(); });
+    window.addEventListener('online', yenile);
     window.Capacitor?.Plugins?.App?.addListener?.('resume', yenile);
   })();
 })();

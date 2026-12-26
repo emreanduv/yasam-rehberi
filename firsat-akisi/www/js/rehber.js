@@ -49,7 +49,7 @@
       ${sat('nasil', '?', 'Nasıl kullanılır', 'Bütün ipuçları, görmediklerin vurgulu')}
       ${sat('bastan', '↺', 'Rehberi baştan göster', 'İpucu kartları sekmeleri ilk açışındaki gibi yeniden çıkar')}
       ${mobil() ? sat('puan', '★', 'Puan ver', 'Mağazanın kendi puan ekranı açılır') : ''}
-      ${sat('oner', '↗', 'Arkadaşına öner', 'Telefonun paylaşım menüsüyle')}
+      ${sat('oner', '↗', 'Arkadaşına öner', mobil() ? 'Telefonun paylaşım menüsüyle' : 'Bağlantıyı paylaş ya da kopyala')}
       ${sat('yaz', '✉', 'Bize yaz', 'emreanduvart@gmail.com · sürüm ve cihaz bilgisi hazır gelir')}
       ${sat('sil', '×', silOnay ? 'Emin misin? Bir daha dokun, silinsin' : 'Verilerimi sil', A.silMetni + ' Bizde senin hakkında hiçbir kayıt yok.', 'rh-sil' + (silOnay ? ' onay' : ''))}
       <p class="rh-alt">Uygulama hiçbir kişisel veri toplamaz. <a href="${esc(A.gizlilik)}">Gizlilik politikası</a> · Sürüm ${esc(A.surum)}</p></div>`;
