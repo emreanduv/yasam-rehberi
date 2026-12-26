@@ -6,6 +6,8 @@ Nasıl ölçer:
 - Gradyanda renk durakları tek tek denenir (ortalama alınmaz), yarı saydam katmanlar ve opacity üst üste bindirilir; en kötüsü sayılır.
 - Yazı kutuları (değer ve ipucu yazısı) ile ::before/::after yazıları da ölçülür.
 - Fotoğraf, tuval ya da SVG çizimi üstündeki yazıda yazının bastığı pikseller bulunur, yazı gizlenip altları okunur (en zor %10'u).
+- Her ekranın görünür olması ŞART bir seçicisi (sart) vardır; o yoksa "EKRAN AÇILMADI" bulgusudur. kok verilirse yazı sayısı yalnız onun içinden sayılır:
+  açılmayan pencerenin yerine arkadaki ekran ölçülüp yeşil kalmasın. Ölçülemeyen yazı ve sayfa hatası da bulgudur.
 - Tuvalin İÇİNE çizilen yazı (saat kadranları) ölçülemez; ekran görüntüsünde gözle denetlenir. Kapalı (disabled) düğme sayılmaz.
 Kullanım: python3 test/kontrast.py [rota ...]   (8765'te sunucu yoksa kendisi açar; KARE=klasör ekran görüntüsü bırakır, BOY=390x844 tek boy ölçer)
 Sorun varsa ya da bir ekran ölçülemezse çıkış kodu 1."""
@@ -17,7 +19,7 @@ ROTALAR = ["", "sor", "ara?q=sab%C4%B1r", "ara?q=sab%C4%B1r&t=ozet", "ayet/2/255
            "imsakiye", "kible", "carsi", "carsi/r/gida", "carsi/r/saat", "carsi/liste", "carsi/sepet", "miras", "zekat", "rehber", "hutbe", "menu", "ayarlar"]
 BOYLAR = [tuple(map(int, b.split("x"))) for b in os.environ.get("BOY", "390x844 844x390 1280x800").split()]
 MODULLER = ["tesbih", "saat", "sofra"]
-JS = r"""() => {
+JS = r"""(kok) => {
   const lum = (c) => { const f = (v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126*f(c[0]) + .7152*f(c[1]) + .0722*f(c[2]); };
   const oranla = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
   const renkler = (s) => [...s.matchAll(/rgba?\(([^)]+)\)/g)].map((m) => { const p = m[1].split(/[ ,\/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; });
@@ -76,7 +78,7 @@ JS = r"""() => {
     const k = { yazi: (ek + t).slice(0, 60), esik, renk: boya, sinif: el.tagName.toLowerCase() + "." + (el.getAttribute("class") || "").slice(0, 40) };
     if (!y) { sorun.push({ ...k, oran: 0, zemin: "yazı rengi çözülemedi" }); return; }
     if (y[3] === 0) return;
-    olculen++;
+    if (!kok || el.closest(kok)) olculen++;
     const zincir = []; for (let e = el; e; e = e.parentElement) zincir.unshift(altinda(bilgi(e), r));
     if (cizimUstu(el, r) || zincir.some((b, i) => b.resim && !zincir.slice(i + 1).some((x) => x.dolu))) {
       const op = zincir.reduce((o, b) => o * b.op, 1); el.setAttribute("data-okz", piksel.length); piksel.push({ ...k, y: [y[0], y[1], y[2], y[3] * op] }); return;
@@ -103,7 +105,7 @@ JS = r"""() => {
   return { olculen, sorun, piksel };
 }"""
 # yazı bir kez parlak mor (hangi piksellere bastığı), bir kez saydam (altında ne var) çekilir
-GIZLE = "[data-okz], [data-okz] * { color: var(--okz) !important; fill: var(--okz) !important; text-shadow: none !important; transition: none !important } :root { --okz: #f0f } .nav, .toast, .rh-kart, #oynatici, .tipcard { visibility: hidden !important }"
+GIZLE = "[data-okz], [data-okz] * { color: var(--okz) !important; fill: var(--okz) !important; text-shadow: none !important; transition: none !important } :root { --okz: #f0f } :is(.nav, .toast, .rh-kart, #oynatici, .tipcard):not([data-okz]):not(:has([data-okz])) { visibility: hidden !important }"
 PIKSEL = r"""async ([cekim, kutular, liste]) => {
   const lum = (c) => { const f = (v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126*f(c[0]) + .7152*f(c[1]) + .0722*f(c[2]); };
   const oku = async (k) => { const im = new Image(); im.src = "data:image/png;base64," + k; await im.decode(); const c = document.createElement("canvas"); c.width = im.width; c.height = im.height; const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0); return x; };
@@ -118,18 +120,23 @@ PIKSEL = r"""async ([cekim, kutular, liste]) => {
 }"""
 
 
+def bulgu(yazi, zemin): return dict(yazi=yazi, oran=0, esik=1, renk="", zemin=zemin, sinif="")
+
+
 class Olcum:
     def __init__(self, tema, boy):
-        self.tema, self.boy, self.sorun, self.olculemeyen, self.say = tema, boy, [], [], collections.Counter()
+        self.tema, self.boy, self.sorun, self.say = tema, boy, [], collections.Counter()
         self.ad = f"{tema} {boy[0]}x{boy[1]}"
 
-    def olc(self, pg, ekran, en_az=3, cerceve=None):
-        """Bir çerçeveyi ölçer. en_az: bu ekranda en az kaç yazı ölçülmeli (boş ekran 'sorun yok' sayılmasın)."""
+    def olc(self, pg, ekran, sart, en_az=3, cerceve=None, kok=None):
+        """Bir çerçeveyi ölçer. sart: görünür olması gereken seçici (ekran/pencere gerçekten açıldı mı). kok: yazı sayısı yalnız bunun içinden. en_az: en az kaç yazı."""
         f = cerceve or pg.main_frame
         pg.wait_for_timeout(120)
         if os.environ.get("KARE"):
             pg.screenshot(path=os.path.join(os.environ["KARE"], "".join(c if c.isalnum() else "-" for c in f"{self.ad} {ekran}") + ".png"))
-        s = f.evaluate(JS); sorun = s["sorun"]
+        if not f.locator(sart).first.is_visible():
+            self.sorun.append((ekran, bulgu("EKRAN AÇILMADI", sart))); return
+        s = f.evaluate(JS, kok); sorun = s["sorun"]
         if s["piksel"]:
             stil = f.add_style_tag(content=GIZLE); renk = lambda c: f.evaluate("c => document.documentElement.style.setProperty('--okz', c)", c)
             kalan = list(range(len(s["piksel"])))
@@ -151,10 +158,10 @@ class Olcum:
                     if zorla and r and r[0] < k["esik"]: sorun.append({**k, "oran": round(r[0], 2), "zemin": f"görsel rgb({','.join(map(str, r[1]))})"})
                 kalan = [i for i, r in zip(kalan, sonuc) if not r or (not zorla and r[0] < s["piksel"][i]["esik"])]
                 if not kalan: break
-            for i in kalan: self.olculemeyen.append((ekran, s["piksel"][i]["yazi"]))
+            for i in kalan: sorun.append({**s["piksel"][i], "oran": 0, "zemin": "YAZI ÖLÇÜLEMEDİ (başka öğenin altında)"})
             stil.evaluate("e => { e.remove(); document.documentElement.style.removeProperty('--okz') }")
         self.say[ekran] += s["olculen"]
-        if s["olculen"] < en_az: sorun.append(dict(yazi="EKRAN ÖLÇÜLEMEDİ", oran=0, esik=en_az, renk="", zemin=f"{s['olculen']} yazı", sinif=""))
+        if s["olculen"] < en_az: sorun.append(bulgu("EKRAN ÖLÇÜLEMEDİ", f"{kok or 'sayfa'}: {s['olculen']} yazı, en az {en_az} olmalı"))
         for x in sorun: self.sorun.append((ekran, x))
 
 
@@ -167,12 +174,14 @@ def ayar_js(tema):
     })()""" % ("true" if tema == "gece" else "false")
 
 
-def sayfa(b, tema, boy, saat="2026-12-24T14:10:00+03:00"):
+def sayfa(b, tema, boy, saat="2026-12-24T14:10:00+03:00", o=None):
     ctx = b.new_context(viewport={"width": boy[0], "height": boy[1]}, locale="tr-TR", timezone_id="Europe/Istanbul",
                         color_scheme="dark" if tema == "gece" else "light", geolocation={"latitude": 41.0225, "longitude": 29.0156}, permissions=["geolocation"])
     ctx.route("**/*", lambda r: r.continue_() if r.request.url.startswith((ADRES, "data:", "blob:")) else r.abort())
     ctx.add_init_script(ayar_js(tema))
-    pg = ctx.new_page(); pg.clock.install(time=saat)
+    pg = ctx.new_page()
+    if o: pg.on("pageerror", lambda e: o.sorun.append(("sayfa hatası", bulgu(str(e)[:60], pg.url.rsplit("#", 1)[-1]))))
+    pg.clock.install(time=saat)
     pg.goto(ADRES + "/index.html"); pg.wait_for_selector(".nav a"); pg.wait_for_timeout(1000)
     return ctx, pg
 
@@ -186,31 +195,42 @@ def dokun(f, s, bekle=250):
     f.evaluate("s => { const e = document.querySelector(s); if (!e) throw new Error('öğe yok: ' + s); e.click(); }", s); f.page.wait_for_timeout(bekle)
 
 
+def baslik(t): return f'.band h1:text-is("{t}")'
+
+
+# her adresin, yalnız o ekranda görünen öğesi
+SART = {"": ".sahne", "namaz": ".sahne", "sor": baslik("Ne öğrenmek istersin?"), "ara?q=sab%C4%B1r": ".tab.on:has-text('Ayetler')", "ara?q=sab%C4%B1r&t=ozet": ".tab.on:text-is('Özet')", "ayet/2/255": baslik("Ayet 255"),
+        "sureler": baslik("Sureler"), "sure/36": ".sure-baslik", "dinle": baslik("Sesli meal"), "dualar": baslik("Kur'an'dan dualar"), "hatim": ".hz-grid", "kaydedilenler": baslik("Kaydedilenler"), "kaza": ".kz-row", "imsakiye": "table.ims",
+        "kible": ".kb-wrap", "carsi": "#cb", "carsi/r/gida": baslik("Mutfak"), "carsi/r/saat": baslik("Saat"), "carsi/liste": baslik("Listem"), "carsi/sepet": baslik("Sepetim"), "miras": "#mr-main", "zekat": "#zk-sonuc",
+        "rehber": ".rh-liste", "hutbe": ".hutbe-alinti", "menu": ".mn-row", "ayarlar": "[data-act=rh-sil]"}
+
+
 def ana(o, pg, rotalar, tam):
     for r in rotalar:
-        git(pg, r); o.olc(pg, "#/" + r, 8)
+        git(pg, r); o.olc(pg, "#/" + r, SART.get(r, "main.content"), 4 if r == "carsi/liste" else 8, kok="#app")
     if not tam: return
-    git(pg, "carsi"); pg.fill("#cb", "8690504012342"); pg.fill("#cq", "a"); o.olc(pg, "Çarşı arama ve barkod", 20)
-    pg.fill("#cb", "8690504012341"); o.olc(pg, "Çarşı hatalı barkod", 20); pg.fill("#cb", "")
-    git(pg, "carsi/r/gida"); dokun(pg.main_frame, "a[href^='#/carsi/m/']"); o.olc(pg, "Çarşı marka", 10)
-    dokun(pg.main_frame, "[data-act=c-liste]"); o.olc(pg, "uyarı (toast)", 10)
+    git(pg, "carsi"); pg.fill("#cb", "8690504012344"); pg.fill("#cq", "a"); o.olc(pg, "Çarşı arama ve barkod", "#c-barkod-out .c-ok", 20, kok="#app")
+    pg.fill("#cb", "8690504012341"); o.olc(pg, "Çarşı hatalı barkod", "#c-barkod-out .c-bad", 20, kok="#app"); pg.fill("#cb", "")
+    git(pg, "carsi/r/gida"); dokun(pg.main_frame, "a[href^='#/carsi/m/']"); o.olc(pg, "Çarşı marka", "[data-act=c-liste]", 10, kok="#app")
+    dokun(pg.main_frame, "[data-act=c-liste]"); o.olc(pg, "uyarı (toast)", ".toast", 1, kok=".toast")
+    git(pg, "carsi/liste"); o.olc(pg, "Çarşı dolu liste", ".row .c-name", 8, kok="#app")
     git(pg, "miras")
     for sec in ("[data-act=mr-step][data-d='1']", "[data-act=mr-tog]", "[data-act=mr-olmus]"):
         for i in range(pg.locator(sec).count()): pg.evaluate("([s, i]) => document.querySelectorAll(s)[i]?.click()", [sec, i]); pg.wait_for_timeout(30)
     pg.fill("#mr-tutar", "3000000")
-    pg.wait_for_timeout(200); o.olc(pg, "Miras dolu", 20)
+    pg.wait_for_timeout(200); o.olc(pg, "Miras dolu", "#mr-sonuc :text('TL')", 20, kok="#app")
     git(pg, "zekat")
     for k, v in (("nakit", "900000"), ("altinFiyat", "5000")): pg.fill(f"[data-act=zk][data-k={k}]", v)
-    o.olc(pg, "Zekât sonucu", 20)
-    git(pg, "ayarlar"); dokun(pg.main_frame, "[data-act=rh-sil]"); o.olc(pg, "Verilerimi sil onayı", 20)
-    git(pg, "kaza"); dokun(pg.main_frame, "[data-act=kaza-sifir]"); o.olc(pg, "Kaza sıfırlama onayı", 10)
-    git(pg, "dinle"); dokun(pg.main_frame, "[data-dinle]", 500); o.olc(pg, "Kur'an oynatıcı açık", 10)
-    git(pg, "sure/36"); o.olc(pg, "Sure, oynatıcı açık", 10)
+    o.olc(pg, "Zekât sonucu", ".zk-sonuc.evet", 20, kok="#app")
+    git(pg, "ayarlar"); dokun(pg.main_frame, "[data-act=rh-sil]"); o.olc(pg, "Verilerimi sil onayı", "[data-act=rh-sil]:has-text('Emin misin')", 20, kok="#app")
+    git(pg, "kaza"); dokun(pg.main_frame, "[data-act=kaza-sifir]"); o.olc(pg, "Kaza sıfırlama onayı", "[data-act=kaza-sifir]:has-text('Emin misin')", 10, kok="#app")
+    git(pg, "dinle"); dokun(pg.main_frame, "[data-dinle]", 500); o.olc(pg, "Kur'an oynatıcı açık", "#oynatici button", 2, kok="#oynatici")
+    git(pg, "sure/36"); o.olc(pg, "Sure, oynatıcı açık", "#oynatici button", 2, kok="#oynatici")
     # ipucu kartları: rehber baştan
     git(pg, "ayarlar"); dokun(pg.main_frame, "[data-act=rh-bastan]", 500)
     for r in ("", "sor", "sureler", "tesbih", "saat", "sofra", "carsi", "miras", "ayarlar"):
-        git(pg, r); pg.wait_for_selector(".rh-kart"); o.olc(pg, "ipucu kartı #/" + r, 5)
-    git(pg, "rehber"); o.olc(pg, "rehber, görülmemiş ipuçları", 20)
+        git(pg, r); pg.wait_for_selector(".rh-kart"); o.olc(pg, "ipucu kartı #/" + r, f".rh-kart[data-ekran={r or 'bugun'}]", 5, kok=".rh-kart")
+    git(pg, "rehber"); o.olc(pg, "rehber, görülmemiş ipuçları", ".rh-sat.yeni", 20, kok="#app")
 
 
 def modul(pg, ad):
@@ -218,30 +238,33 @@ def modul(pg, ad):
 
 
 def tesbih(o, pg):
-    f = modul(pg, "tesbih"); m = lambda ad, n=5: o.olc(pg, "Tesbih " + ad, n, f)
-    m("açılış", 40)
-    for b in ("mEsma", "mSerbest", "mTesbihat"): dokun(f, "#" + b); m(b, 40)
-    f.evaluate("() => { for (let i = 0; i < 33; i++) document.querySelector('#ring').click() }"); m("tur bitti, uyarı", 40)
-    dokun(f, "#tgtOzel"); dokun(f, "#reset"); m("sıfırlama onayı", 40); dokun(f, "#noReset")
-    dokun(f, "#newDesign"); m("tasarım penceresi", 40); dokun(f, "#dUsta"); m("usta kartı", 15); dokun(f, "#uClose")
-    dokun(f, "#dSave"); m("kendi tasarımı", 40)
-    dokun(f, "#focusBtn"); m("odak modu"); f.evaluate("document.body.classList.add('night'); document.body.classList.toggle = () => {}"); m("odak modu gece")
+    f = modul(pg, "tesbih"); m = lambda ad, sart, n=5, kok=None: o.olc(pg, "Tesbih " + ad, sart, n, f, kok)
+    m("açılış", "#ring", 40)
+    for b, sart in (("mEsma", "#zlist.long li"), ("mSerbest", "#zlist:not(.long) li"), ("mTesbihat", "#seq > *")): dokun(f, "#" + b); m(b, f"body:has(#{b}[aria-pressed=true]) {sart}", 40)
+    f.evaluate("() => { for (let i = 0; i < 33; i++) document.querySelector('#ring').click() }"); m("tur bitti, uyarı", "#toast", 1, "#toast")
+    dokun(f, "#tgtOzel"); dokun(f, "#reset"); m("sıfırlama onayı", "#confirm", 3, "#confirm"); m("özel hedef", "#tgtSayi", 1, "#tgtGir"); dokun(f, "#noReset")
+    dokun(f, "#newDesign"); m("tasarım penceresi", "#designer", 40, "#designer"); dokun(f, "#dUsta"); m("usta kartı", "#usta", 15, "#usta"); dokun(f, "#uClose")
+    dokun(f, "#dSave"); m("kendi tasarımı", "#designs li", 2, "#designs")
+    dokun(f, "#focusBtn"); m("odak modu", "body.focus #exitFocus"); f.evaluate("document.body.classList.add('night'); document.body.classList.toggle = () => {}"); m("odak modu gece", "body.focus.night #exitFocus")
 
 
 def saat(o, pg):
-    f = modul(pg, "saat"); m = lambda ad, n=5: o.olc(pg, "Saat " + ad, n, f)
-    dokun(f, "#wPlus"); m("açılış, uyarı", 20)
-    for t in ("kadran", "tasarla", "hatir", "gelen", "arac", "ayar"): f.evaluate("t => go(t)", t); pg.wait_for_timeout(250); m(t)
-    f.evaluate("go('arac')"); dokun(f, "#swStart"); dokun(f, "#swLap"); m("araçlar, tur", 30)
-    f.evaluate("go('tasarla')"); dokun(f, "#d-save"); f.evaluate("go('kadran')"); m("galeri, kendi kadranı", 10)
+    f = modul(pg, "saat"); m = lambda ad, sart, n=5, kok=None: o.olc(pg, "Saat " + ad, sart, n, f, kok)
+    dokun(f, "#wPlus"); m("açılış, uyarı", "#v-saat", 20, "#v-saat")
+    for t in ("kadran", "tasarla", "hatir", "gelen", "arac", "ayar"): f.evaluate("t => go(t)", t); pg.wait_for_timeout(250); m(t, f"#v-{t}", 2 if t == "gelen" else 5, f"#v-{t}")
+    f.evaluate("go('arac')"); dokun(f, "#swStart"); dokun(f, "#swLap"); m("araçlar, tur", "#swLaps tr", 30, "#v-arac")
+    f.evaluate("go('tasarla')"); dokun(f, "#d-save"); m("uyarı", ".toast", 1, ".toast"); f.evaluate("go('kadran')"); m("galeri, kendi kadranı", "#gallery [data-del]", 10, "#v-kadran")
     f.evaluate("go('hatir')")
-    for t in f.evaluate("Object.keys(TYPES).filter(k => k !== 'prayer')"): dokun(f, f"#types [data-new={t}]"); m("düzenleyici " + t, 8); dokun(f, "#e-cancel")
-    dokun(f, "#remList [data-edit]"); m("düzenleyici kayıtlı", 8)
-    f.evaluate("document.querySelector('.ov [data-day]')?.click()"); m("düzenleyici gün seçili", 8); dokun(f, "#e-cancel")
-    f.evaluate("fire({ type: 'water', subj: 'Su iç', body: 'Bir bardak su.', sound: 'damla', short: 'Su' })"); pg.wait_for_timeout(300); m("alarm penceresi", 5)
-    f.evaluate("document.querySelector('.ov.alarm').remove(); alarmQ.length = 0; go('gelen')"); m("gelen kutusu, okunmamış", 5)
-    f.evaluate("document.querySelector('[data-mail]')?.click()"); m("gelen kutusu, açık mesaj", 5)
-    f.evaluate("openNight()"); m("gece masası", 1)
+    ov = (".ov .panel #e-save", 8, ".ov .panel")
+    for t in f.evaluate("Object.keys(TYPES).filter(k => k !== 'prayer')"): dokun(f, f"#types [data-new={t}]"); m("düzenleyici " + t, *ov); dokun(f, "#e-cancel")
+    dokun(f, "#remList [data-edit]"); m("düzenleyici kayıtlı", *ov); dokun(f, "#e-cancel")
+    dokun(f, "#types [data-new=water]"); dokun(f, ".ov [data-day]:not(.on)"); m("düzenleyici gün seçili", ".ov [data-day].on", *ov[1:]); dokun(f, "#e-cancel")
+    f.evaluate("fire({ type: 'water', subj: 'Su iç', body: 'Bir bardak su.', sound: 'damla', short: 'Su' })"); pg.wait_for_timeout(300); m("alarm penceresi", ".ov.alarm .subj", 5, ".ov.alarm")
+    simge = f.evaluate("[...document.querySelectorAll('.panel>h2>svg')].map(e => e.getBoundingClientRect().width)")
+    if simge != [20]: o.sorun.append(("Saat alarm penceresi", bulgu("BAŞLIK SİMGESİ BÜYÜK", f"{simge} px")))
+    f.evaluate("document.querySelector('.ov.alarm').remove(); alarmQ.length = 0; go('gelen')"); m("gelen kutusu, okunmamış", ".mail.u", 2, "#inbox")
+    dokun(f, "[data-mail]"); m("gelen kutusu, açık mesaj", ".mail .body", 1, ".mail .body")
+    f.evaluate("openNight()"); m("gece masası", ".night .hint", 1, ".night")
 
 
 SOFRA_VERI = """() => { S.profile = normDraft({ name: 'Deneme', sex: 'f', age: 35, height: 165, weight: 72, targetW: 60, waist: 90, job: 'desk', goal: 'lose', rate: .5, preg: 'no', diet: 'veg', conds: ['diab'], allergies: ['g', 'm'], allergyOther: '', dislikes: '', stepGoal: 8000 });
@@ -255,44 +278,49 @@ SOFRA_VERI = """() => { S.profile = normDraft({ name: 'Deneme', sex: 'f', age: 3
 
 
 def sofra(o, pg):
-    f = modul(pg, "sofra"); js = lambda s: (f.evaluate(s), pg.wait_for_timeout(150)); m = lambda ad, n=5: o.olc(pg, "Sofra " + ad, n, f)
-    m("ana menü", 8); js("U.menuTab = 'prog'; render()"); m("ana menü, program", 8); js("U.screen = 'lang'; render()"); m("dil", 5)
-    js("newProfile(); onbNext()"); m("kurulum hatası", 8)
+    f = modul(pg, "sofra"); js = lambda s: (f.evaluate(s), pg.wait_for_timeout(150)); m = lambda ad, sart, n=5, kok="#app": o.olc(pg, "Sofra " + ad, sart, n, f, kok)
+    m("ana menü", "#bHelp", 8); js("U.menuTab = 'prog'; render()"); m("ana menü, program", ".btn[onclick='newProfile()']", 8); js("U.screen = 'lang'; render()"); m("dil", ".langbtn", 2)
+    js("newProfile(); onbNext()"); m("kurulum hatası", "#app .warn", 8)
     js("Object.assign(U.draft, { name: 'Deneme', age: 35, height: 165, weight: 72, targetW: 45, waist: 90, stepGoal: 8000 }); U.onbErr = ''")
-    for i in range(6): js(f"U.onb = {i}; render()"); m(f"kurulum {i + 1}", 8)
-    sekme = f.evaluate("TABS.map(t => t[0])")
+    for i in range(6): js(f"U.onb = {i}; render()"); m(f"kurulum {i + 1}", f".steps i.on:nth-child({i + 1})", 8)
+    sekme = f.evaluate("TABS.map(t => t[0])"); ust = lambda i: f"nav.side .nb:nth-child({i + 1}).on"
     js("U.screen = 'app'; S.mode = 'free'; render()")
-    for t in sekme: js(f"go('{t}')"); pg.wait_for_timeout(300); m(f"serbest {t}", 12)   # ipucu kartı da açık
+    for i, t in enumerate(sekme): js(f"go('{t}')"); pg.wait_for_timeout(300); m(f"serbest {t}", ust(i), 12); f.evaluate(f"'{t}' in TIPS") and m(f"ipucu kartı {t}", ".tipcard", 2, ".tipcard")
     js("(" + SOFRA_VERI + ")(); go('plan'); genPlanOffline()")
-    for t in sekme: js(f"go('{t}')"); m(f"program {t}", 12)
-    js("go('ov'); setOruc(U.date, true)"); m("oruç günü, uyarı", 12); js("setOruc(U.date, false)")
-    js("shiftDate(-1)"); m("dün", 12); js("U.date = dk(new Date()); go('meals')")
-    for ad, ac in (("besin ara", "openSearch('b')"), ("elle gir", "openManual('b')"), ("fotoğraf", "openPhoto('b')"), ("barkod", "openBarcode('b')"), ("barkod hatası", "bkAra('12')"),
-                   ("barkod sonucu", "BK.urun = { ad: 'Yulaf', marka: 'Örnek', kcal: 370, p: 13, c: 60, f: 7, fib: 10, porsiyon: 40, al: ['g'] }; bkGoster()"),
-                   ("analiz", "openModal('Analiz', '<div id=pout></div>'); showAnalysis({ items: [{ name: 'Çorba', grams: 200, kcal: 150, confidence: 'yüksek' }, { name: 'Ekmek', grams: 50, kcal: 130, confidence: 'düşük' }], comment: 'İyi', score: 6, tips: ['Su iç'], allergenWarnings: ['Gluten'], allergenCodes: ['g'] }, 'photo', 'b'); PH.res.items[1].on = false; renderAnalysis()"),
-                   ("mesaj", "openMsg(S.inbox[0].id)"), ("okunmuş mesaj", "openMsg(S.inbox[1].id)"), ("yardım", "openHelp()"), ("silme onayı", "resetAsk()"), ("gün raporu", "devam()")):
-        js(ac); m("pencere: " + ad, 5)
-    js("closeModal(); toast('Deneme uyarısı')"); pg.wait_for_timeout(350); m("uyarı", 12)
+    for i, t in enumerate(sekme): js(f"go('{t}')"); m(f"program {t}", ust(i), 12)
+    for y in (0, 46, 54, 100): js(f"day(U.date).water = Math.ceil(waterTarget(U.date) * {y} / 100); go('water')"); m(f"su %{y}", f'svg text:text-is("{y}%")', 12)   # yüzde yazısı suyun üstünde de altında da okunur
+    js("go('ov'); setOruc(U.date, true)"); m("oruç uyarısı", "#toast.show", 1, "#toast"); m("oruç günü", "#app .chip.grn", 12); js("setOruc(U.date, false)")
+    js("shiftDate(-1)"); m("dün", ".datenav button:last-child:enabled", 12); js("U.date = dk(new Date()); go('meals')")
+    for ad, sart, ac in (("besin ara", "#sres table", "openSearch('b')"), ("elle gir", "#mn", "openManual('b')"), ("fotoğraf", "#pprev + .small", "openPhoto('b')"), ("barkod", "#bkod", "openBarcode('b')"), ("barkod hatası", "#bout .warn", "bkAra('12')"),
+                         ("barkod sonucu", "#bkc", "BK.urun = { ad: 'Yulaf', marka: 'Örnek', kcal: 370, p: 13, c: 60, f: 7, fib: 10, porsiyon: 40, al: ['g'] }; bkGoster()"),
+                         ("analiz", "#pout .photo", "openModal('Analiz', '<div id=pout></div>'); showAnalysis({ items: [{ name: 'Çorba', grams: 200, kcal: 150, confidence: 'yüksek' }, { name: 'Ekmek', grams: 50, kcal: 130, confidence: 'düşük' }], comment: 'İyi', score: 6, tips: ['Su iç'], allergenWarnings: ['Gluten'], allergenCodes: ['g'] }, 'photo', 'b'); PH.res.items[1].on = false; renderAnalysis()"),
+                         ("mesaj", "#aicom .info", "openMsg(S.inbox.find(x => x.ai).id)"), ("okunmuş mesaj", "h3:text-is('Profil')", "openMsg(S.inbox.find(x => x.title === 'Profil').id)"), ("yardım", "table.fm", "openHelp()"), ("silme onayı", ".btn[onclick='doReset()']", "resetAsk()"), ("gün raporu", "h3", "devam()")):
+        try: js("closeModal()" if not ad.startswith("barkod ") else "0"); js(ac)
+        except Exception as e: o.sorun.append(("Sofra pencere: " + ad, bulgu("PENCERE HATA VERDİ", str(e).splitlines()[0][:60])))
+        m("pencere: " + ad, "#modal " + sart, 3 if "silme" in ad else 5, "#modal")   # her pencere kendi açılmalı, öncekinin yerine geçmesin
+    js("closeModal(); toast('Deneme uyarısı')"); pg.wait_for_timeout(350); m("uyarı", "#toast.show", 1, "#toast")
 
 
 def vakitler(b, tema, o):
     """Bugün sahnesi güneşin yüksekliğine göre dört fotoğraf arasında geçer; kerahat kartı ve bayram şeridi güne bağlıdır."""
     for ad, z in (("gece", "2026-12-24T03:30"), ("şafak", "2026-12-24T07:20"), ("güneş, kerahat", "2026-12-24T08:40"), ("kuşluk", "2026-06-24T10:00"), ("ikindi", "2026-12-24T15:20"), ("gün batımı", "2026-12-24T17:15"), ("akşam", "2026-12-24T18:10"),
                   ("Ramazan", "2027-02-20T14:00"), ("Ramazan gecesi", "2027-02-20T21:00"), ("dinî bayram", "2027-03-09T10:00"), ("millî bayram", "2026-10-29T10:00"), ("anma günü", "2026-11-10T09:05"), ("Cuma", "2026-12-25T12:00")):
-        ctx, pg = sayfa(b, tema, o.boy, z + ":00+03:00"); pg.wait_for_timeout(2300); o.olc(pg, f"#/ vakit: {ad}", 20)   # fotoğraf geçişi 2 sn
-        if ad in ("Ramazan", "dinî bayram"): git(pg, "imsakiye"); o.olc(pg, f"imsakiye: {ad}", 20)
+        ctx, pg = sayfa(b, tema, o.boy, z + ":00+03:00", o); pg.wait_for_timeout(2300); o.olc(pg, f"#/ vakit: {ad}", ".sahne", 20, kok="#app")   # fotoğraf geçişi 2 sn
+        if ad == "güneş, kerahat": o.olc(pg, "kerahat kartı", ".bg-kerahat", 1, kok=".bg-kerahat")
+        if ad in ("dinî bayram", "millî bayram", "anma günü"): o.olc(pg, f"şerit: {ad}", ".bayram-serit", 1, kok=".bayram-serit")
+        if ad in ("Ramazan", "dinî bayram"): git(pg, "imsakiye"); o.olc(pg, f"imsakiye: {ad}", "table.ims", 20, kok="#app")
         ctx.close()
 
 
 def kos(is_):
-    tema, boy, rotalar = is_; o = Olcum(tema, boy); adim = ""
+    tema, boy, rotalar = is_; o = Olcum(tema, boy)
     with sync_playwright() as p:
         b = p.chromium.launch()
-        ctx, pg = sayfa(b, tema, boy)
+        ctx, pg = sayfa(b, tema, boy, o=o)
         ana(o, pg, [r for r in (rotalar or ROTALAR) if r not in MODULLER], not rotalar); ctx.close()
         for ad, is2 in (("tesbih", tesbih), ("saat", saat), ("sofra", sofra)):
             if rotalar and ad not in rotalar: continue
-            ctx, pg = sayfa(b, tema, boy); is2(o, pg); ctx.close()
+            ctx, pg = sayfa(b, tema, boy, o=o); is2(o, pg); ctx.close()
         if not rotalar and boy[0] == 390: vakitler(b, tema, o)
         b.close()
     return o
@@ -315,11 +343,10 @@ if __name__ == "__main__":
     toplam, gorulen = {}, set()
     with ThreadPoolExecutor(2) as h:
         for o in h.map(kos, isler):
-            print(f"== {o.ad}: {len(o.say)} ekranda {sum(o.say.values())} yazı ölçüldü, {len(o.sorun)} bulgu" + (f", {len(o.olculemeyen)} yazı başka öğenin altında (görünmüyor)" if o.olculemeyen else ""))
-            if os.environ.get("KARE"): print("   görünmeyen:", sorted(set(o.olculemeyen)))
+            print(f"== {o.ad}: {len(o.say)} ekranda {sum(o.say.values())} yazı ölçüldü, {len(o.sorun)} bulgu")
             for ekran, x in o.sorun:
                 toplam.setdefault(f"{o.ad} {ekran}", []).append(x)
-                a = (o.tema, x["yazi"], x["sinif"], x["renk"], x["zemin"])
+                a = (o.tema, x["yazi"], x["sinif"], x["renk"], x["zemin"], "" if x["oran"] else ekran)
                 if a not in gorulen: gorulen.add(a); print(f"   {ekran}: {x['oran']} < {x['esik']}  {x['sinif']}  \"{x['yazi']}\"  {x['renk']} / {x['zemin']}")
     json.dump(toplam, open("/tmp/kontrast.json", "w"), ensure_ascii=False)
     print("okunurluk:", "sorun yok" if not toplam else f"{sum(map(len, toplam.values()))} yazı eşiğin altında ({len(gorulen)} ayrı)")

@@ -53,7 +53,7 @@ table.fm tr:nth-child(even) td{background:rgba(201,189,150,.22)}
 .muted{color:var(--muted)}
 .small{font-size:11px}
 .btn{background:linear-gradient(#fffcf2,#dcd2b3);border:1px solid #a1946c;border-radius:3px;padding:6px 10px;font-weight:bold;color:#2b2a22;box-shadow:inset 0 1px 0 #fff}
-.btn:hover{filter:brightness(1.04)}
+.btn:hover{filter:brightness(1.04)}.btn.g:hover{filter:brightness(1.02)}
 .btn.p{background:linear-gradient(#4f7197,#34506e);color:#fff;border-color:#1f344a;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
 .btn.g{background:linear-gradient(#47822a,#3d7d20);color:#fff;border-color:#23500f;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
 .btn.o{background:linear-gradient(#f8dc97,#e09530);color:#2a1d05;border-color:#9a6417}
@@ -390,7 +390,7 @@ function bottle(ml,target){const pct=Math.max(0,Math.min(1,target?ml/target:0));
  <g clip-path="url(#bc)"><rect x="0" y="0" width="120" height="210" fill="#e6eef3"/><g class="wave"><path d="M0 ${top} q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 V210 H0z" fill="url(#wg)"/></g>
  ${[40,80,120,160].map((y,i)=>`<circle cx="${40+i*12}" cy="${Math.max(top+12,y+30)}" r="${2+i%2}" fill="#fff" opacity=".5"/>`).join("")}</g>
  <path d="M42 8h36v18c0 6 22 14 22 34v130c0 8-6 14-14 14H34c-8 0-14-6-14-14V60c0-20 22-28 22-34z" fill="url(#gl)" stroke="#3a4b5d" stroke-width="3"/><rect x="40" y="2" width="40" height="9" rx="3" fill="#2c3c4e"/>
- <text x="60" y="125" text-anchor="middle" font-weight="bold" font-size="18" fill="${pct>0.45?"#fff":"#1f2a33"}">${r0(pct*100)}%</text></svg>`;}
+ <text x="60" y="125" text-anchor="middle" font-weight="bold" font-size="18" fill="#16202a">${r0(pct*100)}%</text></svg>`;}
 function weekChart(k){const T=targets();const days=[];for(let i=6;i>=0;i--){const kk=addDays(k,-i);days.push([kk,dayTotals(kk).kcal]);}
  const W=520,H=170,mx=Math.max(T.kcal*1.3,...days.map(d=>d[1]))||1,bw=W/7;const y=v=>H-24-(v/mx)*(H-40);
  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:190px"><defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cb2e0"/><stop offset="1" stop-color="#2d5f8f"/></linearGradient><linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f08a6c"/><stop offset="1" stop-color="#a5281b"/></linearGradient></defs>`;
