@@ -68,10 +68,12 @@
   let guncel = true;   // son denemede internetten taze veri alındı mı
   // son taramanın yaşı bugüne göre ölçülür: 48 saati geçtiyse üstte uyarı çıkar
   const yasGun = (iso) => (Date.now() - Date.parse(iso)) / 864e5;
+  // cihazın saati taramadan gerideyse yaş ölçülemez; liste "güncel" sayılmaz (1 saate kadar fark olağan)
+  const saatGeri = () => yasGun(V.checkedAt) < -1 / 24, taze = () => guncel && !saatGeri() && yasGun(V.checkedAt) <= 2;
   function agNotu(){
-    const g = Math.floor(yasGun(V.checkedAt)), n = $('#agNot'); n.hidden = guncel && yasGun(V.checkedAt) <= 2;
+    const g = Math.floor(yasGun(V.checkedAt)), n = $('#agNot'); n.hidden = taze();
     if(n.hidden) return;
-    const metin = guncel ? `Bu liste ${g} gün önce tarandı (fiyatlar değişmiş olabilir): ${tarih(V.checkedAt)}` : `Güncel veri için internet gerekir. Gösterilen: ${tarih(V.checkedAt)}${g >= 2 ? ` (${g} gün önce)` : ''}`;
+    const metin = saatGeri() ? `Cihazının saati geride görünüyor, listenin güncel olup olmadığı anlaşılamıyor. Tarama: ${tarih(V.checkedAt)}` : guncel ? `Bu liste ${g} gün önce tarandı (fiyatlar değişmiş olabilir): ${tarih(V.checkedAt)}` : `Güncel veri için internet gerekir. Gösterilen: ${tarih(V.checkedAt)}${g >= 2 ? ` (${g} gün önce)` : ''}`;
     n.innerHTML = `<span>${esc(metin)}</span><button data-yenile>Yeniden dene</button>`;
   }
   function hazirla(v){
@@ -296,7 +298,7 @@
     dususKontrol();
   }
   function ciz(){
-    $('#hAlt').textContent = `${NF.format(V.items.length)} ürün · ${guncel && yasGun(V.checkedAt) <= 2 ? 'güncel' : 'eski veri'}: ${tarih(V.checkedAt)}`;
+    $('#hAlt').textContent = `${NF.format(V.items.length)} ürün · ${taze() ? 'güncel' : 'eski veri'}: ${tarih(V.checkedAt)}`;
     agNotu();
     if($('#sheet').hidden) goster();
   }

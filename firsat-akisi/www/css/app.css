@@ -218,6 +218,7 @@ main{padding:0 0 calc(76px + var(--bot))}
 .rh-satir b{display:block;font-size:14.5px}
 .rh-satir small{display:block;font-size:12.5px;color:var(--mute);line-height:1.35}
 .rh-satir>span:nth-child(2){flex:1}
+.rh-satir>span:not(.rh-ik){min-width:0;overflow-wrap:anywhere}
 .rh-satir i{font-style:normal;color:var(--mute);font-size:18px}
 .rh-ik{flex:0 0 30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--ink);color:var(--gold);font-weight:900}
 .rh-sil b{color:#9b1c1c}

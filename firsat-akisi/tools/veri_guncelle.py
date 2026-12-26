@@ -12,18 +12,16 @@ Bir kaynak o tur ulaşılamazsa önceki turun başlıkları korunur; bu tur çok
 "dogru" alanı: kampanyanın mağazanın sayfasında en son görüldüğü an. Uygulama, bitiş tarihi yazmayan kampanyayı
 son 7 gün içinde doğrulandıysa gösterir. Canlı başlıklar ve kataloglar bu turda okunduğu için doğrudur; elle seçilmişlerin
 sayfası yeniden okunur (robots.txt'ye uyularak), başlığı ve oranı sayfada yazıyorsa ve sayfa "sona erdi" demiyorsa doğrulanmış
-sayılır. Sayfa bu tur okunamadıysa önceki doğrulama anı kalır; okunup bulunamadıysa silinir.
+sayılır; o kampanya için bitti diyorsa listeden çıkar (kural: dogrula.py, test: test/firsat_dogrula.py). Sayfa bu tur okunamadıysa önceki doğrulama anı kalır; okunup bulunamadıysa silinir.
 Kullanım: python3 tools/veri_guncelle.py [hedef_klasör]
 """
 from __future__ import annotations
 
 import gzip
-import html
 import json
 import re
 import sys
 import types
-import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, date
 from pathlib import Path
@@ -42,6 +40,7 @@ sys.path.insert(0, str(ARAC / "akis"))
 sys.path.insert(0, str(ARAC))
 import server as S  # noqa: E402
 import katalog  # noqa: E402
+from dogrula import bitti, sayfa_oku, trl, yaziyor  # noqa: E402
 
 S.FIRST_SEEN_FILE = hedef / "first_seen.json"
 try:
@@ -57,16 +56,6 @@ simdi = datetime.now(TR).isoformat(timespec="seconds")
 secili = json.loads((ARAC / "secili.json").read_text(encoding="utf-8"))
 
 
-def trl(s):
-    return str(s or "").replace("I", "ı").replace("İ", "i").lower()
-
-
-def duz(metin):
-    """Karşılaştırma için: küçük harf, işaretsiz, yalnız harf ve rakam."""
-    m = unicodedata.normalize("NFD", trl(metin)).replace("ı", "i")
-    return " ".join(re.findall(r"[a-z0-9]+", "".join(c for c in m if not unicodedata.combining(c))))
-
-
 def sayfa(url):
     if not url.startswith("https://") or not S.robots_allows(url):
         return None
@@ -78,39 +67,32 @@ def sayfa(url):
             m = ham.decode(r.headers.get_content_charset() or "utf-8", "replace")
     except Exception:  # noqa: BLE001
         return None
-    m = re.sub(r"<(script|style)\b.*?</\1>", " ", m, flags=re.S | re.I)
-    return f" {duz(html.unescape(re.sub(r'<[^>]+>', ' ', m)))} "
+    return sayfa_oku(m)
 
 
-# "31 Aralık'ta sona erecektir" geçerlidir; bitmiş diyen sayfa doğrulama sayılmaz
-BITTI = re.compile(r" (?:sona er(?:di|mis)|(?:bitti|bitmistir)|sonlan(?:di|mis)|sonlandirildi|sonlandirilmis|suresi (?:gecti|gecmis|doldu|dolmus)|yayindan kaldiril(?:di|mis))")
-
-
-def yaziyor(d, metin):
-    """Başlıktaki anlamlı sözcüklerin en az dörtte üçü ve teklifteki bütün sayılar sayfada geçiyor, sayfa bittiğini söylemiyor mu?"""
-    if BITTI.search(metin):
-        return False
-    sozler = {w for w in duz(d["title"]).split() if len(w) >= 4 and not w.isdigit()}
-    sayilar = set(re.findall(r"\d+", duz(f"{d['title']} {d.get('offer', '')}")))
-    # sözcük kökten aranır ("kahvelerde" → "kahveler…"); kısa sözcük tam
-    bulunan = sum(1 for w in sozler if (" " + w[:max(4, len(w) - 3)]) in metin)
-    return bool(sozler) and bulunan >= 0.75 * len(sozler) and all(f" {n} " in metin for n in sayilar)
-
-
-def secilmisleri_dogrula(liste, onceki_dogru):
+def secilmisleri_dogrula(liste, onceki_dogru, onceki_biten):
+    """Sayfası "bitti" diyen kampanya (bitiş tarihi ileride olsa da) listeden çıkar; sayfa sonraki turda okunamazsa çıkmış kalır."""
     adresler = sorted({d["url"] for d in liste if d.get("url")})
     with ThreadPoolExecutor(max_workers=8) as havuz:
-        metinler = dict(zip(adresler, havuz.map(sayfa, adresler)))
-    say = 0
+        sayfalar = dict(zip(adresler, havuz.map(sayfa, adresler)))
+    kalan, biten, say = [], {}, 0
     for d in liste:
-        m = metinler.get(d.get("url"))
+        m = sayfalar.get(d.get("url"))
+        if bitti(d, m) if m else d.get("id") in onceki_biten:
+            biten[d["id"]] = simdi if m else onceki_biten[d["id"]]
+            continue
+        kalan.append(d)
         if m and yaziyor(d, m):
             d["dogru"] = simdi
             say += not d.get("end")
         elif not m and d.get("id") in onceki_dogru:
             d["dogru"] = onceki_dogru[d["id"]]
-    print(f"Seçilmişler: bitişi yazmayan {sum(1 for d in liste if not d.get('end'))} kampanyadan {say} tanesi sayfasında doğrulandı "
-          f"({sum(1 for m in metinler.values() if m)}/{len(adresler)} sayfa okundu, {sum(1 for m in metinler.values() if m and BITTI.search(m))} sayfa bittiğini söylüyor)", flush=True)
+    print(f"Seçilmişler: bitişi yazmayan {sum(1 for d in kalan if not d.get('end'))} kampanyadan {say} tanesi sayfasında doğrulandı "
+          f"({sum(1 for m in sayfalar.values() if m)}/{len(adresler)} sayfa okundu)", flush=True)
+    for d in liste:
+        if d.get("id") in biten:
+            print(f"  bitmiş, çıkarıldı: {d.get('store')} · {d['title']} (yazan bitiş: {d.get('end') or 'yok'})", flush=True)
+    return kalan, biten
 
 
 # ── 2) canlı tarama ──
@@ -122,7 +104,7 @@ try:
 except Exception:
     onceki = {}
 onceki_dogru = {x["id"]: x["dogru"] for x in onceki.get("items", []) if x.get("id") and x.get("dogru")}
-secilmisleri_dogrula(secili["deals"], onceki_dogru)
+secili["deals"], biten = secilmisleri_dogrula(secili["deals"], onceki_dogru, onceki.get("biten") or {})
 print("Canlı tarama…", flush=True)
 S.refresh()
 canli = [d for d in S._cache.get("deals", []) if d.get("title") and str(d.get("url", "")).startswith("https://")]
@@ -242,6 +224,7 @@ cikti = {
     "checkedAt": simdi,
     "kaynak": {"ok": sum(1 for s in kaynaklar if s.get("ok")), "toplam": len(kaynaklar),
                "yanit_yok": sorted({s["name"] for s in kaynaklar if not s.get("ok")})[:40]},
+    "biten": biten,
     "items": items,
 }
 (hedef / "firsat.json").write_text(json.dumps(cikti, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
