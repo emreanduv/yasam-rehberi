@@ -5,9 +5,9 @@
 	<key>NSCameraUsageDescription</key>
 	<string>Çarşı bölümünde ürün barkodunu okutmak ve Sofra bölümünde paketli ürün barkodu okutmak ya da öğün fotoğrafı çekmek için kamera kullanılır. Fotoğraflar yalnızca bu telefonda saklanır.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Namaz vakitlerini ve kıble yönünü hesaplamak için konumunuz yalnızca bu telefonda kullanılır; hiçbir yere gönderilmez.</string>
+	<string>Namaz vakitlerini ve kıble yönünü hesaplamak için konumunuz kullanılır. Konumunuz bize gönderilmez; ilçe adını telefonun harita hizmeti bulur.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Namaz vakitlerini ve kıble yönünü hesaplamak için konumunuz yalnızca bu telefonda kullanılır; hiçbir yere gönderilmez. Uygulama konumu yalnızca açıkken kullanır.</string>
+	<string>Namaz vakitlerini ve kıble yönünü hesaplamak için konumunuz kullanılır. Konumunuz bize gönderilmez; ilçe adını telefonun harita hizmeti bulur. Uygulama konumu yalnızca açıkken kullanır.</string>
 	<key>NSMotionUsageDescription</key>
 	<string>Kıble pusulası için telefonun yön sensörü kullanılır.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>

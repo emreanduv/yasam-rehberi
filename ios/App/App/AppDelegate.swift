@@ -204,7 +204,8 @@ import CoreLocation
 public class YerAdiPlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "YerAdiPlugin"
     public let jsName = "YerAdi"
-    public let pluginMethods: [CAPPluginMethod] = [CAPPluginMethod(name: "bul", returnType: CAPPluginReturnPromise)]
+    public let pluginMethods: [CAPPluginMethod] = [CAPPluginMethod(name: "bul", returnType: CAPPluginReturnPromise),
+                                                  CAPPluginMethod(name: "veriSil", returnType: CAPPluginReturnPromise)]
     private let geo = CLGeocoder()
 
     @objc func bul(_ call: CAPPluginCall) {
@@ -213,6 +214,23 @@ public class YerAdiPlugin: CAPPlugin, CAPBridgedPlugin {
         geo.reverseGeocodeLocation(CLLocation(latitude: lat, longitude: lon), preferredLocale: Locale(identifier: dil)) { yerler, hata in
             guard let y = yerler?.first else { call.reject(hata?.localizedDescription ?? "bulunamadı"); return }
             call.resolve(["ilce": y.subAdministrativeArea ?? y.locality ?? "", "il": y.administrativeArea ?? "", "ulke": y.isoCountryCode ?? ""])
+        }
+    }
+
+    /// "Verilerimi sil": widget'ın yeri (ortak anahtarlık; widget kendi son konumunu "sil" damgasını görünce siler),
+    /// kameradan seçilen fotoğrafın geçici dosyaları ve sayfanın ağ önbelleği
+    @objc func veriSil(_ call: CAPPluginCall) {
+        let yer = WidgetOrtak.sil()
+        WidgetCenter.shared.reloadAllTimelines()
+        let dosya = FileManager.default
+        var kalan = 0
+        for f in (try? dosya.contentsOfDirectory(at: dosya.temporaryDirectory, includingPropertiesForKeys: nil)) ?? [] {
+            do { try dosya.removeItem(at: f) } catch { kalan += 1 }
+        }
+        DispatchQueue.main.async {
+            WKWebsiteDataStore.default().removeData(ofTypes: [WKWebsiteDataTypeDiskCache, WKWebsiteDataTypeMemoryCache], modifiedSince: .distantPast) {
+                if !yer || kalan > 0 { call.reject("Silinemeyen: widget \(!yer), geçici dosya \(kalan)") } else { call.resolve() }
+            }
         }
     }
 }
@@ -239,6 +257,17 @@ enum WidgetOrtak {
         if let lat = j["lat"] as? Double, let lon = j["lon"] as? Double { kayit["lat"] = lat; kayit["lon"] = lon }
         // Uygulamada il seçildiyse adı ve "il" işareti: widget o zaman kendi konumunu değil bu seçimi kullanır
         if let ad = j["ad"] as? String, !ad.isEmpty { kayit["ad"] = ad; kayit["il"] = true }
+        return yaz(kayit)
+    }
+    /// "Verilerimi sil": yer kalkar, widget'a "kendi son konumunu da sil" damgası gider. true: anahtarlıkta yer kalmadı
+    static func sil() -> Bool {
+        UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: "widgetSil")
+        return yaz([:])
+    }
+    private static func yaz(_ k: [String: Any]) -> Bool {
+        var kayit = k
+        let damga = UserDefaults.standard.double(forKey: "widgetSil")
+        if damga > 0 { kayit["sil"] = damga }
         guard let veri = try? JSONSerialization.data(withJSONObject: kayit, options: [.sortedKeys]) else { return false }
         let q: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: servis, kSecAttrAccount as String: "veri",
                                 kSecAttrSynchronizable as String: kCFBooleanFalse as Any]
