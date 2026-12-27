@@ -1,8 +1,9 @@
 /* Sofra kaydı (tansiyon, şeker, hastalık, kilo, öğün) iCloud'a gitmez. esitle.js'ten SONRA yüklenir; dışarıda bırakan ayar index.html'deki ESITLE_HARIC.
    Bu dosya eski sürümlerin iCloud'a koyduğu kopyayı cihaza alır, sonra buluttan kaldırır. Kurallar:
-   - Alma: cihazda kayıt yoksa ya da son eşitlemeden beri değişmediyse buluttaki alınır; ikisi de ilerlediyse sormadan birleştirilir (birles).
-   - Kaldırma ASLA okunduğu açılışta yapılmaz: diske yazılmadan kapanmış ya da iCloud'un bayat kopyası okunmuş olabilir. Sonraki bir açılışta,
-     çevrimiçiyken, 15 sn arayla iki kez okunur; ikisi aynıysa ve içindeki her şey bu cihazdaysa kaldırılır. Değilse yeniden alınır, yeniden beklenir.
+   - Alma: cihazda kayıt yoksa buluttaki alınır, varsa her zaman sormadan birleştirilir (birles); biri öbürünün yerine geçmez.
+   - Kaldırma ASLA okunduğu açılışta yapılmaz: diske yazılmadan kapanmış ya da iCloud'un bayat kopyası okunmuş olabilir. İçindekilerin
+     hepsi bu cihazda bulunduktan sonra üç açılış ve en az 24 saat geçmeli (onayla), sonra 15 sn arayla iki okuyuş aynı olmalı. Arada bulut
+     değişirse, giriş eksik çıkarsa, çevrimdışı kalınırsa ya da saat geri giderse baştan sayılır.
    - Anahtar iCloud'dan silinmez: eski sürüm kendi kaydını yeniden yüklerdi. {t: sayı, v: null} de yazılmaz: eski sürüm "silindi" sayıp cihazdaki
      kaydı silerdi. Sayı olmayan "t" ile yazılır (esitle.js v2 ile aynı işaret). v'si null olan hiçbir değere dokunulmaz: iki betik birbirini ezmez.
    - Çevrimdışı kalmış eski bir cihaz sonradan yine yükleyebilir: her açılış, dönüş ve iCloud değişikliğinde yeniden bakılır. */
@@ -36,7 +37,7 @@
   function sirala(l, ad, yon) { return l.map(function (x, i) { return [x, i]; }).sort(function (a, b) { var x = (a[0] || {})[ad], y = (b[0] || {})[ad]; return x < y ? -yon : x > y ? yon : a[1] - b[1]; }).map(function (x) { return x[0]; }); }
   function ml(g) { return dizi(g.wlog).reduce(function (a, w) { return a + (+w.ml || 0); }, 0); }
   function gunBirles(a, b) {
-    if (!a || !b) return a || b;
+    a = a || {}; b = b || {};                                      // tek tarafta olan gün de aynı biçime girer: karşılaştırma şaşmaz
     var y = (+b.updatedAt || 0) > (+a.updatedAt || 0) ? b : a, e = y === a ? b : a, r = doldur(y, e), m = {};
     [e.meals || {}, y.meals || {}].forEach(function (x) { for (var s in x) m[s] = 1; });
     for (var s in m) m[s] = birlik((y.meals || {})[s], (e.meals || {})[s], kimlik);
@@ -109,8 +110,8 @@
     if (!b) return sakla(v);                                                    // okunamayan kopya: olduğu gibi saklanır
     if (y && cerceve && !kayitsiz(y)) return false;                             // açık Sofra ekranı elindeki kayıtla üstüne yazardı: sonraki dönüşte
     if (ham != null && !y && !sakla(ham)) return false;
-    if (!y || (LS.getItem(A + '·h') === ozet(ham) && (+b.updatedAt || 0) >= (+y.updatedAt || 0))) {   // yok ya da son eşitlemeden beri değişmemiş
-      if (y && y.full && !b.full) { b.full = y.full; sonuc = yaz(b); } else sonuc = yaz(b, v);
+    if (!y) {
+      sonuc = yaz(b, v);
       if (sonuc == null || !koy(A + '·h', ozet(sonuc))) return false;
     } else {
       sonuc = birles(y, b, kayip);
@@ -119,15 +120,27 @@
     if (cerceve) cerceve.src = cerceve.src;                                     // boş Sofra ekranı gelen kayıtla açılsın
     return { once: ozet(ham) };
   }
+  /* Bulut kopyası (özeti o) cihazda bulundu. true: kaldırılabilir. n: ilk bulunuştan sonraki açılış sayısı; sure: iki bakış arası sürelerin
+     toplamı; enb: en uzun iki ara. Bu ikisi sayılmaz: saat yanlışken ileri alınmışsa sıçrama 24 saati doldurmuş gibi göstermesin. */
+  function onayla(o) {
+    var i = nesne(LS.getItem(ALINDI)), simdi = Date.now(), g;
+    if (!i || i.o !== o) i = { o: o, once: '' };
+    if (navigator.onLine === false) delete i.n;                                 // çevrimdışıyken okunan kopya bayat olabilir
+    else if (i.n == null || !(simdi >= i.son)) { i.n = 0; i.a = ACILIS; i.son = simdi; i.sure = 0; i.enb = [0, 0]; }
+    else {
+      if (i.a !== ACILIS) { i.a = ACILIS; i.n++; }
+      g = simdi - i.son; i.son = simdi; i.sure += g; i.enb = i.enb.concat(g).sort(function (a, b) { return b - a; }).slice(0, 2);
+    }
+    return koy(ALINDI, JSON.stringify(i)) && !!ACILIS && i.n >= 3 && i.sure - i.enb[0] - i.enb[1] >= 864e5;
+  }
   // onceki: 15 sn önce okunan değer (ikinci okuyuş)
   function bak(onceki) {
     return P.oku({ anahtarlar: [A] }).then(function (r) {
-      var v = (nesne(r && r.degerler && r.degerler[A]) || {}).v, i = nesne(LS.getItem(ALINDI)), a;
+      var v = (nesne(r && r.degerler && r.degerler[A]) || {}).v, a;
       if (typeof v !== 'string') return;                                        // yok, boşaltılmış ya da eski sürümde silinmiş
       if (LS.getItem(SILINDI)) return bosalt();                                 // burada silinmiş: başka cihazın kaydı buraya geri gelmez, kendi cihazında durur
-      if (!burada(v)) { a = al(v); if (a) koy(ALINDI, JSON.stringify({ o: ozet(v), a: ACILIS, once: a.once || '' })); return; }
-      if (!i || i.o !== ozet(v)) { koy(ALINDI, JSON.stringify({ o: ozet(v), a: ACILIS, once: '' })); return; }
-      if (!ACILIS || i.a === ACILIS || navigator.onLine === false) return;
+      if (!burada(v)) { a = al(v); if (a) koy(ALINDI, JSON.stringify({ o: ozet(v), once: a.once || '' })); return; }
+      if (!onayla(ozet(v))) return;
       if (onceki === v) return bosalt();
       if (!bekleyen) bekleyen = setTimeout(function () { bekleyen = 0; bak(v); }, 15000);
     }).catch(function () { /* bulut kopyası durur, sonraki açılışta yeniden denenir */ });
