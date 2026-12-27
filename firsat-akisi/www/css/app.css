@@ -119,7 +119,10 @@ main{padding:0 0 calc(76px + var(--bot))}
 .aralik{display:flex;gap:8px;align-items:center}
 .aralik input{flex:1;min-width:0;height:40px;border-radius:10px;border:0;box-shadow:0 0 0 2px var(--line);padding:0 10px;background:var(--kutu)}
 .f-alt{position:sticky;bottom:0;display:flex;gap:8px;padding:12px 14px;background:var(--paper);box-shadow:0 -2px 8px #0b1e2215}
-.f-alt .btn{flex:1;justify-content:center}
+.f-alt .btn{flex:1;justify-content:center;min-height:44px}
+/* düğme şeridi sayfanın en altına dayanır; altındaki boşlukta liste görünmesin */
+.sheet-in:has(>.f-alt){padding-bottom:0}
+.sheet-in>.f-alt{padding-bottom:calc(16px + var(--bot))}
 
 /* takip */
 .liste{padding:10px 12px;display:flex;flex-direction:column;gap:8px}

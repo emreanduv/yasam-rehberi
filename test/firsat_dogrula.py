@@ -58,8 +58,17 @@ alan = {"re": re}
 exec(re.search(r"^PERCENT = .*$", kod, re.M).group(0), alan)
 exec(re.search(r"^def nice_offer.*?(?=^\S)", kod, re.M | re.S).group(0), alan)
 TEKLIF = {"3 Al %10 Az Öde": "%10", "Turlarda %5 Ek İndirim Fırsatı": "%5 Ek indirim", "akaryakıtta %3 avantajlı!": "%3", "%50'ye varan indirim": "%50'ye varan indirim",
-          "%40’a Varan İndirim": "%40’a varan indirim", "%50 ye varan indirim": "%50 ye varan indirim", "%20 İndirim": "%20 indirim", "%8'e varan taksit": "%8'e varan", "Sepette %25!": "%25", "%15 Yaz indirimi": "%15"}
+          "%40’a Varan İndirim": "%40’a varan indirim", "%50 ye varan indirim": "%50 ye varan indirim", "%20 İndirim": "%20 indirim", "%8'e varan taksit": "%8'e varan", "Sepette %25!": "%25", "%15 Yaz indirimi": "%15",
+          "Tek Ürün %10,2 ve Üzeri %20 İndirim": "%10", "%12,5 indirim": "%12,5 indirim", "%2,15 faiz": "%2,15"}
 for c, beklenen in TEKLIF.items():
     bak("teklif: " + c + " → " + alan["nice_offer"](alan["PERCENT"].search(c).group(0)), alan["nice_offer"](alan["PERCENT"].search(c).group(0)) == beklenen, True)
-print("SONUÇ", f"KALDI ({hata})" if hata else f"GEÇTİ ({len(BITMIS) + len(SUREN) + 20 + len(TEKLIF)} deneme)")
+# fiyat ikilisi: birim fiyat (100 ml, adet) yeni fiyat sayılmaz; geriye ürün adı kalmayan başlık alınmaz
+exec(re.search(r"^PRICE = .*?(?=^def stable_id)", kod, re.M | re.S).group(0), alan)
+IKILI = {"Deodorant 150 ml 179,00 TL ( 119,33 TL /100 ml)": None, "179 , 00 TL ( 119,33 TL /100 ml) 179,00 TL": None, "Maden Suyu 200 ml 6'lı 66,00 TL 10,50 TL Koliyle Alımda / Adet": None,
+         "Maden Suyu 6'lı 66,00 TL 10,50 TL / Adet": None, "%33 179,00 TL 119,33 TL": None, "Pamuklu gömlek 349,00 TL 139,00 TL": (349.0, 139.0, "Pamuklu gömlek"), "Duş jeli 500 ml 200,00 TL 150,00 TL (30,00 TL/100 ml)": (200.0, 150.0, "Duş jeli 500 ml"),
+         "Deodorant ₺179,00 ₺139,00 (₺92,67/100 ml)": (179.0, 139.0, "Deodorant")}
+for c, beklenen in IKILI.items():
+    s = alan["price_pair"](c)
+    bak("fiyat: " + c, s and (s["old"], s["new"], s["title"]), beklenen)
+print("SONUÇ", f"KALDI ({hata})" if hata else f"GEÇTİ ({len(BITMIS) + len(SUREN) + 20 + len(TEKLIF) + len(IKILI)} deneme)")
 sys.exit(bool(hata))
