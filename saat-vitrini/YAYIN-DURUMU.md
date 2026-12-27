@@ -29,3 +29,8 @@
 ## 4 Kasım 2026 · 1.0.1
 - Test önerileri paketi: sekmelerde ipucu kartı, Bilgi > Nasıl kullanılır, Rehberi baştan göster, Puan ver (3. ve 10. kullanım gününde nazik soru), Arkadaşına öner, Bize yaz, Verilerimi sil (Yaşam Rehberi 1.0.1 ile aynı)
 - Ortak dosya: tools/rehber-vitrin.js → www/js/rehber.js
+
+## 27 Aralık 2026 · mağaza görselleri
+- iPhone (6), Google Play (6) ve öne çıkan görsel yeniden çekildi: satıcı fotoğrafı, gerçek marka ve satıcı adı yok; ürünler kendi 3B modellerimiz (`tools/urun_modelleri.py` → `tools/urun_webp.py` → `tools/magaza_saat.py`). Kaynak kaydı: `store/GORSEL-LISANSLARI.md`.
+- **Mağazaya yüklenmedi.** App Store Connect'te eski kareler duruyor; değişmeleri Emre'nin onayıyla.
+- Yüklemeden önce karar: karelerde 3B ürün görselleri var, uygulamanın içinde hâlâ düz çizimler var. Mağaza karesi uygulamayı olduğu gibi göstermeli (App Store 2.3.3), bu yüzden önce aynı görsellerin uygulamaya da konması öneriliyor.
