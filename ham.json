@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-27T12:38:57+00:00",
+ "checkedAt": "2026-12-27T18:35:37+00:00",
  "items": [
   {
    "id": "c1502dd7b49b",
@@ -26215,25 +26215,26 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/polo-weil-sevgili-cift-kol-saati-seti--7-499d.jpeg"
   },
   {
-   "id": "3380dc9d1263",
+   "id": "defb54ec25ac",
    "marka": "Reward",
-   "ad": "Reward RWA148727 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RWA148727",
+   "ad": "Reward RWA148352 Deri Kordonlu Otomatik Erkek Kol Saati",
+   "model": "RWA148352",
    "tur": "saat",
    "ozellik": [
-    "Çelik"
+    "Otomatik",
+    "Deri kordon"
    ],
    "cins": "Erkek",
-   "fiyat": 3723.24,
-   "eski": 4899.0,
-   "indirim": 24,
+   "fiyat": 6703.2,
+   "eski": 8379.0,
+   "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa148727-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/17/reward-rwa148727-celik-kordonlu-erkek-kol-saati-80765.webp",
-   "kaynak": "https://www.bisaat.com/reward-erkek-kol-saatleri",
+   "url": "https://bisaat.com/reward-rwa148352-deri-kordonlu-otomatik-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/17/reward-rwa148352-deri-kordonlu-otomatik-erkek-kol-saati-80751.webp",
+   "kaynak": "https://www.bisaat.com/reward-kadin-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/17/reward-rwa148727-celik-kordonlu-erkek-kol-saati-80765.webp"
+   "resim": "https://cdn.bisaat.com/img/t/17/reward-rwa148352-deri-kordonlu-otomatik-erkek-kol-saati-80751.webp"
   },
   {
    "id": "10d513d16e0e",
@@ -26282,26 +26283,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/httpswww.google-8a7-b2.jpeg"
   },
   {
-   "id": "d6e0725798f8",
+   "id": "c841361a16f6",
    "marka": "Reward",
-   "ad": "Reward RWA144307 Çelik Kordonlu Otomatik Erkek Kol Saati",
-   "model": "RWA144307",
+   "ad": "Reward RWA146159 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RWA146159",
    "tur": "saat",
    "ozellik": [
-    "Otomatik",
     "Çelik"
    ],
    "cins": "Erkek",
-   "fiyat": 7807.2,
-   "eski": 9759.0,
+   "fiyat": 4871.2,
+   "eski": 6089.0,
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa144307-celik-kordonlu-otomatik-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/14/reward-rwa144307-otomatik-celik-kordonlu-erkek-kol-saati-68635.jpg",
+   "url": "https://bisaat.com/reward-rwa146159-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/3/reward-rwa146159-celik-kordonlu-erkek-kol-saati-10810.jpg",
    "kaynak": "https://www.bisaat.com/reward-kadin-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/14/reward-rwa144307-otomatik-celik-kordonlu-erkek-kol-saati-68635.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/3/reward-rwa146159-celik-kordonlu-erkek-kol-saati-10810.jpg"
   },
   {
    "id": "4f9d1e1df233",
@@ -26350,25 +26350,26 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/polo-weil-sevgili-cift-kol-saati-seti--6368-e.jpeg"
   },
   {
-   "id": "edf864c485dc",
+   "id": "1c485a863fb9",
    "marka": "Reward",
-   "ad": "Reward RWA146042 Silikon Kordonlu Otomatik Erkek Kol Saati",
-   "model": "RWA146042",
+   "ad": "Reward RWA145833 Çelik Kordonlu Otomatik Erkek Kol Saati",
+   "model": "RWA145833",
    "tur": "saat",
    "ozellik": [
-    "Otomatik"
+    "Otomatik",
+    "Çelik"
    ],
    "cins": "Erkek",
-   "fiyat": 6887.2,
-   "eski": 8609.0,
+   "fiyat": 4775.2,
+   "eski": 5969.0,
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa146042-silikon-kordonlu-otomatik-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/3/reward-rwa146042-silikon-kordonlu-otomatik-erkek-kol-saati-10836.jpg",
-   "kaynak": "https://www.bisaat.com/reward-erkek-kol-saatleri",
+   "url": "https://bisaat.com/reward-rwa145833-celik-kordonlu-otomatik-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/1/reward-rwa145833-celik-kordonlu-otomatik-erkek-kol-saati-4512.jpg",
+   "kaynak": "https://www.bisaat.com/reward-kadin-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/3/reward-rwa146042-silikon-kordonlu-otomatik-erkek-kol-saati-10836.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/1/reward-rwa145833-celik-kordonlu-otomatik-erkek-kol-saati-4512.jpg"
   },
   {
    "id": "258ca20d492c",
@@ -26416,26 +26417,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/marka-otomatik-kol-saati-a21-97.jpg"
   },
   {
-   "id": "6bb4c4c1b146",
+   "id": "ee333ef012de",
    "marka": "Reward",
-   "ad": "Reward RWA148166 Çelik Kordonlu Otomatik Erkek Kol Saati",
-   "model": "RWA148166",
+   "ad": "Reward RWA146141 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RWA146141",
    "tur": "saat",
    "ozellik": [
-    "Otomatik",
     "Çelik"
    ],
    "cins": "Erkek",
-   "fiyat": 5695.2,
-   "eski": 7119.0,
+   "fiyat": 4591.2,
+   "eski": 5739.0,
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa148166-celik-kordonlu-otomatik-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/12/reward-rwa148166-celik-kordonlu-otomatik-erkek-kol-saati-56099.jpg",
-   "kaynak": "https://www.bisaat.com/reward-erkek-kol-saatleri",
+   "url": "https://bisaat.com/reward-rwa146141-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/3/reward-rwa146141-celik-kordonlu-erkek-kol-saati-10723.jpg",
+   "kaynak": "https://www.bisaat.com/reward-kadin-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/12/reward-rwa148166-celik-kordonlu-otomatik-erkek-kol-saati-56099.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/3/reward-rwa146141-celik-kordonlu-erkek-kol-saati-10723.jpg"
   },
   {
    "id": "99e772279d3e",
@@ -26483,25 +26483,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/reward-otomatik-erkek-kol-saati-iskele-c40-b1.jpeg"
   },
   {
-   "id": "b809556308ab",
+   "id": "06028a1df346",
    "marka": "Reward",
-   "ad": "Reward RWA146121 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RWA146121",
+   "ad": "Reward RWA147881 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RWA147881",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
    "cins": "Erkek",
-   "fiyat": 4591.2,
-   "eski": 5739.0,
+   "fiyat": 4039.2,
+   "eski": 5049.0,
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa146121-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/3/reward-rwa146121-celik-kordonlu-erkek-kol-saati-10343.jpg",
+   "url": "https://bisaat.com/reward-rwa147881-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/11/reward-rwa147881-celik-kordonlu-erkek-kol-saati-54597.jpg",
    "kaynak": "https://www.bisaat.com/reward-erkek-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/3/reward-rwa146121-celik-kordonlu-erkek-kol-saati-10343.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/11/reward-rwa147881-celik-kordonlu-erkek-kol-saati-54597.jpg"
   },
   {
    "id": "12d1ee37d73d",
@@ -26549,10 +26549,10 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/reward-marka-erkek-kol-saati--f2bd7.jpeg"
   },
   {
-   "id": "9e898f605e0a",
+   "id": "30b2e6e5af60",
    "marka": "Reward",
-   "ad": "Reward RWA147853 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RWA147853",
+   "ad": "Reward RWA147704 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RWA147704",
    "tur": "saat",
    "ozellik": [
     "Çelik"
@@ -26563,11 +26563,11 @@
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa147853-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/11/reward-rwa147853-celik-kordonlu-erkek-kol-saati-54283.jpg",
+   "url": "https://bisaat.com/reward-rwa147704-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/11/reward-rwa147704-celik-kordonlu-erkek-kol-saati-54453.jpg",
    "kaynak": "https://www.bisaat.com/reward-erkek-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/11/reward-rwa147853-celik-kordonlu-erkek-kol-saati-54283.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/11/reward-rwa147704-celik-kordonlu-erkek-kol-saati-54453.jpg"
   },
   {
    "id": "4193eb02f444",
@@ -26615,10 +26615,10 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/reward-marka-erkek-kol-saati--3b3a8.jpeg"
   },
   {
-   "id": "dfdb9d6b22f7",
+   "id": "138a4731416a",
    "marka": "Reward",
-   "ad": "Reward RWA147884 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RWA147884",
+   "ad": "Reward RWA147715 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RWA147715",
    "tur": "saat",
    "ozellik": [
     "Çelik"
@@ -26629,11 +26629,11 @@
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa147884-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/11/reward-rwa147884-celik-kordonlu-erkek-kol-saati-54391.jpg",
-   "kaynak": "https://www.bisaat.com/reward-kadin-kol-saatleri",
+   "url": "https://bisaat.com/reward-rwa147715-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/11/reward-rwa147715-celik-kordonlu-erkek-kol-saati-54165.jpg",
+   "kaynak": "https://www.bisaat.com/reward-erkek-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/11/reward-rwa147884-celik-kordonlu-erkek-kol-saati-54391.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/11/reward-rwa147715-celik-kordonlu-erkek-kol-saati-54165.jpg"
   },
   {
    "id": "11424d1259f3",
@@ -26683,25 +26683,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/reward-otomatik-deri-kordonlu-erkek-sa-9c3360.jpeg"
   },
   {
-   "id": "893a46163210",
+   "id": "c26140741990",
    "marka": "Reward",
-   "ad": "Reward RWA147785 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RWA147785",
+   "ad": "Reward RWA147394 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RWA147394",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
    "cins": "Erkek",
-   "fiyat": 4039.2,
-   "eski": 5049.0,
+   "fiyat": 3951.2,
+   "eski": 4939.0,
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa147785-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/11/reward-rwa147785-celik-kordonlu-erkek-kol-saati-54182.jpg",
-   "kaynak": "https://www.bisaat.com/reward-kadin-kol-saatleri",
+   "url": "https://bisaat.com/reward-rwa147394-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/13/reward-rwa147394-celik-kordonlu-erkek-kol-saati-63300.jpg",
+   "kaynak": "https://www.bisaat.com/reward-erkek-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/11/reward-rwa147785-celik-kordonlu-erkek-kol-saati-54182.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/13/reward-rwa147394-celik-kordonlu-erkek-kol-saati-63300.jpg"
   },
   {
    "id": "c4b678b1b1e7",
@@ -26747,10 +26747,10 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/reward-vip-pilli-quartz-erkek-koseli-f-4919-a.jpeg"
   },
   {
-   "id": "74f81c0e7692",
+   "id": "bcc9b625785e",
    "marka": "Reward",
-   "ad": "Reward RWA147745 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RWA147745",
+   "ad": "Reward RWA147846 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RWA147846",
    "tur": "saat",
    "ozellik": [
     "Çelik"
@@ -26761,11 +26761,11 @@
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa147745-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/11/reward-rwa147745-celik-kordonlu-erkek-kol-saati-54253.jpg",
+   "url": "https://bisaat.com/reward-rwa147846-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/11/reward-rwa147846-celik-kordonlu-erkek-kol-saati-54308.jpg",
    "kaynak": "https://www.bisaat.com/reward-erkek-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/11/reward-rwa147745-celik-kordonlu-erkek-kol-saati-54253.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/11/reward-rwa147846-celik-kordonlu-erkek-kol-saati-54308.jpg"
   },
   {
    "id": "96fe6dbdad18",
@@ -26812,25 +26812,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/reward-vip-pilli-quartz-erkek-koseli-f-85d3be.jpeg"
   },
   {
-   "id": "b6c9bdec7ec6",
+   "id": "1a7112fc60e1",
    "marka": "Reward",
-   "ad": "Reward RWA147871 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RWA147871",
+   "ad": "Reward RWA147393 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RWA147393",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
    "cins": "Erkek",
-   "fiyat": 3863.2,
-   "eski": 4829.0,
+   "fiyat": 3951.2,
+   "eski": 4939.0,
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa147871-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/13/reward-rwa147871-celik-kordonlu-erkek-kol-saati-64990.jpg",
-   "kaynak": "https://www.bisaat.com/reward-erkek-kol-saatleri",
+   "url": "https://bisaat.com/reward-rwa147393-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/17/reward-rwa147393-celik-kordonlu-erkek-kol-saati-80290.webp",
+   "kaynak": "https://www.bisaat.com/reward-kadin-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/13/reward-rwa147871-celik-kordonlu-erkek-kol-saati-64990.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/17/reward-rwa147393-celik-kordonlu-erkek-kol-saati-80290.webp"
   },
   {
    "id": "661dc1302cea",
@@ -26878,10 +26878,10 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/reward-vip-pilli-quartz-erkek-koseli-f-5-a524.jpeg"
   },
   {
-   "id": "9d0b6eb76f13",
+   "id": "a6678b7f8090",
    "marka": "Reward",
-   "ad": "Reward RWA147492 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RWA147492",
+   "ad": "Reward RWA147493 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RWA147493",
    "tur": "saat",
    "ozellik": [
     "Çelik"
@@ -26892,11 +26892,11 @@
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa147492-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/10/reward-rwa147492-celik-kordonlu-erkek-kol-saati-45833.jpg",
-   "kaynak": "https://www.bisaat.com/reward-kadin-kol-saatleri",
+   "url": "https://bisaat.com/reward-rwa147493-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/10/reward-rwa147493-celik-kordonlu-erkek-kol-saati-45005.jpg",
+   "kaynak": "https://www.bisaat.com/reward-erkek-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/10/reward-rwa147492-celik-kordonlu-erkek-kol-saati-45833.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/10/reward-rwa147493-celik-kordonlu-erkek-kol-saati-45005.jpg"
   },
   {
    "id": "520f0cd6721a",
@@ -26944,10 +26944,10 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/reward-vip-pilli-quartz-erkek-koseli-f-ed4920.jpeg"
   },
   {
-   "id": "3d9b4ada0d68",
+   "id": "c35d6f74b1a3",
    "marka": "Reward",
-   "ad": "Reward RWA147803 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RWA147803",
+   "ad": "Reward RWA147436 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RWA147436",
    "tur": "saat",
    "ozellik": [
     "Çelik"
@@ -26958,11 +26958,11 @@
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa147803-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/14/reward-rwa147803-celik-kordonlu-erkek-kol-saati-65026.jpg",
-   "kaynak": "https://www.bisaat.com/reward-kadin-kol-saatleri",
+   "url": "https://bisaat.com/reward-rwa147436-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/13/reward-rwa147436-celik-kordonlu-erkek-kol-saati-64315.jpg",
+   "kaynak": "https://www.bisaat.com/reward-erkek-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/14/reward-rwa147803-celik-kordonlu-erkek-kol-saati-65026.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/13/reward-rwa147436-celik-kordonlu-erkek-kol-saati-64315.jpg"
   },
   {
    "id": "00672bb9b4e4",
@@ -27010,25 +27010,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/reward-vip-pilli-quartz-erkek-koseli-f-0a-2cc.jpeg"
   },
   {
-   "id": "4953abc43ff5",
+   "id": "6b6e09225d0f",
    "marka": "Reward",
-   "ad": "Reward RWA147410 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RWA147410",
+   "ad": "Reward RWA147722 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RWA147722",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
    "cins": "Erkek",
-   "fiyat": 3767.2,
-   "eski": 4709.0,
+   "fiyat": 3863.2,
+   "eski": 4829.0,
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa147410-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/10/reward-rwa147410-celik-kordonlu-erkek-kol-saati-46100.jpg",
-   "kaynak": "https://www.bisaat.com/reward-erkek-kol-saatleri",
+   "url": "https://bisaat.com/reward-rwa147722-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/13/reward-rwa147722-celik-kordonlu-erkek-kol-saati-63065.jpg",
+   "kaynak": "https://www.bisaat.com/reward-kadin-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/10/reward-rwa147410-celik-kordonlu-erkek-kol-saati-46100.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/13/reward-rwa147722-celik-kordonlu-erkek-kol-saati-63065.jpg"
   },
   {
    "id": "ab293c0c7dab",
@@ -27075,10 +27075,10 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/reward-pilsiz-otomatik-erkek-kol-saati-7c1dd3.jpeg"
   },
   {
-   "id": "76cc91c79092",
+   "id": "ea188930a96e",
    "marka": "Reward",
-   "ad": "Reward RWA147437 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RWA147437",
+   "ad": "Reward RWA147384 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RWA147384",
    "tur": "saat",
    "ozellik": [
     "Çelik"
@@ -27089,11 +27089,11 @@
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa147437-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/10/reward-rwa147437-celik-kordonlu-erkek-kol-saati-49894.jpg",
+   "url": "https://bisaat.com/reward-rwa147384-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/9/reward-rwa147384-celik-kordonlu-erkek-kol-saati-43173.jpg",
    "kaynak": "https://www.bisaat.com/reward-erkek-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/10/reward-rwa147437-celik-kordonlu-erkek-kol-saati-49894.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/9/reward-rwa147384-celik-kordonlu-erkek-kol-saati-43173.jpg"
   },
   {
    "id": "3c29d3956935",
@@ -27141,10 +27141,10 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/reward-erkek-kol-saati-kahverengi-deri-f72-42.jpeg"
   },
   {
-   "id": "13effe4605ec",
+   "id": "b4428ea1df0b",
    "marka": "Reward",
-   "ad": "Reward RWA147451 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RWA147451",
+   "ad": "Reward RWA147412 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RWA147412",
    "tur": "saat",
    "ozellik": [
     "Çelik"
@@ -27155,11 +27155,11 @@
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa147451-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/9/reward-rwa147451-celik-kordonlu-erkek-kol-saati-44976.jpg",
-   "kaynak": "https://www.bisaat.com/reward-kadin-kol-saatleri",
+   "url": "https://bisaat.com/reward-rwa147412-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/10/reward-rwa147412-celik-kordonlu-erkek-kol-saati-45020.jpg",
+   "kaynak": "https://www.bisaat.com/reward-erkek-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/9/reward-rwa147451-celik-kordonlu-erkek-kol-saati-44976.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/10/reward-rwa147412-celik-kordonlu-erkek-kol-saati-45020.jpg"
   },
   {
    "id": "57dfa297ede8",
@@ -27207,25 +27207,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/reward-erkek-kol-saati-gumus-celik-kor-fefca9.jpeg"
   },
   {
-   "id": "0c04b730cd9e",
+   "id": "ec188f76a92b",
    "marka": "Reward",
-   "ad": "Reward RWA146727 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RWA146727",
+   "ad": "Reward RWA147374 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RWA147374",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
    "cins": "Erkek",
-   "fiyat": 3679.2,
-   "eski": 4599.0,
+   "fiyat": 3767.2,
+   "eski": 4709.0,
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa146727-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/6/reward-rwa146727-celik-kordonlu-erkek-kol-saati-25489.jpg",
+   "url": "https://bisaat.com/reward-rwa147374-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/10/reward-rwa147374-celik-kordonlu-erkek-kol-saati-49434.jpg",
    "kaynak": "https://www.bisaat.com/reward-erkek-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/6/reward-rwa146727-celik-kordonlu-erkek-kol-saati-25489.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/10/reward-rwa147374-celik-kordonlu-erkek-kol-saati-49434.jpg"
   },
   {
    "id": "24681856eb82",
@@ -27273,25 +27273,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/reward-erkek-kol-saati-gumus-celik-kor--ad8f-.jpeg"
   },
   {
-   "id": "56d90ab5e3df",
+   "id": "ae939fc21c41",
    "marka": "Reward",
-   "ad": "Reward RWA147625 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RWA147625",
+   "ad": "Reward RWA147282 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RWA147282",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
    "cins": "Erkek",
-   "fiyat": 3679.2,
-   "eski": 4599.0,
+   "fiyat": 3767.2,
+   "eski": 4709.0,
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa147625-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/10/reward-rwa147625-celik-kordonlu-erkek-kol-saati-46883.jpg",
-   "kaynak": "https://www.bisaat.com/reward-erkek-kol-saatleri",
+   "url": "https://bisaat.com/reward-rwa147282-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/10/reward-rwa147282-celik-kordonlu-erkek-kol-saati-48496.jpg",
+   "kaynak": "https://www.bisaat.com/reward-kadin-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/10/reward-rwa147625-celik-kordonlu-erkek-kol-saati-46883.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/10/reward-rwa147282-celik-kordonlu-erkek-kol-saati-48496.jpg"
   },
   {
    "id": "dcc9f79cf599",
@@ -27338,10 +27338,10 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/marka-kol-saati--7e336.jpg"
   },
   {
-   "id": "56f675730ffd",
+   "id": "6623d1c5d190",
    "marka": "Reward",
-   "ad": "Reward RWA147171 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RWA147171",
+   "ad": "Reward RWA147272 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RWA147272",
    "tur": "saat",
    "ozellik": [
     "Çelik"
@@ -27352,11 +27352,11 @@
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa147171-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/7/reward-rwa147171-celik-kordonlu-erkek-kol-saati-34754.jpg",
-   "kaynak": "https://www.bisaat.com/reward-kadin-kol-saatleri",
+   "url": "https://bisaat.com/reward-rwa147272-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/8/reward-rwa147272-celik-kordonlu-erkek-kol-saati-38482.jpg",
+   "kaynak": "https://www.bisaat.com/reward-erkek-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/7/reward-rwa147171-celik-kordonlu-erkek-kol-saati-34754.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/8/reward-rwa147272-celik-kordonlu-erkek-kol-saati-38482.jpg"
   },
   {
    "id": "8e1056d450a3",
@@ -27405,10 +27405,10 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/-reward-erkek-kol-saati-gumus-celik-ko--623fd.jpeg"
   },
   {
-   "id": "714b47fecb3d",
+   "id": "23489f10e947",
    "marka": "Reward",
-   "ad": "Reward RWA146723 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RWA146723",
+   "ad": "Reward RWA146796 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RWA146796",
    "tur": "saat",
    "ozellik": [
     "Çelik"
@@ -27419,11 +27419,11 @@
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa146723-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/6/reward-rwa146723-celik-kordonlu-erkek-kol-saati-27253.jpg",
-   "kaynak": "https://www.bisaat.com/reward-kadin-kol-saatleri",
+   "url": "https://bisaat.com/reward-rwa146796-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/5/reward-rwa146796-celik-kordonlu-erkek-kol-saati-21671.jpg",
+   "kaynak": "https://www.bisaat.com/reward-erkek-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/6/reward-rwa146723-celik-kordonlu-erkek-kol-saati-27253.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/5/reward-rwa146796-celik-kordonlu-erkek-kol-saati-21671.jpg"
   },
   {
    "id": "8c79a6392603",
@@ -27472,13 +27472,13 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/reward-otomatik-deri-kordonlu-erkek-sa-73d-b7.jpeg"
   },
   {
-   "id": "13a8e5567f9b",
+   "id": "a2e92dd3a354",
    "marka": "Reward",
-   "ad": "Reward RWA147617 Deri Kordonlu Erkek Kol Saati",
-   "model": "RWA147617",
+   "ad": "Reward RWA147624 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RWA147624",
    "tur": "saat",
    "ozellik": [
-    "Deri kordon"
+    "Çelik"
    ],
    "cins": "Erkek",
    "fiyat": 3679.2,
@@ -27486,11 +27486,11 @@
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa147617-deri-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/7/reward-rwa147617-deri-kordonlu-erkek-kol-saati-34568.jpg",
+   "url": "https://bisaat.com/reward-rwa147624-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/10/reward-rwa147624-celik-kordonlu-erkek-kol-saati-46755.jpg",
    "kaynak": "https://www.bisaat.com/reward-kadin-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/7/reward-rwa147617-deri-kordonlu-erkek-kol-saati-34568.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/10/reward-rwa147624-celik-kordonlu-erkek-kol-saati-46755.jpg"
   },
   {
    "id": "33fb238b24fc",
@@ -27539,25 +27539,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/reward-otomatik-erkek-kol-saati-gumus--595b32.jpeg"
   },
   {
-   "id": "a71fb48023d0",
+   "id": "c2003a2513f9",
    "marka": "Reward",
-   "ad": "Reward RWA147196 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RWA147196",
+   "ad": "Reward RWA146752 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RWA146752",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
    "cins": "Erkek",
-   "fiyat": 3583.2,
-   "eski": 4479.0,
+   "fiyat": 3679.2,
+   "eski": 4599.0,
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa147196-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/7/reward-rwa147196-celik-kordonlu-erkek-kol-saati-34222.jpg",
-   "kaynak": "https://www.bisaat.com/reward-erkek-kol-saatleri",
+   "url": "https://bisaat.com/reward-rwa146752-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/6/reward-rwa146752-celik-kordonlu-erkek-kol-saati-28516.jpg",
+   "kaynak": "https://www.bisaat.com/reward-kadin-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/7/reward-rwa147196-celik-kordonlu-erkek-kol-saati-34222.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/6/reward-rwa146752-celik-kordonlu-erkek-kol-saati-28516.jpg"
   },
   {
    "id": "e96b6c12a9b0",
@@ -27606,25 +27606,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/-reward-erkek-kol-saati-siyah-celik-ko-aa-44d.jpeg"
   },
   {
-   "id": "c8c13a804c15",
+   "id": "14b64992824d",
    "marka": "Reward",
-   "ad": "Reward RWA147195 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RWA147195",
+   "ad": "Reward RWA147291 Deri Kordonlu Erkek Kol Saati",
+   "model": "RWA147291",
    "tur": "saat",
    "ozellik": [
-    "Çelik"
+    "Deri kordon"
    ],
    "cins": "Erkek",
-   "fiyat": 3583.2,
-   "eski": 4479.0,
+   "fiyat": 3679.2,
+   "eski": 4599.0,
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa147195-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/7/reward-rwa147195-celik-kordonlu-erkek-kol-saati-34260.jpg",
-   "kaynak": "https://www.bisaat.com/reward-erkek-kol-saatleri",
+   "url": "https://bisaat.com/reward-rwa147291-deri-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/8/reward-rwa147291-deri-kordonlu-erkek-kol-saati-38291.jpg",
+   "kaynak": "https://www.bisaat.com/reward-kadin-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/7/reward-rwa147195-celik-kordonlu-erkek-kol-saati-34260.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/8/reward-rwa147291-deri-kordonlu-erkek-kol-saati-38291.jpg"
   },
   {
    "id": "79e943f3f225",
@@ -27672,25 +27672,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/reward-excellent-jubilee-celik-kordonl-20-9c9.jpeg"
   },
   {
-   "id": "745439aa9214",
+   "id": "8fdd0e8b38f1",
    "marka": "Reward",
-   "ad": "Reward RWA148585 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RWA148585",
+   "ad": "Reward RWA147267 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RWA147267",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
    "cins": "Erkek",
-   "fiyat": 3495.2,
-   "eski": 4369.0,
+   "fiyat": 3583.2,
+   "eski": 4479.0,
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa148585-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/13/reward-rwa148585-celik-kordonlu-erkek-kol-saati-62175.jpg",
-   "kaynak": "https://www.bisaat.com/reward-kadin-kol-saatleri",
+   "url": "https://bisaat.com/reward-rwa147267-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/9/reward-rwa147267-celik-kordonlu-erkek-kol-saati-42457.jpg",
+   "kaynak": "https://www.bisaat.com/reward-erkek-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/13/reward-rwa148585-celik-kordonlu-erkek-kol-saati-62175.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/9/reward-rwa147267-celik-kordonlu-erkek-kol-saati-42457.jpg"
   },
   {
    "id": "7c7b3c8a8ae0",
@@ -27738,25 +27738,23 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/reward-marka-erkek-kol-saati-celik-kor-744-8f.jpeg"
   },
   {
-   "id": "997dabf84a63",
+   "id": "9ab8bb648d41",
    "marka": "Reward",
-   "ad": "Reward RWA148318 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RWA148318",
+   "ad": "Reward RWA147211 Silikon Kordonlu Erkek Kol Saati",
+   "model": "RWA147211",
    "tur": "saat",
-   "ozellik": [
-    "Çelik"
-   ],
+   "ozellik": [],
    "cins": "Erkek",
-   "fiyat": 3311.2,
-   "eski": 4139.0,
+   "fiyat": 3583.2,
+   "eski": 4479.0,
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa148318-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/12/reward-rwa148318-celik-kordonlu-erkek-kol-saati-59963.jpg",
+   "url": "https://bisaat.com/reward-rwa147211-silikon-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/7/reward-rwa147211-silikon-kordonlu-erkek-kol-saati-30319.jpg",
    "kaynak": "https://www.bisaat.com/reward-kadin-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/12/reward-rwa148318-celik-kordonlu-erkek-kol-saati-59963.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/7/reward-rwa147211-silikon-kordonlu-erkek-kol-saati-30319.jpg"
   },
   {
    "id": "8e11f3922b6d",
@@ -27780,25 +27778,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/marka-kol-saati-131913.jpg"
   },
   {
-   "id": "da4ca0fd9dc8",
+   "id": "a1cafe2da2c5",
    "marka": "Reward",
-   "ad": "Reward RWA147143 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RWA147143",
+   "ad": "Reward RWA148587 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RWA148587",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
    "cins": "Erkek",
-   "fiyat": 3311.2,
-   "eski": 4139.0,
+   "fiyat": 3495.2,
+   "eski": 4369.0,
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa147143-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/6/reward-rwa147143-celik-kordonlu-erkek-kol-saati-28992.jpg",
-   "kaynak": "https://www.bisaat.com/reward-kadin-kol-saatleri",
+   "url": "https://bisaat.com/reward-rwa148587-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/13/reward-rwa148587-celik-kordonlu-erkek-kol-saati-62201.jpg",
+   "kaynak": "https://www.bisaat.com/reward-erkek-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/6/reward-rwa147143-celik-kordonlu-erkek-kol-saati-28992.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/13/reward-rwa148587-celik-kordonlu-erkek-kol-saati-62201.jpg"
   },
   {
    "id": "30af8adeb6af",
@@ -27823,25 +27821,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/reward-otomatik-mekanik-erkek-yuvarlak-b9af62.jpeg"
   },
   {
-   "id": "42658313cf1e",
+   "id": "cd4a532fae64",
    "marka": "Reward",
-   "ad": "Reward RWA148417 Çelik Kordonlu Kadın Kol Saati",
-   "model": "RWA148417",
+   "ad": "Reward RWA146847 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RWA146847",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
-   "cins": "Kadın",
-   "fiyat": 3215.2,
-   "eski": 4019.0,
+   "cins": "Erkek",
+   "fiyat": 3495.2,
+   "eski": 4369.0,
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa148417-celik-kordonlu-kadin-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/13/reward-rwa148417-celik-kordonlu-kadin-kol-saati-62489.jpg",
+   "url": "https://bisaat.com/reward-rwa146847-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/6/reward-rwa146847-celik-kordonlu-erkek-kol-saati-28005.jpg",
    "kaynak": "https://www.bisaat.com/reward-kadin-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/13/reward-rwa148417-celik-kordonlu-kadin-kol-saati-62489.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/6/reward-rwa146847-celik-kordonlu-erkek-kol-saati-28005.jpg"
   },
   {
    "id": "83668aa24c45",
@@ -27866,25 +27864,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/reward-erkek-kol-saati-kahverengi-deri-676ca-.jpeg"
   },
   {
-   "id": "0a76c1fcb5c8",
+   "id": "997dabf84a63",
    "marka": "Reward",
-   "ad": "Reward RWA148556 Çelik Kordonlu Kadın Kol Saati",
-   "model": "RWA148556",
+   "ad": "Reward RWA148318 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RWA148318",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
-   "cins": "Kadın",
-   "fiyat": 3127.2,
-   "eski": 3909.0,
+   "cins": "Erkek",
+   "fiyat": 3311.2,
+   "eski": 4139.0,
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa148556-celik-kordonlu-kadin-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/13/reward-rwa148556-celik-kordonlu-kadin-kol-saati-62683.jpg",
-   "kaynak": "https://www.bisaat.com/reward-kadin-kol-saatleri",
+   "url": "https://bisaat.com/reward-rwa148318-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/12/reward-rwa148318-celik-kordonlu-erkek-kol-saati-59963.jpg",
+   "kaynak": "https://www.bisaat.com/reward-erkek-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/13/reward-rwa148556-celik-kordonlu-kadin-kol-saati-62683.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/12/reward-rwa148318-celik-kordonlu-erkek-kol-saati-59963.jpg"
   },
   {
    "id": "545581e04663",
@@ -27909,25 +27907,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/reward-otomatik-erkek-kol-saati-beyaz---22c0-.jpeg"
   },
   {
-   "id": "80d60fbdc760",
+   "id": "0d7ec84ab01b",
    "marka": "Reward",
-   "ad": "Reward RWA147914 Çelik Kordonlu Kadın Kol Saati",
-   "model": "RWA147914",
+   "ad": "Reward RWA148462 Çelik Kordonlu Kadın Kol Saati",
+   "model": "RWA148462",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
    "cins": "Kadın",
-   "fiyat": 2943.2,
-   "eski": 3679.0,
+   "fiyat": 3215.2,
+   "eski": 4019.0,
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa147914-celik-kordonlu-kadin-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/17/reward-rwa147914-celik-kordonlu-kadin-kol-saati-80741.webp",
+   "url": "https://bisaat.com/reward-rwa148462-celik-kordonlu-kadin-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/14/reward-rwa148462-celik-kordonlu-kadin-kol-saati-65079.jpg",
    "kaynak": "https://www.bisaat.com/reward-kadin-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/17/reward-rwa147914-celik-kordonlu-kadin-kol-saati-80741.webp"
+   "resim": "https://cdn.bisaat.com/img/t/14/reward-rwa148462-celik-kordonlu-kadin-kol-saati-65079.jpg"
   },
   {
    "id": "6e78b010ad39",
@@ -27952,23 +27950,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/reward-erkek-kol-saati-gumus-celik-kor-4-4e4d.jpeg"
   },
   {
-   "id": "a962c40e6729",
+   "id": "ce09995b3c8a",
    "marka": "Reward",
-   "ad": "Reward RWA144358 Erkek Kol Saati",
-   "model": "RWA144358",
+   "ad": "Reward RWA148056 Çelik Kordonlu Kadın Kol Saati",
+   "model": "RWA148056",
    "tur": "saat",
-   "ozellik": [],
-   "cins": "Erkek",
-   "fiyat": 2479.2,
-   "eski": 3099.0,
+   "ozellik": [
+    "Çelik"
+   ],
+   "cins": "Kadın",
+   "fiyat": 3215.2,
+   "eski": 4019.0,
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa144358-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/1/reward-rwa144358-erkek-kol-saati-3718.jpg",
+   "url": "https://bisaat.com/reward-rwa148056-celik-kordonlu-kadin-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/10/reward-rwa148056-celik-kordonlu-kadin-kol-saati-46699.jpg",
    "kaynak": "https://www.bisaat.com/reward-kadin-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/1/reward-rwa144358-erkek-kol-saati-3718.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/10/reward-rwa148056-celik-kordonlu-kadin-kol-saati-46699.jpg"
   },
   {
    "id": "ef8af6814674",
@@ -27990,25 +27990,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/reward-erkek-saati-renkli-cam-gold-kas-979980.jpeg"
   },
   {
-   "id": "3eb88dc8540b",
+   "id": "3dfcff8e275b",
    "marka": "Reward",
-   "ad": "Reward RWA146441 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RWA146441",
+   "ad": "Reward RWA147951 Çelik Kordonlu Kadın Kol Saati",
+   "model": "RWA147951",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
-   "cins": "Erkek",
-   "fiyat": 2119.2,
-   "eski": 2649.0,
+   "cins": "Kadın",
+   "fiyat": 3031.2,
+   "eski": 3789.0,
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa146441-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/4/reward-rwa146441-celik-kordonlu-erkek-kol-saati-16057.jpg",
-   "kaynak": "https://www.bisaat.com/reward-kadin-kol-saatleri",
+   "url": "https://bisaat.com/reward-rwa147951-celik-kordonlu-kadin-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/11/reward-rwa147951-celik-kordonlu-kadin-kol-saati-54034.jpg",
+   "kaynak": "https://www.bisaat.com/reward-erkek-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/4/reward-rwa146441-celik-kordonlu-erkek-kol-saati-16057.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/11/reward-rwa147951-celik-kordonlu-kadin-kol-saati-54034.jpg"
   },
   {
    "id": "e02baa8d9ab6",
@@ -28033,23 +28033,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/reward-excellent-pilsiz-otomatik-erkek-e8c563.jpeg"
   },
   {
-   "id": "99691cbb07a4",
+   "id": "2bf84125b1ae",
    "marka": "Reward",
-   "ad": "Reward RWA145352 Kadın Kol Saati",
-   "model": "RWA145352",
+   "ad": "Reward RWA147064 Çelik Kordonlu Kadın Kol Saati",
+   "model": "RWA147064",
    "tur": "saat",
-   "ozellik": [],
+   "ozellik": [
+    "Çelik"
+   ],
    "cins": "Kadın",
-   "fiyat": 4599.0,
-   "eski": null,
-   "indirim": 0,
+   "fiyat": 3031.2,
+   "eski": 3789.0,
+   "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/reward-rwa145352-kadin-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/1/reward-rwa145352-kadin-kol-saati-4402.jpg",
+   "url": "https://bisaat.com/reward-rwa147064-celik-kordonlu-kadin-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/10/reward-rwa147064-celik-kordonlu-kadin-kol-saati-49080.jpg",
    "kaynak": "https://www.bisaat.com/reward-kadin-kol-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/1/reward-rwa145352-kadin-kol-saati-4402.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/10/reward-rwa147064-celik-kordonlu-kadin-kol-saati-49080.jpg"
   },
   {
    "id": "86f69cf0b15c",
@@ -28072,6 +28074,25 @@
    "kaynak": "https://www.pbsaat.com/reward2",
    "stok": true,
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/-reward-excellent-pilsiz-otomatik-erke-f56-4c.jpeg"
+  },
+  {
+   "id": "b6658138aa8b",
+   "marka": "Reward",
+   "ad": "Reward RWA146237 Silikon Kordonlu Erkek Kol Saati",
+   "model": "RWA146237",
+   "tur": "saat",
+   "ozellik": [],
+   "cins": "Erkek",
+   "fiyat": 2943.2,
+   "eski": 3679.0,
+   "indirim": 20,
+   "satici": "Bisaat",
+   "site": "bisaat.com",
+   "url": "https://bisaat.com/reward-rwa146237-silikon-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/4/reward-rwa146237-silikon-kordonlu-erkek-kol-saati-18683.jpg",
+   "kaynak": "https://www.bisaat.com/reward-erkek-kol-saatleri",
+   "stok": true,
+   "resim": "https://cdn.bisaat.com/img/t/4/reward-rwa146237-silikon-kordonlu-erkek-kol-saati-18683.jpg"
   },
   {
    "id": "c6e45a047a0b",
@@ -29473,23 +29494,23 @@
    "resim": "https://static.ticimax.cloud/52176/Uploads/UrunResimleri/buyuk/seiko-prospex-spb451j-otomatik-erkek-k-2fadae.png"
   },
   {
-   "id": "5a0d4cb2d551",
+   "id": "bc02d6e39236",
    "marka": "Seiko",
-   "ad": "SEIRPB41J Erkek Kol Saati",
-   "model": "SEIRPB41J",
+   "ad": "SEISB345P Erkek Kol Saati",
+   "model": "SEISB345P",
    "tur": "saat",
    "ozellik": [],
    "cins": "Erkek",
-   "fiyat": 31200.0,
+   "fiyat": 21400.0,
    "eski": null,
    "indirim": 0,
    "satici": "Saat&Saat",
    "site": "saatvesaat.com.tr",
-   "url": "https://www.saatvesaat.com.tr/seiko-erkek-kol-saati-p-seirpb41j",
-   "kaynak_resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/3/b/3be47864b0c4edba3341982e0eb7637a2446d8dbe8c62fe51043f1d40a117b17.jpeg",
+   "url": "https://www.saatvesaat.com.tr/seiko-erkek-kol-saati-p-seisb345p",
+   "kaynak_resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/b/5/b5cf4e855c0b6376db9c4844969de19d16db0a4643c8d591ad54a926006f883a.jpeg",
    "kaynak": "https://www.saatvesaat.com.tr/seiko",
    "stok": true,
-   "resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/3/b/3be47864b0c4edba3341982e0eb7637a2446d8dbe8c62fe51043f1d40a117b17.jpeg"
+   "resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/b/5/b5cf4e855c0b6376db9c4844969de19d16db0a4643c8d591ad54a926006f883a.jpeg"
   },
   {
    "id": "05de2a938feb",
@@ -29633,23 +29654,23 @@
    "resim": "https://static.ticimax.cloud/52176/Uploads/UrunResimleri/buyuk/seiko-prospex-spb240j-otomatik-erkek-k-f2563c.png"
   },
   {
-   "id": "bc02d6e39236",
+   "id": "5dd190ef7f0d",
    "marka": "Seiko",
-   "ad": "SEISB345P Erkek Kol Saati",
-   "model": "SEISB345P",
+   "ad": "SEIRPH87K Erkek Kol Saati",
+   "model": "SEIRPH87K",
    "tur": "saat",
    "ozellik": [],
    "cins": "Erkek",
-   "fiyat": 21400.0,
+   "fiyat": 21000.0,
    "eski": null,
    "indirim": 0,
    "satici": "Saat&Saat",
    "site": "saatvesaat.com.tr",
-   "url": "https://www.saatvesaat.com.tr/seiko-erkek-kol-saati-p-seisb345p",
-   "kaynak_resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/b/5/b5cf4e855c0b6376db9c4844969de19d16db0a4643c8d591ad54a926006f883a.jpeg",
+   "url": "https://www.saatvesaat.com.tr/seiko-erkek-kol-saati-p-seirph87k",
+   "kaynak_resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/a/0/a0d2f3e48b0907bc19175d9f54f21700757314e1985df49720c65108052c92b3.jpeg",
    "kaynak": "https://www.saatvesaat.com.tr/seiko",
    "stok": true,
-   "resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/b/5/b5cf4e855c0b6376db9c4844969de19d16db0a4643c8d591ad54a926006f883a.jpeg"
+   "resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/a/0/a0d2f3e48b0907bc19175d9f54f21700757314e1985df49720c65108052c92b3.jpeg"
   },
   {
    "id": "e808995c79bf",
@@ -29791,10 +29812,10 @@
    "resim": "https://static.ticimax.cloud/52176/Uploads/UrunResimleri/buyuk/spb187j1-seiko-prospex-erkek-kol-saati--d07e-.png"
   },
   {
-   "id": "5dd190ef7f0d",
+   "id": "85e6d4558314",
    "marka": "Seiko",
-   "ad": "SEIRPH87K Erkek Kol Saati",
-   "model": "SEIRPH87K",
+   "ad": "SEIRPH89K Erkek Kol Saati",
+   "model": "SEIRPH89K",
    "tur": "saat",
    "ozellik": [],
    "cins": "Erkek",
@@ -29803,11 +29824,11 @@
    "indirim": 0,
    "satici": "Saat&Saat",
    "site": "saatvesaat.com.tr",
-   "url": "https://www.saatvesaat.com.tr/seiko-erkek-kol-saati-p-seirph87k",
-   "kaynak_resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/a/0/a0d2f3e48b0907bc19175d9f54f21700757314e1985df49720c65108052c92b3.jpeg",
+   "url": "https://www.saatvesaat.com.tr/seiko-erkek-kol-saati-p-seirph89k",
+   "kaynak_resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/6/9/69e271bc5b560f2846ecda9b9df3d66c1164e670bf6bb44f42b4883555269b00.jpeg",
    "kaynak": "https://www.saatvesaat.com.tr/seiko",
    "stok": true,
-   "resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/a/0/a0d2f3e48b0907bc19175d9f54f21700757314e1985df49720c65108052c92b3.jpeg"
+   "resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/6/9/69e271bc5b560f2846ecda9b9df3d66c1164e670bf6bb44f42b4883555269b00.jpeg"
   },
   {
    "id": "aeb03d6c0d52",
@@ -29947,23 +29968,23 @@
    "resim": "https://static.ticimax.cloud/52176/Uploads/UrunResimleri/buyuk/spb207j1-seiko-prospex-erkek-kol-saati-467d-9.png"
   },
   {
-   "id": "85e6d4558314",
+   "id": "0a5000f1b94f",
    "marka": "Seiko",
-   "ad": "SEIRPH89K Erkek Kol Saati",
-   "model": "SEIRPH89K",
+   "ad": "SEINE527P Erkek Kol Saati",
+   "model": "SEINE527P",
    "tur": "saat",
    "ozellik": [],
    "cins": "Erkek",
-   "fiyat": 21000.0,
+   "fiyat": 20400.0,
    "eski": null,
    "indirim": 0,
    "satici": "Saat&Saat",
    "site": "saatvesaat.com.tr",
-   "url": "https://www.saatvesaat.com.tr/seiko-erkek-kol-saati-p-seirph89k",
-   "kaynak_resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/6/9/69e271bc5b560f2846ecda9b9df3d66c1164e670bf6bb44f42b4883555269b00.jpeg",
+   "url": "https://www.saatvesaat.com.tr/seiko-erkek-kol-saati-p-seine527p",
+   "kaynak_resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/d/a/dae949c1f7a887ee1e14e94e8d368ba3520abf7f3259960634eb70250a3486cb.jpeg",
    "kaynak": "https://www.saatvesaat.com.tr/seiko",
    "stok": true,
-   "resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/6/9/69e271bc5b560f2846ecda9b9df3d66c1164e670bf6bb44f42b4883555269b00.jpeg"
+   "resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/d/a/dae949c1f7a887ee1e14e94e8d368ba3520abf7f3259960634eb70250a3486cb.jpeg"
   },
   {
    "id": "2c5be8a5a918",
@@ -30106,10 +30127,10 @@
    "resim": "https://static.ticimax.cloud/52176/Uploads/UrunResimleri/buyuk/spb213j-seiko-prospex-140th-anniversar-aa1bd7.png"
   },
   {
-   "id": "0a5000f1b94f",
+   "id": "3ebf43b329ed",
    "marka": "Seiko",
-   "ad": "SEINE527P Erkek Kol Saati",
-   "model": "SEINE527P",
+   "ad": "SEINE525P Erkek Kol Saati",
+   "model": "SEINE525P",
    "tur": "saat",
    "ozellik": [],
    "cins": "Erkek",
@@ -30118,11 +30139,11 @@
    "indirim": 0,
    "satici": "Saat&Saat",
    "site": "saatvesaat.com.tr",
-   "url": "https://www.saatvesaat.com.tr/seiko-erkek-kol-saati-p-seine527p",
-   "kaynak_resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/d/a/dae949c1f7a887ee1e14e94e8d368ba3520abf7f3259960634eb70250a3486cb.jpeg",
+   "url": "https://www.saatvesaat.com.tr/seiko-erkek-kol-saati-p-seine525p",
+   "kaynak_resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/0/9/096fef743ad5f42e08e5c501a74f08758391e2f52f088f5b9dde3cbc12b36500.jpeg",
    "kaynak": "https://www.saatvesaat.com.tr/seiko",
    "stok": true,
-   "resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/d/a/dae949c1f7a887ee1e14e94e8d368ba3520abf7f3259960634eb70250a3486cb.jpeg"
+   "resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/0/9/096fef743ad5f42e08e5c501a74f08758391e2f52f088f5b9dde3cbc12b36500.jpeg"
   },
   {
    "id": "51a503e5a468",
@@ -30264,23 +30285,23 @@
    "resim": "https://static.ticimax.cloud/52176/Uploads/UrunResimleri/buyuk/seiko-prospex-gmt-spb439j-erkek-kol-sa-dd-48c.jpeg"
   },
   {
-   "id": "3ebf43b329ed",
+   "id": "4c8924c04b1c",
    "marka": "Seiko",
-   "ad": "SEINE525P Erkek Kol Saati",
-   "model": "SEINE525P",
+   "ad": "SEIWR070P Kadın Kol Saati",
+   "model": "SEIWR070P",
    "tur": "saat",
    "ozellik": [],
-   "cins": "Erkek",
-   "fiyat": 20400.0,
+   "cins": "Kadın",
+   "fiyat": 18530.0,
    "eski": null,
    "indirim": 0,
    "satici": "Saat&Saat",
    "site": "saatvesaat.com.tr",
-   "url": "https://www.saatvesaat.com.tr/seiko-erkek-kol-saati-p-seine525p",
-   "kaynak_resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/0/9/096fef743ad5f42e08e5c501a74f08758391e2f52f088f5b9dde3cbc12b36500.jpeg",
+   "url": "https://www.saatvesaat.com.tr/seiko-kadin-kol-saati-p-seiwr070p",
+   "kaynak_resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/0/1/01efc64457606be50d18ec910ed611b2a06138bf6baa099281a34dcce7adf56c.jpeg",
    "kaynak": "https://www.saatvesaat.com.tr/seiko",
    "stok": true,
-   "resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/0/9/096fef743ad5f42e08e5c501a74f08758391e2f52f088f5b9dde3cbc12b36500.jpeg"
+   "resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/0/1/01efc64457606be50d18ec910ed611b2a06138bf6baa099281a34dcce7adf56c.jpeg"
   },
   {
    "id": "ccc40f9d251a",
@@ -30423,23 +30444,23 @@
    "resim": "https://static.ticimax.cloud/52176/Uploads/UrunResimleri/buyuk/seiko-spb475-prospex-1968-heritage-div-ef94a-.png"
   },
   {
-   "id": "4c8924c04b1c",
+   "id": "3dbbc54df370",
    "marka": "Seiko",
-   "ad": "SEIWR070P Kadın Kol Saati",
-   "model": "SEIWR070P",
+   "ad": "SEINE529P Erkek Kol Saati",
+   "model": "SEINE529P",
    "tur": "saat",
    "ozellik": [],
-   "cins": "Kadın",
-   "fiyat": 18530.0,
+   "cins": "Erkek",
+   "fiyat": 18000.0,
    "eski": null,
    "indirim": 0,
    "satici": "Saat&Saat",
    "site": "saatvesaat.com.tr",
-   "url": "https://www.saatvesaat.com.tr/seiko-kadin-kol-saati-p-seiwr070p",
-   "kaynak_resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/0/1/01efc64457606be50d18ec910ed611b2a06138bf6baa099281a34dcce7adf56c.jpeg",
+   "url": "https://www.saatvesaat.com.tr/seiko-erkek-kol-saati-p-seine529p",
+   "kaynak_resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/d/6/d664ad5521bfd64246a57251e90b41eb48e6028e3ec720d2306d1288be100422.jpeg",
    "kaynak": "https://www.saatvesaat.com.tr/seiko",
    "stok": true,
-   "resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/0/1/01efc64457606be50d18ec910ed611b2a06138bf6baa099281a34dcce7adf56c.jpeg"
+   "resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/d/6/d664ad5521bfd64246a57251e90b41eb48e6028e3ec720d2306d1288be100422.jpeg"
   },
   {
    "id": "28bba26a41f5",
@@ -30579,23 +30600,23 @@
    "resim": "https://static.ticimax.cloud/52176/Uploads/UrunResimleri/buyuk/spb149j-seiko-prospex-divers-watch-55--c60d-.jpg"
   },
   {
-   "id": "3dbbc54df370",
+   "id": "ebf8be905660",
    "marka": "Seiko",
-   "ad": "SEINE529P Erkek Kol Saati",
-   "model": "SEINE529P",
+   "ad": "SEIUR309P Erkek Kol Saati",
+   "model": "SEIUR309P",
    "tur": "saat",
    "ozellik": [],
    "cins": "Erkek",
-   "fiyat": 18000.0,
+   "fiyat": 17100.0,
    "eski": null,
    "indirim": 0,
    "satici": "Saat&Saat",
    "site": "saatvesaat.com.tr",
-   "url": "https://www.saatvesaat.com.tr/seiko-erkek-kol-saati-p-seine529p",
-   "kaynak_resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/d/6/d664ad5521bfd64246a57251e90b41eb48e6028e3ec720d2306d1288be100422.jpeg",
+   "url": "https://www.saatvesaat.com.tr/seiko-erkek-kol-saati-p-seiur309p",
+   "kaynak_resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/5/7/57fcc0cee217fbeb8ba53ee9150551caf123bddec232d2a1a4fbe71e82297ac5.jpeg",
    "kaynak": "https://www.saatvesaat.com.tr/seiko",
    "stok": true,
-   "resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/d/6/d664ad5521bfd64246a57251e90b41eb48e6028e3ec720d2306d1288be100422.jpeg"
+   "resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/5/7/57fcc0cee217fbeb8ba53ee9150551caf123bddec232d2a1a4fbe71e82297ac5.jpeg"
   },
   {
    "id": "7d4067d273f9",
@@ -30739,23 +30760,23 @@
    "resim": "https://static.ticimax.cloud/52176/Uploads/UrunResimleri/buyuk/seiko-prospex-spb483j-erkek-kol-saati--688c-8.png"
   },
   {
-   "id": "ebf8be905660",
+   "id": "71b32f4e85a4",
    "marka": "Seiko",
-   "ad": "SEIUR309P Erkek Kol Saati",
-   "model": "SEIUR309P",
+   "ad": "SEISB427P Erkek Kol Saati",
+   "model": "SEISB427P",
    "tur": "saat",
    "ozellik": [],
    "cins": "Erkek",
-   "fiyat": 17100.0,
+   "fiyat": 17000.0,
    "eski": null,
    "indirim": 0,
    "satici": "Saat&Saat",
    "site": "saatvesaat.com.tr",
-   "url": "https://www.saatvesaat.com.tr/seiko-erkek-kol-saati-p-seiur309p",
-   "kaynak_resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/5/7/57fcc0cee217fbeb8ba53ee9150551caf123bddec232d2a1a4fbe71e82297ac5.jpeg",
+   "url": "https://www.saatvesaat.com.tr/seiko-erkek-kol-saati-p-seisb427p",
+   "kaynak_resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/4/8/48b6ac5c3972737785b6e4ad782e64b06981009e3ef5b712397ed49c886561e2.jpeg",
    "kaynak": "https://www.saatvesaat.com.tr/seiko",
    "stok": true,
-   "resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/5/7/57fcc0cee217fbeb8ba53ee9150551caf123bddec232d2a1a4fbe71e82297ac5.jpeg"
+   "resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/4/8/48b6ac5c3972737785b6e4ad782e64b06981009e3ef5b712397ed49c886561e2.jpeg"
   },
   {
    "id": "e2fac8b060b9",
@@ -30777,21 +30798,21 @@
    "resim": "https://saatlife.tsoftstatic.com/ssc941p-171174-31-K.webp"
   },
   {
-   "id": "865cfe36208c",
+   "id": "799020a9dfbc",
    "marka": "Seiko",
-   "ad": "Seiko Prospex Speedtimer Compact Countdown SPB513J1 Otomatik Erkek Kol Saati",
-   "model": "SPB513J1",
+   "ad": "Seiko Prospex Sea The Black Series Limited Edition SPB433J1 Otomatik Erkek Kol Saati",
+   "model": "SPB433J1",
    "tur": "saat",
    "ozellik": [
     "Otomatik"
    ],
    "cins": "Erkek",
-   "fiyat": 74995.0,
+   "fiyat": 99995.0,
    "eski": null,
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-spb513j1",
+   "url": "https://www.safirsaat.com/urun/seiko-spb433j1",
    "kaynak_resim": "https://www.safirsaat.com/dosya/japan-logo.jpg",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
@@ -30897,23 +30918,23 @@
    "resim": "https://static.ticimax.cloud/52176/Uploads/UrunResimleri/buyuk/seiko-prospex-spb481j-erkek-kol-saati---f1a99.png"
   },
   {
-   "id": "71b32f4e85a4",
+   "id": "b0ce058f9ad5",
    "marka": "Seiko",
-   "ad": "SEISB427P Erkek Kol Saati",
-   "model": "SEISB427P",
+   "ad": "SEIWR069P Kadın Kol Saati",
+   "model": "SEIWR069P",
    "tur": "saat",
    "ozellik": [],
-   "cins": "Erkek",
-   "fiyat": 17000.0,
+   "cins": "Kadın",
+   "fiyat": 15510.0,
    "eski": null,
    "indirim": 0,
    "satici": "Saat&Saat",
    "site": "saatvesaat.com.tr",
-   "url": "https://www.saatvesaat.com.tr/seiko-erkek-kol-saati-p-seisb427p",
-   "kaynak_resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/4/8/48b6ac5c3972737785b6e4ad782e64b06981009e3ef5b712397ed49c886561e2.jpeg",
+   "url": "https://www.saatvesaat.com.tr/seiko-kadin-kol-saati-p-seiwr069p",
+   "kaynak_resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/6/8/68631488fe06a052b101883744a2982cece162775364608a09e796f29255c647.jpeg",
    "kaynak": "https://www.saatvesaat.com.tr/seiko",
    "stok": true,
-   "resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/4/8/48b6ac5c3972737785b6e4ad782e64b06981009e3ef5b712397ed49c886561e2.jpeg"
+   "resim": "https://cdn.saatvesaat.com.tr/media/catalog/product/6/8/68631488fe06a052b101883744a2982cece162775364608a09e796f29255c647.jpeg"
   },
   {
    "id": "2d5a060cee63",
@@ -30935,10 +30956,10 @@
    "resim": "https://saatlife.tsoftstatic.com/ssc923p-171134-31-K.webp"
   },
   {
-   "id": "87261a297eb2",
+   "id": "865cfe36208c",
    "marka": "Seiko",
-   "ad": "Seiko Prospex Speedtimer Compact Countdown SPB515J1 Otomatik Erkek Kol Saati",
-   "model": "SPB515J1",
+   "ad": "Seiko Prospex Speedtimer Compact Countdown SPB513J1 Otomatik Erkek Kol Saati",
+   "model": "SPB513J1",
    "tur": "saat",
    "ozellik": [
     "Otomatik"
@@ -30949,7 +30970,7 @@
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-spb515j1",
+   "url": "https://www.safirsaat.com/urun/seiko-spb513j1",
    "kaynak_resim": "https://www.safirsaat.com/dosya/japan-logo.jpg",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
@@ -31093,26 +31114,25 @@
    "resim": "https://saatlife.tsoftstatic.com/ssc947p-171184-31-K.webp"
   },
   {
-   "id": "5ba667f99d69",
+   "id": "87261a297eb2",
    "marka": "Seiko",
-   "ad": "Seiko HBJ008P1 Prospex Speedtimer European Midnight Riviera Blue Limited Edition Solar Kronograf Erkek Kol Saati",
-   "model": "HBJ008P1",
+   "ad": "Seiko Prospex Speedtimer Compact Countdown SPB515J1 Otomatik Erkek Kol Saati",
+   "model": "SPB515J1",
    "tur": "saat",
    "ozellik": [
-    "Kronograf",
-    "Solar"
+    "Otomatik"
    ],
    "cins": "Erkek",
-   "fiyat": 64495.0,
+   "fiyat": 74995.0,
    "eski": null,
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-prospex-limited-edition-hbj008p1-solar-erkek-kol-saati",
-   "kaynak_resim": "https://www.safirsaat.com/dosya/limitli-uretim3x.png",
+   "url": "https://www.safirsaat.com/urun/seiko-spb515j1",
+   "kaynak_resim": "https://www.safirsaat.com/dosya/japan-logo.jpg",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
-   "resim": "https://www.safirsaat.com/dosya/limitli-uretim3x.png"
+   "resim": "https://www.safirsaat.com/dosya/japan-logo.jpg"
   },
   {
    "id": "4da1b6baa47e",
@@ -31237,23 +31257,26 @@
    "resim": "https://saatlife.tsoftstatic.com/ssc935p-171156-31-K.webp"
   },
   {
-   "id": "9d7b65de471f",
+   "id": "5ba667f99d69",
    "marka": "Seiko",
-   "ad": "Seiko Prospex SUR605J1 Pilli Kadın Kol Saati",
-   "model": "SUR605J1",
+   "ad": "Seiko HBJ008P1 Prospex Speedtimer European Midnight Riviera Blue Limited Edition Solar Kronograf Erkek Kol Saati",
+   "model": "HBJ008P1",
    "tur": "saat",
-   "ozellik": [],
-   "cins": "Kadın",
+   "ozellik": [
+    "Kronograf",
+    "Solar"
+   ],
+   "cins": "Erkek",
    "fiyat": 64495.0,
    "eski": null,
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-sur605j1",
-   "kaynak_resim": "https://www.safirsaat.com/dosya/japan-logo.jpg",
+   "url": "https://www.safirsaat.com/urun/seiko-prospex-limited-edition-hbj008p1-solar-erkek-kol-saati",
+   "kaynak_resim": "https://www.safirsaat.com/dosya/limitli-uretim3x.png",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
-   "resim": "https://www.safirsaat.com/dosya/japan-logo.jpg"
+   "resim": "https://www.safirsaat.com/dosya/limitli-uretim3x.png"
   },
   {
    "id": "a7bf639245ef",
@@ -31374,19 +31397,19 @@
    "resim": "https://saatlife.tsoftstatic.com/ssc911p-171105-31-K.webp"
   },
   {
-   "id": "976958fcf594",
+   "id": "9d7b65de471f",
    "marka": "Seiko",
-   "ad": "Seiko Prospex SUR595J1 Pilli Kadın Kol Saati",
-   "model": "SUR595J1",
+   "ad": "Seiko Prospex SUR605J1 Pilli Kadın Kol Saati",
+   "model": "SUR605J1",
    "tur": "saat",
    "ozellik": [],
    "cins": "Kadın",
-   "fiyat": 61395.0,
+   "fiyat": 64495.0,
    "eski": null,
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-sur595j1",
+   "url": "https://www.safirsaat.com/urun/seiko-sur605j1",
    "kaynak_resim": "https://www.safirsaat.com/dosya/japan-logo.jpg",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
@@ -31509,26 +31532,23 @@
    "resim": "https://saatlife.tsoftstatic.com/ssc915p-171117-31-K.webp"
   },
   {
-   "id": "7d8853ec21f2",
+   "id": "976958fcf594",
    "marka": "Seiko",
-   "ad": "Seiko Prospex Speedtimer Kronograf SSC941P1 Solar Erkek Kol Saati",
-   "model": "SSC941P1",
+   "ad": "Seiko Prospex SUR595J1 Pilli Kadın Kol Saati",
+   "model": "SUR595J1",
    "tur": "saat",
-   "ozellik": [
-    "Kronograf",
-    "Solar"
-   ],
-   "cins": "Erkek",
-   "fiyat": 56795.0,
+   "ozellik": [],
+   "cins": "Kadın",
+   "fiyat": 61395.0,
    "eski": null,
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-ssc941p1",
-   "kaynak_resim": "https://www.safirsaat.com/idea/np/45/myassets/products/448/seiko-prospex-speedtimer-kronograf-ssc941p1-solar-erkek-kol-saati_min.jpg?revision=1794087027",
+   "url": "https://www.safirsaat.com/urun/seiko-sur595j1",
+   "kaynak_resim": "https://www.safirsaat.com/dosya/japan-logo.jpg",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
-   "resim": "https://www.safirsaat.com/idea/np/45/myassets/products/448/seiko-prospex-speedtimer-kronograf-ssc941p1-solar-erkek-kol-saati.jpg?revision=1794087027"
+   "resim": "https://www.safirsaat.com/dosya/japan-logo.jpg"
   },
   {
    "id": "c16da856f722",
@@ -31652,25 +31672,26 @@
    "resim": "https://saatlife.tsoftstatic.com/ssc939p-171167-31-K.webp"
   },
   {
-   "id": "c66e005eb3d6",
+   "id": "7d8853ec21f2",
    "marka": "Seiko",
-   "ad": "Seiko Presage Japanese Garden HCB007J1 Otomatik Erkek Kol Saati",
-   "model": "HCB007J1",
+   "ad": "Seiko Prospex Speedtimer Kronograf SSC941P1 Solar Erkek Kol Saati",
+   "model": "SSC941P1",
    "tur": "saat",
    "ozellik": [
-    "Otomatik"
+    "Kronograf",
+    "Solar"
    ],
    "cins": "Erkek",
-   "fiyat": 54995.0,
+   "fiyat": 56795.0,
    "eski": null,
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-presage-japanese-garden-hcb007j1-pilli-erkek-kol-saati",
-   "kaynak_resim": "https://www.safirsaat.com/dosya/japan-logo.jpg",
+   "url": "https://www.safirsaat.com/urun/seiko-ssc941p1",
+   "kaynak_resim": "https://www.safirsaat.com/idea/np/45/myassets/products/448/seiko-prospex-speedtimer-kronograf-ssc941p1-solar-erkek-kol-saati_min.jpg?revision=1794087027",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
-   "resim": "https://www.safirsaat.com/dosya/japan-logo.jpg"
+   "resim": "https://www.safirsaat.com/idea/np/45/myassets/products/448/seiko-prospex-speedtimer-kronograf-ssc941p1-solar-erkek-kol-saati.jpg?revision=1794087027"
   },
   {
    "id": "c4bc5f66d627",
@@ -31790,25 +31811,25 @@
    "resim": "https://saatlife.tsoftstatic.com/srpk43k-166577-31-K.webp"
   },
   {
-   "id": "20ae1a625016",
+   "id": "c66e005eb3d6",
    "marka": "Seiko",
-   "ad": "Seiko Prospex Speedtimer Youngtimer SSC961P1 Solar Erkek Kol Saati",
-   "model": "SSC961P1",
+   "ad": "Seiko Presage Japanese Garden HCB007J1 Otomatik Erkek Kol Saati",
+   "model": "HCB007J1",
    "tur": "saat",
    "ozellik": [
-    "Solar"
+    "Otomatik"
    ],
    "cins": "Erkek",
-   "fiyat": 54295.0,
+   "fiyat": 54995.0,
    "eski": null,
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-ssc961p1",
-   "kaynak_resim": "https://www.safirsaat.com/idea/np/45/myassets/products/453/seiko-prospex-speedtimer-youngtimer-ssc961p1-solar-erkek-kol-saati_min.jpg?revision=1794078898",
+   "url": "https://www.safirsaat.com/urun/seiko-presage-japanese-garden-hcb007j1-pilli-erkek-kol-saati",
+   "kaynak_resim": "https://www.safirsaat.com/dosya/japan-logo.jpg",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
-   "resim": "https://www.safirsaat.com/idea/np/45/myassets/products/453/seiko-prospex-speedtimer-youngtimer-ssc961p1-solar-erkek-kol-saati.jpg?revision=1794078898"
+   "resim": "https://www.safirsaat.com/dosya/japan-logo.jpg"
   },
   {
    "id": "2e9108f237d8",
@@ -31927,10 +31948,10 @@
    "resim": "https://saatlife.tsoftstatic.com/srpl07j-159198-31-K.webp"
   },
   {
-   "id": "d1b3c8973881",
+   "id": "20ae1a625016",
    "marka": "Seiko",
-   "ad": "Seiko Prospex Speedtimer Youngtimer SSC965P1 Solar Erkek Kol Saati",
-   "model": "SSC965P1",
+   "ad": "Seiko Prospex Speedtimer Youngtimer SSC961P1 Solar Erkek Kol Saati",
+   "model": "SSC961P1",
    "tur": "saat",
    "ozellik": [
     "Solar"
@@ -31941,11 +31962,11 @@
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-ssc965p1",
-   "kaynak_resim": "https://www.safirsaat.com/idea/np/45/myassets/products/452/seiko-prospex-speedtimer-youngtimer-ssc965p1-solar-erkek-kol-saati_min.jpg?revision=1794078900",
+   "url": "https://www.safirsaat.com/urun/seiko-ssc961p1",
+   "kaynak_resim": "https://www.safirsaat.com/idea/np/45/myassets/products/453/seiko-prospex-speedtimer-youngtimer-ssc961p1-solar-erkek-kol-saati_min.jpg?revision=1794078898",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
-   "resim": "https://www.safirsaat.com/idea/np/45/myassets/products/452/seiko-prospex-speedtimer-youngtimer-ssc965p1-solar-erkek-kol-saati.jpg?revision=1794078900"
+   "resim": "https://www.safirsaat.com/idea/np/45/myassets/products/453/seiko-prospex-speedtimer-youngtimer-ssc961p1-solar-erkek-kol-saati.jpg?revision=1794078898"
   },
   {
    "id": "9d4dd48d6d4e",
@@ -32064,10 +32085,10 @@
    "resim": "https://saatlife.tsoftstatic.com/ssk039j-159116-31-K.webp"
   },
   {
-   "id": "0496627e8bfa",
+   "id": "d1b3c8973881",
    "marka": "Seiko",
-   "ad": "Seiko Prospex Speedtimer Youngtimer SSC963P1 Solar Erkek Kol Saati",
-   "model": "SSC963P1",
+   "ad": "Seiko Prospex Speedtimer Youngtimer SSC965P1 Solar Erkek Kol Saati",
+   "model": "SSC965P1",
    "tur": "saat",
    "ozellik": [
     "Solar"
@@ -32078,11 +32099,11 @@
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-ssc963p1",
-   "kaynak_resim": "https://www.safirsaat.com/idea/np/45/myassets/products/451/seiko-prospex-speedtimer-youngtimer-ssc963p1-solar-erkek-kol-saati_min.jpg?revision=1794078737",
+   "url": "https://www.safirsaat.com/urun/seiko-ssc965p1",
+   "kaynak_resim": "https://www.safirsaat.com/idea/np/45/myassets/products/452/seiko-prospex-speedtimer-youngtimer-ssc965p1-solar-erkek-kol-saati_min.jpg?revision=1794078900",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
-   "resim": "https://www.safirsaat.com/idea/np/45/myassets/products/451/seiko-prospex-speedtimer-youngtimer-ssc963p1-solar-erkek-kol-saati.jpg?revision=1794078737"
+   "resim": "https://www.safirsaat.com/idea/np/45/myassets/products/452/seiko-prospex-speedtimer-youngtimer-ssc965p1-solar-erkek-kol-saati.jpg?revision=1794078900"
   },
   {
    "id": "8554434d7431",
@@ -32184,26 +32205,25 @@
    "resim": "https://saatlife.tsoftstatic.com/srpl11k-160308-31-K.webp"
   },
   {
-   "id": "7a3059434151",
+   "id": "0496627e8bfa",
    "marka": "Seiko",
-   "ad": "Seiko Presage Cocktail Time Gmt HCB005J1 Otomatik Erkek Kol Saati",
-   "model": "HCB005J1",
+   "ad": "Seiko Prospex Speedtimer Youngtimer SSC963P1 Solar Erkek Kol Saati",
+   "model": "SSC963P1",
    "tur": "saat",
    "ozellik": [
-    "Otomatik",
-    "GMT"
+    "Solar"
    ],
    "cins": "Erkek",
-   "fiyat": 53195.0,
+   "fiyat": 54295.0,
    "eski": null,
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-presage-cocktail-time-gmt-hcb005j1-otomatik-erkek-kol-saati",
-   "kaynak_resim": "https://www.safirsaat.com/dosya/japan-logo.jpg",
+   "url": "https://www.safirsaat.com/urun/seiko-ssc963p1",
+   "kaynak_resim": "https://www.safirsaat.com/idea/np/45/myassets/products/451/seiko-prospex-speedtimer-youngtimer-ssc963p1-solar-erkek-kol-saati_min.jpg?revision=1794078737",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
-   "resim": "https://www.safirsaat.com/dosya/japan-logo.jpg"
+   "resim": "https://www.safirsaat.com/idea/np/45/myassets/products/451/seiko-prospex-speedtimer-youngtimer-ssc963p1-solar-erkek-kol-saati.jpg?revision=1794078737"
   },
   {
    "id": "2441ebbf229d",
@@ -32307,19 +32327,22 @@
    "resim": "https://saatlife.tsoftstatic.com/srpf77k1-167037-30-K.webp"
   },
   {
-   "id": "b83bb1f812dd",
+   "id": "7a3059434151",
    "marka": "Seiko",
-   "ad": "Seiko Lukia Grow SSWA002J Pilli Kadın Kol Saati",
-   "model": "SSWA002J",
+   "ad": "Seiko Presage Cocktail Time Gmt HCB005J1 Otomatik Erkek Kol Saati",
+   "model": "HCB005J1",
    "tur": "saat",
-   "ozellik": [],
-   "cins": "Kadın",
-   "fiyat": 52295.0,
+   "ozellik": [
+    "Otomatik",
+    "GMT"
+   ],
+   "cins": "Erkek",
+   "fiyat": 53195.0,
    "eski": null,
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-lukia-grow-sswa002j-pilli-kadin-kol-saati",
+   "url": "https://www.safirsaat.com/urun/seiko-presage-cocktail-time-gmt-hcb005j1-otomatik-erkek-kol-saati",
    "kaynak_resim": "https://www.safirsaat.com/dosya/japan-logo.jpg",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
@@ -32425,22 +32448,19 @@
    "resim": "https://saatlife.tsoftstatic.com/srz532p-166745-31-K.webp"
   },
   {
-   "id": "e181e2109a9c",
+   "id": "b83bb1f812dd",
    "marka": "Seiko",
-   "ad": "Seiko Presage Cocktail Time Gmt (Daiquiri) HCB004J1 Otomatik Erkek Kol Saati",
-   "model": "HCB004J1",
+   "ad": "Seiko Lukia Grow SSWA002J Pilli Kadın Kol Saati",
+   "model": "SSWA002J",
    "tur": "saat",
-   "ozellik": [
-    "Otomatik",
-    "GMT"
-   ],
-   "cins": "Erkek",
-   "fiyat": 50995.0,
+   "ozellik": [],
+   "cins": "Kadın",
+   "fiyat": 52295.0,
    "eski": null,
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-presage-cocktail-time-gmt-daiquiri-hcb004j1-otomatik-erkek-kol-saati",
+   "url": "https://www.safirsaat.com/urun/seiko-lukia-grow-sswa002j-pilli-kadin-kol-saati",
    "kaynak_resim": "https://www.safirsaat.com/dosya/japan-logo.jpg",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
@@ -32542,19 +32562,22 @@
    "resim": "https://saatlife.tsoftstatic.com/sne595p1-169933-31-K.webp"
   },
   {
-   "id": "38b1f69e37b3",
+   "id": "e181e2109a9c",
    "marka": "Seiko",
-   "ad": "Seiko Lukia Grow SSWA001J Pilli Kadın Kol Saati",
-   "model": "SSWA001J",
+   "ad": "Seiko Presage Cocktail Time Gmt (Daiquiri) HCB004J1 Otomatik Erkek Kol Saati",
+   "model": "HCB004J1",
    "tur": "saat",
-   "ozellik": [],
-   "cins": "Kadın",
-   "fiyat": 49995.0,
+   "ozellik": [
+    "Otomatik",
+    "GMT"
+   ],
+   "cins": "Erkek",
+   "fiyat": 50995.0,
    "eski": null,
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-lukia-grow-sswa001j-pilli-kadin-kol-saati",
+   "url": "https://www.safirsaat.com/urun/seiko-presage-cocktail-time-gmt-daiquiri-hcb004j1-otomatik-erkek-kol-saati",
    "kaynak_resim": "https://www.safirsaat.com/dosya/japan-logo.jpg",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
@@ -32639,21 +32662,19 @@
    "resim": "https://saatlife.tsoftstatic.com/srz537p1-166750-31-K.webp"
   },
   {
-   "id": "c870a920cc68",
+   "id": "38b1f69e37b3",
    "marka": "Seiko",
-   "ad": "Seiko Presage Style 60'S SRPL73J1 Otomatik Erkek Kol Saati",
-   "model": "SRPL73J1",
+   "ad": "Seiko Lukia Grow SSWA001J Pilli Kadın Kol Saati",
+   "model": "SSWA001J",
    "tur": "saat",
-   "ozellik": [
-    "Otomatik"
-   ],
-   "cins": "Erkek",
-   "fiyat": 47295.0,
+   "ozellik": [],
+   "cins": "Kadın",
+   "fiyat": 49995.0,
    "eski": null,
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-srpl73j1",
+   "url": "https://www.safirsaat.com/urun/seiko-lukia-grow-sswa001j-pilli-kadin-kol-saati",
    "kaynak_resim": "https://www.safirsaat.com/dosya/japan-logo.jpg",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
@@ -32738,22 +32759,21 @@
    "resim": "https://saatlife.tsoftstatic.com/srph75k-167022-30-K.webp"
   },
   {
-   "id": "1a8aec3e0bb3",
+   "id": "c870a920cc68",
    "marka": "Seiko",
-   "ad": "Seiko Presage Cocktail Time GMT SSK037J1 Otomatik Erkek Kol Saati",
-   "model": "SSK037J1",
+   "ad": "Seiko Presage Style 60'S SRPL73J1 Otomatik Erkek Kol Saati",
+   "model": "SRPL73J1",
    "tur": "saat",
    "ozellik": [
-    "Otomatik",
-    "GMT"
+    "Otomatik"
    ],
    "cins": "Erkek",
-   "fiyat": 46595.0,
+   "fiyat": 47295.0,
    "eski": null,
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-ssk037j1",
+   "url": "https://www.safirsaat.com/urun/seiko-srpl73j1",
    "kaynak_resim": "https://www.safirsaat.com/dosya/japan-logo.jpg",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
@@ -32838,10 +32858,10 @@
    "resim": "https://saatlife.tsoftstatic.com/srz535p-166747-31-K.webp"
   },
   {
-   "id": "5ed467d8a2c7",
+   "id": "1a8aec3e0bb3",
    "marka": "Seiko",
-   "ad": "Seiko Presage Cocktail Time GMT SSK049J1 Otomatik Erkek Kol Saati",
-   "model": "SSK049J1",
+   "ad": "Seiko Presage Cocktail Time GMT SSK037J1 Otomatik Erkek Kol Saati",
+   "model": "SSK037J1",
    "tur": "saat",
    "ozellik": [
     "Otomatik",
@@ -32853,7 +32873,7 @@
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-ssk049j1",
+   "url": "https://www.safirsaat.com/urun/seiko-ssk037j1",
    "kaynak_resim": "https://www.safirsaat.com/dosya/japan-logo.jpg",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
@@ -32936,25 +32956,26 @@
    "resim": "https://saatlife.tsoftstatic.com/ssa405j-166468-30-K.webp"
   },
   {
-   "id": "3fe49418835a",
+   "id": "5ed467d8a2c7",
    "marka": "Seiko",
-   "ad": "Seiko Prospex Save The Ocean Samurai Special Edition SRPE33K1 Otomatik Erkek Kol Saati",
-   "model": "SRPE33K1",
+   "ad": "Seiko Presage Cocktail Time GMT SSK049J1 Otomatik Erkek Kol Saati",
+   "model": "SSK049J1",
    "tur": "saat",
    "ozellik": [
-    "Otomatik"
+    "Otomatik",
+    "GMT"
    ],
    "cins": "Erkek",
-   "fiyat": 45995.0,
+   "fiyat": 46595.0,
    "eski": null,
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-srpe33k1",
-   "kaynak_resim": "https://www.safirsaat.com/idea/np/45/myassets/products/337/seiko-prospex-save-the-ocean-samurai-special-edition-srpe33k1-otomatik-erkek-kol-saati_min.jpg?revision=1794077674",
+   "url": "https://www.safirsaat.com/urun/seiko-ssk049j1",
+   "kaynak_resim": "https://www.safirsaat.com/dosya/japan-logo.jpg",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
-   "resim": "https://www.safirsaat.com/idea/np/45/myassets/products/337/seiko-prospex-save-the-ocean-samurai-special-edition-srpe33k1-otomatik-erkek-kol-saati.jpg?revision=1794077674"
+   "resim": "https://www.safirsaat.com/dosya/japan-logo.jpg"
   },
   {
    "id": "799db3e864a2",
@@ -33035,25 +33056,25 @@
    "resim": "https://saatlife.tsoftstatic.com/srpk15j-164100-31-K.webp"
   },
   {
-   "id": "dcf77dedbf37",
+   "id": "3fe49418835a",
    "marka": "Seiko",
-   "ad": "Seiko Presage Cocktail Time (Mockingbird) - Power Reserve - SSA459J1 Otomatik Erkek Kol Saati",
-   "model": "SSA459J1",
+   "ad": "Seiko Prospex Save The Ocean Samurai Special Edition SRPE33K1 Otomatik Erkek Kol Saati",
+   "model": "SRPE33K1",
    "tur": "saat",
    "ozellik": [
     "Otomatik"
    ],
    "cins": "Erkek",
-   "fiyat": 45495.0,
+   "fiyat": 45995.0,
    "eski": null,
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-ssa459j1",
-   "kaynak_resim": "https://www.safirsaat.com/dosya/japan-logo.jpg",
+   "url": "https://www.safirsaat.com/urun/seiko-srpe33k1",
+   "kaynak_resim": "https://www.safirsaat.com/idea/np/45/myassets/products/337/seiko-prospex-save-the-ocean-samurai-special-edition-srpe33k1-otomatik-erkek-kol-saati_min.jpg?revision=1794077674",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
-   "resim": "https://www.safirsaat.com/dosya/japan-logo.jpg"
+   "resim": "https://www.safirsaat.com/idea/np/45/myassets/products/337/seiko-prospex-save-the-ocean-samurai-special-edition-srpe33k1-otomatik-erkek-kol-saati.jpg?revision=1794077674"
   },
   {
    "id": "1fb29abe2065",
@@ -33134,25 +33155,25 @@
    "resim": "https://saatlife.tsoftstatic.com/srpe43j-166576-30-K.webp"
   },
   {
-   "id": "14f170c7f62b",
+   "id": "dcf77dedbf37",
    "marka": "Seiko",
-   "ad": "Seiko Prospex Samurai Divers SRPL11K1 Otomatik Erkek Kol Saati",
-   "model": "SRPL11K1",
+   "ad": "Seiko Presage Cocktail Time (Mockingbird) - Power Reserve - SSA459J1 Otomatik Erkek Kol Saati",
+   "model": "SSA459J1",
    "tur": "saat",
    "ozellik": [
     "Otomatik"
    ],
    "cins": "Erkek",
-   "fiyat": 44295.0,
+   "fiyat": 45495.0,
    "eski": null,
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-srpl11k1",
-   "kaynak_resim": "https://www.safirsaat.com/idea/np/45/myassets/products/384/seiko-prospex-samurai-divers-srpl11k1-otomatik-erkek-kol-saati_min.jpg?revision=1794087284",
+   "url": "https://www.safirsaat.com/urun/seiko-ssa459j1",
+   "kaynak_resim": "https://www.safirsaat.com/dosya/japan-logo.jpg",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
-   "resim": "https://www.safirsaat.com/idea/np/45/myassets/products/384/seiko-prospex-samurai-divers-srpl11k1-otomatik-erkek-kol-saati.jpg?revision=1794087284"
+   "resim": "https://www.safirsaat.com/dosya/japan-logo.jpg"
   },
   {
    "id": "686ab2393893",
@@ -33233,25 +33254,25 @@
    "resim": "https://saatlife.tsoftstatic.com/ssb453p-166622-31-K.webp"
   },
   {
-   "id": "a69391d76876",
+   "id": "14f170c7f62b",
    "marka": "Seiko",
-   "ad": "Seiko Prospex King Samurai ''Save The Ocean'' Special Edition SRPF79K1 Otomatik Erkek Kol Saati",
-   "model": "SRPF79K1",
+   "ad": "Seiko Prospex Samurai Divers SRPL11K1 Otomatik Erkek Kol Saati",
+   "model": "SRPL11K1",
    "tur": "saat",
    "ozellik": [
     "Otomatik"
    ],
    "cins": "Erkek",
-   "fiyat": 43895.0,
+   "fiyat": 44295.0,
    "eski": null,
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-srpf79k1",
-   "kaynak_resim": "https://www.safirsaat.com/idea/np/45/myassets/products/349/seiko-prospex-king-samurai-save-the-ocean-special-edition-srpf79k1-otomatik-erkek-kol-saati_min.png?revision=1794128056",
+   "url": "https://www.safirsaat.com/urun/seiko-srpl11k1",
+   "kaynak_resim": "https://www.safirsaat.com/idea/np/45/myassets/products/384/seiko-prospex-samurai-divers-srpl11k1-otomatik-erkek-kol-saati_min.jpg?revision=1794087284",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
-   "resim": "https://www.safirsaat.com/idea/np/45/myassets/products/349/seiko-prospex-king-samurai-save-the-ocean-special-edition-srpf79k1-otomatik-erkek-kol-saati.png?revision=1794128056"
+   "resim": "https://www.safirsaat.com/idea/np/45/myassets/products/384/seiko-prospex-samurai-divers-srpl11k1-otomatik-erkek-kol-saati.jpg?revision=1794087284"
   },
   {
    "id": "3a20a53bafc6",
@@ -33332,25 +33353,25 @@
    "resim": "https://saatlife.tsoftstatic.com/ssb445p-166598-31-K.webp"
   },
   {
-   "id": "be2b47943078",
+   "id": "a69391d76876",
    "marka": "Seiko",
-   "ad": "Seiko Presage Cocktail Time ''Blue Moon'' Power Reserve SSA347J1 Otomatik Erkek Kol Saati",
-   "model": "SSA347J1",
+   "ad": "Seiko Prospex King Samurai ''Save The Ocean'' Special Edition SRPF79K1 Otomatik Erkek Kol Saati",
+   "model": "SRPF79K1",
    "tur": "saat",
    "ozellik": [
     "Otomatik"
    ],
    "cins": "Erkek",
-   "fiyat": 40895.0,
+   "fiyat": 43895.0,
    "eski": null,
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-ssa347j1",
-   "kaynak_resim": "https://www.safirsaat.com/dosya/japan-logo.jpg",
+   "url": "https://www.safirsaat.com/urun/seiko-srpf79k1",
+   "kaynak_resim": "https://www.safirsaat.com/idea/np/45/myassets/products/349/seiko-prospex-king-samurai-save-the-ocean-special-edition-srpf79k1-otomatik-erkek-kol-saati_min.png?revision=1794128056",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
-   "resim": "https://www.safirsaat.com/dosya/japan-logo.jpg"
+   "resim": "https://www.safirsaat.com/idea/np/45/myassets/products/349/seiko-prospex-king-samurai-save-the-ocean-special-edition-srpf79k1-otomatik-erkek-kol-saati.png?revision=1794128056"
   },
   {
    "id": "217d1eedb07c",
@@ -33431,21 +33452,21 @@
    "resim": "https://saatlife.tsoftstatic.com/ssb417p-166537-30-K.webp"
   },
   {
-   "id": "70f7c61b35b4",
+   "id": "be2b47943078",
    "marka": "Seiko",
-   "ad": "Seiko Presage (Skydiving / Cocktail Time) - Power Reserve - SSA343J1 Otomatik Erkek Kol Saati",
-   "model": "SSA343J1",
+   "ad": "Seiko Presage Cocktail Time ''Blue Moon'' Power Reserve SSA347J1 Otomatik Erkek Kol Saati",
+   "model": "SSA347J1",
    "tur": "saat",
    "ozellik": [
     "Otomatik"
    ],
    "cins": "Erkek",
-   "fiyat": 40195.0,
+   "fiyat": 40895.0,
    "eski": null,
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-ssa343j1",
+   "url": "https://www.safirsaat.com/urun/seiko-ssa347j1",
    "kaynak_resim": "https://www.safirsaat.com/dosya/japan-logo.jpg",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
@@ -33530,23 +33551,25 @@
    "resim": "https://saatlife.tsoftstatic.com/swr091p1-159295-31-K.webp"
   },
   {
-   "id": "82e47edc91e3",
+   "id": "70f7c61b35b4",
    "marka": "Seiko",
-   "ad": "Seiko Essentials SRZ532P1 Pilli Kadın Kol Saati",
-   "model": "SRZ532P1",
+   "ad": "Seiko Presage (Skydiving / Cocktail Time) - Power Reserve - SSA343J1 Otomatik Erkek Kol Saati",
+   "model": "SSA343J1",
    "tur": "saat",
-   "ozellik": [],
-   "cins": "Kadın",
-   "fiyat": 38895.0,
+   "ozellik": [
+    "Otomatik"
+   ],
+   "cins": "Erkek",
+   "fiyat": 40195.0,
    "eski": null,
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-srz532p1",
-   "kaynak_resim": "https://www.safirsaat.com/idea/np/45/myassets/products/400/seiko-essentials-srz532p1-pilli-kadin-kol-saati_min.png?revision=1794086857",
+   "url": "https://www.safirsaat.com/urun/seiko-ssa343j1",
+   "kaynak_resim": "https://www.safirsaat.com/dosya/japan-logo.jpg",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
-   "resim": "https://www.safirsaat.com/idea/np/45/myassets/products/400/seiko-essentials-srz532p1-pilli-kadin-kol-saati.png?revision=1794086857"
+   "resim": "https://www.safirsaat.com/dosya/japan-logo.jpg"
   },
   {
    "id": "de473c073282",
@@ -33627,23 +33650,23 @@
    "resim": "https://saatlife.tsoftstatic.com/srph92k-171122-30-K.webp"
   },
   {
-   "id": "edb63fbc1a64",
+   "id": "82e47edc91e3",
    "marka": "Seiko",
-   "ad": "Seiko Essentials SUR582P1 Pilli Kadın Kol Saati",
-   "model": "SUR582P1",
+   "ad": "Seiko Essentials SRZ532P1 Pilli Kadın Kol Saati",
+   "model": "SRZ532P1",
    "tur": "saat",
    "ozellik": [],
    "cins": "Kadın",
-   "fiyat": 38595.0,
+   "fiyat": 38895.0,
    "eski": null,
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-sur582p1",
-   "kaynak_resim": "https://www.safirsaat.com/idea/np/45/myassets/products/506/seiko-essentials-sur582p1-pilli-kadin-kol-saati_min.jpg?revision=1794087316",
+   "url": "https://www.safirsaat.com/urun/seiko-srz532p1",
+   "kaynak_resim": "https://www.safirsaat.com/idea/np/45/myassets/products/400/seiko-essentials-srz532p1-pilli-kadin-kol-saati_min.png?revision=1794086857",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
-   "resim": "https://www.safirsaat.com/idea/np/45/myassets/products/506/seiko-essentials-sur582p1-pilli-kadin-kol-saati.jpg?revision=1794087316"
+   "resim": "https://www.safirsaat.com/idea/np/45/myassets/products/400/seiko-essentials-srz532p1-pilli-kadin-kol-saati.png?revision=1794086857"
   },
   {
    "id": "15e6fedfdfc6",
@@ -33724,23 +33747,23 @@
    "resim": "https://saatlife.tsoftstatic.com/sur562p1-166791-31-K.webp"
   },
   {
-   "id": "aa4fb7bf5f27",
+   "id": "edb63fbc1a64",
    "marka": "Seiko",
-   "ad": "Seiko Lukia Happy SSWA016J Pilli Kadın Kol Saati",
-   "model": "SSWA016J",
+   "ad": "Seiko Essentials SUR582P1 Pilli Kadın Kol Saati",
+   "model": "SUR582P1",
    "tur": "saat",
    "ozellik": [],
    "cins": "Kadın",
-   "fiyat": 36395.0,
+   "fiyat": 38595.0,
    "eski": null,
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-lukia-happy-sswa016j-pilli-kadin-kol-saati",
-   "kaynak_resim": "https://www.safirsaat.com/dosya/japan-logo.jpg",
+   "url": "https://www.safirsaat.com/urun/seiko-sur582p1",
+   "kaynak_resim": "https://www.safirsaat.com/idea/np/45/myassets/products/506/seiko-essentials-sur582p1-pilli-kadin-kol-saati_min.jpg?revision=1794087316",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
-   "resim": "https://www.safirsaat.com/dosya/japan-logo.jpg"
+   "resim": "https://www.safirsaat.com/idea/np/45/myassets/products/506/seiko-essentials-sur582p1-pilli-kadin-kol-saati.jpg?revision=1794087316"
   },
   {
    "id": "3bf935072a8f",
@@ -33803,10 +33826,10 @@
    "resim": "https://saatlife.tsoftstatic.com/sur540p-166760-31-K.webp"
   },
   {
-   "id": "c7956efab597",
+   "id": "aa4fb7bf5f27",
    "marka": "Seiko",
-   "ad": "Seiko Lukia Grow SSWA008J Pilli Kadın Kol Saati",
-   "model": "SSWA008J",
+   "ad": "Seiko Lukia Happy SSWA016J Pilli Kadın Kol Saati",
+   "model": "SSWA016J",
    "tur": "saat",
    "ozellik": [],
    "cins": "Kadın",
@@ -33815,7 +33838,7 @@
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-lukia-grow-sswa008j-pilli-kadin-kol-saati",
+   "url": "https://www.safirsaat.com/urun/seiko-lukia-happy-sswa016j-pilli-kadin-kol-saati",
    "kaynak_resim": "https://www.safirsaat.com/dosya/japan-logo.jpg",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
@@ -33879,10 +33902,10 @@
    "resim": "https://saatlife.tsoftstatic.com/sur382p-166367-30-K.webp"
   },
   {
-   "id": "7c87ca99421a",
+   "id": "c7956efab597",
    "marka": "Seiko",
-   "ad": "Seiko Essentials SUR579P1 Pilli Kadın Kol Saati",
-   "model": "SUR579P1",
+   "ad": "Seiko Lukia Grow SSWA008J Pilli Kadın Kol Saati",
+   "model": "SSWA008J",
    "tur": "saat",
    "ozellik": [],
    "cins": "Kadın",
@@ -33891,11 +33914,11 @@
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-sur579p1",
-   "kaynak_resim": "https://www.safirsaat.com/idea/np/45/myassets/products/507/seiko-essentials-sur579p1-pilli-kadin-kol-saati_min.jpg?revision=1794087441",
+   "url": "https://www.safirsaat.com/urun/seiko-lukia-grow-sswa008j-pilli-kadin-kol-saati",
+   "kaynak_resim": "https://www.safirsaat.com/dosya/japan-logo.jpg",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
-   "resim": "https://www.safirsaat.com/idea/np/45/myassets/products/507/seiko-essentials-sur579p1-pilli-kadin-kol-saati.jpg?revision=1794087441"
+   "resim": "https://www.safirsaat.com/dosya/japan-logo.jpg"
   },
   {
    "id": "32f268931b0e",
@@ -33955,25 +33978,23 @@
    "resim": "https://saatlife.tsoftstatic.com/ssb413p-166517-30-K.webp"
   },
   {
-   "id": "d058bc1dbdc0",
+   "id": "7c87ca99421a",
    "marka": "Seiko",
-   "ad": "Seiko Prospex Samurai SRPF03K1 Otomatik Erkek Kol Saati",
-   "model": "SRPF03K1",
+   "ad": "Seiko Essentials SUR579P1 Pilli Kadın Kol Saati",
+   "model": "SUR579P1",
    "tur": "saat",
-   "ozellik": [
-    "Otomatik"
-   ],
-   "cins": "Erkek",
+   "ozellik": [],
+   "cins": "Kadın",
    "fiyat": 36395.0,
    "eski": null,
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-srpf03k1",
-   "kaynak_resim": "https://www.safirsaat.com/idea/np/45/myassets/products/348/seiko-prospex-samurai-srpf03k1-otomatik-erkek-kol-saati_min.jpg?revision=1794076795",
+   "url": "https://www.safirsaat.com/urun/seiko-sur579p1",
+   "kaynak_resim": "https://www.safirsaat.com/idea/np/45/myassets/products/507/seiko-essentials-sur579p1-pilli-kadin-kol-saati_min.jpg?revision=1794087441",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
-   "resim": "https://www.safirsaat.com/idea/np/45/myassets/products/348/seiko-prospex-samurai-srpf03k1-otomatik-erkek-kol-saati.jpg?revision=1794076795"
+   "resim": "https://www.safirsaat.com/idea/np/45/myassets/products/507/seiko-essentials-sur579p1-pilli-kadin-kol-saati.jpg?revision=1794087441"
   },
   {
    "id": "cff19211b4d3",
@@ -34038,23 +34059,25 @@
    "resim": "https://saatlife.tsoftstatic.com/ssb449p-166606-31-K.webp"
   },
   {
-   "id": "d3b94874e0df",
+   "id": "d058bc1dbdc0",
    "marka": "Seiko",
-   "ad": "Seiko Lukia Grow SSWA006J Pilli Kadın Kol Saati",
-   "model": "SSWA006J",
+   "ad": "Seiko Prospex Samurai SRPF03K1 Otomatik Erkek Kol Saati",
+   "model": "SRPF03K1",
    "tur": "saat",
-   "ozellik": [],
-   "cins": "Kadın",
-   "fiyat": 35695.0,
+   "ozellik": [
+    "Otomatik"
+   ],
+   "cins": "Erkek",
+   "fiyat": 36395.0,
    "eski": null,
    "indirim": 0,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/seiko-lukia-grow-sswa006j-pilli-kadin-kol-saati",
-   "kaynak_resim": "https://www.safirsaat.com/dosya/japan-logo.jpg",
+   "url": "https://www.safirsaat.com/urun/seiko-srpf03k1",
+   "kaynak_resim": "https://www.safirsaat.com/idea/np/45/myassets/products/348/seiko-prospex-samurai-srpf03k1-otomatik-erkek-kol-saati_min.jpg?revision=1794076795",
    "kaynak": "https://www.safirsaat.com/kategori/seiko",
    "stok": true,
-   "resim": "https://www.safirsaat.com/dosya/japan-logo.jpg"
+   "resim": "https://www.safirsaat.com/idea/np/45/myassets/products/348/seiko-prospex-samurai-srpf03k1-otomatik-erkek-kol-saati.jpg?revision=1794076795"
   },
   {
    "id": "7e8ec5d82546",
@@ -34238,6 +34261,25 @@
    "resim": "https://be.edipsaat.com/media/catalog/product/cache/34e5c7d0782f54562d19a9a577645e65/g/m/gmw-bz5000gd-9dr_1_.jpg"
   },
   {
+   "id": "bdb2425befe9",
+   "marka": "Casio",
+   "ad": "Casio EF-539D-1A2VUDF Erkek Kol Saati",
+   "model": "EF-539D-1A2VUDF",
+   "tur": "saat",
+   "ozellik": [],
+   "cins": "Erkek",
+   "fiyat": 15639.0,
+   "eski": null,
+   "indirim": 0,
+   "satici": "Bisaat",
+   "site": "bisaat.com",
+   "url": "https://bisaat.com/casio-ef-539d-1a2vudf-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/13/casio-ef-539d-1a2vudf-erkek-kol-saati-60965.jpg",
+   "kaynak": "https://www.bisaat.com/casio-erkek-kol-saatleri",
+   "stok": true,
+   "resim": "https://cdn.bisaat.com/img/t/13/casio-ef-539d-1a2vudf-erkek-kol-saati-60965.jpg"
+  },
+  {
    "id": "f3524d6eb629",
    "marka": "Casio",
    "ad": "EFR-552D-1AVUDF",
@@ -34274,25 +34316,6 @@
    "kaynak": "https://kuzeysaat.com/casio",
    "stok": true,
    "resim": "https://static.ticimax.cloud/52176/Uploads/UrunResimleri/buyuk/casio-edifice-efv-540d-1avudf-erkek-ko-f083-4.png"
-  },
-  {
-   "id": "b3e2b29d9f2e",
-   "marka": "Casio",
-   "ad": "Casio LTP-V006GL-9BUDF Kadın Kol Saati",
-   "model": "LTP-V006GL-9BUDF",
-   "tur": "saat",
-   "ozellik": [],
-   "cins": "Kadın",
-   "fiyat": 3019.0,
-   "eski": null,
-   "indirim": 0,
-   "satici": "Bisaat",
-   "site": "bisaat.com",
-   "url": "https://bisaat.com/casio-ltp-v006gl-9budf-kadin-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/14/casio-ltp-v006gl-9budf-kadin-kol-saati-69084.jpg",
-   "kaynak": "https://www.bisaat.com/casio-erkek-kol-saatleri",
-   "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/14/casio-ltp-v006gl-9budf-kadin-kol-saati-69084.jpg"
   },
   {
    "id": "ee33f61deecc",
@@ -34393,23 +34416,23 @@
    "resim": "https://cdn.demircloud.com/products/400/AE-1700H-1A2VDF.jpg"
   },
   {
-   "id": "241ec85c8ff9",
+   "id": "5c4987f22b1b",
    "marka": "Casio",
-   "ad": "Casio CMK-100TD-1ADR Kol Saati",
-   "model": "CMK-100TD-1ADR",
+   "ad": "Casio GST-W1000D-1ADR Kol Saati",
+   "model": "GST-W1000D-1ADR",
    "tur": "saat",
    "ozellik": [],
    "cins": "",
-   "fiyat": 28139.0,
+   "fiyat": 44409.0,
    "eski": null,
    "indirim": 0,
    "satici": "Ersa Saat",
    "site": "ersasaat.com.tr",
-   "url": "https://www.ersasaat.com.tr/casio-standart-cmk-100td-1adr-kol-saati-d36",
-   "kaynak_resim": "https://cdn.demircloud.com/products/400/CMK-100TD-1ADR.jpg",
+   "url": "https://www.ersasaat.com.tr/g-shock-g-steel-gst-w1000d-1adr-kol-saati-d36",
+   "kaynak_resim": "https://cdn.demircloud.com/products/400/GST-W1000D-1ADR.jpg",
    "kaynak": "https://www.ersasaat.com.tr/casio-saat",
    "stok": true,
-   "resim": "https://cdn.demircloud.com/products/400/CMK-100TD-1ADR.jpg"
+   "resim": "https://cdn.demircloud.com/products/400/GST-W1000D-1ADR.jpg"
   },
   {
    "id": "6fe435de5e17",
@@ -34429,6 +34452,25 @@
    "kaynak": "https://www.edipsaat.com/markalar/casio",
    "stok": true,
    "resim": "https://be.edipsaat.com/media/catalog/product/cache/34e5c7d0782f54562d19a9a577645e65/g/m/gmw-bz5000d-1dr_1_.jpg"
+  },
+  {
+   "id": "0324f4b14f79",
+   "marka": "Casio",
+   "ad": "Casio MTP-V300G-7AUDF Erkek Kol Saati",
+   "model": "MTP-V300G-7AUDF",
+   "tur": "saat",
+   "ozellik": [],
+   "cins": "Erkek",
+   "fiyat": 6939.0,
+   "eski": null,
+   "indirim": 0,
+   "satici": "Bisaat",
+   "site": "bisaat.com",
+   "url": "https://bisaat.com/casio-mtp-v300g-7audf-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/13/casio-mtp-v300g-7audf-erkek-kol-saati-61040.jpg",
+   "kaynak": "https://www.bisaat.com/casio-erkek-kol-saatleri",
+   "stok": true,
+   "resim": "https://cdn.bisaat.com/img/t/13/casio-mtp-v300g-7audf-erkek-kol-saati-61040.jpg"
   },
   {
    "id": "c7da7cf2ebde",
@@ -34467,25 +34509,6 @@
    "kaynak": "https://kuzeysaat.com/casio",
    "stok": true,
    "resim": "https://static.ticimax.cloud/52176/Uploads/UrunResimleri/buyuk/casio-edifice-efr-526d-1avudf-erkek-ko-7e99e1.png"
-  },
-  {
-   "id": "5a5bc2ef67d8",
-   "marka": "Casio",
-   "ad": "Casio LTP-1094Q-7B1RDF Kadın Kol Saati",
-   "model": "LTP-1094Q-7B1RDF",
-   "tur": "saat",
-   "ozellik": [],
-   "cins": "Kadın",
-   "fiyat": 2889.0,
-   "eski": null,
-   "indirim": 0,
-   "satici": "Bisaat",
-   "site": "bisaat.com",
-   "url": "https://bisaat.com/casio-ltp-1094q-7b1rdf-kadin-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/14/casio-ltp-1094q-7b1rdf-kadin-kol-saati-69082.jpg",
-   "kaynak": "https://www.bisaat.com/casio-erkek-kol-saatleri",
-   "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/14/casio-ltp-1094q-7b1rdf-kadin-kol-saati-69082.jpg"
   },
   {
    "id": "06391b962c58",
@@ -34588,23 +34611,23 @@
    "resim": "https://cdn.demircloud.com/products/400/AE-1700H-1BVDF.jpg"
   },
   {
-   "id": "6bfb6dfe0945",
+   "id": "241ec85c8ff9",
    "marka": "Casio",
-   "ad": "Casio CMK-100TC-1ADR Kol Saati",
-   "model": "CMK-100TC-1ADR",
+   "ad": "Casio CMK-100TD-1ADR Kol Saati",
+   "model": "CMK-100TD-1ADR",
    "tur": "saat",
    "ozellik": [],
    "cins": "",
-   "fiyat": 20329.0,
+   "fiyat": 28139.0,
    "eski": null,
    "indirim": 0,
    "satici": "Ersa Saat",
    "site": "ersasaat.com.tr",
-   "url": "https://www.ersasaat.com.tr/casio-standart-cmk-100tc-1adr-kol-saati-d36",
-   "kaynak_resim": "https://cdn.demircloud.com/products/400/CMK-100TC-1ADR.jpg",
+   "url": "https://www.ersasaat.com.tr/casio-standart-cmk-100td-1adr-kol-saati-d36",
+   "kaynak_resim": "https://cdn.demircloud.com/products/400/CMK-100TD-1ADR.jpg",
    "kaynak": "https://www.ersasaat.com.tr/casio-saat",
    "stok": true,
-   "resim": "https://cdn.demircloud.com/products/400/CMK-100TC-1ADR.jpg"
+   "resim": "https://cdn.demircloud.com/products/400/CMK-100TD-1ADR.jpg"
   },
   {
    "id": "c4634043c136",
@@ -34765,23 +34788,23 @@
    "resim": "https://cdn.demircloud.com/products/400/AE-1500WHC-1AVDF.jpg"
   },
   {
-   "id": "23f451280e33",
+   "id": "6bfb6dfe0945",
    "marka": "Casio",
-   "ad": "Casio EFR-539G-3AVUDR Kol Saati",
-   "model": "EFR-539G-3AVUDR",
+   "ad": "Casio CMK-100TC-1ADR Kol Saati",
+   "model": "CMK-100TC-1ADR",
    "tur": "saat",
    "ozellik": [],
    "cins": "",
-   "fiyat": 16918.55,
+   "fiyat": 20329.0,
    "eski": null,
    "indirim": 0,
    "satici": "Ersa Saat",
    "site": "ersasaat.com.tr",
-   "url": "https://www.ersasaat.com.tr/casio-efr-539g-3avudr-saat-d36",
-   "kaynak_resim": "https://cdn.demircloud.com/products/400/EFR-539G-3AVUDR.jpg",
+   "url": "https://www.ersasaat.com.tr/casio-standart-cmk-100tc-1adr-kol-saati-d36",
+   "kaynak_resim": "https://cdn.demircloud.com/products/400/CMK-100TC-1ADR.jpg",
    "kaynak": "https://www.ersasaat.com.tr/casio-saat",
    "stok": true,
-   "resim": "https://cdn.demircloud.com/products/400/EFR-539G-3AVUDR.jpg"
+   "resim": "https://cdn.demircloud.com/products/400/CMK-100TC-1ADR.jpg"
   },
   {
    "id": "12fed02ee6c5",
@@ -35116,23 +35139,23 @@
    "resim": "https://cdn.demircloud.com/products/400/AE-1600H-5AVDF.jpg"
   },
   {
-   "id": "a5fe1cfb82bf",
+   "id": "23f451280e33",
    "marka": "Casio",
-   "ad": "Casio DWE-5600MTM-8DR Kol Saati",
-   "model": "DWE-5600MTM-8DR",
+   "ad": "Casio EFR-539G-3AVUDR Kol Saati",
+   "model": "EFR-539G-3AVUDR",
    "tur": "saat",
    "ozellik": [],
    "cins": "",
-   "fiyat": 16225.05,
+   "fiyat": 16918.55,
    "eski": null,
    "indirim": 0,
    "satici": "Ersa Saat",
    "site": "ersasaat.com.tr",
-   "url": "https://www.ersasaat.com.tr/casio-dwe-5600mtm-8dr-saat-d36",
-   "kaynak_resim": "https://cdn.demircloud.com/products/400/DWE-5600MTM-8DR.jpg",
+   "url": "https://www.ersasaat.com.tr/casio-efr-539g-3avudr-saat-d36",
+   "kaynak_resim": "https://cdn.demircloud.com/products/400/EFR-539G-3AVUDR.jpg",
    "kaynak": "https://www.ersasaat.com.tr/casio-saat",
    "stok": true,
-   "resim": "https://cdn.demircloud.com/products/400/DWE-5600MTM-8DR.jpg"
+   "resim": "https://cdn.demircloud.com/products/400/EFR-539G-3AVUDR.jpg"
   },
   {
    "id": "5b6586b58f4c",
@@ -35290,23 +35313,23 @@
    "resim": "https://cdn.demircloud.com/products/400/AE-1600H-8BVDF.jpg"
   },
   {
-   "id": "e554e40c4fdc",
+   "id": "a5fe1cfb82bf",
    "marka": "Casio",
-   "ad": "Casio GA-2100SSH-4ADR Kol Saati",
-   "model": "GA-2100SSH-4ADR",
+   "ad": "Casio DWE-5600MTM-8DR Kol Saati",
+   "model": "DWE-5600MTM-8DR",
    "tur": "saat",
    "ozellik": [],
    "cins": "",
-   "fiyat": 15999.0,
+   "fiyat": 16225.05,
    "eski": null,
    "indirim": 0,
    "satici": "Ersa Saat",
    "site": "ersasaat.com.tr",
-   "url": "https://www.ersasaat.com.tr/casio-ga-2100ssh-4adr-saat-d36",
-   "kaynak_resim": "https://cdn.demircloud.com/products/400/GA-2100SSH-4ADR.jpg",
+   "url": "https://www.ersasaat.com.tr/casio-dwe-5600mtm-8dr-saat-d36",
+   "kaynak_resim": "https://cdn.demircloud.com/products/400/DWE-5600MTM-8DR.jpg",
    "kaynak": "https://www.ersasaat.com.tr/casio-saat",
    "stok": true,
-   "resim": "https://cdn.demircloud.com/products/400/GA-2100SSH-4ADR.jpg"
+   "resim": "https://cdn.demircloud.com/products/400/DWE-5600MTM-8DR.jpg"
   },
   {
    "id": "79a346d05414",
@@ -35464,23 +35487,23 @@
    "resim": "https://cdn.demircloud.com/products/400/AE-1600HX-3AVDF.jpg"
   },
   {
-   "id": "48a111408c86",
+   "id": "e554e40c4fdc",
    "marka": "Casio",
-   "ad": "Casio GA-B2100CDF-2ADR Kol Saati",
-   "model": "GA-B2100CDF-2ADR",
+   "ad": "Casio GA-2100SSH-4ADR Kol Saati",
+   "model": "GA-2100SSH-4ADR",
    "tur": "saat",
    "ozellik": [],
    "cins": "",
-   "fiyat": 15094.55,
+   "fiyat": 15999.0,
    "eski": null,
    "indirim": 0,
    "satici": "Ersa Saat",
    "site": "ersasaat.com.tr",
-   "url": "https://www.ersasaat.com.tr/casio-ga-b2100cdf-2adr-saat-d36",
-   "kaynak_resim": "https://cdn.demircloud.com/products/400/GA-B2100CDF-2ADR.jpg",
+   "url": "https://www.ersasaat.com.tr/casio-ga-2100ssh-4adr-saat-d36",
+   "kaynak_resim": "https://cdn.demircloud.com/products/400/GA-2100SSH-4ADR.jpg",
    "kaynak": "https://www.ersasaat.com.tr/casio-saat",
    "stok": true,
-   "resim": "https://cdn.demircloud.com/products/400/GA-B2100CDF-2ADR.jpg"
+   "resim": "https://cdn.demircloud.com/products/400/GA-2100SSH-4ADR.jpg"
   },
   {
    "id": "bc01207f61d4",
@@ -35638,23 +35661,23 @@
    "resim": "https://cdn.demircloud.com/products/400/AE-1400WH-1AVDF.jpg"
   },
   {
-   "id": "7465bfacc3c3",
+   "id": "48a111408c86",
    "marka": "Casio",
-   "ad": "Casio DW-6900SSH-1DR Kol Saati",
-   "model": "DW-6900SSH-1DR",
+   "ad": "Casio GA-B2100CDF-2ADR Kol Saati",
+   "model": "GA-B2100CDF-2ADR",
    "tur": "saat",
    "ozellik": [],
    "cins": "",
-   "fiyat": 11859.0,
+   "fiyat": 15094.55,
    "eski": null,
    "indirim": 0,
    "satici": "Ersa Saat",
    "site": "ersasaat.com.tr",
-   "url": "https://www.ersasaat.com.tr/casio-dw-6900ssh-1dr-saat-d36",
-   "kaynak_resim": "https://cdn.demircloud.com/products/400/DW-6900SSH-1DR.jpg",
+   "url": "https://www.ersasaat.com.tr/casio-ga-b2100cdf-2adr-saat-d36",
+   "kaynak_resim": "https://cdn.demircloud.com/products/400/GA-B2100CDF-2ADR.jpg",
    "kaynak": "https://www.ersasaat.com.tr/casio-saat",
    "stok": true,
-   "resim": "https://cdn.demircloud.com/products/400/DW-6900SSH-1DR.jpg"
+   "resim": "https://cdn.demircloud.com/products/400/GA-B2100CDF-2ADR.jpg"
   },
   {
    "id": "fe685f04e509",
@@ -35811,23 +35834,23 @@
    "resim": "https://cdn.demircloud.com/products/400/AE-1200WHB-1BVDF.jpg"
   },
   {
-   "id": "3d5b765f5694",
+   "id": "7465bfacc3c3",
    "marka": "Casio",
-   "ad": "Casio BMS-105D-1ADF Kol Saati",
-   "model": "BMS-105D-1ADF",
+   "ad": "Casio DW-6900SSH-1DR Kol Saati",
+   "model": "DW-6900SSH-1DR",
    "tur": "saat",
    "ozellik": [],
    "cins": "",
-   "fiyat": 11256.55,
+   "fiyat": 11859.0,
    "eski": null,
    "indirim": 0,
    "satici": "Ersa Saat",
    "site": "ersasaat.com.tr",
-   "url": "https://www.ersasaat.com.tr/casio-standart-bms-105d-1adf-kol-saati-d36",
-   "kaynak_resim": "https://cdn.demircloud.com/products/400/BMS-105D-1ADF.jpg",
+   "url": "https://www.ersasaat.com.tr/casio-dw-6900ssh-1dr-saat-d36",
+   "kaynak_resim": "https://cdn.demircloud.com/products/400/DW-6900SSH-1DR.jpg",
    "kaynak": "https://www.ersasaat.com.tr/casio-saat",
    "stok": true,
-   "resim": "https://cdn.demircloud.com/products/400/BMS-105D-1ADF.jpg"
+   "resim": "https://cdn.demircloud.com/products/400/DW-6900SSH-1DR.jpg"
   },
   {
    "id": "9acc5a4ef6ab",
@@ -35985,23 +36008,23 @@
    "resim": "https://cdn.demircloud.com/products/400/AE-1200WHB-3BVDF.jpg"
   },
   {
-   "id": "69a88b960663",
+   "id": "3d5b765f5694",
    "marka": "Casio",
-   "ad": "Casio DW-5600SSH-4DR Kol Saati",
-   "model": "DW-5600SSH-4DR",
+   "ad": "Casio BMS-105D-1ADF Kol Saati",
+   "model": "BMS-105D-1ADF",
    "tur": "saat",
    "ozellik": [],
    "cins": "",
-   "fiyat": 11149.0,
+   "fiyat": 11256.55,
    "eski": null,
    "indirim": 0,
    "satici": "Ersa Saat",
    "site": "ersasaat.com.tr",
-   "url": "https://www.ersasaat.com.tr/casio-dw-5600ssh-4dr-saat-d36",
-   "kaynak_resim": "https://cdn.demircloud.com/products/400/DW-5600SSH-4DR.jpg",
+   "url": "https://www.ersasaat.com.tr/casio-standart-bms-105d-1adf-kol-saati-d36",
+   "kaynak_resim": "https://cdn.demircloud.com/products/400/BMS-105D-1ADF.jpg",
    "kaynak": "https://www.ersasaat.com.tr/casio-saat",
    "stok": true,
-   "resim": "https://cdn.demircloud.com/products/400/DW-5600SSH-4DR.jpg"
+   "resim": "https://cdn.demircloud.com/products/400/BMS-105D-1ADF.jpg"
   },
   {
    "id": "edaf03cbd3f5",
@@ -36160,23 +36183,23 @@
    "resim": "https://cdn.demircloud.com/products/400/AE-1500WH-1AVDF.jpg"
   },
   {
-   "id": "95693befad34",
+   "id": "69a88b960663",
    "marka": "Casio",
-   "ad": "Casio LA680WEMG-9ADF Kol Saati",
-   "model": "LA680WEMG-9ADF",
+   "ad": "Casio DW-5600SSH-4DR Kol Saati",
+   "model": "DW-5600SSH-4DR",
    "tur": "saat",
    "ozellik": [],
    "cins": "",
-   "fiyat": 9014.55,
+   "fiyat": 11149.0,
    "eski": null,
    "indirim": 0,
    "satici": "Ersa Saat",
    "site": "ersasaat.com.tr",
-   "url": "https://www.ersasaat.com.tr/casio-la680wemg-9adf-saat-d36",
-   "kaynak_resim": "https://cdn.demircloud.com/products/400/LA680WEMG-9ADF.jpg",
+   "url": "https://www.ersasaat.com.tr/casio-dw-5600ssh-4dr-saat-d36",
+   "kaynak_resim": "https://cdn.demircloud.com/products/400/DW-5600SSH-4DR.jpg",
    "kaynak": "https://www.ersasaat.com.tr/casio-saat",
    "stok": true,
-   "resim": "https://cdn.demircloud.com/products/400/LA680WEMG-9ADF.jpg"
+   "resim": "https://cdn.demircloud.com/products/400/DW-5600SSH-4DR.jpg"
   },
   {
    "id": "f2205a71a5f8",
@@ -36335,23 +36358,23 @@
    "resim": "https://cdn.demircloud.com/products/400/AE-1500WH-2AVDF.jpg"
   },
   {
-   "id": "83a8360eb1f9",
+   "id": "95693befad34",
    "marka": "Casio",
-   "ad": "Casio MTS-120D-3AVDF Kol Saati",
-   "model": "MTS-120D-3AVDF",
+   "ad": "Casio LA680WEMG-9ADF Kol Saati",
+   "model": "LA680WEMG-9ADF",
    "tur": "saat",
    "ozellik": [],
    "cins": "",
-   "fiyat": 8093.05,
+   "fiyat": 9014.55,
    "eski": null,
    "indirim": 0,
    "satici": "Ersa Saat",
    "site": "ersasaat.com.tr",
-   "url": "https://www.ersasaat.com.tr/casio-standart-mts-120d-3avdf-kol-saati-d36",
-   "kaynak_resim": "https://cdn.demircloud.com/products/400/MTS-120D-3AVDF.jpg",
+   "url": "https://www.ersasaat.com.tr/casio-la680wemg-9adf-saat-d36",
+   "kaynak_resim": "https://cdn.demircloud.com/products/400/LA680WEMG-9ADF.jpg",
    "kaynak": "https://www.ersasaat.com.tr/casio-saat",
    "stok": true,
-   "resim": "https://cdn.demircloud.com/products/400/MTS-120D-3AVDF.jpg"
+   "resim": "https://cdn.demircloud.com/products/400/LA680WEMG-9ADF.jpg"
   },
   {
    "id": "68302dcb78b4",
@@ -36487,6 +36510,25 @@
    "resim": "https://cdn.demircloud.com/products/400/AE-1100W-1BVDF.jpg"
   },
   {
+   "id": "12ca4d3014e7",
+   "marka": "Casio",
+   "ad": "Casio GMD-S5610-7DR Kol Saati",
+   "model": "GMD-S5610-7DR",
+   "tur": "saat",
+   "ozellik": [],
+   "cins": "",
+   "fiyat": 8549.05,
+   "eski": null,
+   "indirim": 0,
+   "satici": "Ersa Saat",
+   "site": "ersasaat.com.tr",
+   "url": "https://www.ersasaat.com.tr/g-shock-g-shock-women-gmd-s5610-7dr-kol-saati-d36",
+   "kaynak_resim": "https://cdn.demircloud.com/products/400/GMD-S5610-7DR.jpg",
+   "kaynak": "https://www.ersasaat.com.tr/casio-saat",
+   "stok": true,
+   "resim": "https://cdn.demircloud.com/products/400/GMD-S5610-7DR.jpg"
+  },
+  {
    "id": "084a9c0cddf4",
    "marka": "Casio",
    "ad": "Casio EFB-508JD-1ADR Erkek KOL SAATİ",
@@ -36618,6 +36660,25 @@
    "kaynak": "https://www.gurbuzsaat.com/casio-erkek-saat",
    "stok": true,
    "resim": "https://cdn.demircloud.com/products/400/AE-1200WH-1AVDF.jpg"
+  },
+  {
+   "id": "83a8360eb1f9",
+   "marka": "Casio",
+   "ad": "Casio MTS-120D-3AVDF Kol Saati",
+   "model": "MTS-120D-3AVDF",
+   "tur": "saat",
+   "ozellik": [],
+   "cins": "",
+   "fiyat": 8093.05,
+   "eski": null,
+   "indirim": 0,
+   "satici": "Ersa Saat",
+   "site": "ersasaat.com.tr",
+   "url": "https://www.ersasaat.com.tr/casio-standart-mts-120d-3avdf-kol-saati-d36",
+   "kaynak_resim": "https://cdn.demircloud.com/products/400/MTS-120D-3AVDF.jpg",
+   "kaynak": "https://www.ersasaat.com.tr/casio-saat",
+   "stok": true,
+   "resim": "https://cdn.demircloud.com/products/400/MTS-120D-3AVDF.jpg"
   },
   {
    "id": "2fad5ea05299",
@@ -37667,10 +37728,10 @@
    "resim": "https://be.edipsaat.com/media/catalog/product/cache/34e5c7d0782f54562d19a9a577645e65/i/m/img-p-1-3-2-4-4-8-132448.jpg"
   },
   {
-   "id": "5e7aefed5c0e",
+   "id": "13a2b06832bc",
    "marka": "Casio",
-   "ad": "LTP-1094Q-7B4H",
-   "model": "LTP-1094Q-7B4H",
+   "ad": "LTP-1094Q-7B4RDF",
+   "model": "LTP-1094Q-7B4RDF",
    "tur": "saat",
    "ozellik": [],
    "cins": "",
@@ -37679,7 +37740,7 @@
    "indirim": 0,
    "satici": "World of Watches",
    "site": "worldofwatches.com.tr",
-   "url": "https://www.worldofwatches.com.tr/ltp-1094q-7b4h",
+   "url": "https://www.worldofwatches.com.tr/ltp-1094q-7b4rdf",
    "kaynak_resim": "https://cdn.qukasoft.com/f/344434/cG96WmFtNG0vcUp3ZUdGdkdzOG5iYjRLYmNFPQ/p/ltp-1094q-7b4h-1-23779886-sw267sh500.webp",
    "kaynak": "https://www.worldofwatches.com.tr/casio",
    "stok": true,
@@ -37781,23 +37842,23 @@
    "resim": "https://cdn.qukasoft.com/f/344434/cG96WmFtNG0vcUp3ZUdGdkdzOG5iYjRLYmNFPQ/p/ltp-1094q-7b6rdf-1-44167769-sw800sh1200.webp"
   },
   {
-   "id": "f685d54288b1",
+   "id": "69438ba81f23",
    "marka": "Casio",
-   "ad": "Casio MTP-1296D-1AVDF Erkek Kol Saati",
-   "model": "MTP-1296D-1AVDF",
+   "ad": "Casio MTP-1374D-5AVDF Erkek Kol Saati",
+   "model": "MTP-1374D-5AVDF",
    "tur": "saat",
    "ozellik": [],
    "cins": "Erkek",
-   "fiyat": 6937.28,
+   "fiyat": 6965.28,
    "eski": null,
    "indirim": 0,
    "satici": "Saatlife",
    "site": "saatlife.com",
-   "url": "https://www.saatlife.com/casio-mtp-1296d-1avdf",
-   "kaynak_resim": "https://saatlife.tsoftstatic.com/mtp-1296d-1avdf-172125-25-K.webp",
+   "url": "https://www.saatlife.com/casio-mtp-1374d-5avdf",
+   "kaynak_resim": "https://saatlife.tsoftstatic.com/mtp-1374d-5avdf-163823-17-K.webp",
    "kaynak": "https://www.saatlife.com/casio-saat",
    "stok": true,
-   "resim": "https://saatlife.tsoftstatic.com/mtp-1296d-1avdf-172125-25-K.webp"
+   "resim": "https://saatlife.tsoftstatic.com/mtp-1374d-5avdf-163823-17-K.webp"
   },
   {
    "id": "d5054e435b96",
@@ -37876,23 +37937,23 @@
    "resim": "https://cdn.qukasoft.com/f/344434/cG96WmFtNG0vcUp3ZUdGdkdzOG5iYjRLYmNFPQ/p/ca-53wf-4bdf-1-80800789-sw800sh1200.webp"
   },
   {
-   "id": "c0925816709a",
+   "id": "f685d54288b1",
    "marka": "Casio",
-   "ad": "Casio MTP-1374L-7A1VDF Erkek Kol Saati",
-   "model": "MTP-1374L-7A1VDF",
+   "ad": "Casio MTP-1296D-1AVDF Erkek Kol Saati",
+   "model": "MTP-1296D-1AVDF",
    "tur": "saat",
    "ozellik": [],
    "cins": "Erkek",
-   "fiyat": 6606.88,
+   "fiyat": 6937.28,
    "eski": null,
    "indirim": 0,
    "satici": "Saatlife",
    "site": "saatlife.com",
-   "url": "https://www.saatlife.com/casio-mtp-1374l-7a1vdf",
-   "kaynak_resim": "https://saatlife.tsoftstatic.com/mtp-1374l-7a1vdf-163827-17-K.webp",
+   "url": "https://www.saatlife.com/casio-mtp-1296d-1avdf",
+   "kaynak_resim": "https://saatlife.tsoftstatic.com/mtp-1296d-1avdf-172125-25-K.webp",
    "kaynak": "https://www.saatlife.com/casio-saat",
    "stok": true,
-   "resim": "https://saatlife.tsoftstatic.com/mtp-1374l-7a1vdf-163827-17-K.webp"
+   "resim": "https://saatlife.tsoftstatic.com/mtp-1296d-1avdf-172125-25-K.webp"
   },
   {
    "id": "796a66f21b8a",
@@ -37971,23 +38032,23 @@
    "resim": "https://cdn.qukasoft.com/f/344434/cG96WmFtNG0vcUp3ZUdGdkdzOG5iYjRLYmNFPQ/p/ltp-1094q-7b8rdf-1-63446976-sw800sh1200.webp"
   },
   {
-   "id": "b3fea1f4d466",
+   "id": "c0925816709a",
    "marka": "Casio",
-   "ad": "Casio DB-360G-9ADF Erkek Kol Saati",
-   "model": "DB-360G-9ADF",
+   "ad": "Casio MTP-1374L-7A1VDF Erkek Kol Saati",
+   "model": "MTP-1374L-7A1VDF",
    "tur": "saat",
    "ozellik": [],
    "cins": "Erkek",
-   "fiyat": 6362.72,
+   "fiyat": 6606.88,
    "eski": null,
    "indirim": 0,
    "satici": "Saatlife",
    "site": "saatlife.com",
-   "url": "https://www.saatlife.com/casio-db-360g-9adf",
-   "kaynak_resim": "https://saatlife.tsoftstatic.com/db-360g-9adf-172854-15-K.webp",
+   "url": "https://www.saatlife.com/casio-mtp-1374l-7a1vdf",
+   "kaynak_resim": "https://saatlife.tsoftstatic.com/mtp-1374l-7a1vdf-163827-17-K.webp",
    "kaynak": "https://www.saatlife.com/casio-saat",
    "stok": true,
-   "resim": "https://saatlife.tsoftstatic.com/db-360g-9adf-172854-15-K.webp"
+   "resim": "https://saatlife.tsoftstatic.com/mtp-1374l-7a1vdf-163827-17-K.webp"
   },
   {
    "id": "b0866708411a",
@@ -38066,23 +38127,23 @@
    "resim": "https://cdn.qukasoft.com/f/344434/cG96WmFtNG0vcUp3ZUdGdkdzOG5iYjRLYmNFPQ/p/ltp-v005d-4b2udf-1-89180768-sw800sh1200.webp"
   },
   {
-   "id": "5596d18aaeeb",
+   "id": "b3fea1f4d466",
    "marka": "Casio",
-   "ad": "Casio B650WC-5ADF Kadın Kol Saati",
-   "model": "B650WC-5ADF",
+   "ad": "Casio DB-360G-9ADF Erkek Kol Saati",
+   "model": "DB-360G-9ADF",
    "tur": "saat",
    "ozellik": [],
-   "cins": "Kadın",
-   "fiyat": 6146.56,
+   "cins": "Erkek",
+   "fiyat": 6362.72,
    "eski": null,
    "indirim": 0,
    "satici": "Saatlife",
    "site": "saatlife.com",
-   "url": "https://www.saatlife.com/casio-b650wc-5adf",
-   "kaynak_resim": "https://saatlife.tsoftstatic.com/b650wc-5adf-170244-27-K.webp",
+   "url": "https://www.saatlife.com/casio-db-360g-9adf",
+   "kaynak_resim": "https://saatlife.tsoftstatic.com/db-360g-9adf-172854-15-K.webp",
    "kaynak": "https://www.saatlife.com/casio-saat",
    "stok": true,
-   "resim": "https://saatlife.tsoftstatic.com/b650wc-5adf-170244-27-K.webp"
+   "resim": "https://saatlife.tsoftstatic.com/db-360g-9adf-172854-15-K.webp"
   },
   {
    "id": "0a8a5899f0e2",
@@ -38161,23 +38222,23 @@
    "resim": "https://cdn.qukasoft.com/f/344434/cG96WmFtNG0vcUp3ZUdGdkdzOG5iYjRLYmNFPQ/p/w-218h-4bvdf-1-115976-sw800sh1200.webp"
   },
   {
-   "id": "5bccca646ff8",
+   "id": "5596d18aaeeb",
    "marka": "Casio",
-   "ad": "Casio LA680WGA-1BDF Kadın Kol Saati",
-   "model": "LA680WGA-1BDF",
+   "ad": "Casio B650WC-5ADF Kadın Kol Saati",
+   "model": "B650WC-5ADF",
    "tur": "saat",
    "ozellik": [],
    "cins": "Kadın",
-   "fiyat": 6008.8,
+   "fiyat": 6146.56,
    "eski": null,
    "indirim": 0,
    "satici": "Saatlife",
    "site": "saatlife.com",
-   "url": "https://www.saatlife.com/casio-la680wga-1bdf",
-   "kaynak_resim": "https://saatlife.tsoftstatic.com/la680wga-1bdf-170454-17-K.webp",
+   "url": "https://www.saatlife.com/casio-b650wc-5adf",
+   "kaynak_resim": "https://saatlife.tsoftstatic.com/b650wc-5adf-170244-27-K.webp",
    "kaynak": "https://www.saatlife.com/casio-saat",
    "stok": true,
-   "resim": "https://saatlife.tsoftstatic.com/la680wga-1bdf-170454-17-K.webp"
+   "resim": "https://saatlife.tsoftstatic.com/b650wc-5adf-170244-27-K.webp"
   },
   {
    "id": "df26cb883a1f",
@@ -38258,23 +38319,23 @@
    "resim": "https://cdn.qukasoft.com/f/344434/cG96WmFtNG0vcUp3ZUdGdkdzOG5iYjRLYmNFPQ/p/mtp-v001d-1budf-1-32223040-sw800sh1200.webp"
   },
   {
-   "id": "167a714205c5",
+   "id": "5bccca646ff8",
    "marka": "Casio",
-   "ad": "Casio A700WM-7ADF Erkek Kol Saati",
-   "model": "A700WM-7ADF",
+   "ad": "Casio LA680WGA-1BDF Kadın Kol Saati",
+   "model": "LA680WGA-1BDF",
    "tur": "saat",
    "ozellik": [],
-   "cins": "Erkek",
-   "fiyat": 4612.16,
+   "cins": "Kadın",
+   "fiyat": 6008.8,
    "eski": null,
    "indirim": 0,
    "satici": "Saatlife",
    "site": "saatlife.com",
-   "url": "https://www.saatlife.com/casio-a700wm-7adf-unisex-kol-saati",
-   "kaynak_resim": "https://saatlife.tsoftstatic.com/a700wm-7adf-170594-29-K.webp",
+   "url": "https://www.saatlife.com/casio-la680wga-1bdf",
+   "kaynak_resim": "https://saatlife.tsoftstatic.com/la680wga-1bdf-170454-17-K.webp",
    "kaynak": "https://www.saatlife.com/casio-saat",
    "stok": true,
-   "resim": "https://saatlife.tsoftstatic.com/a700wm-7adf-170594-29-K.webp"
+   "resim": "https://saatlife.tsoftstatic.com/la680wga-1bdf-170454-17-K.webp"
   },
   {
    "id": "54116dd8d2a5",
@@ -38353,23 +38414,23 @@
    "resim": "https://cdn.qukasoft.com/f/344434/cG96WmFtNG0vcUp3ZUdGdkdzOG5iYjRLYmNFPQ/p/ltp-v001d-7budf-1-58301636-sw800sh1200.webp"
   },
   {
-   "id": "61dbebe9ff62",
+   "id": "167a714205c5",
    "marka": "Casio",
-   "ad": "Casio MTP-1275SG-9ADF Erkek Kol Saati",
-   "model": "MTP-1275SG-9ADF",
+   "ad": "Casio A700WM-7ADF Erkek Kol Saati",
+   "model": "A700WM-7ADF",
    "tur": "saat",
    "ozellik": [],
    "cins": "Erkek",
-   "fiyat": 4597.6,
+   "fiyat": 4612.16,
    "eski": null,
    "indirim": 0,
    "satici": "Saatlife",
    "site": "saatlife.com",
-   "url": "https://www.saatlife.com/casio-mtp-1275sg-9adf",
-   "kaynak_resim": "https://saatlife.tsoftstatic.com/mtp-1275sg-9adf-172122-15-K.webp",
+   "url": "https://www.saatlife.com/casio-a700wm-7adf-unisex-kol-saati",
+   "kaynak_resim": "https://saatlife.tsoftstatic.com/a700wm-7adf-170594-29-K.webp",
    "kaynak": "https://www.saatlife.com/casio-saat",
    "stok": true,
-   "resim": "https://saatlife.tsoftstatic.com/mtp-1275sg-9adf-172122-15-K.webp"
+   "resim": "https://saatlife.tsoftstatic.com/a700wm-7adf-170594-29-K.webp"
   },
   {
    "id": "e9f6a31cd85e",
@@ -38448,23 +38509,23 @@
    "resim": "https://cdn.qukasoft.com/f/344434/cG96WmFtNG0vcUp3ZUdGdkdzOG5iYjRLYmNFPQ/p/mtp-v005l-1budf-1-18314037-sw800sh1200.webp"
   },
   {
-   "id": "a7657a434985",
+   "id": "61dbebe9ff62",
    "marka": "Casio",
-   "ad": "Casio AQ-230A-7BMQ Erkek Kol Saati",
-   "model": "AQ-230A-7BMQ",
+   "ad": "Casio MTP-1275SG-9ADF Erkek Kol Saati",
+   "model": "MTP-1275SG-9ADF",
    "tur": "saat",
    "ozellik": [],
    "cins": "Erkek",
-   "fiyat": 4288.48,
+   "fiyat": 4597.6,
    "eski": null,
    "indirim": 0,
    "satici": "Saatlife",
    "site": "saatlife.com",
-   "url": "https://www.saatlife.com/casio-aq-230a-7bmq",
-   "kaynak_resim": "https://saatlife.tsoftstatic.com/aq-230a-7bmq-167786-15-K.webp",
+   "url": "https://www.saatlife.com/casio-mtp-1275sg-9adf",
+   "kaynak_resim": "https://saatlife.tsoftstatic.com/mtp-1275sg-9adf-172122-15-K.webp",
    "kaynak": "https://www.saatlife.com/casio-saat",
    "stok": true,
-   "resim": "https://saatlife.tsoftstatic.com/aq-230a-7bmq-167786-15-K.webp"
+   "resim": "https://saatlife.tsoftstatic.com/mtp-1275sg-9adf-172122-15-K.webp"
   },
   {
    "id": "d3318b16503e",
@@ -38541,6 +38602,25 @@
    "kaynak": "https://www.worldofwatches.com.tr/casio",
    "stok": true,
    "resim": "https://cdn.qukasoft.com/f/344434/cG96WmFtNG0vcUp3ZUdGdkdzOG5iYjRLYmNFPQ/p/ltp-v001l-7budf-1-15059215-sw800sh1200.webp"
+  },
+  {
+   "id": "a7657a434985",
+   "marka": "Casio",
+   "ad": "Casio AQ-230A-7BMQ Erkek Kol Saati",
+   "model": "AQ-230A-7BMQ",
+   "tur": "saat",
+   "ozellik": [],
+   "cins": "Erkek",
+   "fiyat": 4288.48,
+   "eski": null,
+   "indirim": 0,
+   "satici": "Saatlife",
+   "site": "saatlife.com",
+   "url": "https://www.saatlife.com/casio-aq-230a-7bmq",
+   "kaynak_resim": "https://saatlife.tsoftstatic.com/aq-230a-7bmq-167786-15-K.webp",
+   "kaynak": "https://www.saatlife.com/casio-saat",
+   "stok": true,
+   "resim": "https://saatlife.tsoftstatic.com/aq-230a-7bmq-167786-15-K.webp"
   },
   {
    "id": "4a261546344d",
@@ -38771,23 +38851,23 @@
    "resim": "https://www.safirsaat.com/idea/np/45/myassets/products/707/casio-mtd-135d-3avdf-pilli-erkek-kol-saati.jpg?revision=1794123342"
   },
   {
-   "id": "a8ede40191f1",
+   "id": "b5b9e8dcb2e2",
    "marka": "Casio",
-   "ad": "Casio GBM-2100-1ADR Erkek KOL SAATİ",
-   "model": "GBM-2100-1ADR",
+   "ad": "Casio Premium Automatic CMK-100TCL-5ADR Erkek KOL SAATİ",
+   "model": "CMK-100TCL-5ADR",
    "tur": "saat",
    "ozellik": [],
    "cins": "Erkek",
-   "fiyat": 20960.15,
+   "fiyat": 20794.55,
    "eski": null,
    "indirim": 0,
    "satici": "Edip Saat",
    "site": "edipsaat.com",
-   "url": "https://www.edipsaat.com/casio-gbm-2100-1adr",
-   "kaynak_resim": "https://be.edipsaat.com/media/catalog/product/cache/34e5c7d0782f54562d19a9a577645e65/i/m/img-p-1-3-5-2-8-6-135286.jpg",
+   "url": "https://www.edipsaat.com/casio-premium-cmk-100tcl-5adr-kol-saati",
+   "kaynak_resim": "https://be.edipsaat.com/media/catalog/product/cache/34e5c7d0782f54562d19a9a577645e65/c/m/cmk-100tcl-5adr_1_.jpg",
    "kaynak": "https://www.edipsaat.com/markalar/casio",
    "stok": true,
-   "resim": "https://be.edipsaat.com/media/catalog/product/cache/34e5c7d0782f54562d19a9a577645e65/i/m/img-p-1-3-5-2-8-6-135286.jpg"
+   "resim": "https://be.edipsaat.com/media/catalog/product/cache/34e5c7d0782f54562d19a9a577645e65/c/m/cmk-100tcl-5adr_1_.jpg"
   },
   {
    "id": "a4b67f309268",
@@ -38809,44 +38889,6 @@
    "resim": "https://www.safirsaat.com/idea/np/45/myassets/products/706/casio-mtd-135d-2avdf-pilli-erkek-kol-saati.jpg?revision=1794123342"
   },
   {
-   "id": "b5b9e8dcb2e2",
-   "marka": "Casio",
-   "ad": "Casio Premium Automatic CMK-100TCL-5ADR Erkek KOL SAATİ",
-   "model": "CMK-100TCL-5ADR",
-   "tur": "saat",
-   "ozellik": [],
-   "cins": "Erkek",
-   "fiyat": 20794.55,
-   "eski": null,
-   "indirim": 0,
-   "satici": "Edip Saat",
-   "site": "edipsaat.com",
-   "url": "https://www.edipsaat.com/casio-premium-cmk-100tcl-5adr-kol-saati",
-   "kaynak_resim": "https://be.edipsaat.com/media/catalog/product/cache/34e5c7d0782f54562d19a9a577645e65/c/m/cmk-100tcl-5adr_1_.jpg",
-   "kaynak": "https://www.edipsaat.com/markalar/casio",
-   "stok": true,
-   "resim": "https://be.edipsaat.com/media/catalog/product/cache/34e5c7d0782f54562d19a9a577645e65/c/m/cmk-100tcl-5adr_1_.jpg"
-  },
-  {
-   "id": "d84e70498788",
-   "marka": "Casio",
-   "ad": "Casio MTP-B180D-1A1VDF Pilli Erkek Kol Saati",
-   "model": "MTP-B180D-1A1VDF",
-   "tur": "saat",
-   "ozellik": [],
-   "cins": "Erkek",
-   "fiyat": 7666.0,
-   "eski": 9019.0,
-   "indirim": 15,
-   "satici": "Safir Saat",
-   "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/casio-mtp-b180d-1a1vdf",
-   "kaynak_resim": "https://www.safirsaat.com/idea/np/45/myassets/products/892/casio-mtp-b180d-1a1vdf-pilli-erkek-kol-saati_min.jpg?revision=1794090979",
-   "kaynak": "https://www.safirsaat.com/kategori/casio",
-   "stok": true,
-   "resim": "https://www.safirsaat.com/idea/np/45/myassets/products/892/casio-mtp-b180d-1a1vdf-pilli-erkek-kol-saati.jpg?revision=1794090979"
-  },
-  {
    "id": "a7bf89c58b9e",
    "marka": "Casio",
    "ad": "Casio Premium GW-9500-3DR Erkek KOL SAATİ",
@@ -38866,10 +38908,10 @@
    "resim": "https://be.edipsaat.com/media/catalog/product/cache/34e5c7d0782f54562d19a9a577645e65/i/m/img-p-9-9-7-7-9977.jpg"
   },
   {
-   "id": "490459de2e02",
+   "id": "d84e70498788",
    "marka": "Casio",
-   "ad": "Casio MTP-B180D-3AVDF Pilli Erkek Kol Saati",
-   "model": "MTP-B180D-3AVDF",
+   "ad": "Casio MTP-B180D-1A1VDF Pilli Erkek Kol Saati",
+   "model": "MTP-B180D-1A1VDF",
    "tur": "saat",
    "ozellik": [],
    "cins": "Erkek",
@@ -38878,30 +38920,11 @@
    "indirim": 15,
    "satici": "Safir Saat",
    "site": "safirsaat.com",
-   "url": "https://www.safirsaat.com/urun/casio-mtp-b180d-3avdf",
-   "kaynak_resim": "https://www.safirsaat.com/idea/np/45/myassets/products/891/casio-mtp-b180d-3avdf-pilli-erkek-kol-saati_min.jpg?revision=1794091104",
+   "url": "https://www.safirsaat.com/urun/casio-mtp-b180d-1a1vdf",
+   "kaynak_resim": "https://www.safirsaat.com/idea/np/45/myassets/products/892/casio-mtp-b180d-1a1vdf-pilli-erkek-kol-saati_min.jpg?revision=1794090979",
    "kaynak": "https://www.safirsaat.com/kategori/casio",
    "stok": true,
-   "resim": "https://www.safirsaat.com/idea/np/45/myassets/products/891/casio-mtp-b180d-3avdf-pilli-erkek-kol-saati.jpg?revision=1794091104"
-  },
-  {
-   "id": "67a24a609bbe",
-   "marka": "Casio",
-   "ad": "Casio Premium GW-9500-1DR Erkek KOL SAATİ",
-   "model": "GW-9500-1DR",
-   "tur": "saat",
-   "ozellik": [],
-   "cins": "Erkek",
-   "fiyat": 20794.55,
-   "eski": null,
-   "indirim": 0,
-   "satici": "Edip Saat",
-   "site": "edipsaat.com",
-   "url": "https://www.edipsaat.com/casio-premium-gw-9500-1dr",
-   "kaynak_resim": "https://be.edipsaat.com/media/catalog/product/cache/34e5c7d0782f54562d19a9a577645e65/i/m/img-p-9-9-7-6-9976.jpg",
-   "kaynak": "https://www.edipsaat.com/markalar/casio",
-   "stok": true,
-   "resim": "https://be.edipsaat.com/media/catalog/product/cache/34e5c7d0782f54562d19a9a577645e65/i/m/img-p-9-9-7-6-9976.jpg"
+   "resim": "https://www.safirsaat.com/idea/np/45/myassets/products/892/casio-mtp-b180d-1a1vdf-pilli-erkek-kol-saati.jpg?revision=1794090979"
   },
   {
    "id": "7bc81ff7ad43",
@@ -46508,25 +46531,6 @@
    "resim": "https://be.edipsaat.com/media/catalog/product/cache/34e5c7d0782f54562d19a9a577645e65/f/o/fossil-ffs6096_1_1_.jpeg"
   },
   {
-   "id": "9b2649a6acda",
-   "marka": "Fossil",
-   "ad": "Fossil FES5510 Kadın KOL SAATİ",
-   "model": "FES5510",
-   "tur": "saat",
-   "ozellik": [],
-   "cins": "Kadın",
-   "fiyat": 10500.0,
-   "eski": null,
-   "indirim": 0,
-   "satici": "Edip Saat",
-   "site": "edipsaat.com",
-   "url": "https://www.edipsaat.com/fossil-fes5510-kol-saati",
-   "kaynak_resim": "https://be.edipsaat.com/media/catalog/product/cache/34e5c7d0782f54562d19a9a577645e65/2/d/2dfed2ba5268e493af9f070d8a42a8dac27baae6bfcdd03b6704dcafaad09813_1_.jpeg",
-   "kaynak": "https://www.edipsaat.com/markalar/fossil",
-   "stok": true,
-   "resim": "https://be.edipsaat.com/media/catalog/product/cache/34e5c7d0782f54562d19a9a577645e65/2/d/2dfed2ba5268e493af9f070d8a42a8dac27baae6bfcdd03b6704dcafaad09813_1_.jpeg"
-  },
-  {
    "id": "0228f49e7036",
    "marka": "Fossil",
    "ad": "Fossil FFS4736IE Erkek KOL SAATİ",
@@ -47228,6 +47232,25 @@
    "kaynak": "https://www.edipsaat.com/markalar/fossil",
    "stok": true,
    "resim": "https://be.edipsaat.com/media/catalog/product/cache/34e5c7d0782f54562d19a9a577645e65/i/m/img-p-6-6-3-7-6637.jpg"
+  },
+  {
+   "id": "9b2649a6acda",
+   "marka": "Fossil",
+   "ad": "Fossil FES5510 Kadın KOL SAATİ",
+   "model": "FES5510",
+   "tur": "saat",
+   "ozellik": [],
+   "cins": "Kadın",
+   "fiyat": 8400.0,
+   "eski": null,
+   "indirim": 0,
+   "satici": "Edip Saat",
+   "site": "edipsaat.com",
+   "url": "https://www.edipsaat.com/fossil-fes5510-kol-saati",
+   "kaynak_resim": "https://be.edipsaat.com/media/catalog/product/cache/34e5c7d0782f54562d19a9a577645e65/2/d/2dfed2ba5268e493af9f070d8a42a8dac27baae6bfcdd03b6704dcafaad09813_1_.jpeg",
+   "kaynak": "https://www.edipsaat.com/markalar/fossil",
+   "stok": true,
+   "resim": "https://be.edipsaat.com/media/catalog/product/cache/34e5c7d0782f54562d19a9a577645e65/2/d/2dfed2ba5268e493af9f070d8a42a8dac27baae6bfcdd03b6704dcafaad09813_1_.jpeg"
   },
   {
    "id": "561d43adef7a",
@@ -50065,10 +50088,10 @@
    "resim": "https://cdn.shopify.com/s/files/1/0618/5857/8650/files/Lunaris-Solothurn-2.png?v=1753351826&width=700"
   },
   {
-   "id": "9268dfbcd45d",
+   "id": "a881e781d3ee",
    "marka": "Homies",
-   "ad": "Rosso Milano RM002363 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RM002363",
+   "ad": "Rosso Milano RM002482 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RM002482",
    "tur": "saat",
    "ozellik": [
     "Çelik"
@@ -50079,11 +50102,11 @@
    "indirim": 28,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/rosso-milano-rm002363-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/10/rosso-milano-rm002363-celik-kordonlu-erkek-kol-saati-49681.jpg",
+   "url": "https://bisaat.com/rosso-milano-rm002482-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/10/rosso-milano-rm002482-celik-kordonlu-erkek-kol-saati-49708.jpg",
    "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/10/rosso-milano-rm002363-celik-kordonlu-erkek-kol-saati-49681.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/10/rosso-milano-rm002482-celik-kordonlu-erkek-kol-saati-49708.jpg"
   },
   {
    "id": "8131b1618407",
@@ -50108,25 +50131,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/homies-erkek-kol-saati-siyah-deri-kord-cd-b33.jpeg"
   },
   {
-   "id": "ac5628292cae",
+   "id": "04135fa524ca",
    "marka": "Homies",
-   "ad": "Rosso Milano RM002513 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RM002513",
+   "ad": "Rosso Milano RM002362 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RM002362",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
    "cins": "Erkek",
-   "fiyat": 3412.08,
-   "eski": 4739.0,
+   "fiyat": 3512.88,
+   "eski": 4879.0,
    "indirim": 28,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/rosso-milano-rm002513-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/10/rosso-milano-rm002513-celik-kordonlu-erkek-kol-saati-49617.jpg",
-   "kaynak": "https://www.bisaat.com/homies-erkek-saat",
+   "url": "https://bisaat.com/rosso-milano-rm002362-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/10/rosso-milano-rm002362-celik-kordonlu-erkek-kol-saati-49565.jpg",
+   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/10/rosso-milano-rm002513-celik-kordonlu-erkek-kol-saati-49617.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/10/rosso-milano-rm002362-celik-kordonlu-erkek-kol-saati-49565.jpg"
   },
   {
    "id": "0dca69518651",
@@ -50150,25 +50173,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/homies-deri-kordonlu-klasik-erkek-saat--91141.jpeg"
   },
   {
-   "id": "629c275ebd20",
+   "id": "9b9162287e1e",
    "marka": "Homies",
-   "ad": "Rosso Milano RM002496 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RM002496",
+   "ad": "Rosso Milano RM002562 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RM002562",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
    "cins": "Erkek",
-   "fiyat": 3304.08,
-   "eski": 4589.0,
+   "fiyat": 3412.08,
+   "eski": 4739.0,
    "indirim": 28,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/rosso-milano-rm002496-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/10/rosso-milano-rm002496-celik-kordonlu-erkek-kol-saati-49717.jpg",
+   "url": "https://bisaat.com/rosso-milano-rm002562-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/10/rosso-milano-rm002562-celik-kordonlu-erkek-kol-saati-49636.jpg",
    "kaynak": "https://www.bisaat.com/homies-erkek-saat",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/10/rosso-milano-rm002496-celik-kordonlu-erkek-kol-saati-49717.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/10/rosso-milano-rm002562-celik-kordonlu-erkek-kol-saati-49636.jpg"
   },
   {
    "id": "181cc74e3f15",
@@ -50193,25 +50216,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/-homies-klasik-entegre-kasa-erkek-kol--5ae3cc.jpeg"
   },
   {
-   "id": "e94b52b14b25",
+   "id": "40912cd68d50",
    "marka": "Homies",
-   "ad": "Rosso Milano RM000811 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RM000811",
+   "ad": "Rosso Milano RM002558 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RM002558",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
    "cins": "Erkek",
-   "fiyat": 3304.08,
-   "eski": 4589.0,
+   "fiyat": 3412.08,
+   "eski": 4739.0,
    "indirim": 28,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/rosso-milano-rm000811-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/10/rosso-milano-rm000811-celik-kordonlu-erkek-kol-saati-49509.jpg",
+   "url": "https://bisaat.com/rosso-milano-rm002558-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/10/rosso-milano-rm002558-celik-kordonlu-erkek-kol-saati-49764.jpg",
    "kaynak": "https://www.bisaat.com/homies-erkek-saat",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/10/rosso-milano-rm000811-celik-kordonlu-erkek-kol-saati-49509.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/10/rosso-milano-rm002558-celik-kordonlu-erkek-kol-saati-49764.jpg"
   },
   {
    "id": "a71d3094f70f",
@@ -50236,25 +50259,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/homies-erkek-kol-saati-kahverengi-deri-7b4-95.jpeg"
   },
   {
-   "id": "f6d46b7cd887",
+   "id": "ac5628292cae",
    "marka": "Homies",
-   "ad": "Rosso Milano RM812630A2 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RM812630A2",
+   "ad": "Rosso Milano RM002513 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RM002513",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
    "cins": "Erkek",
-   "fiyat": 2893.68,
-   "eski": 4019.0,
+   "fiyat": 3412.08,
+   "eski": 4739.0,
    "indirim": 28,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/rosso-milano-rm812630a2-celik-kordonlu-erkek-kol-saati-fs31",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm812630a2-celik-kordonlu-erkek-kol-saati-70246.webp",
-   "kaynak": "https://www.bisaat.com/homies-erkek-saat",
+   "url": "https://bisaat.com/rosso-milano-rm002513-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/10/rosso-milano-rm002513-celik-kordonlu-erkek-kol-saati-49617.jpg",
+   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm812630a2-celik-kordonlu-erkek-kol-saati-70246.webp"
+   "resim": "https://cdn.bisaat.com/img/t/10/rosso-milano-rm002513-celik-kordonlu-erkek-kol-saati-49617.jpg"
   },
   {
    "id": "1f8853c55a17",
@@ -50278,10 +50301,10 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/homies-erkek-kol-saati-siyah-deri-kord-6-6998.jpeg"
   },
   {
-   "id": "35b03a52d79c",
+   "id": "f6d46b7cd887",
    "marka": "Homies",
-   "ad": "Rosso Milano RM812630A6 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RM812630A6",
+   "ad": "Rosso Milano RM812630A2 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RM812630A2",
    "tur": "saat",
    "ozellik": [
     "Çelik"
@@ -50292,11 +50315,11 @@
    "indirim": 28,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/rosso-milano-rm812630a6-celik-kordonlu-erkek-kol-saati-h5y5",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm812630a6-celik-kordonlu-erkek-kol-saati-70137.webp",
+   "url": "https://bisaat.com/rosso-milano-rm812630a2-celik-kordonlu-erkek-kol-saati-fs31",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm812630a2-celik-kordonlu-erkek-kol-saati-70246.webp",
    "kaynak": "https://www.bisaat.com/homies-erkek-saat",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm812630a6-celik-kordonlu-erkek-kol-saati-70137.webp"
+   "resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm812630a2-celik-kordonlu-erkek-kol-saati-70246.webp"
   },
   {
    "id": "80c67edd8448",
@@ -50320,10 +50343,10 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/homies-erkek-kol-saati-siyah-deri-kord-9d-973.jpeg"
   },
   {
-   "id": "2870637c9594",
+   "id": "35b03a52d79c",
    "marka": "Homies",
-   "ad": "Rosso Milano RM812630A3 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RM812630A3",
+   "ad": "Rosso Milano RM812630A6 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RM812630A6",
    "tur": "saat",
    "ozellik": [
     "Çelik"
@@ -50334,11 +50357,11 @@
    "indirim": 28,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/rosso-milano-rm812630a3-celik-kordonlu-erkek-kol-saati-b1cb",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm812630a3-celik-kordonlu-erkek-kol-saati-70029.webp",
-   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
+   "url": "https://bisaat.com/rosso-milano-rm812630a6-celik-kordonlu-erkek-kol-saati-h5y5",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm812630a6-celik-kordonlu-erkek-kol-saati-70137.webp",
+   "kaynak": "https://www.bisaat.com/homies-erkek-saat",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm812630a3-celik-kordonlu-erkek-kol-saati-70029.webp"
+   "resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm812630a6-celik-kordonlu-erkek-kol-saati-70137.webp"
   },
   {
    "id": "63692b8e7ca0",
@@ -50362,25 +50385,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/homies-erkek-kol-saati-lacivert-deri-k-6cfd67.jpeg"
   },
   {
-   "id": "41dc5b4c8d03",
+   "id": "5a1ae318421b",
    "marka": "Homies",
-   "ad": "Rosso Milano RM814432A2 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RM814432A2",
+   "ad": "Rosso Milano RM814441A2 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RM814441A2",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
    "cins": "Erkek",
-   "fiyat": 2814.48,
-   "eski": 3909.0,
+   "fiyat": 2836.08,
+   "eski": 3939.0,
    "indirim": 28,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/rosso-milano-rm814432a2-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm814432a2-celik-kordonlu-erkek-kol-saati-70274.webp",
-   "kaynak": "https://www.bisaat.com/homies-erkek-saat",
+   "url": "https://bisaat.com/rosso-milano-rm814441a2-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm814441a2-celik-kordonlu-erkek-kol-saati-70463.webp",
+   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm814432a2-celik-kordonlu-erkek-kol-saati-70274.webp"
+   "resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm814441a2-celik-kordonlu-erkek-kol-saati-70463.webp"
   },
   {
    "id": "622edd02cb28",
@@ -50405,25 +50428,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/homies-otomatik-celik-kordonlu-erkek-s-5c039-.jpeg"
   },
   {
-   "id": "e1e10b55bf35",
+   "id": "1b1ab5826fb7",
    "marka": "Homies",
-   "ad": "Rosso Milano RM813366A2 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RM813366A2",
+   "ad": "Rosso Milano RM814434D6 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RM814434D6",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
    "cins": "Erkek",
-   "fiyat": 2756.88,
-   "eski": 3829.0,
+   "fiyat": 2749.68,
+   "eski": 3819.0,
    "indirim": 28,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/rosso-milano-rm813366a2-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/9/rosso-milano-rm813366a2-celik-kordonlu-erkek-kol-saati-44151.jpg",
-   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
+   "url": "https://bisaat.com/rosso-milano-rm814434d6-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm814434d6-celik-kordonlu-erkek-kol-saati-70180.webp",
+   "kaynak": "https://www.bisaat.com/homies-erkek-saat",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/9/rosso-milano-rm813366a2-celik-kordonlu-erkek-kol-saati-44151.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm814434d6-celik-kordonlu-erkek-kol-saati-70180.webp"
   },
   {
    "id": "8d20e9011d4c",
@@ -50448,10 +50471,10 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/homies-otomatik-erkek-kol-saati-roma-r-add2-4.jpeg"
   },
   {
-   "id": "1b1ab5826fb7",
+   "id": "1d1872a56e25",
    "marka": "Homies",
-   "ad": "Rosso Milano RM814434D6 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RM814434D6",
+   "ad": "Rosso Milano RM814434A2 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RM814434A2",
    "tur": "saat",
    "ozellik": [
     "Çelik"
@@ -50462,11 +50485,11 @@
    "indirim": 28,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/rosso-milano-rm814434d6-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm814434d6-celik-kordonlu-erkek-kol-saati-70180.webp",
-   "kaynak": "https://www.bisaat.com/homies-erkek-saat",
+   "url": "https://bisaat.com/rosso-milano-rm814434a2-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm814434a2-celik-kordonlu-erkek-kol-saati-70283.webp",
+   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm814434d6-celik-kordonlu-erkek-kol-saati-70180.webp"
+   "resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm814434a2-celik-kordonlu-erkek-kol-saati-70283.webp"
   },
   {
    "id": "35bfb0a772a4",
@@ -50490,25 +50513,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/homies-erkek-kol-saati-siyah-deri-kord--4a23-.jpeg"
   },
   {
-   "id": "57f2e2760883",
+   "id": "efc632a30b7a",
    "marka": "Homies",
-   "ad": "Rosso Milano RM614437A3 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RM614437A3",
+   "ad": "Rosso Milano RM612633A2 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RM612633A2",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
    "cins": "Erkek",
-   "fiyat": 2663.28,
-   "eski": 3699.0,
+   "fiyat": 2720.88,
+   "eski": 3779.0,
    "indirim": 28,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/rosso-milano-rm614437a3-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm614437a3-celik-kordonlu-erkek-kol-saati-70164.webp",
+   "url": "https://bisaat.com/rosso-milano-rm612633a2-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/7/rosso-milano-rm612633a2-celik-kordonlu-erkek-kol-saati-32276.jpg",
    "kaynak": "https://www.bisaat.com/homies-erkek-saat",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm614437a3-celik-kordonlu-erkek-kol-saati-70164.webp"
+   "resim": "https://cdn.bisaat.com/img/t/7/rosso-milano-rm612633a2-celik-kordonlu-erkek-kol-saati-32276.jpg"
   },
   {
    "id": "05ae06393cf1",
@@ -50548,7 +50571,7 @@
    "site": "bisaat.com",
    "url": "https://bisaat.com/rosso-milano-rm614437d2-celik-kordonlu-erkek-kol-saati",
    "kaynak_resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm614437d2-celik-kordonlu-erkek-kol-saati-70002.webp",
-   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
+   "kaynak": "https://www.bisaat.com/homies-erkek-saat",
    "stok": true,
    "resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm614437d2-celik-kordonlu-erkek-kol-saati-70002.webp"
   },
@@ -50616,25 +50639,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/homies-erkek-kol-saati-siyah-kadran-ce-617-7b.jpeg"
   },
   {
-   "id": "f0e01bd72ae8",
+   "id": "d2dd447ca013",
    "marka": "Homies",
-   "ad": "Rosso Milano RM81987V Çelik Kordonlu Erkek Kol Saati",
-   "model": "RM81987V",
+   "ad": "Rosso Milano RM613214A3 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RM613214A3",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
    "cins": "Erkek",
-   "fiyat": 2584.08,
-   "eski": 3589.0,
+   "fiyat": 2555.28,
+   "eski": 3549.0,
    "indirim": 28,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/rosso-milano-rm81987v-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/9/rosso-milano-rm81987v-celik-kordonlu-erkek-kol-saati-44078.jpg",
-   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
+   "url": "https://bisaat.com/rosso-milano-rm613214a3-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm613214a3-celik-kordonlu-erkek-kol-saati-70220.webp",
+   "kaynak": "https://www.bisaat.com/homies-erkek-saat",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/9/rosso-milano-rm81987v-celik-kordonlu-erkek-kol-saati-44078.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm613214a3-celik-kordonlu-erkek-kol-saati-70220.webp"
   },
   {
    "id": "bf7733f2bf2a",
@@ -50700,10 +50723,10 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/homies-sportif-erkek-kol-saati-koseli--476125.jpeg"
   },
   {
-   "id": "d2dd447ca013",
+   "id": "7531553c45f6",
    "marka": "Homies",
-   "ad": "Rosso Milano RM613214A3 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RM613214A3",
+   "ad": "Rosso Milano RM614438D2 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RM614438D2",
    "tur": "saat",
    "ozellik": [
     "Çelik"
@@ -50714,11 +50737,11 @@
    "indirim": 28,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/rosso-milano-rm613214a3-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm613214a3-celik-kordonlu-erkek-kol-saati-70220.webp",
+   "url": "https://bisaat.com/rosso-milano-rm614438d2-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm614438d2-celik-kordonlu-erkek-kol-saati-70152.webp",
    "kaynak": "https://www.bisaat.com/homies-erkek-saat",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm613214a3-celik-kordonlu-erkek-kol-saati-70220.webp"
+   "resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm614438d2-celik-kordonlu-erkek-kol-saati-70152.webp"
   },
   {
    "id": "70ab0879968e",
@@ -50742,10 +50765,10 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/homies-sportif-erkek-kol-saati-koseli--4064-4.jpeg"
   },
   {
-   "id": "4d72e3ff7121",
+   "id": "135c5d22e37c",
    "marka": "Homies",
-   "ad": "Rosso Milano RM614436A2 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RM614436A2",
+   "ad": "Rosso Milano RM613214D6 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RM613214D6",
    "tur": "saat",
    "ozellik": [
     "Çelik"
@@ -50756,11 +50779,11 @@
    "indirim": 28,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/rosso-milano-rm614436a2-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/14/rosso-milano-rm614436a2-celik-kordonlu-erkek-kol-saati-69991.webp",
+   "url": "https://bisaat.com/rosso-milano-rm613214d6-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/14/rosso-milano-rm613214d6-celik-kordonlu-erkek-kol-saati-69919.webp",
    "kaynak": "https://www.bisaat.com/homies-erkek-saat",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/14/rosso-milano-rm614436a2-celik-kordonlu-erkek-kol-saati-69991.webp"
+   "resim": "https://cdn.bisaat.com/img/t/14/rosso-milano-rm613214d6-celik-kordonlu-erkek-kol-saati-69919.webp"
   },
   {
    "id": "7d04a75408e0",
@@ -50826,25 +50849,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/saat-4797-899f-.jpg"
   },
   {
-   "id": "f509e097a2a2",
+   "id": "39f044e5f39d",
    "marka": "Homies",
-   "ad": "Rosso Milano RM613822D2 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RM613822D2",
+   "ad": "Rosso Milano RM614436D6 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RM614436D6",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
    "cins": "Erkek",
-   "fiyat": 2504.88,
-   "eski": 3479.0,
+   "fiyat": 2555.28,
+   "eski": 3549.0,
    "indirim": 28,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/rosso-milano-rm613822d2-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm613822d2-celik-kordonlu-erkek-kol-saati-70090.webp",
+   "url": "https://bisaat.com/rosso-milano-rm614436d6-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm614436d6-celik-kordonlu-erkek-kol-saati-70108.webp",
    "kaynak": "https://www.bisaat.com/homies-erkek-saat",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm613822d2-celik-kordonlu-erkek-kol-saati-70090.webp"
+   "resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm614436d6-celik-kordonlu-erkek-kol-saati-70108.webp"
   },
   {
    "id": "97fb7cc5acfe",
@@ -50868,25 +50891,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/homies-sportif-klasik-erkek-kol-saati---68b0-.jpeg"
   },
   {
-   "id": "15f4a7171d4e",
+   "id": "b8a46257bd2b",
    "marka": "Homies",
-   "ad": "Rosso Milano RM613822A3 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RM613822A3",
+   "ad": "Rosso Milano RM614438D6 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RM614438D6",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
    "cins": "Erkek",
-   "fiyat": 2504.88,
-   "eski": 3479.0,
+   "fiyat": 2555.28,
+   "eski": 3549.0,
    "indirim": 28,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/rosso-milano-rm613822a3-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/14/rosso-milano-rm613822a3-celik-kordonlu-erkek-kol-saati-69938.webp",
-   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
+   "url": "https://bisaat.com/rosso-milano-rm614438d6-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm614438d6-celik-kordonlu-erkek-kol-saati-70328.webp",
+   "kaynak": "https://www.bisaat.com/homies-erkek-saat",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/14/rosso-milano-rm613822a3-celik-kordonlu-erkek-kol-saati-69938.webp"
+   "resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm614438d6-celik-kordonlu-erkek-kol-saati-70328.webp"
   },
   {
    "id": "8f6c5aced898",
@@ -50908,25 +50931,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/homies-pilli-quartz-erkek-kare-koseli--7-8b73.jpeg"
   },
   {
-   "id": "6ac023caf720",
+   "id": "ae0aee70641b",
    "marka": "Homies",
-   "ad": "Rosso Milano RM614439A2 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RM614439A2",
+   "ad": "Rosso Milano RM613277A2 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RM613277A2",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
    "cins": "Erkek",
-   "fiyat": 2411.28,
-   "eski": 3349.0,
+   "fiyat": 2540.88,
+   "eski": 3529.0,
    "indirim": 28,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/rosso-milano-rm614439a2-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm614439a2-celik-kordonlu-erkek-kol-saati-70337.webp",
-   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
+   "url": "https://bisaat.com/rosso-milano-rm613277a2-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/9/rosso-milano-rm613277a2-celik-kordonlu-erkek-kol-saati-44144.jpg",
+   "kaynak": "https://www.bisaat.com/homies-erkek-saat",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm614439a2-celik-kordonlu-erkek-kol-saati-70337.webp"
+   "resim": "https://cdn.bisaat.com/img/t/9/rosso-milano-rm613277a2-celik-kordonlu-erkek-kol-saati-44144.jpg"
   },
   {
    "id": "96fd7469b181",
@@ -50950,25 +50973,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/-homies-fonksiyonlu-erkek-kol-saati-sp-fc9419.jpeg"
   },
   {
-   "id": "fcc01e297b1d",
+   "id": "f531ecf965b3",
    "marka": "Homies",
-   "ad": "Rosso Milano RM613860A3 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RM613860A3",
+   "ad": "Rosso Milano RM613822D6 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RM613822D6",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
    "cins": "Erkek",
-   "fiyat": 2368.08,
-   "eski": 3289.0,
+   "fiyat": 2504.88,
+   "eski": 3479.0,
    "indirim": 28,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/rosso-milano-rm613860a3-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm613860a3-celik-kordonlu-erkek-kol-saati-70100.webp",
-   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
+   "url": "https://bisaat.com/rosso-milano-rm613822d6-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm613822d6-celik-kordonlu-erkek-kol-saati-70228.webp",
+   "kaynak": "https://www.bisaat.com/homies-erkek-saat",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm613860a3-celik-kordonlu-erkek-kol-saati-70100.webp"
+   "resim": "https://cdn.bisaat.com/img/t/15/rosso-milano-rm613822d6-celik-kordonlu-erkek-kol-saati-70228.webp"
   },
   {
    "id": "dc48db37f6a7",
@@ -50990,25 +51013,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/homies-fonksiyonlu-erkek-kol-saati-spo-15-a1f.jpeg"
   },
   {
-   "id": "8fa7e2387c27",
+   "id": "15f4a7171d4e",
    "marka": "Homies",
-   "ad": "Rosso Milano RM613860A Çelik Kordonlu Erkek Kol Saati",
-   "model": "RM613860A",
+   "ad": "Rosso Milano RM613822A3 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RM613822A3",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
    "cins": "Erkek",
-   "fiyat": 2368.08,
-   "eski": 3289.0,
+   "fiyat": 2504.88,
+   "eski": 3479.0,
    "indirim": 28,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/rosso-milano-rm613860a-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/14/rosso-milano-rm613860a-celik-kordonlu-erkek-kol-saati-69945.webp",
-   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
+   "url": "https://bisaat.com/rosso-milano-rm613822a3-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/14/rosso-milano-rm613822a3-celik-kordonlu-erkek-kol-saati-69938.webp",
+   "kaynak": "https://www.bisaat.com/homies-erkek-saat",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/14/rosso-milano-rm613860a-celik-kordonlu-erkek-kol-saati-69945.webp"
+   "resim": "https://cdn.bisaat.com/img/t/14/rosso-milano-rm613822a3-celik-kordonlu-erkek-kol-saati-69938.webp"
   },
   {
    "id": "167f6ef861eb",
@@ -51032,10 +51055,10 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/homies-marka-kol-saati-4783-9.jpeg"
   },
   {
-   "id": "9770217e79bb",
+   "id": "89a5a098c484",
    "marka": "Homies",
-   "ad": "Rosso Milano RM813365A3 Çelik Kordonlu Erkek Kol Saati",
-   "model": "RM813365A3",
+   "ad": "Rosso Milano RM813365A Çelik Kordonlu Erkek Kol Saati",
+   "model": "RM813365A",
    "tur": "saat",
    "ozellik": [
     "Çelik"
@@ -51046,11 +51069,11 @@
    "indirim": 28,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/rosso-milano-rm813365a3-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/9/rosso-milano-rm813365a3-celik-kordonlu-erkek-kol-saati-44202.jpg",
-   "kaynak": "https://www.bisaat.com/homies-erkek-saat",
+   "url": "https://bisaat.com/rosso-milano-rm813365a-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/9/rosso-milano-rm813365a-celik-kordonlu-erkek-kol-saati-44172.jpg",
+   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/9/rosso-milano-rm813365a3-celik-kordonlu-erkek-kol-saati-44202.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/9/rosso-milano-rm813365a-celik-kordonlu-erkek-kol-saati-44172.jpg"
   },
   {
    "id": "fa415b00a705",
@@ -51074,10 +51097,10 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/homies-quartz-erkek-kol-saati-siyah-ka-4034-7.jpeg"
   },
   {
-   "id": "89a5a098c484",
+   "id": "9770217e79bb",
    "marka": "Homies",
-   "ad": "Rosso Milano RM813365A Çelik Kordonlu Erkek Kol Saati",
-   "model": "RM813365A",
+   "ad": "Rosso Milano RM813365A3 Çelik Kordonlu Erkek Kol Saati",
+   "model": "RM813365A3",
    "tur": "saat",
    "ozellik": [
     "Çelik"
@@ -51088,11 +51111,11 @@
    "indirim": 28,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/rosso-milano-rm813365a-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/9/rosso-milano-rm813365a-celik-kordonlu-erkek-kol-saati-44172.jpg",
-   "kaynak": "https://www.bisaat.com/homies-erkek-saat",
+   "url": "https://bisaat.com/rosso-milano-rm813365a3-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/9/rosso-milano-rm813365a3-celik-kordonlu-erkek-kol-saati-44202.jpg",
+   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/9/rosso-milano-rm813365a-celik-kordonlu-erkek-kol-saati-44172.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/9/rosso-milano-rm813365a3-celik-kordonlu-erkek-kol-saati-44202.jpg"
   },
   {
    "id": "79601d9c097f",
@@ -51116,25 +51139,25 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/marka-kol-saati-470f82.jpg"
   },
   {
-   "id": "482a93b173e7",
+   "id": "c2962a18a1e4",
    "marka": "Homies",
-   "ad": "Fiesta FS601094 Çelik Kordonlu Erkek Kol Saati",
-   "model": "FS601094",
+   "ad": "Fiesta FS601641 Çelik Kordonlu Erkek Kol Saati",
+   "model": "FS601641",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
    "cins": "Erkek",
-   "fiyat": 6943.2,
-   "eski": 8679.0,
+   "fiyat": 6239.2,
+   "eski": 7799.0,
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/fiesta-fs601094-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/7/fiesta-fs601094-celik-kordonlu-erkek-kol-saati-33753.jpg",
-   "kaynak": "https://www.bisaat.com/homies-erkek-saat",
+   "url": "https://bisaat.com/fiesta-fs601641-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/17/fiesta-fs601641-celik-kordonlu-erkek-kol-saati-80611.webp",
+   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/7/fiesta-fs601094-celik-kordonlu-erkek-kol-saati-33753.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/17/fiesta-fs601641-celik-kordonlu-erkek-kol-saati-80611.webp"
   },
   {
    "id": "34daa0dfb567",
@@ -51158,52 +51181,73 @@
    "resim": "https://static.ticimax.cloud/45780/Uploads/UrunResimleri/buyuk/-homies-fonksiyonlu-erkek-kol-saati-go-ec-930.jpeg"
   },
   {
-   "id": "b3fb9e6c12b2",
+   "id": "2f637f93f339",
    "marka": "Homies",
-   "ad": "Fiesta FS601503 Çelik Kordonlu Kadın Kol Saati",
-   "model": "FS601503",
+   "ad": "Fiesta FS601047 Çelik Kordonlu Erkek Kol Saati",
+   "model": "FS601047",
+   "tur": "saat",
+   "ozellik": [
+    "Çelik"
+   ],
+   "cins": "Erkek",
+   "fiyat": 6127.2,
+   "eski": 7659.0,
+   "indirim": 20,
+   "satici": "Bisaat",
+   "site": "bisaat.com",
+   "url": "https://bisaat.com/fiesta-fs601047-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/7/fiesta-fs601047-celik-kordonlu-erkek-kol-saati-30242.jpg",
+   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
+   "stok": true,
+   "resim": "https://cdn.bisaat.com/img/t/7/fiesta-fs601047-celik-kordonlu-erkek-kol-saati-30242.jpg"
+  },
+  {
+   "id": "0d091a87f60d",
+   "marka": "Homies",
+   "ad": "Fiesta FS600956 Çelik Kordonlu Kadın Kol Saati",
+   "model": "FS600956",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
    "cins": "Kadın",
-   "fiyat": 5639.2,
-   "eski": 7049.0,
+   "fiyat": 6127.2,
+   "eski": 7659.0,
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/fiesta-fs601503-celik-kordonlu-kadin-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/17/fiesta-fs601503-celik-kordonlu-kadin-kol-saati-80342.webp",
-   "kaynak": "https://www.bisaat.com/homies-erkek-saat",
+   "url": "https://bisaat.com/fiesta-fs600956-celik-kordonlu-kadin-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/7/fiesta-fs600956-celik-kordonlu-kadin-kol-saati-30103.jpg",
+   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/17/fiesta-fs601503-celik-kordonlu-kadin-kol-saati-80342.webp"
+   "resim": "https://cdn.bisaat.com/img/t/7/fiesta-fs600956-celik-kordonlu-kadin-kol-saati-30103.jpg"
   },
   {
-   "id": "c72165d535ff",
+   "id": "0e371c75c131",
    "marka": "Homies",
-   "ad": "Fiesta FS600799 Deri Kordonlu Erkek Kol Saati",
-   "model": "FS600799",
+   "ad": "Fiesta FS019770 Çelik Kordonlu Kadın Kol Saati",
+   "model": "FS019770",
    "tur": "saat",
    "ozellik": [
-    "Deri kordon"
+    "Çelik"
    ],
-   "cins": "Erkek",
-   "fiyat": 4903.2,
-   "eski": 6129.0,
+   "cins": "Kadın",
+   "fiyat": 5207.2,
+   "eski": 6509.0,
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/fiesta-fs600799-deri-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/5/fiesta-fs600799-deri-kordonlu-erkek-kol-saati-20104.jpg",
+   "url": "https://bisaat.com/fiesta-fs019770-celik-kordonlu-kadin-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/10/fiesta-fs019770-celik-kordonlu-kadin-kol-saati-46551.jpg",
    "kaynak": "https://www.bisaat.com/homies-erkek-saat",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/5/fiesta-fs600799-deri-kordonlu-erkek-kol-saati-20104.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/10/fiesta-fs019770-celik-kordonlu-kadin-kol-saati-46551.jpg"
   },
   {
-   "id": "a9a1c77887f8",
+   "id": "7dbced743712",
    "marka": "Homies",
-   "ad": "Fiesta FS600865 Çelik Kordonlu Kadın Kol Saati",
-   "model": "FS600865",
+   "ad": "Fiesta FS600859 Çelik Kordonlu Kadın Kol Saati",
+   "model": "FS600859",
    "tur": "saat",
    "ozellik": [
     "Çelik"
@@ -51214,316 +51258,380 @@
    "indirim": 20,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/fiesta-fs600865-celik-kordonlu-kadin-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/6/fiesta-fs600865-celik-kordonlu-kadin-kol-saati-25905.jpg",
+   "url": "https://bisaat.com/fiesta-fs600859-celik-kordonlu-kadin-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/6/fiesta-fs600859-celik-kordonlu-kadin-kol-saati-27119.jpg",
    "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/6/fiesta-fs600865-celik-kordonlu-kadin-kol-saati-25905.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/6/fiesta-fs600859-celik-kordonlu-kadin-kol-saati-27119.jpg"
   },
   {
-   "id": "232ce33db7d2",
+   "id": "2dca5ace4291",
    "marka": "Homies",
-   "ad": "Fiesta FS601318 Çelik Kordonlu Kadın Kol Saati",
-   "model": "FS601318",
+   "ad": "Santa Barbara Polo & Racquet Club Sb.1.10501.1 Santa Barbara Polo & Racquet Club Kol Saati",
+   "model": "",
+   "tur": "saat",
+   "ozellik": [],
+   "cins": "",
+   "fiyat": 8788.15,
+   "eski": 10339.0,
+   "indirim": 15,
+   "satici": "Bisaat",
+   "site": "bisaat.com",
+   "url": "https://bisaat.com/santa-barbara-polo-racquet-club-sb1105011-santa-barbara-polo-racquet-club-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/8/santa-barbara-polo-racquet-club-sb.1.10501.1-santa-barbara-p-38883.jpg",
+   "kaynak": "https://www.bisaat.com/homies-erkek-saat",
+   "stok": true,
+   "resim": "https://cdn.bisaat.com/img/t/8/santa-barbara-polo-racquet-club-sb.1.10501.1-santa-barbara-p-38883.jpg"
+  },
+  {
+   "id": "dd64d0f59783",
+   "marka": "Homies",
+   "ad": "Santa Barbara Polo & Racquet Club Sb.4.10030-1 Santa Barbara Polo & Racquet Club Kol Saati",
+   "model": "",
+   "tur": "saat",
+   "ozellik": [],
+   "cins": "",
+   "fiyat": 8023.15,
+   "eski": 9439.0,
+   "indirim": 15,
+   "satici": "Bisaat",
+   "site": "bisaat.com",
+   "url": "https://bisaat.com/santa-barbara-polo-racquet-club-sb410030-1-santa-barbara-polo-racquet-club-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/8/santa-barbara-polo-racquet-club-sb.4.10030-1-santa-barbara-p-39389.jpg",
+   "kaynak": "https://www.bisaat.com/homies-erkek-saat",
+   "stok": true,
+   "resim": "https://cdn.bisaat.com/img/t/8/santa-barbara-polo-racquet-club-sb.4.10030-1-santa-barbara-p-39389.jpg"
+  },
+  {
+   "id": "0c559da474b2",
+   "marka": "Homies",
+   "ad": "Santa Barbara Polo & Racquet Club Sb.1.10678-2 Santa Barbara Polo & Racquet Club Kol Saati",
+   "model": "",
+   "tur": "saat",
+   "ozellik": [],
+   "cins": "",
+   "fiyat": 7946.65,
+   "eski": 9349.0,
+   "indirim": 15,
+   "satici": "Bisaat",
+   "site": "bisaat.com",
+   "url": "https://bisaat.com/santa-barbara-polo-racquet-club-sb110678-2-santa-barbara-polo-racquet-club-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/12/santa-barbara-polo-racquet-club-sb.1.10678-2-santa-barbara-p-55195.jpg",
+   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
+   "stok": true,
+   "resim": "https://cdn.bisaat.com/img/t/12/santa-barbara-polo-racquet-club-sb.1.10678-2-santa-barbara-p-55195.jpg"
+  },
+  {
+   "id": "e83fe0fe6770",
+   "marka": "Homies",
+   "ad": "Santa Barbara Polo & Racquet Club Sb.1.10684-3 Santa Barbara Polo & Racquet Club Kol Saati",
+   "model": "",
+   "tur": "saat",
+   "ozellik": [],
+   "cins": "",
+   "fiyat": 6544.15,
+   "eski": 7699.0,
+   "indirim": 15,
+   "satici": "Bisaat",
+   "site": "bisaat.com",
+   "url": "https://bisaat.com/santa-barbara-polo-racquet-club-sb110684-3-santa-barbara-polo-racquet-club-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/12/santa-barbara-polo-racquet-club-sb.1.10684-3-santa-barbara-p-58731.jpg",
+   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
+   "stok": true,
+   "resim": "https://cdn.bisaat.com/img/t/12/santa-barbara-polo-racquet-club-sb.1.10684-3-santa-barbara-p-58731.jpg"
+  },
+  {
+   "id": "61b714df3d95",
+   "marka": "Homies",
+   "ad": "Santa Barbara Polo & Racquet Club Sb.4.10057-1 Santa Barbara Polo & Racquet Club Kol Saati",
+   "model": "",
+   "tur": "saat",
+   "ozellik": [],
+   "cins": "",
+   "fiyat": 6374.15,
+   "eski": 7499.0,
+   "indirim": 15,
+   "satici": "Bisaat",
+   "site": "bisaat.com",
+   "url": "https://bisaat.com/santa-barbara-polo-racquet-club-sb410057-1-santa-barbara-polo-racquet-club-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/14/santa-barbara-polo-racquet-club-sb.4.10057-1-santa-barbara-p-66526.jpg",
+   "kaynak": "https://www.bisaat.com/homies-erkek-saat",
+   "stok": true,
+   "resim": "https://cdn.bisaat.com/img/t/14/santa-barbara-polo-racquet-club-sb.4.10057-1-santa-barbara-p-66526.jpg"
+  },
+  {
+   "id": "657436db003e",
+   "marka": "Homies",
+   "ad": "Santa Barbara Polo & Racquet Club Sb.1.10665-6 Santa Barbara Polo & Racquet Club Kol Saati",
+   "model": "",
+   "tur": "saat",
+   "ozellik": [],
+   "cins": "",
+   "fiyat": 6076.65,
+   "eski": 7149.0,
+   "indirim": 15,
+   "satici": "Bisaat",
+   "site": "bisaat.com",
+   "url": "https://bisaat.com/santa-barbara-polo-racquet-club-sb110665-6-santa-barbara-polo-racquet-club-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/12/santa-barbara-polo-racquet-club-sb.1.10665-6-santa-barbara-p-55174.jpg",
+   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
+   "stok": true,
+   "resim": "https://cdn.bisaat.com/img/t/12/santa-barbara-polo-racquet-club-sb.1.10665-6-santa-barbara-p-55174.jpg"
+  },
+  {
+   "id": "7d4301d3d2ec",
+   "marka": "Homies",
+   "ad": "Santa Barbara Polo & Racquet Club Sb.8.10014-2 Santa Barbara Polo & Racquet Club Kol Saati",
+   "model": "",
+   "tur": "saat",
+   "ozellik": [],
+   "cins": "",
+   "fiyat": 5524.15,
+   "eski": 6499.0,
+   "indirim": 15,
+   "satici": "Bisaat",
+   "site": "bisaat.com",
+   "url": "https://bisaat.com/santa-barbara-polo-racquet-club-sb810014-2-santa-barbara-polo-racquet-club-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/14/santa-barbara-polo-racquet-club-sb.8.10014-2-santa-barbara-p-66243.jpg",
+   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
+   "stok": true,
+   "resim": "https://cdn.bisaat.com/img/t/14/santa-barbara-polo-racquet-club-sb.8.10014-2-santa-barbara-p-66243.jpg"
+  },
+  {
+   "id": "f8814e02e9a4",
+   "marka": "Homies",
+   "ad": "Santa Barbara Polo & Racquet Club Sb.4.10088-2 Santa Barbara Polo & Racquet Club Kol Saati",
+   "model": "",
+   "tur": "saat",
+   "ozellik": [],
+   "cins": "",
+   "fiyat": 4674.15,
+   "eski": 5499.0,
+   "indirim": 15,
+   "satici": "Bisaat",
+   "site": "bisaat.com",
+   "url": "https://bisaat.com/santa-barbara-polo-racquet-club-sb410088-2-santa-barbara-polo-racquet-club-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/14/santa-barbara-polo-racquet-club-sb.4.10088-2-santa-barbara-p-66592.jpg",
+   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
+   "stok": true,
+   "resim": "https://cdn.bisaat.com/img/t/14/santa-barbara-polo-racquet-club-sb.4.10088-2-santa-barbara-p-66592.jpg"
+  },
+  {
+   "id": "df5c8cb68c57",
+   "marka": "Homies",
+   "ad": "Homies HM27080S01-5 Çelik Kordonlu Erkek Kol Saati",
+   "model": "HM27080S01-5",
+   "tur": "saat",
+   "ozellik": [
+    "Çelik"
+   ],
+   "cins": "Erkek",
+   "fiyat": 3446.1,
+   "eski": 3829.0,
+   "indirim": 10,
+   "satici": "Bisaat",
+   "site": "bisaat.com",
+   "url": "https://bisaat.com/homies-hm27080s01-5-celik-kordonlu-erkek-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/6/homies-hm27080s01-5-celik-kordonlu-erkek-kol-saati-29600.jpg",
+   "kaynak": "https://www.bisaat.com/homies-erkek-saat",
+   "stok": true,
+   "resim": "https://cdn.bisaat.com/img/t/6/homies-hm27080s01-5-celik-kordonlu-erkek-kol-saati-29600.jpg"
+  },
+  {
+   "id": "e547271bf62a",
+   "marka": "Homies",
+   "ad": "Chaperone CH002796 Çelik Kordonlu Kadın Kol Saati",
+   "model": "CH002796",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
    "cins": "Kadın",
-   "fiyat": 3471.2,
-   "eski": 4339.0,
-   "indirim": 20,
-   "satici": "Bisaat",
-   "site": "bisaat.com",
-   "url": "https://bisaat.com/fiesta-fs601318-celik-kordonlu-kadin-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/10/fiesta-fs601318-celik-kordonlu-kadin-kol-saati-45207.jpg",
-   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
-   "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/10/fiesta-fs601318-celik-kordonlu-kadin-kol-saati-45207.jpg"
-  },
-  {
-   "id": "222d4a083065",
-   "marka": "Homies",
-   "ad": "Santa Barbara Polo & Racquet Club Sb.4.10024-3 Santa Barbara Polo & Racquet Club Kol Saati",
-   "model": "",
-   "tur": "saat",
-   "ozellik": [],
-   "cins": "",
-   "fiyat": 10199.15,
-   "eski": 11999.0,
-   "indirim": 15,
-   "satici": "Bisaat",
-   "site": "bisaat.com",
-   "url": "https://bisaat.com/santa-barbara-polo-racquet-club-sb410024-3-santa-barbara-polo-racquet-club-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/12/santa-barbara-polo-racquet-club-sb.4.10024-3-santa-barbara-p-55266.jpg",
-   "kaynak": "https://www.bisaat.com/homies-erkek-saat",
-   "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/12/santa-barbara-polo-racquet-club-sb.4.10024-3-santa-barbara-p-55266.jpg"
-  },
-  {
-   "id": "a080ed02843f",
-   "marka": "Homies",
-   "ad": "Santa Barbara Polo & Racquet Club Sb.10.1177.6 Santa Barbara Polo & Racquet Club Kol Saati",
-   "model": "",
-   "tur": "saat",
-   "ozellik": [],
-   "cins": "",
-   "fiyat": 5141.65,
-   "eski": 6049.0,
-   "indirim": 15,
-   "satici": "Bisaat",
-   "site": "bisaat.com",
-   "url": "https://bisaat.com/santa-barbara-polo-racquet-club-sb1011776-santa-barbara-polo-racquet-club-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/8/santa-barbara-polo-racquet-club-sb.10.1177.6-santa-barbara-p-39331.jpg",
-   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
-   "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/8/santa-barbara-polo-racquet-club-sb.10.1177.6-santa-barbara-p-39331.jpg"
-  },
-  {
-   "id": "69e430a746e9",
-   "marka": "Homies",
-   "ad": "Chaperone CH002541 Çelik Kordonlu Erkek Kol Saati",
-   "model": "CH002541",
-   "tur": "saat",
-   "ozellik": [
-    "Çelik"
-   ],
-   "cins": "Erkek",
-   "fiyat": 3203.1,
-   "eski": 3559.0,
-   "indirim": 10,
-   "satici": "Bisaat",
-   "site": "bisaat.com",
-   "url": "https://bisaat.com/chaperone-ch002541-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/8/chaperone-ch002541-celik-kordonlu-erkek-kol-saati-38002.jpg",
-   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
-   "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/8/chaperone-ch002541-celik-kordonlu-erkek-kol-saati-38002.jpg"
-  },
-  {
-   "id": "506e08e07a8d",
-   "marka": "Homies",
-   "ad": "Chaperone CH002615 Çelik Kordonlu Erkek Kol Saati",
-   "model": "CH002615",
-   "tur": "saat",
-   "ozellik": [
-    "Çelik"
-   ],
-   "cins": "Erkek",
    "fiyat": 3104.1,
    "eski": 3449.0,
    "indirim": 10,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/chaperone-ch002615-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/11/chaperone-ch002615-celik-kordonlu-erkek-kol-saati-52514.jpg",
-   "kaynak": "https://www.bisaat.com/homies-erkek-saat",
-   "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/11/chaperone-ch002615-celik-kordonlu-erkek-kol-saati-52514.jpg"
-  },
-  {
-   "id": "452cf8123795",
-   "marka": "Homies",
-   "ad": "Chaperone CH002253 Çelik Kordonlu Erkek Kol Saati",
-   "model": "CH002253",
-   "tur": "saat",
-   "ozellik": [
-    "Çelik"
-   ],
-   "cins": "Erkek",
-   "fiyat": 3104.1,
-   "eski": 3449.0,
-   "indirim": 10,
-   "satici": "Bisaat",
-   "site": "bisaat.com",
-   "url": "https://bisaat.com/chaperone-ch002253-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/8/chaperone-ch002253-celik-kordonlu-erkek-kol-saati-37927.jpg",
+   "url": "https://bisaat.com/chaperone-ch002796-celik-kordonlu-kadin-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/13/chaperone-ch002796-celik-kordonlu-kadin-kol-saati-63396.jpg",
    "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/8/chaperone-ch002253-celik-kordonlu-erkek-kol-saati-37927.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/13/chaperone-ch002796-celik-kordonlu-kadin-kol-saati-63396.jpg"
   },
   {
-   "id": "6ec6e6030765",
+   "id": "257292a43060",
    "marka": "Homies",
-   "ad": "Chaperone CH002286 Çelik Kordonlu Erkek Kol Saati",
-   "model": "CH002286",
-   "tur": "saat",
-   "ozellik": [
-    "Çelik"
-   ],
-   "cins": "Erkek",
-   "fiyat": 3104.1,
-   "eski": 3449.0,
-   "indirim": 10,
-   "satici": "Bisaat",
-   "site": "bisaat.com",
-   "url": "https://bisaat.com/chaperone-ch002286-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/7/chaperone-ch002286-celik-kordonlu-erkek-kol-saati-31499.jpg",
-   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
-   "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/7/chaperone-ch002286-celik-kordonlu-erkek-kol-saati-31499.jpg"
-  },
-  {
-   "id": "6fe69cc8ec57",
-   "marka": "Homies",
-   "ad": "Chaperone CH002587 Çelik Kordonlu Erkek Kol Saati",
-   "model": "CH002587",
-   "tur": "saat",
-   "ozellik": [
-    "Çelik"
-   ],
-   "cins": "Erkek",
-   "fiyat": 2996.1,
-   "eski": 3329.0,
-   "indirim": 10,
-   "satici": "Bisaat",
-   "site": "bisaat.com",
-   "url": "https://bisaat.com/chaperone-ch002587-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/11/chaperone-ch002587-celik-kordonlu-erkek-kol-saati-52563.jpg",
-   "kaynak": "https://www.bisaat.com/homies-erkek-saat",
-   "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/11/chaperone-ch002587-celik-kordonlu-erkek-kol-saati-52563.jpg"
-  },
-  {
-   "id": "897a5e7609ae",
-   "marka": "Homies",
-   "ad": "Chaperone CH002376 Çelik Kordonlu Erkek Kol Saati",
-   "model": "CH002376",
-   "tur": "saat",
-   "ozellik": [
-    "Çelik"
-   ],
-   "cins": "Erkek",
-   "fiyat": 2996.1,
-   "eski": 3329.0,
-   "indirim": 10,
-   "satici": "Bisaat",
-   "site": "bisaat.com",
-   "url": "https://bisaat.com/chaperone-ch002376-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/7/chaperone-ch002376-celik-kordonlu-erkek-kol-saati-33200.jpg",
-   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
-   "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/7/chaperone-ch002376-celik-kordonlu-erkek-kol-saati-33200.jpg"
-  },
-  {
-   "id": "058aa613d8a1",
-   "marka": "Homies",
-   "ad": "Chaperone CH000137 Çelik Kordonlu Kadın Kol Saati",
-   "model": "CH000137",
+   "ad": "Chaperone CH000045 Çelik Kordonlu Kadın Kol Saati",
+   "model": "CH000045",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
    "cins": "Kadın",
-   "fiyat": 2789.1,
-   "eski": 3099.0,
+   "fiyat": 2690.1,
+   "eski": 2989.0,
    "indirim": 10,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/chaperone-ch000137-celik-kordonlu-kadin-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/11/chaperone-ch000137-celik-kordonlu-kadin-kol-saati-52410.jpg",
+   "url": "https://bisaat.com/chaperone-ch000045-celik-kordonlu-kadin-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/6/chaperone-ch000045-celik-kordonlu-kadin-kol-saati-28115.jpg",
    "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/11/chaperone-ch000137-celik-kordonlu-kadin-kol-saati-52410.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/6/chaperone-ch000045-celik-kordonlu-kadin-kol-saati-28115.jpg"
   },
   {
-   "id": "39c334952953",
+   "id": "b4f2048e7fde",
    "marka": "Homies",
-   "ad": "Chaperone CH001616 Çelik Kordonlu Erkek Kol Saati",
-   "model": "CH001616",
-   "tur": "saat",
-   "ozellik": [
-    "Çelik"
-   ],
-   "cins": "Erkek",
-   "fiyat": 2582.1,
-   "eski": 2869.0,
-   "indirim": 10,
-   "satici": "Bisaat",
-   "site": "bisaat.com",
-   "url": "https://bisaat.com/chaperone-ch001616-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/5/chaperone-ch001616-celik-kordonlu-erkek-kol-saati-21097.jpg",
-   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
-   "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/5/chaperone-ch001616-celik-kordonlu-erkek-kol-saati-21097.jpg"
-  },
-  {
-   "id": "6acc7ecd1638",
-   "marka": "Homies",
-   "ad": "Mathey Tıssot D510PV Mathey Tissot Kol Saati",
-   "model": "D510PV",
+   "ad": "Maseratı R8823124002 Maserati Kol Saati",
+   "model": "R8823124002",
    "tur": "saat",
    "ozellik": [],
    "cins": "",
-   "fiyat": 21590.0,
+   "fiyat": 24590.0,
    "eski": null,
    "indirim": 0,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/mathey-tissot-d510pv-mathey-tissot-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/11/mathey-tissot-d510pv-mathey-tissot-kol-saati-50533.jpg",
+   "url": "https://bisaat.com/maserati-r8823124002-maserati-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/11/maserati-r8823124002-maserati-kol-saati-50681.jpg",
    "kaynak": "https://www.bisaat.com/homies-erkek-saat",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/11/mathey-tissot-d510pv-mathey-tissot-kol-saati-50533.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/11/maserati-r8823124002-maserati-kol-saati-50681.jpg"
   },
   {
-   "id": "ce79835cf2a4",
+   "id": "0dd52ea3f0b7",
    "marka": "Homies",
-   "ad": "Valentıno Orlandı Vo.1.10072-4 Valentino Orlandi Kol Saati",
+   "ad": "Mathey Tıssot D118RS Mathey Tissot Kol Saati",
+   "model": "D118RS",
+   "tur": "saat",
+   "ozellik": [],
+   "cins": "",
+   "fiyat": 22690.0,
+   "eski": null,
+   "indirim": 0,
+   "satici": "Bisaat",
+   "site": "bisaat.com",
+   "url": "https://bisaat.com/mathey-tissot-d118rs-mathey-tissot-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/12/mathey-tissot-d118rs-mathey-tissot-kol-saati-58750.jpg",
+   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
+   "stok": true,
+   "resim": "https://cdn.bisaat.com/img/t/12/mathey-tissot-d118rs-mathey-tissot-kol-saati-58750.jpg"
+  },
+  {
+   "id": "407bdf84e367",
+   "marka": "Homies",
+   "ad": "Maseratı R8873612041 Maserati Kol Saati",
+   "model": "R8873612041",
+   "tur": "saat",
+   "ozellik": [],
+   "cins": "",
+   "fiyat": 20790.0,
+   "eski": null,
+   "indirim": 0,
+   "satici": "Bisaat",
+   "site": "bisaat.com",
+   "url": "https://bisaat.com/maserati-r8873612041-maserati-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/11/maserati-r8873612041-maserati-kol-saati-51353.jpg",
+   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
+   "stok": true,
+   "resim": "https://cdn.bisaat.com/img/t/11/maserati-r8873612041-maserati-kol-saati-51353.jpg"
+  },
+  {
+   "id": "9667212ac1a0",
+   "marka": "Homies",
+   "ad": "Valentıno Orlandı Vo.1.10049-1 Valentino Orlandi Kol Saati",
    "model": "",
    "tur": "saat",
    "ozellik": [],
    "cins": "",
-   "fiyat": 18990.0,
+   "fiyat": 17590.0,
    "eski": null,
    "indirim": 0,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/valentino-orlandi-vo110072-4-valentino-orlandi-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/14/valentino-orlandi-vo.1.10072-4-valentino-orlandi-kol-saati-67408.jpg",
-   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
+   "url": "https://bisaat.com/valentino-orlandi-vo110049-1-valentino-orlandi-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/13/valentino-orlandi-vo.1.10049-1-valentino-orlandi-kol-saati-61832.jpg",
+   "kaynak": "https://www.bisaat.com/homies-erkek-saat",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/14/valentino-orlandi-vo.1.10072-4-valentino-orlandi-kol-saati-67408.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/13/valentino-orlandi-vo.1.10049-1-valentino-orlandi-kol-saati-61832.jpg"
   },
   {
-   "id": "e6f9726b985b",
+   "id": "6a65c0e21651",
    "marka": "Homies",
-   "ad": "Valentıno Orlandı Vo.1.10072-2 Valentino Orlandi Kol Saati",
+   "ad": "Valentıno Orlandı Vo.4.10007-2 Valentino Orlandi Kol Saati",
    "model": "",
    "tur": "saat",
    "ozellik": [],
    "cins": "",
-   "fiyat": 17490.0,
+   "fiyat": 16490.0,
    "eski": null,
    "indirim": 0,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/valentino-orlandi-vo110072-2-valentino-orlandi-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/14/valentino-orlandi-vo.1.10072-2-valentino-orlandi-kol-saati-67624.jpg",
+   "url": "https://bisaat.com/valentino-orlandi-vo410007-2-valentino-orlandi-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/13/valentino-orlandi-vo.4.10007-2-valentino-orlandi-kol-saati-61596.jpg",
    "kaynak": "https://www.bisaat.com/homies-erkek-saat",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/14/valentino-orlandi-vo.1.10072-2-valentino-orlandi-kol-saati-67624.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/13/valentino-orlandi-vo.4.10007-2-valentino-orlandi-kol-saati-61596.jpg"
   },
   {
-   "id": "7e1636d34072",
+   "id": "669c79e55fe7",
    "marka": "Homies",
-   "ad": "Chaperone CH000723 Çelik Kordonlu Erkek Kol Saati",
-   "model": "CH000723",
+   "ad": "Mathey Tıssot H810BBU Mathey Tissot Kol Saati",
+   "model": "H810BBU",
+   "tur": "saat",
+   "ozellik": [],
+   "cins": "",
+   "fiyat": 12290.0,
+   "eski": null,
+   "indirim": 0,
+   "satici": "Bisaat",
+   "site": "bisaat.com",
+   "url": "https://bisaat.com/mathey-tissot-h810bbu-mathey-tissot-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/11/mathey-tissot-h810bbu-mathey-tissot-kol-saati-50608.jpg",
+   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
+   "stok": true,
+   "resim": "https://cdn.bisaat.com/img/t/11/mathey-tissot-h810bbu-mathey-tissot-kol-saati-50608.jpg"
+  },
+  {
+   "id": "3dae8183a678",
+   "marka": "Homies",
+   "ad": "Maseratı R8853151507 Maserati Kol Saati",
+   "model": "R8853151507",
+   "tur": "saat",
+   "ozellik": [],
+   "cins": "",
+   "fiyat": 11490.0,
+   "eski": null,
+   "indirim": 0,
+   "satici": "Bisaat",
+   "site": "bisaat.com",
+   "url": "https://bisaat.com/maserati-r8853151507-maserati-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/11/maserati-r8853151507-maserati-kol-saati-51127.jpg",
+   "kaynak": "https://www.bisaat.com/homies-erkek-saat",
+   "stok": true,
+   "resim": "https://cdn.bisaat.com/img/t/11/maserati-r8853151507-maserati-kol-saati-51127.jpg"
+  },
+  {
+   "id": "6fc5e218f8d3",
+   "marka": "Homies",
+   "ad": "Homies HM26418S01-3 Çelik kordonlu Kadın Kol Saati",
+   "model": "HM26418S01-3",
    "tur": "saat",
    "ozellik": [
     "Çelik"
    ],
-   "cins": "Erkek",
+   "cins": "Kadın",
    "fiyat": 4599.0,
    "eski": null,
    "indirim": 0,
    "satici": "Bisaat",
    "site": "bisaat.com",
-   "url": "https://bisaat.com/chaperone-ch000723-celik-kordonlu-erkek-kol-saati",
-   "kaynak_resim": "https://cdn.bisaat.com/img/t/14/chaperone-ch000723-celik-kordonlu-erkek-kol-saati-69724.jpg",
-   "kaynak": "https://www.bisaat.com/homies-erkek-saat",
+   "url": "https://bisaat.com/homies-hm26418s01-3-celik-kordonlu-kadin-kol-saati",
+   "kaynak_resim": "https://cdn.bisaat.com/img/t/6/homies-hm26418s01-3-celik-kordonlu-kadin-kol-saati-25193.jpg",
+   "kaynak": "https://www.bisaat.com/homies-bayan-saatleri",
    "stok": true,
-   "resim": "https://cdn.bisaat.com/img/t/14/chaperone-ch000723-celik-kordonlu-erkek-kol-saati-69724.jpg"
+   "resim": "https://cdn.bisaat.com/img/t/6/homies-hm26418s01-3-celik-kordonlu-kadin-kol-saati-25193.jpg"
   },
   {
    "id": "7a1dd6c50b9b",
@@ -54931,25 +55039,6 @@
    "resim": "https://img-zenpirlanta.mncdn.com/mnresize/500/500/resim/urun/erkek-urunleri/erkek-yuzukleri/zen-pirlanta-erkek-yuzukleri-3002213090-RG107267-314-1792752070-1.jpg"
   },
   {
-   "id": "b5f9fa35b915",
-   "marka": "ZEN Pırlanta",
-   "ad": "Pırlanta Nova Serçe Parmak Erkek Yüzük",
-   "model": "",
-   "tur": "aksesuar",
-   "ozellik": [],
-   "cins": "Erkek",
-   "fiyat": 50100.0,
-   "eski": 55692.0,
-   "indirim": 10,
-   "satici": "ZEN Pırlanta",
-   "site": "zenpirlanta.com",
-   "url": "https://www.zenpirlanta.com/urun/pirlanta-nova-serce-parmak-erkek-yuzuk-3002140291",
-   "kaynak_resim": "https://img-zenpirlanta.mncdn.com/mnresize/500/500/resim/urun/erkek-urunleri/erkek-yuzukleri/zen-pirlanta-serce-parmak-pirlanta-yuzuk-3002140291-RG107074-314-1791956801-2.jpg",
-   "kaynak": "https://www.zenpirlanta.com/erkek-yuzukleri",
-   "stok": true,
-   "resim": "https://img-zenpirlanta.mncdn.com/mnresize/500/500/resim/urun/erkek-urunleri/erkek-yuzukleri/zen-pirlanta-serce-parmak-pirlanta-yuzuk-3002140291-RG107074-314-1791956801-2.jpg"
-  },
-  {
    "id": "f81e57b530da",
    "marka": "ZEN Pırlanta",
    "ad": "Pırlanta Nova Serçe Parmak Erkek Yüzük",
@@ -54967,6 +55056,25 @@
    "kaynak": "https://www.zenpirlanta.com/erkek-yuzukleri",
    "stok": true,
    "resim": "https://img-zenpirlanta.mncdn.com/mnresize/500/500/resim/urun/erkek-urunleri/erkek-yuzukleri/zen-pirlanta-erkek-yuzukleri-3002213087-RG107258-314-1792743761-1.jpg"
+  },
+  {
+   "id": "b5f9fa35b915",
+   "marka": "ZEN Pırlanta",
+   "ad": "Pırlanta Nova Serçe Parmak Erkek Yüzük",
+   "model": "",
+   "tur": "aksesuar",
+   "ozellik": [],
+   "cins": "Erkek",
+   "fiyat": 50100.0,
+   "eski": 55692.0,
+   "indirim": 10,
+   "satici": "ZEN Pırlanta",
+   "site": "zenpirlanta.com",
+   "url": "https://www.zenpirlanta.com/urun/pirlanta-nova-serce-parmak-erkek-yuzuk-3002140291",
+   "kaynak_resim": "https://img-zenpirlanta.mncdn.com/mnresize/500/500/resim/urun/erkek-urunleri/erkek-yuzukleri/zen-pirlanta-serce-parmak-pirlanta-yuzuk-3002140291-RG107074-314-1791956801-2.jpg",
+   "kaynak": "https://www.zenpirlanta.com/erkek-yuzukleri",
+   "stok": true,
+   "resim": "https://img-zenpirlanta.mncdn.com/mnresize/500/500/resim/urun/erkek-urunleri/erkek-yuzukleri/zen-pirlanta-serce-parmak-pirlanta-yuzuk-3002140291-RG107074-314-1791956801-2.jpg"
   },
   {
    "id": "c9871266b704",
@@ -67853,7 +67961,7 @@
    "satici": "Edip Saat",
    "durum": "tamam",
    "altyapi": "jsonld",
-   "urun": 248
+   "urun": 243
   },
   {
    "marka": "Nacar",
@@ -68005,7 +68113,7 @@
    "satici": "Bisaat",
    "durum": "tamam",
    "altyapi": "vikaon",
-   "urun": 13
+   "urun": 17
   },
   {
    "marka": "Reward",
@@ -68013,7 +68121,7 @@
    "satici": "Bisaat",
    "durum": "tamam",
    "altyapi": "vikaon",
-   "urun": 19
+   "urun": 16
   },
   {
    "marka": "Casio",
@@ -68323,7 +68431,7 @@
    "satici": "Bisaat",
    "durum": "tamam",
    "altyapi": "vikaon",
-   "urun": 27
+   "urun": 32
   },
   {
    "marka": "Homies",
@@ -68687,7 +68795,7 @@
   "Zebrino": 34,
   "Dice Kayek": 92,
   "David Guner": 116,
-  "Reward": 137,
+  "Reward": 138,
   "Seiko": 250,
   "Casio": 250,
   "Orient": 130,
@@ -68698,7 +68806,7 @@
   "Ferrè Milano": 6,
   "Ferro": 0,
   "Kronen & Söhne": 50,
-  "Homies": 70,
+  "Homies": 75,
   "Garmin": 7,
   "Samsung": 0,
   "Huawei": 2,
