@@ -10,7 +10,8 @@ class H(http.server.SimpleHTTPRequestHandler):
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H); threading.Thread(target=srv.serve_forever, daemon=True).start(); URL = f"http://127.0.0.1:{srv.server_port}/"
 def kayit(ad, tartı=80, gun="2026-12-01"): return json.dumps({"mode": "free", "profile": {"name": ad}, "days": {gun: {"water": 700, "meals": {}, "ex": []}}, "weights": [{"d": gun, "kg": tartı}], "hlog": {"bp": [{"id": ad, "d": gun, "s": 141, "di": 91}], "glu": []}, "updatedAt": 5}, ensure_ascii=False)
 A, B2, YENI_A = kayit("Birinci"), kayit("İkinci", 71.3), kayit("Birinci sonra", 79)
-KABUK = """(() => { if (window.top !== window) return; const d = []; window.__degisti = () => d.forEach((f) => f({}));
+KABUK = """(() => { if (window.top !== window) return; const st = window.setTimeout; window.setTimeout = (f, t, ...a) => st(f, t === 15000 ? 60 : t, ...a);   // iki okuyuş arası 15 sn beklenmez
+  const d = []; window.__degisti = () => d.forEach((f) => f({}));
   const E = { oku: () => kabuk('oku', '{}').then(JSON.parse), yaz: (a) => kabuk('yaz', JSON.stringify(a.degerler)), addListener: (n, f) => d.push(f) };
   const Pr = { get: (a) => kabuk('pget', JSON.stringify(a)).then(JSON.parse), set: (a) => kabuk('pset', JSON.stringify(a)), clear: () => kabuk('pclear', '{}') };
   const LN = { getPending: async () => ({ notifications: [] }), cancel: async () => {}, checkPermissions: async () => ({ display: 'denied' }), addListener: () => {} };
@@ -64,6 +65,16 @@ bas = open(WWW + "/index.html", encoding="utf-8").read()
 YENI_B = "".join(re.findall(r"<script>[^<]*ESITLE_HARIC[^<]*</script>|<script src=\"(?:esitle|saglik-cihazda)\.js\"></script>", bas))
 BAS_YENI, BAS_ESKI = (f"<!doctype html><meta charset=utf-8><body>{x}" for x in (YENI_B, '<script src="esitle-v1.js"></script>'))
 def dunya(b, *c): g = Bulut(); return (g, *[Cihaz(b, g, *x) for x in c])
+def girisler(v):
+    """kayıttaki her girişin kısa listesi"""
+    o = json.loads(v or "{}"); g = o.get("days", {}); r = [("tansiyon", x["id"]) for x in o.get("hlog", {}).get("bp", [])] + [("şeker", x["d"], x["v"]) for x in o.get("hlog", {}).get("glu", [])] + [("kilo", x["d"], x["kg"]) for x in o.get("weights", [])]
+    for d in g: r += [("öğün", d, y, x["id"]) for y, l in g[d].get("meals", {}).items() for x in l] + [("hareket", d, x["id"], x["min"]) for x in g[d].get("ex", [])] + [("su", d, x["t"]) for x in g[d].get("wlog", [])]
+    return sorted(r, key=str)
+def sofra(ad, gunler, t, **k):
+    """Sofra'nın gerçek kayıt biçimi; gunler: {gün: (öğün kimlikleri, [su anları], [yürüyüş dk])}"""
+    d = {g: {"meals": {"b": [{"id": i, "name": i, "kcal": 100} for i in o], "l": [], "d": [], "s": []}, "water": 200 * len(su), "wlog": [{"t": x, "ml": 200} for x in su], "steps": 0, "ex": [{"id": "walk", "name": "Yürüyüş", "min": m, "kcal": m} for m in yur], "updatedAt": t} for g, (o, su, yur) in gunler.items()}
+    return json.dumps({"lang": "tr", "mode": "free", "profile": ad and {"name": ad}, "days": d, "weights": [], "inbox": [], "plan": None, "hlog": {"bp": [], "glu": [], "sleep": [], "waist": []}, "updatedAt": t, **k}, ensure_ascii=False)
+def sar(v, t=5): return json.dumps({"t": t, "v": v}, ensure_ascii=False)
 def kapat(*c):
     for x in c: x.ctx.close()
 with sync_playwright() as p:
@@ -77,18 +88,55 @@ with sync_playwright() as p:
     # güncel cihaz tek başına: hiçbir şey çıkmaz
     g, y = dunya(b, (False, A)); y.ac(); y.yaz(YENI_A); y.don(); y.ac(); h(not g.saglik() and y.oku() == YENI_A, "[tek cihaz] kayıt buluta gitmiyor, yerinde"); kapat(y)
     # güncelleme: aynı telefon eskiden yüklemiş, sonra yeni giriş yapmış
-    g, y = dunya(b, (True, A)); y.ac(); y.yaz(YENI_A); y.eski = False; y.ac(); h(y.oku() == YENI_A and not y.oku("_sofra-buluttan"), "[güncelleme] kendi eski kopyası kaydı ezmedi, çoğaltılmadı"); h(not g.saglik(), "[güncelleme] bulut boş"); kapat(y)
-    # yeniden kurulum: tek kopya bulutta
-    g, e = dunya(b, (True, A)); e.ac(); e.sil_uygulama(); y = Cihaz(b, g, False); y.ac(); h(y.oku() == A, "[yeniden kurulum, yeni sürüm] kayıt geri geldi"); h(not g.saglik(), "[yeniden kurulum] sonra bulut boşaldı"); kapat(y)
-    g, e = dunya(b, (True, A)); e.ac(); e.sil_uygulama(); y = Cihaz(b, g, False); y.cevrimici = False; y.ac(); y.cevrimici = True; y.don(); h(y.oku() == A and not g.saglik(), "[yeniden kurulum] iCloud geç gelince de kayıt geri geldi"); kapat(y)
-    # Sofra yalnız açılmış (kayıt boş) ve iki farklı kayıt
-    g, e, y = dunya(b, (True, A), (False, '{"mode":"free","days":{},"weights":[]}')); e.ac(); y.ac(); h(y.oku() == A, "[boş kayıt] buluttaki kayıt geldi"); kapat(e, y)
-    g, e, y = dunya(b, (True, A), (False, B2)); e.ac(); y.ac(); s = json.loads(y.oku("_sofra-buluttan") or "[]"); h(y.oku() == B2 and s == [A] and e.oku() == A, "[farklı kayıt] yerel değişmedi, buluttaki cihazda saklandı"); h(not g.saglik(), "[farklı kayıt] bulut boş"); kapat(e, y)
-    # çevrimdışı kalmış eski cihaz sonradan yükler
-    g, e, y = dunya(b, (True, A), (False, B2)); e.cevrimici = False; e.ac(); y.ac(); e.cevrimici = True; e.don(); y.don(); e.don(); h(not g.saglik() and e.oku() == A and y.oku() == B2, "[çevrimdışı eski cihaz] geç yükleme de kaldırıldı, iki kayıt duruyor"); kapat(e, y)
-    g, e, y = dunya(b, (True, A), (False, B2)); e.ac(); y.cevrimici = False; y.ac(); y.cevrimici = True; y.don(); e.don(); y.don(); h(not g.saglik() and e.oku() == A and y.oku() == B2, "[çevrimdışı güncel cihaz] sonra kaldırdı, iki kayıt duruyor"); kapat(e, y)
+    g, y = dunya(b, (True, A)); y.ac(); y.yaz(YENI_A); y.eski = False; y.ac(); y.ac(); h(y.oku() == YENI_A and not y.oku("_sofra-buluttan"), "[güncelleme] kendi eski kopyası kaydı ezmedi, çoğaltılmadı"); h(not g.saglik(), "[güncelleme] bulut boş"); kapat(y)
+    # yeniden kurulum: tek kopya bulutta; okunduğu açılışta kaldırılmaz (diske yazılmadan kapanabilir)
+    g, e = dunya(b, (True, A)); e.ac(); e.sil_uygulama(); y = Cihaz(b, g, False); y.ac(); h(y.oku() == A, "[yeniden kurulum] kayıt geri geldi"); h(g.saglik(), "[yeniden kurulum] okunduğu açılışta bulut kopyası duruyor")
+    y.don(); y.pg.reload(); y.don(); h(g.saglik(), "[yeniden kurulum] dönüş ve sayfa yenileme yeni açılış sayılmıyor")
+    y.pg.evaluate("localStorage.removeItem('sofra.v1')"); y.ac(); h(y.oku() == A and g.saglik(), "[yarıda kapanma] diske yazılamamış kayıt buluttan yeniden alındı"); y.ac(); h(y.oku() == A and not g.saglik(), "[yarıda kapanma] sonraki açılışta doğrulandı, bulut boşaldı"); kapat(y)
+    g, e = dunya(b, (True, A)); e.ac(); e.sil_uygulama(); y = Cihaz(b, g, False); y.cevrimici = False; y.ac(); y.cevrimici = True; y.don(); h(y.oku() == A, "[yeniden kurulum] iCloud geç gelince de kayıt geri geldi"); y.ac(); h(not g.saglik(), "[yeniden kurulum] sonra bulut boşaldı"); kapat(y)
+    # iCloud'un bayat kopyası: kaybolan cihazın son yüklemesi, bayat kopyayı okuyan cihaz yüzünden silinmez
+    ESKI_K, SON_K = sofra("Bir", {"2026-12-01": (["m1"], [], [])}, 10), sofra("Bir", {"2026-12-01": (["m1"], [], []), "2026-12-02": (["m2"], [], [])}, 20)
+    g, y = dunya(b, (False,)); g.d["sofra.v1"] = sar(ESKI_K); g.esitle(); y.cevrimici = False; g.d["sofra.v1"] = sar(SON_K, 6); y.ac(); y.cevrimici = True; g.esitle(); y.ac(); y.ac()
+    h(girisler(y.oku()) == girisler(SON_K), "[bayat iCloud] kaybolan cihazın son girişleri alındı"); y.ac(); h(not g.saglik(), "[bayat iCloud] sonra bulut boşaldı"); kapat(y)
+    # yeniden kurulup tek giriş yapılmış telefon: buluttaki geçmiş gizlenmez, sormadan birleşir
+    GECMIS = sofra("Bir", {"2026-11-01": (["m1", "m2"], [1, 2], [30]), "2026-12-01": (["m3"], [3], [30, 30])}, 50, weights=[{"d": "2026-11-01", "kg": 80}], hlog={"bp": [{"id": "t1", "d": "2026-11-01", "s": 130, "di": 85}], "glu": [{"id": "s1", "d": "2026-11-01", "v": 98}]}, full=1)
+    ERKEN = sofra(None, {"2026-12-01": (["m3", "m9"], [3, 9], [30])}, 90, weights=[{"d": "2026-12-01", "kg": 78}], hlog={"bp": [{"id": "t9", "d": "2026-12-01", "s": 120, "di": 80}], "glu": [{"id": "başka", "d": "2026-11-01", "v": 98}]})
+    g, y = dunya(b, (False, ERKEN)); g.d["sofra.v1"] = sar(GECMIS); y.ac(); s = girisler(y.oku()); bek = [("tansiyon", "t1"), ("tansiyon", "t9"), ("şeker", "2026-11-01", 98), ("kilo", "2026-11-01", 80), ("kilo", "2026-12-01", 78)] + [("öğün", "2026-11-01", "b", "m1"), ("öğün", "2026-11-01", "b", "m2"), ("öğün", "2026-12-01", "b", "m3"), ("öğün", "2026-12-01", "b", "m9")] + [("su", "2026-11-01", 1), ("su", "2026-11-01", 2), ("su", "2026-12-01", 3), ("su", "2026-12-01", 9)] + [("hareket", "2026-11-01", "walk", 30)] + [("hareket", "2026-12-01", "walk", 30)] * 2
+    h(s == sorted(bek, key=str), f"[birleştirme] her giriş bir kez duruyor, hiçbiri düşmedi {len(s)}/{len(bek)}"); o = json.loads(y.oku()); h((o["profile"] or {}).get("name") == "Bir" and o.get("full") == 1 and o["days"]["2026-12-01"]["water"] == 400, "[birleştirme] profil, Tam Sürüm ve su toplamı doğru")
+    # sonradan silinen giriş geri getirilmez, bulut yine boşalır
+    if "2026-11-01" in o["days"]: o["days"]["2026-11-01"]["meals"]["b"].pop(); o["updatedAt"] = 99
+    v = json.dumps(o, ensure_ascii=False); y.yaz(v); y.ac(); y.ac(); h(y.oku() == v and not g.saglik(), "[birleştirme] sonradan silinen öğün geri gelmedi, bulut boşaldı"); kapat(y)
+    # seyrek açılan iPad: son eşitlemeden beri değişmemişse buluttaki yeni kayıt olduğu gibi alınır (öbür cihazda silinen giriş de silinir)
+    g, e, y = dunya(b, (True, GECMIS), (True,)); e.ac(); y.ac(); y.ac(); h(y.oku() == GECMIS, "[iPad] eski sürümde eşitlenmiş (sınama anlamlı)")
+    YENI_K = sofra("Bir", {"2026-12-01": (["m3"], [3], []), "2026-12-09": (["m5"], [], [])}, 95, full=1); e.yaz(YENI_K); e.don(); e.don(); y.eski = False; y.ac(); h(y.oku() == YENI_K, "[iPad] değişmemiş kayıt yerine buluttaki yeni kayıt geldi"); y.ac(); h(not g.saglik() and not y.oku("_sofra-buluttan"), "[iPad] sonra bulut boşaldı"); kapat(e, y)
+    # aynı güne iki farklı tartı: yenisi geçerli, öbürü cihazda saklanır
+    g, y = dunya(b, (False, sofra("Bir", {}, 9, weights=[{"d": "2026-12-01", "kg": 79}]))); g.d["sofra.v1"] = sar(sofra("Bir", {}, 5, weights=[{"d": "2026-12-01", "kg": 80}])); y.ac(); h(girisler(y.oku()) == [("kilo", "2026-12-01", 79)] and "80" in (y.oku("_sofra-buluttan") or ""), "[aynı gün iki tartı] yenisi geçerli, öbürü saklandı"); kapat(y)
+    # Sofra yalnız açılmış (kayıt boş)
+    g, e, y = dunya(b, (True, A), (False, '{"mode":"free","days":{},"weights":[]}')); e.ac(); y.ac(); h(y.oku() == A or girisler(y.oku()) == girisler(A), "[boş kayıt] buluttaki kayıt geldi"); kapat(e, y)
+    # çevrimdışı kalmış eski cihaz sonradan yükler; güncel cihaz çevrimdışı açılır
+    def ikisi(y): return {("tansiyon", "Birinci"), ("tansiyon", "İkinci")} <= set(girisler(y.oku()))
+    g, e, y = dunya(b, (True, A), (False, B2)); e.cevrimici = False; e.ac(); y.ac(); e.cevrimici = True; e.don(); y.don(); y.ac(); e.don(); h(not g.saglik() and e.oku() == A and ikisi(y), "[çevrimdışı eski cihaz] geç yükleme de alındı ve kaldırıldı"); kapat(e, y)
+    g, e, y = dunya(b, (True, A), (False, B2)); e.ac(); y.cevrimici = False; y.ac(); y.cevrimici = True; y.don(); y.ac(); e.don(); y.don(); h(not g.saglik() and e.oku() == A and ikisi(y), "[çevrimdışı güncel cihaz] sonra aldı ve kaldırdı"); kapat(e, y)
     # yer kalmadıysa bulut kopyasına dokunulmaz
-    g, e, y = dunya(b, (True, A), (False, B2)); e.ac(); y.ctx.add_init_script("(() => { const s = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k === '_sofra-buluttan') throw new Error('dolu'); s.call(this, k, v); }; })()"); y.ac(); h(g.saglik() and y.oku() == B2, "[yer yok] saklanamayan kopya bulutta bırakıldı"); kapat(e, y)
+    g, e, y = dunya(b, (True, A), (False, B2)); e.ac(); y.ctx.add_init_script("(() => { const s = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (/^(_sofra-buluttan|sofra.v1)$/.test(k)) throw new Error('dolu'); s.call(this, k, v); }; })()"); y.ac(); y.ac(); h(g.saglik() and y.oku() == B2, "[yer yok] saklanamayan kopya bulutta bırakıldı"); kapat(e, y)
+    # okunamayan bulut kopyası olduğu gibi saklanır
+    g, y = dunya(b, (False, B2)); g.d["sofra.v1"] = sar('bozuk "kayıt'); y.ac(); y.ac(); h(y.oku() == B2 and json.loads(y.oku("_sofra-buluttan") or "[]") == ['bozuk "kayıt'] and not g.saglik(), "[bozuk kopya] cihazda saklandı"); kapat(y)
+    # boş işaretler: esitle.js v2 ile birbirini ezmez
+    for im in ('{"t":"-","v":null,"haric":1}', '{"v":null}'):
+        g, y = dunya(b, (False, A)); g.d["sofra.v1"] = im; y.ac(); y.don(); y.ac(); h(g.d["sofra.v1"] == im and "sofra.v1" not in y.bekleyen, f"[boş işaret] {im} yerinde bırakıldı"); kapat(y)
+    # iki uygulama birden açık: öbürü (v2) kendi işaretini yazar, biz karşılık vermeyiz
+    g, y = dunya(b, (False, A)); y.ac(); n0 = 0
+    for _ in range(5):
+        if g.d.get("sofra.v1") != '{"t":"-","v":null,"haric":1}': g.d["sofra.v1"] = '{"t":"-","v":null,"haric":1}'; n0 += 1
+        y.don()
+    h(n0 == 1, f"[iki uygulama açık] işaret yazma yarışı yok ({n0} yazış)"); kapat(y)
+    # Sofra'nın kendi "kayıtlarını sil" düğmesi: silinen kayıt buluttan birleşip geri gelmez
+    g, y = dunya(b, (False, B2, True)); g.d["sofra.v1"] = sar(A); y.cevrimici = False; y.ac(1500); y.pg.evaluate("() => new Promise((r) => { const f = document.createElement('iframe'); f.src = 'moduller/sofra.html'; f.onload = () => { f.contentWindow.eval('doReset()'); setTimeout(r, 500); }; document.body.append(f); })"); y.cevrimici = True; g.esitle(); y.ac(1500); y.ac(1500); h(girisler(y.oku()) == [], "[Sofra kayıtlarını sil] silinen kayıt geri gelmedi"); kapat(y)
+    # widget (iOS): silmeden sonra izin dursa da yer yeniden kaydedilmez (Swift kaynağı; derlemesi saat-derleme.yml'de)
+    k = open(KOK + "/ios/App/WatchWidget/Komplikasyon.swift", encoding="utf-8").read(); bol = lambda a, z: k[k.index(a):k.index(z, k.index(a))]
+    al, canli = bol("func al() async", "CLLocationManager()"), bol("static func canliYer", "private static func kayitliAd")
+    h("yerSilindi" in al and "yerSilindi" in canli[:canli.index("d.set(lat")] and "yerSilindi" in canli[canli.index("sehirAdi(l)"):canli.index("wIlce3")], "[widget] silinmişse konum alınmıyor ve yazılmıyor")
+
     # başka anahtarlar eskisi gibi eşitlenir
     g, y = dunya(b, (False, A)); y.pg = None; y.ac(); print("       buluta giden anahtarlar:", ", ".join(sorted(g.d)), "| bulut Sofra:", g.d.get("sofra.v1")); h("mranduv.dil" in g.d, "[öbür ayarlar] dil seçimi yine eşitleniyor"); kapat(y)
 

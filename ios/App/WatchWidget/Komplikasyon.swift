@@ -479,6 +479,7 @@ final class TekKonum: NSObject, CLLocationManagerDelegate {
     private var bekleyen: CheckedContinuation<CLLocation?, Never>?
 
     func al() async -> CLLocation? {
+        if OrtakVeri.yerSilindi { return nil }
         let m = CLLocationManager()
         self.m = m
         switch m.authorizationStatus {
@@ -512,6 +513,7 @@ final class TekKonum: NSObject, CLLocationManagerDelegate {
     }
 
     static func canliYer(_ l: CLLocation) async -> (lat: Double, lon: Double, ad: String) {
+        if OrtakVeri.yerSilindi { return await yedekYer() }   // konum beklenirken silinmiş
         let d = UserDefaults.standard
         let lat = l.coordinate.latitude, lon = l.coordinate.longitude
         d.set(lat, forKey: "wSonLat2")
@@ -519,6 +521,7 @@ final class TekKonum: NSObject, CLLocationManagerDelegate {
         // Etiketin koordinatını son GPS ölçümünden ayrı tut. Başarısız sorguyu kalıcı olarak saklama.
         if let ad = kayitliAd(lat, lon) { return (lat, lon, ad) }
         if let ad = await sehirAdi(l), !ad.isEmpty {
+            if OrtakVeri.yerSilindi { return await yedekYer() }   // ad sorulurken silinmiş
             d.set(["lat": lat, "lon": lon, "ad": ad], forKey: "wIlce3")
             return (lat, lon, ad)
         }

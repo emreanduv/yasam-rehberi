@@ -186,6 +186,8 @@ enum OrtakVeri {
         }
         return k
     }
+    /// "Verilerimi sil" denmiş ve uygulamada sonradan yer seçilmemiş: konum izni dursa da widget yer almaz, saklamaz
+    static var yerSilindi: Bool { if let k = oku(), k.sil != nil, k.lat == nil { return true }; return false }
     /// Değiştiyse yazar, true döner
     @discardableResult static func yaz(_ k: Kayit) -> Bool {
         if oku() == k { return false }
