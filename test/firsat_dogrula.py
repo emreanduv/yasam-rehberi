@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Fırsat Vitrini: kampanya sayfası "bitti" mi diyor? (python3 test/firsat_dogrula.py; ağ gerekmez)"""
+import re
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "firsat-akisi" / "tools"))
@@ -50,5 +51,15 @@ for ad, s, b in [
 bak("oran sayfada yok", yaziyor({**D, "offer": "%70 indirim"}, kendi(dolgu)), False)
 bak("başlık sayfada yok", yaziyor({**D, "title": "Tatil otellerinde erken rezervasyon"}, kendi(dolgu)), False)
 bak("betik içindeki yazı sayılmaz", bitti(D, kendi("<script>var m='Kampanya sona erdi';</script>")), False)
-print("SONUÇ", f"KALDI ({hata})" if hata else f"GEÇTİ ({len(BITMIS) + len(SUREN) + 20} deneme)")
+
+# teklif kısaltması: sonraki sözcüğün ilk harfi teklife karışmaz (server.py içindeki iki tanım okunur; betiğin kendisi çalıştırılmaz)
+kod = (Path(__file__).resolve().parent.parent / "firsat-akisi" / "tools" / "akis" / "server.py").read_text(encoding="utf-8")
+alan = {"re": re}
+exec(re.search(r"^PERCENT = .*$", kod, re.M).group(0), alan)
+exec(re.search(r"^def nice_offer.*?(?=^\S)", kod, re.M | re.S).group(0), alan)
+TEKLIF = {"3 Al %10 Az Öde": "%10", "Turlarda %5 Ek İndirim Fırsatı": "%5 Ek indirim", "akaryakıtta %3 avantajlı!": "%3", "%50'ye varan indirim": "%50'ye varan indirim",
+          "%40’a Varan İndirim": "%40’a varan indirim", "%50 ye varan indirim": "%50 ye varan indirim", "%20 İndirim": "%20 indirim", "%8'e varan taksit": "%8'e varan", "Sepette %25!": "%25", "%15 Yaz indirimi": "%15"}
+for c, beklenen in TEKLIF.items():
+    bak("teklif: " + c + " → " + alan["nice_offer"](alan["PERCENT"].search(c).group(0)), alan["nice_offer"](alan["PERCENT"].search(c).group(0)) == beklenen, True)
+print("SONUÇ", f"KALDI ({hata})" if hata else f"GEÇTİ ({len(BITMIS) + len(SUREN) + 20 + len(TEKLIF)} deneme)")
 sys.exit(bool(hata))

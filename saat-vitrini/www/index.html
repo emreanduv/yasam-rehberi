@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1e22">
 <title>Saat Vitrini</title>
+<script src="dil.js"></script><script src="js/gorunum.js"></script>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/app.css">
 </head>
@@ -14,27 +15,27 @@
     <div class="crest" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="20" fill="#fff"/><circle cx="32" cy="34" r="20" fill="none" stroke="#173b40" stroke-width="5"/><rect x="24" y="4" width="16" height="9" rx="3" fill="#173b40"/><path d="M32 34V22M32 34l8 5" stroke="#173b40" stroke-width="4" stroke-linecap="round"/></svg></div>
     <div class="band-txt">
       <h1 id="hBaslik">Saat Vitrini</h1>
-      <div class="band-sub" id="hAlt">yükleniyor…</div>
+      <div class="band-sub" id="hAlt" data-en="loading…">yükleniyor…</div>
     </div>
-    <div class="imza">Bir <b>Mr. Anduv!</b> yapımıdır.</div>
+    <div class="imza" data-en="A &lt;b&gt;Mr. Anduv!&lt;/b&gt; production.">Bir <b>Mr. Anduv!</b> yapımıdır.</div>
   </header>
 
   <div class="ag-not" id="agNot" role="status" hidden></div>
   <main id="ekran"></main>
 
   <nav class="tabbar" id="tabbar">
-    <button data-s="vitrin" class="on"><i>⌚</i><span>Vitrin</span></button>
-    <button data-s="takip"><i>♥</i><span>Takip</span><b id="takipSay" hidden></b></button>
-    <button data-s="kose"><i>🧭</i><span>Köşe</span></button>
-    <button data-s="bilgi"><i>ℹ︎</i><span>Bilgi</span></button>
+    <button data-s="vitrin" class="on"><i>⌚</i><span data-en="Showcase">Vitrin</span></button>
+    <button data-s="takip"><i>♥</i><span data-en="Following">Takip</span><b id="takipSay" hidden></b></button>
+    <button data-s="kose"><i>🧭</i><span data-en="Corner">Köşe</span></button>
+    <button data-s="bilgi"><i>ℹ︎</i><span data-en="Info">Bilgi</span></button>
   </nav>
 
   <div class="sheet" id="sheet" hidden><div class="sheet-bg" data-kapat></div><div class="sheet-in" id="sheetIn"></div></div>
   <div class="toast" id="toast" hidden></div>
 </div>
-<script>window.REHBER_AYAR = {"ad": "Saat Vitrini", "onek": "sv", "surum": "1.0.1", "appleId": "6829435134", "paket": "com.anduv.saatvitrini", "ilk": "vitrin", "gizlilik": "https://emreanduv.github.io/yasam-rehberi/saat-vitrini/gizlilik.html", "giris": "Saat Vitrini, markaların kendi mağazalarında ve kurumsal saatçilerde satılan saatleri tek yerde gösterir; vitrin günde birkaç kez kendiliğinden yenilenir. Takip listen yalnız bu cihazda tutulur, üyelik gerekmez. Satış bizde değil: her ürün satıcının kendi sitesinde açılır.", "paylasMetni": "Saat Vitrini: markaların kendi mağazalarındaki saatler tek vitrinde, fiyat düşünce haber. Reklamsız, ücretsiz.", "silMetni": "Takip listen, kayıtlı vitrin, fiyat bildirimleri ve rehber bu cihazdan silinir.", "sira": ["vitrin", "takip", "kose", "bilgi"], "ipucu": {"vitrin": ["Vitrin", "Üstteki sekmelerle Saat, Akıllı Saat, Aksesuar ve Kulüp arasında geç. Arama ve Filtre ile marka, fiyat ve kim için süz; bir ürüne dokununca ayrıntısı ve satıcının sitesi açılır."], "takip": ["Takip", "Beğendiğin ürünün ♥ simgesine dokun, buraya gelsin. Eklediğin günkü fiyatla bugünkü fiyat yan yana; fiyat düşünce telefonuna bildirim gelir."], "kose": ["Köşe", "Koleksiyoner ve Usta köşelerinde saat dünyasından kısa tanıtımlar ve kaynakları. Okumak için; satış yok."], "bilgi": ["Bilgi", "Vitrinin kaynakları, son güncelleme ve kurallarımız. Altta Nasıl kullanılır, Puan ver, Arkadaşına öner, Bize yaz ve Verilerimi sil."]}};
+<script>Gorunum.sayfa();window.REHBER_AYAR = {"ad": "Saat Vitrini", "onek": "sv", "surum": "1.0.1", "appleId": "6829435134", "paket": "com.anduv.saatvitrini", "ilk": "vitrin", "gizlilik": "https://emreanduv.github.io/yasam-rehberi/saat-vitrini/gizlilik.html", "giris": "Saat Vitrini, markaların kendi mağazalarında ve kurumsal saatçilerde satılan saatleri tek yerde gösterir; vitrin günde birkaç kez kendiliğinden yenilenir. Takip listen yalnız bu cihazda tutulur, üyelik gerekmez. Satış bizde değil: her ürün satıcının kendi sitesinde açılır.", "paylasMetni": "Saat Vitrini: markaların kendi mağazalarındaki saatler tek vitrinde, fiyat düşünce haber. Reklamsız, ücretsiz.", "silMetni": "Takip listen, kayıtlı vitrin, fiyat bildirimleri ve rehber bu cihazdan silinir.", "sira": ["vitrin", "takip", "kose", "bilgi"], "ipucu": {"vitrin": ["Vitrin", "Üstteki sekmelerle Saat, Akıllı Saat, Aksesuar ve Kulüp arasında geç. Arama ve Filtre ile marka, fiyat ve kim için süz; bir ürüne dokununca ayrıntısı ve satıcının sitesi açılır."], "takip": ["Takip", "Beğendiğin ürünün ♥ simgesine dokun, buraya gelsin. Eklediğin günkü fiyatla bugünkü fiyat yan yana; fiyat düşünce telefonuna bildirim gelir."], "kose": ["Köşe", "Koleksiyoner ve Usta köşelerinde saat dünyasından kısa tanıtımlar ve kaynakları. Okumak için; satış yok."], "bilgi": ["Bilgi", "Dil ve tema, vitrinin kaynakları, son güncelleme ve kurallarımız. Altta Nasıl kullanılır, Puan ver, Arkadaşına öner, Bize yaz ve Verilerimi sil."]}, "en": {"giris": "Saat Vitrini shows, in one place, the watches sold in Türkiye by the brands' own shops and by established watch retailers; the list refreshes by itself a few times a day. The items you follow are kept only on this device, no account needed. We do not sell: each item opens on the shop's own site.", "paylasMetni": "Saat Vitrini: watches from the brands' own shops in Türkiye in one showcase, with price drop alerts. No ads, free.", "silMetni": "The items you follow, the saved showcase, price alerts and tips are deleted from this device.", "ipucu": {"vitrin": ["Showcase", "Use the tabs at the top to switch between Watches, Smartwatches, Accessories and Clubs. Narrow down by brand, price and who it is for with Search and Filter; tap an item for its details and the shop's site."], "takip": ["Following", "Tap the ♥ on an item you like and it appears here. The price on the day you added it stands next to today's price; you get a notification when it drops."], "kose": ["Corner", "Short introductions from the world of watches, with their sources, in the Collector's and Masters' corners. For reading only (in Turkish); nothing is sold here."], "bilgi": ["Info", "Language and theme, the sources of the showcase, the last update and our rules. Below: How it works, Rate, Tell a friend, Write to us and Delete my data."]}}};
 /* bilgisayarda bildirim yok: ipuçları yalnız olanı söyler */
-if(!window.Capacitor?.Plugins?.LocalNotifications){const A=window.REHBER_AYAR;A.ipucu.takip[1]="Beğendiğin ürünün ♥ simgesine dokun, buraya gelsin. Eklediğin günkü fiyatla bugünkü fiyat yan yana; fiyat düşmüşse uygulamayı açtığında söyler.";}</script>
+if(!window.Capacitor?.Plugins?.LocalNotifications){const A=window.REHBER_AYAR;A.ipucu.takip[1]="Beğendiğin ürünün ♥ simgesine dokun, buraya gelsin. Eklediğin günkü fiyatla bugünkü fiyat yan yana; fiyat düşmüşse uygulamayı açtığında söyler.";A.en.ipucu.takip[1]="Tap the ♥ on an item you like and it appears here. The price on the day you added it stands next to today's price; if it has dropped, the app tells you when you open it.";}</script>
 <script src="js/app.js"></script>
 <script src="js/rehber.js"></script>
 </body>

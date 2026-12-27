@@ -194,7 +194,7 @@ def sade(d, tur):
     return x
 
 
-items, gorulen, basliklar = [], set(), set()
+items, gorulen, basliklar, kimlikler = [], set(), set(), set()
 
 
 def ekle(liste, tur):
@@ -203,9 +203,13 @@ def ekle(liste, tur):
             continue
         baslik = str(d.get("title", "")).casefold()
         anahtar = (baslik, d.get("url", ""))
+        if d.get("id") and d["id"] in kimlikler:   # aynı kampanya iki kaynak dosyasında: ilki kalır
+            continue
         if anahtar in gorulen or (tur in ("canli", "onceki") and baslik in basliklar):
             continue
         gorulen.add(anahtar)
+        if d.get("id"):
+            kimlikler.add(d["id"])
         basliklar.add(baslik)
         items.append(d if tur == "onceki" else sade(d, tur))
 

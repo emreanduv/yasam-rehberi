@@ -7,10 +7,12 @@
   const SAYFA = 40;
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
-  const NF = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 });
+  // dil: www/dil.js (ortak dosya) sorar ve saklar; ekrandaki her yazı T('Türkçe', 'English'). Ürün, satıcı ve köşe yazıları veridir, çevrilmez (lang="tr")
+  const EN = window.DIL?.kod === 'en', T = (tr, en) => EN ? en : tr;
+  const NF = new Intl.NumberFormat(T('tr-TR', 'en-GB'), { maximumFractionDigits: 0 }), yuz = (n) => T(`%${n}`, `${n}%`);
   const tl = (n) => '₺' + NF.format(Math.round(n));
   const katla = (s) => String(s || '').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i');
-  const AY = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+  const AY = T('Ocak,Şubat,Mart,Nisan,Mayıs,Haziran,Temmuz,Ağustos,Eylül,Ekim,Kasım,Aralık', 'January,February,March,April,May,June,July,August,September,October,November,December').split(',');
   // Türkiye saati (yıl boyu UTC+3): gün ve saat, cihaz hangi ülkede olursa olsun Türkiye'ninki; UTC alıcılarıyla okunur
   const trt = (ms = Date.now()) => new Date(ms + 3 * 3600e3);
   const tarih = (iso) => { const d = trt(Date.parse(iso)); return isNaN(d) ? '' : `${d.getUTCDate()} ${AY[d.getUTCMonth()]} ${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}`; };
@@ -41,9 +43,10 @@
   let takip = {};                       // id → { fiyat (eklendiğindeki), t, ad, marka, img }
   const durum = { ekran: 'vitrin', bolum: 'tumu', ara: '', markalar: new Set(), min: '', max: '', cins: '', indirimli: false, sira: 'karisik', goster: SAYFA };
 
+  const KIM = { __proto__: null, 'Erkek': T('Erkek', 'Men'), 'Kadın': T('Kadın', 'Women'), 'Unisex': 'Unisex', 'Çocuk': T('Çocuk', 'Children') };
   const renk = (m) => koyu(varMi(KOSE.renk, m) ? KOSE.renk[m] : '#173b40');
   const tur = (u) => ['akilli', 'aksesuar', 'kulup'].includes(u.tur) ? u.tur : 'saat';
-  const BOLUM = [['tumu','Tümü'], ['saat','Saat'], ['akilli','Akıllı Saat'], ['aksesuar','Aksesuar'], ['kulup','Kulüp']];
+  const BOLUM = [['tumu',T('Tümü','All')], ['saat',T('Saat','Watches')], ['akilli',T('Akıllı Saat','Smartwatches')], ['aksesuar',T('Aksesuar','Accessories')], ['kulup',T('Kulüp','Clubs')]];
 
   // ── karışık sıra: her marka güne göre karışır; uygun · orta · pahalı sırayla, yan yana aynı marka gelmez ──
   const gunTohum = () => { const d = new Date(); return d.getFullYear() * 1000 + d.getMonth() * 40 + d.getDate(); };
@@ -73,8 +76,11 @@
   function agNotu(){
     const g = Math.floor(yasGun(V.checkedAt)), n = $('#agNot'); n.hidden = taze();
     if(n.hidden) return;
-    const metin = saatGeri() ? `Cihazının saati geride görünüyor, listenin güncel olup olmadığı anlaşılamıyor. Tarama: ${tarih(V.checkedAt)}` : guncel ? `Bu liste ${g} gün önce tarandı (fiyatlar değişmiş olabilir): ${tarih(V.checkedAt)}` : `Güncel veri için internet gerekir. Gösterilen: ${tarih(V.checkedAt)}${g >= 2 ? ` (${g} gün önce)` : ''}`;
-    n.innerHTML = `<span>${esc(metin)}</span><button data-yenile>Yeniden dene</button>`;
+    const an = tarih(V.checkedAt);
+    const metin = saatGeri() ? T(`Cihazının saati geride görünüyor, listenin güncel olup olmadığı anlaşılamıyor. Tarama: ${an}`, `Your device clock seems to be behind, so we can't tell whether the list is up to date. Last scan: ${an}`)
+      : guncel ? T(`Bu liste ${g} gün önce tarandı (fiyatlar değişmiş olabilir): ${an}`, `This list was scanned ${g} days ago (prices may have changed): ${an}`)
+      : T(`Güncel veri için internet gerekir. Gösterilen: ${an}${g >= 2 ? ` (${g} gün önce)` : ''}`, `You need the internet for the latest list. Showing: ${an}${g >= 2 ? ` (${g} days ago)` : ''}`);
+    n.innerHTML = `<span>${esc(metin)}</span><button data-yenile>${T('Yeniden dene', 'Try again')}</button>`;
   }
   function hazirla(v){
     v.byId = new Map(v.items.map((u) => [u.id, u]));
@@ -140,25 +146,25 @@
   function kartHTML(u){
     const on = takip[u.id] ? ' on' : '';
     return `<article class="kart" tabindex="0" data-id="${esc(u.id)}" style="--bc:${renk(u.marka)}">
-      <div class="k-img">${u.indirim > 0 ? `<span class="rozet">%${u.indirim}</span>` : ''}<button class="kalp${on}" data-kalp="${esc(u.id)}" aria-label="Takibe al">♥</button>${simge(u)}</div>
-      <div class="k-in"><div class="k-m">${esc(u.marka.toUpperCase())}</div><div class="k-ad">${esc(u.ad)}</div>
-      <div class="k-fy">${tl(u.fiyat)}${u.eski ? `<s>${tl(u.eski)}</s>` : ''}</div><div class="k-st">${esc(u.satici)}</div></div></article>`;
+      <div class="k-img">${u.indirim > 0 ? `<span class="rozet">${yuz(u.indirim)}</span>` : ''}<button class="kalp${on}" data-kalp="${esc(u.id)}" aria-label="${T('Takibe al', 'Follow')}">♥</button>${simge(u)}</div>
+      <div class="k-in"><div class="k-m" lang="tr">${esc(u.marka.toUpperCase())}</div><div class="k-ad" lang="tr">${esc(u.ad)}</div>
+      <div class="k-fy">${tl(u.fiyat)}${u.eski ? `<s>${tl(u.eski)}</s>` : ''}</div><div class="k-st" lang="tr">${esc(u.satici)}</div></div></article>`;
   }
 
   // ── ekranlar ──
   function vitrin(){
     const say = Object.create(null); V.items.forEach((u) => { say[tur(u)] = (say[tur(u)] || 0) + 1; });
     const l = suz(), fs = filtreSayisi(), f = durum.ara || fs || durum.bolum !== 'tumu' ? null : saatinFirsati();
-    const etk = [...durum.markalar].map((m) => `<span>${esc(m)}<i data-markasil="${esc(m)}">✕</i></span>`).join('');
+    const etk = [...durum.markalar].map((m) => `<span lang="tr">${esc(m)}<i data-markasil="${esc(m)}">✕</i></span>`).join('');
     $('#ekran').innerHTML = `
       <div class="bolum">${BOLUM.filter(([k]) => k === 'tumu' || say[k]).map(([k, ad]) => `<button data-bolum="${k}" class="${durum.bolum === k ? 'on' : ''}">${ad}<em>${k === 'tumu' ? V.items.length : say[k]}</em></button>`).join('')}</div>
-      <div class="arac"><label class="ara">🔎<input id="ara" type="search" placeholder="Marka, model, satıcı ara" value="${esc(durum.ara)}" enterkeyhint="search"></label>
-        <button class="btn sec" id="filtreAc">Filtre${fs ? ` <b>${fs}</b>` : ''}</button></div>
+      <div class="arac"><label class="ara">🔎<input id="ara" type="search" placeholder="${T('Marka, model, satıcı ara', 'Search brand, model, shop')}" value="${esc(durum.ara)}" enterkeyhint="search"></label>
+        <button class="btn sec" id="filtreAc">${T('Filtre', 'Filter')}${fs ? ` <b>${fs}</b>` : ''}</button></div>
       ${etk ? `<div class="etiketler">${etk}</div>` : ''}
-      ${f ? `<div class="firsat" tabindex="0" data-id="${esc(f.id)}"><div class="f-img">${simge(f)}</div><div class="f-in"><span class="kick">⏰ SAATİN FIRSATI</span><h3>${esc(f.marka)} · ${esc(f.ad)}</h3><div class="f-fy">${tl(f.fiyat)}<s>${tl(f.eski)}</s></div></div></div>` : ''}
+      ${f ? `<div class="firsat" tabindex="0" data-id="${esc(f.id)}"><div class="f-img">${simge(f)}</div><div class="f-in"><span class="kick">⏰ ${T('SAATİN FIRSATI', 'DEAL OF THE HOUR')}</span><h3 lang="tr">${esc(f.marka)} · ${esc(f.ad)}</h3><div class="f-fy">${tl(f.fiyat)}<s>${tl(f.eski)}</s></div></div></div>` : ''}
       ${l.length ? `<div class="grid">${l.slice(0, durum.goster).map(kartHTML).join('')}</div>
-        ${l.length > durum.goster ? `<button class="btn sec daha" id="daha">Daha fazla göster (${NF.format(l.length - durum.goster)} ürün daha)</button>` : ''}`
-        : `<div class="bos"><b>Bu süzgeçte ürün yok</b>Filtreleri gevşetmeyi ya da başka bir arama yapmayı dene.</div>`}`;
+        ${l.length > durum.goster ? `<button class="btn sec daha" id="daha">${T(`Daha fazla göster (${NF.format(l.length - durum.goster)} ürün daha)`, `Show more (${NF.format(l.length - durum.goster)} more)`)}</button>` : ''}`
+        : `<div class="bos"><b>${T('Bu süzgeçte ürün yok', 'Nothing matches this filter')}</b>${T('Filtreleri gevşetmeyi ya da başka bir arama yapmayı dene.', 'Try loosening the filters or searching for something else.')}</div>`}`;
     const a = $('#ara');
     a.addEventListener('input', () => { durum.ara = a.value; durum.goster = SAYFA; clearTimeout(a._t); a._t = setTimeout(() => { const p = a.selectionStart; vitrin(); const b = $('#ara'); b.focus(); b.setSelectionRange(p, p); }, 250); });
   }
@@ -167,35 +173,44 @@
     const ids = Object.keys(takip);
     const satirlar = ids.map((id) => { const t = takip[id], u = V.byId.get(id);
       const fark = u ? u.fiyat - t.fiyat : null;
-      const durumYazi = !u ? '<small class="yok">Vitrinde şu an yok</small>' : fark < -0.5 ? `<small class="dustu">▼ ${tl(-fark)} düştü</small>` : fark > 0.5 ? `<small class="artti">▲ ${tl(fark)} arttı</small>` : '<small class="yok">Fiyat aynı</small>';
-      return `<div class="satir" tabindex="0" data-id="${esc(id)}" style="--bc:${renk(t.marka)}">${simge(u || { ...t, id })}<div class="s-in"><b>${esc(t.marka.toUpperCase())}</b><span>${esc(t.ad)}</span>${durumYazi}</div>
-        <div class="s-fy">${u ? tl(u.fiyat) : '—'}<br><small class="yok" style="font:700 11px 'DM Sans'">eklerken ${tl(t.fiyat)}</small></div></div>`; }).join('');
-    $('#ekran').innerHTML = `<div class="ara-baslik">TAKİP LİSTEN · ${ids.length} ÜRÜN</div>
-      ${ids.length ? `<div class="liste">${satirlar}</div>` : `<div class="bos"><b>Henüz takip ettiğin ürün yok</b>Vitrinde beğendiğin ürünün ♥ simgesine dokun. ${LN ? 'Fiyatı düşünce uygulama sana haber verir.' : 'Fiyatı düşerse uygulamayı açtığında söyler.'}</div>`}
-      <div class="bilgi-kutu"><h4>🔔 Fiyat düşünce haber</h4><p>Uygulama her açıldığında ve vitrin yenilendiğinde takip ettiğin ürünlerin fiyatına bakar; düşen olursa ${LN ? 'bildirim gönderir' : 'ekranda söyler'}.</p></div>`;
+      const durumYazi = !u ? `<small class="yok">${T('Vitrinde şu an yok', 'Not listed right now')}</small>` : fark < -0.5 ? `<small class="dustu">▼ ${T(`${tl(-fark)} düştü`, `down ${tl(-fark)}`)}</small>` : fark > 0.5 ? `<small class="artti">▲ ${T(`${tl(fark)} arttı`, `up ${tl(fark)}`)}</small>` : `<small class="yok">${T('Fiyat aynı', 'Same price')}</small>`;
+      return `<div class="satir" tabindex="0" data-id="${esc(id)}" style="--bc:${renk(t.marka)}">${simge(u || { ...t, id })}<div class="s-in"><b lang="tr">${esc(t.marka.toUpperCase())}</b><span lang="tr">${esc(t.ad)}</span>${durumYazi}</div>
+        <div class="s-fy">${u ? tl(u.fiyat) : '—'}<br><small class="yok" style="font:700 11px 'DM Sans'">${T('eklerken', 'when added')} ${tl(t.fiyat)}</small></div></div>`; }).join('');
+    $('#ekran').innerHTML = `<div class="ara-baslik">${T(`TAKİP LİSTEN · ${ids.length} ÜRÜN`, `YOUR LIST · ${ids.length} ITEM${ids.length === 1 ? '' : 'S'}`)}</div>
+      ${ids.length ? `<div class="liste">${satirlar}</div>` : `<div class="bos"><b>${T('Henüz takip ettiğin ürün yok', 'You are not following anything yet')}</b>${T('Vitrinde beğendiğin ürünün ♥ simgesine dokun.', 'Tap the ♥ on an item you like.')} ${LN ? T('Fiyatı düşünce uygulama sana haber verir.', 'The app lets you know when its price drops.') : T('Fiyatı düşerse uygulamayı açtığında söyler.', 'If its price drops, the app tells you when you open it.')}</div>`}
+      <div class="bilgi-kutu"><h4>🔔 ${T('Fiyat düşünce haber', 'Price drop alerts')}</h4><p>${T(`Uygulama her açıldığında ve vitrin yenilendiğinde takip ettiğin ürünlerin fiyatına bakar; düşen olursa ${LN ? 'bildirim gönderir' : 'ekranda söyler'}.`, `Whenever the app opens or the list refreshes, it checks the prices of the items you follow and ${LN ? 'sends a notification' : 'tells you on screen'} if one drops.`)}</p></div>`;
   }
 
   function koseEkrani(){
-    const kart = (k, et) => `<div class="kose"><span class="kick">${esc(k.etiket || et)}</span><h3>${esc(k.ad)}</h3><div class="alt">${esc(k.alt || '')}</div><p>${esc(k.metin)}</p><small>Kaynak: ${esc(k.kaynak)} · tanıtımdır, satış bizde değil</small></div>`;
-    $('#ekran').innerHTML = `<div class="ara-baslik">🧭 KOLEKSİYONER KÖŞESİ</div>${KOSE.koleksiyon.map((k) => kart(k, '🧭 KOLEKSİYONER KÖŞESİ')).join('')}
-      <div class="ara-baslik">🎖️ USTA KÖŞESİ</div>${KOSE.ustalar.map((k) => kart(k, '🎖️ USTA KÖŞESİ')).join('')}`;
+    const KB = ['🧭 KOLEKSİYONER KÖŞESİ', '🎖️ USTA KÖŞESİ', '💎 PRESTİJ KÖŞESİ', '🎰 RULET SAAT'], KE = ["🧭 COLLECTOR'S CORNER", "🎖️ MASTERS' CORNER", '💎 PRESTIGE CORNER', '🎰 ROULETTE WATCH'], ad = (e) => EN && KB.includes(e) ? KE[KB.indexOf(e)] : e;
+    const kart = (k, et) => `<div class="kose"><span class="kick">${esc(ad(k.etiket || et))}</span><h3 lang="tr">${esc(k.ad)}</h3><div class="alt" lang="tr">${esc(k.alt || '')}</div><p lang="tr">${esc(k.metin)}</p><small>${T('Kaynak', 'Source')}: ${esc(k.kaynak)} · ${T('tanıtımdır, satış bizde değil', 'for information only, we do not sell')}</small></div>`;
+    const bolum = (l, i) => l.length ? `<div class="ara-baslik">${ad(KB[i])}</div>${l.map((k) => kart(k, KB[i])).join('')}` : '';
+    $('#ekran').innerHTML = (EN ? '<div class="bilgi-kutu"><p>The short articles in this corner are in Turkish for now.</p></div>' : '') + bolum(KOSE.koleksiyon, 0) + bolum(KOSE.ustalar, 1);
   }
 
   function bilgiEkrani(){
     const sat = Object.create(null); V.items.forEach((u) => { sat[u.satici] = (sat[u.satici] || 0) + 1; });
     const mk = Object.create(null); V.items.forEach((u) => { mk[u.marka] = (mk[u.marka] || 0) + 1; });
-    $('#ekran').innerHTML = `
-      <div class="bilgi-kutu"><h4>Saat Vitrini nedir?</h4><p>Türkiye'de markaların kendi mağazalarında ve kurumsal saatçilerde satılan saatleri, aksesuarları ve kulüp ürünlerini tek yerde gösteren bir vitrin.</p>
-        <p><b>Satış bizde değil.</b> Her ürünün "Satıcının sitesinde aç" düğmesi seni o satıcının kendi sayfasına götürür; fiyat ve stok satıcının sitesindekidir, son kontrol zamanı kartta yazar.</p></div>
-      <div class="bilgi-kutu"><h4>Vitrin şu an</h4><p>${NF.format(V.items.length)} ürün · ${Object.keys(mk).length} marka · ${Object.keys(sat).length} satıcı<br>Son güncelleme: ${esc(tarih(V.checkedAt))}</p>
-        <p><b>Satıcılar:</b> ${Object.entries(sat).sort((a, b) => b[1] - a[1]).map(([s, n]) => `${esc(s)} (${n})`).join(' · ')}</p></div>
-      <div class="bilgi-kutu"><h4>Kurallarımız</h4><ul><li>Yalnız markaların kendi mağazaları ve kurumsal satıcılar; pazar yerleri yok.</li><li>Sitelerin robots.txt kurallarına uyulur.</li><li>Satıcıların fotoğrafları kullanılmaz; ürünler kendi çizimlerimizle gösterilir, fotoğraf satıcının sitesindedir.</li><li>Kişisel verin toplanmaz; takip listen yalnız cihazında tutulur.</li></ul></div>
-      <div class="bilgi-kutu"><h4>Yazı tipleri ve çizimler</h4><p>DM Sans, Barlow Condensed ve Pacifico, SIL Open Font License 1.1 ile kullanılır. <button class="bag" data-lisans>Telif satırları ve lisans metni</button></p><p>Ürün çizimleri ve uygulama simgesi: Mr. Anduv! çizimi.</p></div>
-      <div class="bilgi-kutu" style="text-align:center"><span class="imza" style="color:var(--ink);max-width:none;font-size:13px">Bir <b style="display:inline;font-size:20px;color:var(--turuncu)">Mr. Anduv!</b> yapımıdır.</span></div>`;
+    const kutu = (b, ic) => `<div class="bilgi-kutu"><h4>${b}</h4>${ic}</div>`, ul = (l) => `<ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+    const saticilar = `<span lang="tr">${Object.entries(sat).sort((a, b) => b[1] - a[1]).map(([s, n]) => `${esc(s)} (${n})`).join(' · ')}</span>`, say = [NF.format(V.items.length), Object.keys(mk).length, Object.keys(sat).length], an = esc(tarih(V.checkedAt));
+    $('#ekran').innerHTML = (EN ? [
+      kutu('What is Saat Vitrini?', `<p>A showcase that brings together, in one place, the watches, accessories and club products sold in Türkiye by the brands' own shops and by established watch retailers.</p>
+        <p><b>We do not sell anything.</b> The "Open on the shop's site" button on each item takes you to that shop's own page; price and stock are the ones on the shop's site, and the time of the last check is shown on the item.</p><p>Product names come from the shops, so they are in Turkish.</p>`),
+      kutu('The showcase right now', `<p>${say[0]} items · ${say[1]} brands · ${say[2]} shops<br>Last update: ${an} (Türkiye time)</p><p><b>Shops:</b> ${saticilar}</p>`),
+      kutu('Our rules', ul(["Only the brands' own shops and established retailers; no marketplaces.", "We respect each site's robots.txt.", "Shop photos are not used; items are shown with our own drawings, the photo is on the shop's site.", 'No personal data is collected; your list is kept only on your device.'])),
+      kutu('Fonts and drawings', '<p>DM Sans, Barlow Condensed and Pacifico are used under the SIL Open Font License 1.1. <button class="bag" data-lisans>Copyright lines and licence text</button></p><p>Product drawings and app icon: drawn by Mr. Anduv!</p>'),
+    ] : [
+      kutu('Saat Vitrini nedir?', `<p>Türkiye'de markaların kendi mağazalarında ve kurumsal saatçilerde satılan saatleri, aksesuarları ve kulüp ürünlerini tek yerde gösteren bir vitrin.</p>
+        <p><b>Satış bizde değil.</b> Her ürünün "Satıcının sitesinde aç" düğmesi seni o satıcının kendi sayfasına götürür; fiyat ve stok satıcının sitesindekidir, son kontrol zamanı kartta yazar.</p>`),
+      kutu('Vitrin şu an', `<p>${say[0]} ürün · ${say[1]} marka · ${say[2]} satıcı<br>Son güncelleme: ${an}</p><p><b>Satıcılar:</b> ${saticilar}</p>`),
+      kutu('Kurallarımız', ul(['Yalnız markaların kendi mağazaları ve kurumsal satıcılar; pazar yerleri yok.', 'Sitelerin robots.txt kurallarına uyulur.', 'Satıcıların fotoğrafları kullanılmaz; ürünler kendi çizimlerimizle gösterilir, fotoğraf satıcının sitesindedir.', 'Kişisel verin toplanmaz; takip listen yalnız cihazında tutulur.'])),
+      kutu('Yazı tipleri ve çizimler', '<p>DM Sans, Barlow Condensed ve Pacifico, SIL Open Font License 1.1 ile kullanılır. <button class="bag" data-lisans>Telif satırları ve lisans metni</button></p><p>Ürün çizimleri ve uygulama simgesi: Mr. Anduv! çizimi.</p>'),
+    ]).join('') + `<div class="bilgi-kutu" style="text-align:center"><span class="imza" style="color:var(--ink);max-width:none;font-size:13px">${T('Bir', 'A')} <b style="display:inline;font-size:20px;color:var(--turuncu)">Mr. Anduv!</b> ${T('yapımıdır.', 'production.')}</span></div>`;
   }
 
   function goster(){
     document.querySelectorAll('#tabbar button').forEach((b) => b.classList.toggle('on', b.dataset.s === durum.ekran));
+    if(!V) return;   // veri gelmeden sekmeye dokunuldu: ciz() gelince seçilen sekmeyi kurar
     ({ vitrin, takip: takipEkrani, kose: koseEkrani, bilgi: bilgiEkrani })[durum.ekran]();
     const n = Object.keys(takip).length, b = $('#takipSay'); b.hidden = !n; b.textContent = n;
   }
@@ -204,34 +219,34 @@
   function detay(id){
     const u = V.byId.get(id); if(!u) return;
     const ayni = V.items.filter((x) => x.marka === u.marka).map((x) => x.fiyat);
-    const satirlar = [u.cins && ['Kullanım', u.cins], ['Satıcı', `${u.satici} · ${u.site}`], ['Stok', u.stok ? 'Satıcıda var' : 'Satıcıda tükendi'],
-      ayni.length > 1 && [`${u.marka} vitrinde`, `${ayni.length} ürün · ${tl(Math.min(...ayni))} – ${tl(Math.max(...ayni))}`]].filter(Boolean);
-    sheet(`<div class="s-bas"><h2>${esc(u.marka)}</h2><button data-kapat aria-label="Kapat">✕</button></div>
-      <div class="d-foto">${simge(u)}<small>Temsilî çizim · ürünün fotoğrafı satıcının sitesinde</small></div>
-      <div class="d-in" style="--bc:${renk(u.marka)}"><span class="marka">${esc(u.marka.toUpperCase())}</span><h3>${esc(u.ad)}</h3>
-        <div class="cips">${u.model ? `<span class="k">${esc(u.model)}</span>` : ''}${(u.ozellik || []).map((x) => `<span>${esc(x)}</span>`).join('')}</div>
-        <div class="tablo">${satirlar.map(([a, b]) => `<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>
-        <div class="sonfiyat"><span class="kick">SON FİYAT</span><span class="damga">VİTRİNDE</span><div class="sf">${tl(u.fiyat)}${u.eski ? `<s>${tl(u.eski)}</s>` : ''}</div><small>Fiyat ${esc(u.satici)} sitesinden · ${esc(tarih(V.checkedAt))} itibarıyla · değişmiş olabilir</small></div>
-        <div class="d-btn"><button class="btn tur" data-git="${esc(u.url)}">Satıcının sitesinde aç ↗</button><button class="btn sec" data-kalp="${esc(u.id)}">${takip[u.id] ? '♥ Takipte' : '♡ Takip et'}</button></div>
-        <p class="not">Satış bizde değil · fiyat ve stok satıcının sitesinde</p></div>`);
+    const satirlar = [u.cins && [T('Kullanım', 'For'), KIM[u.cins] || u.cins], [T('Satıcı', 'Shop'), `${u.satici} · ${u.site}`, 1], [T('Stok', 'Stock'), u.stok ? T('Satıcıda var', 'In stock at the shop') : T('Satıcıda tükendi', 'Sold out at the shop')],
+      ayni.length > 1 && [T(`${u.marka} vitrinde`, `${u.marka} listed here`), `${ayni.length} ${T('ürün', 'items')} · ${tl(Math.min(...ayni))} – ${tl(Math.max(...ayni))}`]].filter(Boolean);
+    sheet(`<div class="s-bas"><h2 lang="tr">${esc(u.marka)}</h2><button data-kapat aria-label="${T('Kapat', 'Close')}">✕</button></div>
+      <div class="d-foto">${simge(u)}<small>${T('Temsilî çizim · ürünün fotoğrafı satıcının sitesinde', "Illustration · the real photo is on the shop's site")}</small></div>
+      <div class="d-in" style="--bc:${renk(u.marka)}"><span class="marka" lang="tr">${esc(u.marka.toUpperCase())}</span><h3 lang="tr">${esc(u.ad)}</h3>
+        <div class="cips" lang="tr">${u.model ? `<span class="k">${esc(u.model)}</span>` : ''}${(u.ozellik || []).map((x) => `<span>${esc(x)}</span>`).join('')}</div>
+        <div class="tablo">${satirlar.map(([a, b, veri]) => `<div><span>${esc(a)}</span><b${veri ? ' lang="tr"' : ''}>${esc(b)}</b></div>`).join('')}</div>
+        <div class="sonfiyat"><span class="kick">${T('SON FİYAT', 'LATEST PRICE')}</span><span class="damga">${T('VİTRİNDE', 'LISTED')}</span><div class="sf">${tl(u.fiyat)}${u.eski ? `<s>${tl(u.eski)}</s>` : ''}</div><small>${T(`Fiyat ${esc(u.satici)} sitesinden · ${esc(tarih(V.checkedAt))} itibarıyla · değişmiş olabilir`, `Price from the ${esc(u.satici)} site · as of ${esc(tarih(V.checkedAt))} · may have changed`)}</small></div>
+        <div class="d-btn"><button class="btn tur" data-git="${esc(u.url)}">${T('Satıcının sitesinde aç', "Open on the shop's site")} ↗</button><button class="btn sec" data-kalp="${esc(u.id)}">${takip[u.id] ? T('♥ Takipte', '♥ Following') : T('♡ Takip et', '♡ Follow')}</button></div>
+        <p class="not">${T('Satış bizde değil · fiyat ve stok satıcının sitesinde', "We do not sell · price and stock are on the shop's site")}</p></div>`);
   }
 
   function filtre(){
     const markalar = Object.create(null); V.items.filter((u) => durum.bolum === 'tumu' || tur(u) === durum.bolum).forEach((u) => { markalar[u.marka] = (markalar[u.marka] || 0) + 1; });
     const sec = (ad, deger, aktif) => `<button data-${ad}="${esc(deger)}" class="${aktif ? 'on' : ''}">`;
-    sheet(`<div class="s-bas"><h2>Filtre</h2><button data-kapat aria-label="Kapat">✕</button></div>
-      <div class="f-grup"><h4>SIRALAMA</h4><div class="secenek">${[['karisik','Karışık'],['ucuz','Önce uygun'],['pahali','Önce pahalı'],['indirim','En çok indirim']].map(([k, a]) => sec('sira', k, durum.sira === k) + a + '</button>').join('')}</div></div>
-      <div class="f-grup"><h4>FİYAT (₺)</h4><div class="aralik"><input id="fMin" inputmode="numeric" placeholder="en az" value="${esc(durum.min)}"> – <input id="fMax" inputmode="numeric" placeholder="en çok" value="${esc(durum.max)}"></div>
+    sheet(`<div class="s-bas"><h2>${T('Filtre', 'Filter')}</h2><button data-kapat aria-label="${T('Kapat', 'Close')}">✕</button></div>
+      <div class="f-grup"><h4>${T('SIRALAMA', 'SORT BY')}</h4><div class="secenek">${[['karisik',T('Karışık','Mixed')],['ucuz',T('Önce uygun','Lowest price')],['pahali',T('Önce pahalı','Highest price')],['indirim',T('En çok indirim','Biggest discount')]].map(([k, a]) => sec('sira', k, durum.sira === k) + a + '</button>').join('')}</div></div>
+      <div class="f-grup"><h4>${T('FİYAT (₺)', 'PRICE (₺)')}</h4><div class="aralik"><input id="fMin" inputmode="numeric" placeholder="${T('en az', 'min')}" value="${esc(durum.min)}"> – <input id="fMax" inputmode="numeric" placeholder="${T('en çok', 'max')}" value="${esc(durum.max)}"></div>
         <div class="secenek" style="margin-top:8px">${[[0,2000],[2000,5000],[5000,15000],[15000,'']].map(([a, b]) => `<button data-aralik="${a}-${b}">${b ? `${NF.format(a)}–${NF.format(b)}` : `${NF.format(a)}+`}</button>`).join('')}</div></div>
-      <div class="f-grup"><h4>KİM İÇİN</h4><div class="secenek">${[['','Hepsi'],['Erkek','Erkek'],['Kadın','Kadın']].map(([k, a]) => sec('cins', k, durum.cins === k) + a + '</button>').join('')}${sec('indirimli', 1, durum.indirimli)}Yalnız indirimli</button></div></div>
-      <div class="f-grup"><h4>MARKA</h4><div class="secenek">${Object.entries(markalar).sort((a, b) => b[1] - a[1]).map(([m, n]) => sec('marka', m, durum.markalar.has(m)) + `${esc(m)}<em>${n}</em></button>`).join('')}</div></div>
-      <div class="f-alt"><button class="btn sec" id="fTemizle">Temizle</button><button class="btn" id="fUygula">Göster</button></div>`);
+      <div class="f-grup"><h4>${T('KİM İÇİN', 'FOR')}</h4><div class="secenek">${[['',T('Hepsi','Everyone')],['Erkek',KIM['Erkek']],['Kadın',KIM['Kadın']]].map(([k, a]) => sec('cins', k, durum.cins === k) + a + '</button>').join('')}${sec('indirimli', 1, durum.indirimli)}${T('Yalnız indirimli', 'On sale only')}</button></div></div>
+      <div class="f-grup"><h4>${T('MARKA', 'BRAND')}</h4><div class="secenek" lang="tr">${Object.entries(markalar).sort((a, b) => b[1] - a[1]).map(([m, n]) => sec('marka', m, durum.markalar.has(m)) + `${esc(m)}<em>${n}</em></button>`).join('')}</div></div>
+      <div class="f-alt"><button class="btn sec" id="fTemizle">${T('Temizle', 'Clear')}</button><button class="btn" id="fUygula">${T('Göster', 'Show')}</button></div>`);
   }
 
   // yazı tipi lisansı uygulamanın içinde durur (OFL: metin yazı tipiyle birlikte dağıtılır)
   async function lisans(){
     let m = ''; try { m = await (await fetch('fonts/OFL.txt')).text(); } catch(e){}
-    sheet(`<div class="s-bas"><h2>Yazı tipi lisansı</h2><button data-kapat aria-label="Kapat">✕</button></div><pre class="lisans">${esc(m || 'Lisans metni açılamadı: https://openfontlicense.org')}</pre>`);
+    sheet(`<div class="s-bas"><h2>${T('Yazı tipi lisansı', 'Font licence')}</h2><button data-kapat aria-label="${T('Kapat', 'Close')}">✕</button></div><pre class="lisans">${esc(m || T('Lisans metni açılamadı', 'The licence text could not be opened') + ': https://openfontlicense.org')}</pre>`);
   }
 
   function sheet(html){ $('#sheetIn').innerHTML = html; $('#sheet').hidden = false; $('#sheetIn').scrollTop = 0; }
@@ -240,8 +255,8 @@
 
   async function kalp(id){
     const u = V.byId.get(id); if(!u) return;
-    if(takip[id]){ delete takip[id]; toast('Takipten çıkarıldı'); }
-    else { takip[id] = { fiyat: u.fiyat, t: Date.now(), ad: u.ad, marka: u.marka, tur: tur(u) }; toast(LN ? 'Takibe alındı · fiyatı düşünce haber vereceğiz' : 'Takibe alındı'); bildirimIzni(); }
+    if(takip[id]){ delete takip[id]; toast(T('Takipten çıkarıldı', 'Removed from your list')); }
+    else { takip[id] = { fiyat: u.fiyat, t: Date.now(), ad: u.ad, marka: u.marka, tur: tur(u) }; toast(LN ? T('Takibe alındı · fiyatı düşünce haber vereceğiz', "Following · we'll tell you when the price drops") : T('Takibe alındı', 'Following')); bildirimIzni(); }
     await kayit.koy('takip', takip);
   }
 
@@ -255,8 +270,8 @@
       if(u && u.fiyat < t.fiyat - 0.5 && (!haber[id] || u.fiyat < haber[id] - 0.5)){ dusen.push(u); haber[id] = u.fiyat; } }
     if(!dusen.length) return;
     await kayit.koy('haber', haber);
-    const metin = dusen.length === 1 ? `${dusen[0].marka} · ${dusen[0].ad}: ${tl(dusen[0].fiyat)}` : `${dusen.length} takip ettiğin üründe fiyat düştü`;
-    try { if(LN) await LN.schedule({ notifications: [{ id: Date.now() % 2147483647, title: '▼ Fiyat düştü', body: metin }] }); } catch(e){}
+    const metin = dusen.length === 1 ? `${dusen[0].marka} · ${dusen[0].ad}: ${tl(dusen[0].fiyat)}` : T(`${dusen.length} takip ettiğin üründe fiyat düştü`, `The price dropped on ${dusen.length} items you follow`);
+    try { if(LN) await LN.schedule({ notifications: [{ id: Date.now() % 2147483647, title: T('▼ Fiyat düştü', '▼ Price drop'), body: metin }] }); } catch(e){}
     toast('▼ ' + metin);
   }
 
@@ -265,7 +280,7 @@
     const t = e.target.closest('button, .kart, .firsat, .satir, [data-kapat], [data-markasil]'); if(!t) return;
     const d = t.dataset;
     if('kapat' in d){ kapat(); return; }
-    if('yenile' in d){ t.disabled = true; t.textContent = 'Deneniyor…'; await yenile(); return; }
+    if('yenile' in d){ t.disabled = true; t.textContent = T('Deneniyor…', 'Trying…'); await yenile(); return; }
     if(d.kalp){ e.stopPropagation(); await kalp(d.kalp); const acik = !$('#sheet').hidden; goster(); if(acik) detay(d.kalp); return; }
     if('lisans' in d){ lisans(); return; }
     if(d.git){ if(https(d.git)) window.open(d.git, '_blank', 'noopener'); return; }   // satıcının sitesi telefonun kendi tarayıcısında açılır (uygulama içi tarayıcı yok)
@@ -303,7 +318,7 @@
     dususKontrol();
   }
   function ciz(){
-    $('#hAlt').textContent = `${NF.format(V.items.length)} ürün · ${taze() ? 'güncel' : 'eski veri'}: ${tarih(V.checkedAt)}`;
+    $('#hAlt').textContent = `${NF.format(V.items.length)} ${T('ürün', 'items')} · ${taze() ? T('güncel', 'updated') : T('eski veri', 'old data')}: ${tarih(V.checkedAt)}`;
     agNotu();
     if($('#sheet').hidden) goster();
   }

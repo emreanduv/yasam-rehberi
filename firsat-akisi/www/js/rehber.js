@@ -6,7 +6,9 @@
    Hiçbir veri toplanmaz: puan ve paylaşım telefonun / mağazanın kendi ekranlarıyla yapılır. Bir Mr. Anduv! yapımıdır. */
 (() => {
   'use strict';
-  const A = window.REHBER_AYAR; if (!A) return;
+  if (!window.REHBER_AYAR) return;
+  const EN = window.DIL?.kod === 'en', T = (tr, en) => EN ? en : tr;
+  const A = { ...window.REHBER_AYAR, ...(EN ? window.REHBER_AYAR.en : {}) };
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const platform = () => { try { const p = window.Capacitor?.getPlatform?.(); if (p && p !== 'web') return p; } catch (e) {} return 'web'; };
@@ -30,30 +32,30 @@
     const x = A.ipucu[ekran];
     if (!x || D.kapali || D.gor[ekran] || kart || document.querySelector('.rh-puan')) return;
     kart = document.createElement('div'); kart.className = 'rh-kart'; kart.dataset.ekran = ekran; kart.setAttribute('role', 'status');
-    kart.innerHTML = `<div class="rh-h">İpucu · ${esc(A.ad)}</div><div class="rh-b"><b>${esc(x[0])}</b><p>${esc(x[1])}</p>
-      <div class="rh-d"><button class="btn" data-rh="tamam">Anladım</button><button class="btn sec" data-rh="kapat">Rehberi kapat</button></div></div>`;
+    kart.innerHTML = `<div class="rh-h">${T('İpucu', 'Tip')} · ${esc(A.ad)}</div><div class="rh-b"><b>${esc(x[0])}</b><p>${esc(x[1])}</p>
+      <div class="rh-d"><button class="btn" data-rh="tamam">${T('Anladım', 'Got it')}</button><button class="btn sec" data-rh="kapat">${T('Rehberi kapat', 'Turn off tips')}</button></div></div>`;
     document.body.appendChild(kart);
   }
 
   function nasil() {
-    const liste = A.sira.map((k) => `<div class="rh-sat${D.gor[k] ? '' : ' yeni'}"><b>${esc(A.ipucu[k][0])}</b><p>${esc(A.ipucu[k][1])}</p></div>`).join('');
-    $('#sheetIn').innerHTML = `<div class="s-bas"><h2>Nasıl kullanılır</h2><button data-kapat aria-label="Kapat">✕</button></div>
-      <div class="rh-ic"><p class="rh-giris">${esc(A.giris)}</p><div class="rh-ara">Bütün ipuçları · altın çerçeveliler henüz görmediklerin</div>
+    const liste = A.sira.map((k) => `<div class="rh-sat${D.gor[k] ? '' : ' yeni'}"><b data-yeni=" · ${T('YENİ', 'NEW')}">${esc(A.ipucu[k][0])}</b><p>${esc(A.ipucu[k][1])}</p></div>`).join('');
+    $('#sheetIn').innerHTML = `<div class="s-bas"><h2>${T('Nasıl kullanılır', 'How it works')}</h2><button data-kapat aria-label="${T('Kapat', 'Close')}">✕</button></div>
+      <div class="rh-ic"><p class="rh-giris">${esc(A.giris)}</p><div class="rh-ara">${T('Bütün ipuçları · altın çerçeveliler henüz görmediklerin', 'All tips · gold frame: not seen yet')}</div>
       <div class="rh-liste">${liste}</div>
-      <div class="rh-dugmeler"><button class="btn" data-rh="bastan">↺ Rehberi baştan göster</button><button class="btn sec" data-rh="oner">Arkadaşına öner</button><button class="btn sec" data-rh="yaz">Bize yaz</button></div></div>`;
+      <div class="rh-dugmeler"><button class="btn" data-rh="bastan">↺ ${T('Rehberi baştan göster', 'Show the tips again')}</button><button class="btn sec" data-rh="oner">${T('Arkadaşına öner', 'Tell a friend')}</button><button class="btn sec" data-rh="yaz">${T('Bize yaz', 'Write to us')}</button></div></div>`;
     $('#sheet').hidden = false; $('#sheetIn').scrollTop = 0;
   }
 
   function ayarPaneli() {
     const sat = (rh, ic, b, h, cls = '') => `<button class="rh-satir ${cls}" data-rh="${rh}"><span class="rh-ik">${ic}</span><span><b>${esc(b)}</b><small>${esc(h)}</small></span><i>›</i></button>`;
-    return `<div class="bilgi-kutu rh-ayar"><h4>Rehber ve ayarlar</h4>
-      ${sat('nasil', '?', 'Nasıl kullanılır', 'Bütün ipuçları, görmediklerin vurgulu')}
-      ${sat('bastan', '↺', 'Rehberi baştan göster', 'İpucu kartları sekmeleri ilk açışındaki gibi yeniden çıkar')}
-      ${mobil() ? sat('puan', '★', 'Puan ver', 'Mağazanın kendi puan ekranı açılır') : ''}
-      ${sat('oner', '↗', 'Arkadaşına öner', mobil() ? 'Telefonun paylaşım menüsüyle' : 'Bağlantıyı paylaş ya da kopyala')}
-      ${sat('yaz', '✉', 'Bize yaz', 'emreanduvart@gmail.com · sürüm ve cihaz bilgisi hazır gelir')}
-      ${sat('sil', '×', silOnay ? 'Emin misin? Bir daha dokun, silinsin' : 'Verilerimi sil', A.silMetni + ' Bizde senin hakkında hiçbir kayıt yok.', 'rh-sil' + (silOnay ? ' onay' : ''))}
-      <p class="rh-alt">Uygulama hiçbir kişisel veri toplamaz. <a href="${esc(A.gizlilik)}">Gizlilik politikası</a> · Sürüm ${esc(A.surum)}</p></div>`;
+    return `<div class="bilgi-kutu rh-ayar"><h4>💬 ${T('Yardım ve destek', 'Help and support')}</h4>
+      ${sat('nasil', '?', T('Nasıl kullanılır', 'How it works'), T('Bütün ipuçları, görmediklerin vurgulu', 'All tips, the ones you have not seen are highlighted'))}
+      ${sat('bastan', '↺', T('Rehberi baştan göster', 'Show the tips again'), T('İpucu kartları sekmeleri ilk açışındaki gibi yeniden çıkar', 'Tip cards appear again, as when you first opened each tab'))}
+      ${mobil() ? sat('puan', '★', T('Puan ver', 'Rate the app'), T('Mağazanın kendi puan ekranı açılır', "Opens the store's own rating screen")) : ''}
+      ${sat('oner', '↗', T('Arkadaşına öner', 'Tell a friend'), mobil() ? T('Telefonun paylaşım menüsüyle', "With your phone's share menu") : T('Bağlantıyı paylaş ya da kopyala', 'Share or copy the link'))}
+      ${sat('yaz', '✉', T('Bize yaz', 'Write to us'), 'emreanduvart@gmail.com · ' + T('sürüm ve cihaz bilgisi hazır gelir', 'version and device details are filled in'))}
+      ${sat('sil', '×', silOnay ? T('Emin misin? Bir daha dokun, silinsin', 'Are you sure? Tap again to delete') : T('Verilerimi sil', 'Delete my data'), A.silMetni + T(' Dil ve tema seçimin de sıfırlanır. Bizde senin hakkında hiçbir kayıt yok.', ' Your language and theme choices are reset too. We keep no record of you.'), 'rh-sil' + (silOnay ? ' onay' : ''))}
+      <p class="rh-alt">${T('Uygulama hiçbir kişisel veri toplamaz.', 'The app collects no personal data.')} <a href="${esc(A.gizlilik)}">${T('Gizlilik politikası', 'Privacy policy')}</a> · ${T('Sürüm', 'Version')} ${esc(A.surum)}</p></div>`;
   }
   function ayarEkle() {
     if (aktifEkran() !== 'bilgi') return;
@@ -74,8 +76,8 @@
     const e = ESIK.filter((x) => gunler.length >= x).pop();
     P.son = e; P.n++; kayit.koy(KP, P);
     const el = document.createElement('div'); el.className = 'rh-kart rh-puan'; el.setAttribute('role', 'status');
-    el.innerHTML = `<div class="rh-h">${e}. gün · teşekkürler</div><div class="rh-b"><b>${esc(A.ad)} işine yarıyor mu?</b><p>Bir puan, başkalarının da bulmasına yardım eder. Önerin varsa doğrudan bize yaz.</p>
-      <div class="rh-d"><button class="btn" data-rh="puan">★ Puan ver</button><button class="btn sec" data-rh="yaz">Önerim var</button><button class="btn sec" data-rh="oner">Paylaş</button><button class="btn sec" data-rh="sonra">Sonra</button></div></div>`;
+    el.innerHTML = `<div class="rh-h">${T(`${e}. gün · teşekkürler`, `Day ${e} · thank you`)}</div><div class="rh-b"><b>${T(`${esc(A.ad)} işine yarıyor mu?`, `Is ${esc(A.ad)} useful to you?`)}</b><p>${T('Bir puan, başkalarının da bulmasına yardım eder. Önerin varsa doğrudan bize yaz.', 'A rating helps others find it. If you have a suggestion, write to us directly.')}</p>
+      <div class="rh-d"><button class="btn" data-rh="puan">★ ${T('Puan ver', 'Rate')}</button><button class="btn sec" data-rh="yaz">${T('Önerim var', 'I have a suggestion')}</button><button class="btn sec" data-rh="oner">${T('Paylaş', 'Share')}</button><button class="btn sec" data-rh="sonra">${T('Sonra', 'Later')}</button></div></div>`;
     document.body.appendChild(el);
   }
   async function puanVer() {
@@ -87,14 +89,14 @@
   async function paylas() {
     const url = mobil() ? MAGAZA() : TANITIM, S = window.Capacitor?.Plugins?.Share;
     try {
-      if (S?.share) { await S.share({ title: A.ad, text: A.paylasMetni, url, dialogTitle: 'Arkadaşına öner' }); return; }
+      if (S?.share) { await S.share({ title: A.ad, text: A.paylasMetni, url, dialogTitle: T('Arkadaşına öner', 'Tell a friend') }); return; }
       if (navigator.share) { await navigator.share({ title: A.ad, text: A.paylasMetni, url }); return; }
     } catch (e) { if (/cancel|abort/i.test(e?.message || e?.name || '')) return; }
-    try { await navigator.clipboard.writeText(A.paylasMetni + ' ' + url); toast('Bağlantı kopyalandı, istediğin yere yapıştır'); } catch (e) { toast(url); }
+    try { await navigator.clipboard.writeText(A.paylasMetni + ' ' + url); toast(T('Bağlantı kopyalandı, istediğin yere yapıştır', 'Link copied, paste it anywhere')); } catch (e) { toast(url); }
   }
   function bizeYaz() {
-    const konu = `${A.ad} – Görüş ve öneri (${A.surum}, ${platform()})`;
-    const govde = `Merhaba, ${A.ad} ile ilgili görüşüm:\n\n\n— ${A.surum} · ${platform()} · ${gunler.length}. kullanım günü`;
+    const konu = `${A.ad} – ${T('Görüş ve öneri', 'Feedback')} (${A.surum}, ${platform()})`;
+    const govde = `${T(`Merhaba, ${A.ad} ile ilgili görüşüm:`, `Hello, my feedback about ${A.ad}:`)}\n\n\n— ${A.surum} · ${platform()} · ${T(`${gunler.length}. kullanım günü`, `day ${gunler.length} of use`)}`;
     location.href = 'mailto:emreanduvart@gmail.com?subject=' + encodeURIComponent(konu) + '&body=' + encodeURIComponent(govde);
   }
   async function verileriSil() {
@@ -105,7 +107,7 @@
     try { sessionStorage.clear(); } catch (e) {}
     location.reload();
   }
-  function bastan() { D = { gor: {}, kapali: false }; kayit.koy(K, D); kartKaldir(); toast('Rehber baştan başladı'); setTimeout(() => ipucu(aktifEkran()), 300); }
+  function bastan() { D = { gor: {}, kapali: false }; kayit.koy(K, D); kartKaldir(); toast(T('Rehber baştan başladı', 'Tips will show again')); setTimeout(() => ipucu(aktifEkran()), 300); }
 
   document.addEventListener('click', async (e) => {
     const t = e.target.closest('[data-rh]'); if (!t) return;

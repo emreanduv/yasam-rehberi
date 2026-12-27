@@ -34,3 +34,9 @@
 - iPhone (6), Google Play (6) ve öne çıkan görsel yeniden çekildi: satıcı fotoğrafı, gerçek marka ve satıcı adı yok; ürünler kendi 3B modellerimiz (`tools/urun_modelleri.py` → `tools/urun_webp.py` → `tools/magaza_saat.py`). Kaynak kaydı: `store/GORSEL-LISANSLARI.md`.
 - **Mağazaya yüklenmedi.** App Store Connect'te eski kareler duruyor; değişmeleri Emre'nin onayıyla.
 - Yüklemeden önce karar: karelerde 3B ürün görselleri var, uygulamanın içinde hâlâ düz çizimler var. Mağaza karesi uygulamayı olduğu gibi göstermeli (App Store 2.3.3), bu yüzden önce aynı görsellerin uygulamaya da konması öneriliyor.
+
+## 27 Aralık 2026 · koyu tema ve İngilizce
+- Bilgi › Genel: **Tema** Sistem / Aydınlık / Koyu (açılışta Sistem) ve **Dil** Türkçe / English; taslak + "Değişiklikleri kaydet", kaydetmeden çıkarken soru. İlk açılışta dil sorulur (`www/dil.js`, Yaşam Rehberi ile aynı dosya). Verilerimi sil ikisini de sıfırlar.
+- Ortak dosya: tools/gorunum-vitrin.js → www/js/gorunum.js (Saat ve Fırsat'ta aynı); rehber.js de iki dilli.
+- Türkçe kalanlar: ürün, marka ve satıcı adları, Köşe yazıları (kaynaklı metin, İngilizcesi yok), lisans metni.
+- Mağaza sürümü alınmadı; mağaza metinleri ve görselleri değişmedi. Gerçek telefonda deneme: Yapılmadı.
