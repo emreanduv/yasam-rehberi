@@ -38,5 +38,6 @@
 ## 27 Aralık 2026 · koyu tema ve İngilizce
 - Bilgi › Genel: **Tema** Sistem / Aydınlık / Koyu (açılışta Sistem) ve **Dil** Türkçe / English; taslak + "Değişiklikleri kaydet", kaydetmeden çıkarken soru. İlk açılışta dil sorulur (`www/dil.js`, Yaşam Rehberi ile aynı dosya). Verilerimi sil ikisini de sıfırlar.
 - Ortak dosya: tools/gorunum-vitrin.js → www/js/gorunum.js (Saat ve Fırsat'ta aynı); rehber.js de iki dilli.
-- Türkçe kalanlar: ürün, marka ve satıcı adları, Köşe yazıları (kaynaklı metin, İngilizcesi yok), lisans metni.
+- Köşe yazılarının İngilizcesi `www/data/kose.json` içinde her kaydın `en` alanında (ad, alt, metin); Türkçesinin çevirisi, yeni bilgi yok. `en` yoksa Türkçesi görünür.
+- Türkçe kalanlar: ürün, marka ve satıcı adları, lisans metni.
 - Mağaza sürümü alınmadı; mağaza metinleri ve görselleri değişmedi. Gerçek telefonda deneme: Yapılmadı.

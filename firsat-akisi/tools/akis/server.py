@@ -140,7 +140,8 @@ def plausible_percent(label, m):
     return not MATERIAL.search(after)
 
 # Ek (“'ye”, “ a”) yalnız ayrı bir sözcükse alınır: “%10 Az Öde” → “%10” (“%10 A” değil), “%5 Ek İndirim” → “%5 Ek indirim”.
-PERCENT = re.compile(r"%\s*\d{1,3}(?:[.,]\d+)?(?:\s*['’]?(?:ye|ya|e|a)\b)?\s*(?:varan\s*)?(?:(?:ek\s+)?indirim)?", re.I)
+# Virgülden sonraki rakam adet olabilir: “%10,2 ve Üzeri %20” = tek ürün %10, 2 ve üzeri %20 → “%10” (“%10,2” değil).
+PERCENT = re.compile(r"%\s*\d{1,3}(?:[.,]\d+(?!\d|\s+ve\s+üzeri))?(?:\s*['’]?(?:ye|ya|e|a)\b)?\s*(?:varan\s*)?(?:(?:ek\s+)?indirim)?", re.I)
 # Bozuk okunmuş afiş yazıları: “Twist 'ye 1'ye 'ye İndirim” gibi boşta kalan ekler → başlık atlanır.
 ORPHAN_SUFFIX = re.compile(r"(?:^|\s)['’][a-zçğıöşü]{1,4}(?=[\s.,!]|$)", re.I)
 REPEATED_SUFFIX = re.compile(r"['’]([a-zçğıöşü]{1,4})\b.*['’]\1\b.*['’]\1\b", re.I)
@@ -259,10 +260,18 @@ def tr_number(text):
     return float(text.replace(" ", "").replace(".", "").replace(",", "."))
 
 
+# “(119,33 TL /100 ml)”, “10,50 TL / Adet”: birim fiyat; ürünün yeni fiyatı sanılırsa olmayan bir indirim çıkar.
+BIRIM = r"/\s*(?:\d+\s*)?(?:adet|ad|ml|cl|lt?|litre|gr?|gram|kg|cm|mt?|metre|tablet|yıkama)\b"
+UNIT_PRICE = re.compile(r"\(?\s*(?:₺\s*[\d.,]+|[\d.,]+\s*(?:TL|₺))\s*" + BIRIM + r"\s*\)?", re.I)
+
+
 def price_pair(label):
     """Ürün kartında “349,00 TL 139,00 TL” gibi eski→yeni fiyat ikilisi varsa yakala."""
     # “2.000 TL ve üzeri alışverişe 400 TL” bir kampanya koşuludur, ürün fiyatı değil.
     if re.search(r"üzeri|alışveriş|harcama|sepette|varan|kazan|puan|bonus|chip|hediye|taksit|her\s+\d", label, re.I):
+        return None
+    label = UNIT_PRICE.sub(" ", label)
+    if re.search(BIRIM, label, re.I):   # birim fiyatın hangisi olduğu anlaşılmıyor (“… Koliyle Alımda / Adet”): indirim uydurma
         return None
     amounts = []
     for m in PRICE.finditer(label):
@@ -282,7 +291,7 @@ def price_pair(label):
     title = PRICE.sub("", label)
     title = re.sub(r"%\s*\d{1,3}|\b\d{1,3}\s*%|[-–]\s*%?\d{1,2}\b|sepete ekle|indirimli|incele", "", title, flags=re.I)
     title = re.sub(r"\s{2,}", " ", title).strip(" ·|-–,")
-    if len(title) < 8:
+    if len(title) < 8 or len(re.findall(r"[^\W\d_]", re.sub(r"\([^)]*\)", "", title))) < 4:   # geriye ürün adı kalmadıysa (“179 , ( )”)
         return None
     return {"title": title, "old": old, "new": new, "pct": pct}
 
@@ -362,6 +371,8 @@ def fetch_source(name, url, category):
             if months and all((MONTHS[month] - current) % 12 > 6 for month in months):
                 continue
             seen.add(key)
+            ham = label if len(label) <= 180 else label[:177].rstrip() + "…"   # kimlik kaynaktaki yazıdan: düzeltme "ilk görülme" tarihini sıfırlamasın
+            label = re.sub(r"(%\s*\d{1,2}),(\d+)(?=\s+ve\s+üzeri)", r"\1, \2", label, flags=re.I)
             # Avoid menus and generic category navigation; preserve source text verbatim.
             if len(label) > 180:
                 label = label[:177].rstrip() + "…"
@@ -394,7 +405,7 @@ def fetch_source(name, url, category):
                 elif re.search(r"restoran|yemek", title_lower): deal_category = "Yemek"
                 elif re.search(r"veteriner|petshop", title_lower): deal_category = "Evcil Hayvan"
             icon = {"Market": "🛒", "Teknoloji": "⚡", "Giyim": "👕", "Kişisel Bakım": "✨", "Ev & Yaşam": "🏠", "Seyahat": "✈️", "Akaryakıt": "⛽", "Banka": "💳", "Anne & Bebek": "🍼", "Evcil Hayvan": "🐾", "Spor": "🏃", "Eğlence": "🎬", "Oto & Mobilite": "🚗", "Pazaryeri": "🛍️", "Taraftar": "⚽", "Hobi & Oyuncak": "🧸", "Takı & Aksesuar": "💍", "Yemek": "🍔", "Oyun": "🎮"}.get(deal_category, "🎟️")
-            found.append({"id": stable_id(name, href, label), "store": deal_store, "end": parse_end_date(label), "cards": SOURCE_CARDS.get(name, []), "title": label,
+            found.append({"id": stable_id(name, href, ham), "store": deal_store, "end": parse_end_date(label), "cards": SOURCE_CARDS.get(name, []), "title": label,
                           "category": deal_category, "offer": display_offer, "detail": f"{name} kampanya sayfasından canlı alınan başlık. Güncel fiyat, stok ve koşulları mağaza sayfasında doğrulayın.",
                           "ending": "Kaynak sayfasını kontrol et", "urgency": "CANLI KAMPANYA", "emoji": icon,
                           "url": urljoin(final_url, href), "source": name + " resmî kampanya sayfası",

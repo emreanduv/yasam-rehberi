@@ -7,7 +7,7 @@
   const SAYFA = 40;
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
-  // dil: www/dil.js (ortak dosya) sorar ve saklar; ekrandaki her yazı T('Türkçe', 'English'). Ürün, satıcı ve köşe yazıları veridir, çevrilmez (lang="tr")
+  // dil: www/dil.js (ortak dosya) sorar ve saklar; ekrandaki her yazı T('Türkçe', 'English'). Ürün ve satıcı adları veridir, çevrilmez (lang="tr"); köşe yazılarının İngilizcesi kose.json'da
   const EN = window.DIL?.kod === 'en', T = (tr, en) => EN ? en : tr;
   const NF = new Intl.NumberFormat(T('tr-TR', 'en-GB'), { maximumFractionDigits: 0 }), yuz = (n) => T(`%${n}`, `${n}%`);
   const tl = (n) => '₺' + NF.format(Math.round(n));
@@ -183,9 +183,10 @@
 
   function koseEkrani(){
     const KB = ['🧭 KOLEKSİYONER KÖŞESİ', '🎖️ USTA KÖŞESİ', '💎 PRESTİJ KÖŞESİ', '🎰 RULET SAAT'], KE = ["🧭 COLLECTOR'S CORNER", "🎖️ MASTERS' CORNER", '💎 PRESTIGE CORNER', '🎰 ROULETTE WATCH'], ad = (e) => EN && KB.includes(e) ? KE[KB.indexOf(e)] : e;
-    const kart = (k, et) => `<div class="kose"><span class="kick">${esc(ad(k.etiket || et))}</span><h3 lang="tr">${esc(k.ad)}</h3><div class="alt" lang="tr">${esc(k.alt || '')}</div><p lang="tr">${esc(k.metin)}</p><small>${T('Kaynak', 'Source')}: ${esc(k.kaynak)} · ${T('tanıtımdır, satış bizde değil', 'for information only, we do not sell')}</small></div>`;
+    // İngilizcesi kose.json'da kaydın "en" alanında; yoksa Türkçesi görünür ve lang="tr" kalır
+    const kart = (k, et) => { const y = EN && yazi(k.en?.metin) ? k.en : k, l = EN && y === k ? ' lang="tr"' : ''; return `<div class="kose"><span class="kick">${esc(ad(k.etiket || et))}</span><h3${l}>${esc(y.ad || k.ad)}</h3><div class="alt"${l}>${esc(y.alt || '')}</div><p${l}>${esc(y.metin)}</p><small>${T('Kaynak', 'Source')}: ${esc(k.kaynak)} · ${T('tanıtımdır, satış bizde değil', 'for information only, we do not sell')}</small></div>`; };
     const bolum = (l, i) => l.length ? `<div class="ara-baslik">${ad(KB[i])}</div>${l.map((k) => kart(k, KB[i])).join('')}` : '';
-    $('#ekran').innerHTML = (EN ? '<div class="bilgi-kutu"><p>The short articles in this corner are in Turkish for now.</p></div>' : '') + bolum(KOSE.koleksiyon, 0) + bolum(KOSE.ustalar, 1);
+    $('#ekran').innerHTML = bolum(KOSE.koleksiyon, 0) + bolum(KOSE.ustalar, 1);
   }
 
   function bilgiEkrani(){
