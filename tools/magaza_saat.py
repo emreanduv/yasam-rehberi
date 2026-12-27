@@ -22,11 +22,17 @@ kucuk = lambda t: t.replace('İ', 'i').replace('I', 'ı').lower()
 ARA = re.compile(r'(?<!\w)(' + '|'.join(sorted((re.escape(kucuk(a)) for a in GERCEK), key=len, reverse=True)) + r')(?!\w)')
 MARKA = {m: f'Örnek Marka {"ABCDEFGHIJKL"[i % 12]}' for i, m in enumerate(sorted({u['marka'] for u in canli['items']}))}
 SATICI = {m: f'Örnek Satıcı {i % 9 + 1}' for i, m in enumerate(sorted({u['satici'] for u in canli['items']}))}
-TUR_AD = [('gözlü', ['Güneş gözlüğü']), ('yüzü', ['Gümüş yüzük', 'Taşlı yüzük']), ('bileklik', ['Gümüş bileklik', 'Deri bileklik']), ('künye', ['Çelik künye']), ('tesbih', ['Doğal taş tespih']), ('tespih', ['Doğal taş tespih']), ('kol düğme', ['Kol düğmesi']), ('kalem', ['Tükenmez kalem']), ('kılıf', ['Deri kılıf']), ('çakmak', ['Metal çakmak'])]
+TUR_AD = [('cep saat', ['Köstekli cep saati']), ('köstek', ['Köstekli cep saati']), ('masa saat', ['Ahşap masa saati']), ('duvar saat', ['Ahşap masa saati']), ('gözlü', ['Güneş gözlüğü']), ('yüzü', ['Gümüş yüzük', 'Taşlı yüzük']), ('bileklik', ['Gümüş bileklik', 'Deri bileklik']), ('künye', ['Çelik künye']), ('tesbih', ['Doğal taş tespih']), ('tespih', ['Doğal taş tespih']), ('kol düğme', ['Kol düğmesi']), ('kalem', ['Tükenmez kalem']), ('kılıf', ['Deri kılıf']), ('çakmak', ['Metal çakmak'])]
 SAAT_AD = ['Çelik kordonlu kol saati', 'Deri kordonlu kol saati', 'Klasik kol saati', 'Spor kol saati', 'Takvimli kol saati', 'Hasır kordonlu kol saati']
 # aksesuarda gerçek fiyat örnek adla birlikte inandırıcı durmuyor (altın bir ürünün fiyatı "Deri bileklik"te görünüyordu): türüne göre aralık
 FIYAT = {'Güneş gözlüğü': (1200, 4500), 'Gümüş yüzük': (900, 3200), 'Taşlı yüzük': (1200, 4800), 'Gümüş bileklik': (1100, 3900), 'Deri bileklik': (450, 1400), 'Çelik künye': (500, 1500), 'Doğal taş tespih': (600, 2800),
-         'Kol düğmesi': (700, 2600), 'Tükenmez kalem': (600, 2400), 'Deri kılıf': (400, 1300), 'Metal çakmak': (900, 3200), 'Hediyelik aksesuar': (300, 1200)}
+         'Köstekli cep saati': (1400, 5200), 'Ahşap masa saati': (900, 3600), 'Kol düğmesi': (700, 2600), 'Tükenmez kalem': (600, 2400), 'Deri kılıf': (400, 1300), 'Metal çakmak': (900, 3200), 'Hediyelik aksesuar': (300, 1200)}
+# mağaza karesindeki ürün görseli: kendi 3B modellerimiz (tools/urun_modelleri.py); uygulamanın içindeki çizimler değişmez
+URUN = KOK / 'store/saat-vitrini/urunler'
+GORSEL = {**dict(zip(SAAT_AD, ['saat-celik', 'saat-deri', 'saat-klasik', 'saat-spor', 'saat-takvim', 'saat-hasir'])), 'Kol saati': 'saat-celik', 'Akıllı saat': 'akilli', "GPS'li akıllı saat": 'akilli', 'Güneş gözlüğü': 'gozluk', 'Gümüş yüzük': 'yuzuk', 'Taşlı yüzük': 'yuzuk-tasli',
+          'Gümüş bileklik': 'bileklik-gumus', 'Deri bileklik': 'bileklik-deri', 'Çelik künye': 'kunye', 'Doğal taş tespih': 'tespih', 'Kol düğmesi': 'kol-dugmesi', 'Tükenmez kalem': 'kalem', 'Deri kılıf': 'kilif', 'Metal çakmak': 'cakmak', 'Köstekli cep saati': 'cep-saati', 'Ahşap masa saati': 'masa-saati', 'Hediyelik aksesuar': 'hediye'}
+UYG = (WWW / 'js/app.js').read_text(); SIMGE = 'function simge(u){'; assert UYG.count(SIMGE) == 1, 'uygulamada simge() değişmiş'
+UYG = UYG.replace(SIMGE, SIMGE + f'{{const g={json.dumps(GORSEL, ensure_ascii=False)}[u.ad];if(!g)throw new Error("görseli yok: "+u.ad);return `<img class="simge" src="urunler/${{g}}.webp" alt="">`;}}')
 def ornekle(u):
     n, t, h = kucuk(u['ad']), u.get('tur'), int(u['id'][:6], 16)
     if t in ('aksesuar', 'kulup') or 'gözlü' in n: adlar = next((a for k, a in TUR_AD if k in n), ['Metal çakmak'] if u['marka'] == 'Zippo' else ['Kol saati'] if 'saat' in n else ['Hediyelik aksesuar'])
@@ -53,6 +59,7 @@ with sync_playwright() as p:
         c = b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=k, locale='tr-TR', timezone_id='Europe/Istanbul')
         c.route('https://raw.githubusercontent.com/**', lambda r: r.fulfill(body=json.dumps(canli), content_type='application/json'))
         c.route('**/data/kose.json', lambda r: r.fulfill(body=json.dumps(kose), content_type='application/json')); c.route('**/data/vitrin.json', lambda r: r.fulfill(body=json.dumps(canli), content_type='application/json'))
+        c.route('**/js/app.js*', lambda r: r.fulfill(body=UYG, content_type='text/javascript')); c.route('**/urunler/*.webp', lambda r: r.fulfill(body=(URUN / r.request.url.rsplit('/', 1)[1]).read_bytes(), content_type='image/webp'))
         c.add_init_script(f"{{const O=Date;Date=class extends O{{constructor(...a){{a.length?super(...a):super({an})}}static now(){{return {an}}}}}}}")
         # telefondaki uygulama gibi: bildirim eklentisi var, ekrandaki yazılar da telefondakiler
         c.add_init_script("window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>'ios',Plugins:{LocalNotifications:new Proxy({},{get:(_, a)=>a==='then'?undefined:async()=>({display:'granted',notifications:[]})})}}")
@@ -60,9 +67,10 @@ with sync_playwright() as p:
         def ac(tk):
             s.goto(adres); s.evaluate("t=>{localStorage.setItem('sv.rehber',JSON.stringify({gor:{},kapali:true}));localStorage.setItem('takip',JSON.stringify(t));localStorage.setItem('haber',JSON.stringify(Object.fromEntries(Object.keys(t).map(k=>[k,1]))))}", tk); s.reload(); s.wait_for_selector('.kart'); s.evaluate('document.fonts.ready'); s.wait_for_timeout(500)
         def cek(ad):
+            s.wait_for_function("[...document.querySelectorAll('img.simge')].filter(i=>i.getBoundingClientRect().top<innerHeight).every(i=>i.complete&&i.naturalWidth)")
             s.wait_for_timeout(450); kacak = set(ARA.findall(kucuk(s.evaluate("document.body.innerText")))); assert not kacak, f'{ad}: gerçek ad görünüyor {kacak}'
             s.screenshot(path=str(CIK / yer / f'{ad}.png'))
-        ac({}); assert s.locator('#ekran img').count() == 0; cek('1-vitrin')
+        ac({}); assert s.locator('#ekran svg.simge').count() == 0 and s.locator('#ekran img:not(.simge)').count() == 0; cek('1-vitrin')
         s.click('[data-bolum=saat]'); s.locator('.kart').first.click(position={'x': 40, 'y': 60}); cek('2-detay'); s.keyboard.press('Escape')
         s.click('#filtreAc'); cek('3-filtre'); s.keyboard.press('Escape')
         s.click('[data-bolum=aksesuar]'); cek('4-aksesuar')
