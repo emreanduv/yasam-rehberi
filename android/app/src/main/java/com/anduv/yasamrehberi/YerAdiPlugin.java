@@ -7,6 +7,10 @@ import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import android.content.Context;
+import android.os.Environment;
+import com.anduv.yasamrehberi.widget.VakitWidget;
+import java.io.File;
 import java.util.List;
 import java.util.Locale;
 
@@ -33,5 +37,24 @@ public class YerAdiPlugin extends Plugin {
                 call.resolve(r);
             } catch (Exception e) { call.reject(String.valueOf(e.getMessage())); }
         }).start();
+    }
+
+    /**
+     * "Verilerimi sil": Capacitor, kamerayla çekilen öğün fotoğrafının tam boyunu uygulamanın Pictures klasöründe bırakır
+     * (BridgeWebChromeClient.createImageFile). Onlar, widget'ın yer adı önbelleği ve sayfanın ağ önbelleği silinir; galeriye dokunulmaz.
+     */
+    @PluginMethod
+    public void veriSil(final PluginCall call) {
+        final Context c = getContext();
+        int kalan = 0;
+        File[] dosyalar = c.getExternalFilesDir(Environment.DIRECTORY_PICTURES) == null ? null : c.getExternalFilesDir(Environment.DIRECTORY_PICTURES).listFiles();
+        if (dosyalar != null) for (File f : dosyalar) if (f.isFile() && !f.delete()) kalan++;
+        c.getSharedPreferences("YasamRehberiWidget", Context.MODE_PRIVATE).edit().clear().commit();
+        final int n = kalan;
+        getActivity().runOnUiThread(() -> {
+            getBridge().getWebView().clearCache(true);
+            try { VakitWidget.hepsiniGuncelle(c); } catch (Exception ignored) { }
+            if (n > 0) call.reject("Silinemeyen fotoğraf dosyası: " + n); else call.resolve();
+        });
     }
 }

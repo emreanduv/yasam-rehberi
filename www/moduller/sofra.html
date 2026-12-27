@@ -266,7 +266,7 @@ const YR_DIL=()=>{try{return (window.parent&&window.parent.DIL&&window.parent.DI
 let S={lang:"tr",mode:null,profile:null,days:{},weights:[],inbox:[],plan:null,hlog:{bp:[],glu:[],sleep:[],waist:[]},updatedAt:0};
 const U={screen:"menu",tab:"ov",date:dk(new Date()),menuTab:"free",onb:0,draft:null,busy:false};
 try{const raw=localStorage.getItem(LS);if(raw){const o=JSON.parse(raw);S=Object.assign(S,o);S.hlog=Object.assign({bp:[],glu:[],sleep:[],waist:[]},S.hlog||{});}}catch(e){}
-/* öğün fotoğrafları (küçük önizleme) yalnız bu cihazda: iCloud eşitlemesi 1 MB ile sınırlı, yazılı kayıtlar eşitlenir */
+/* öğün fotoğrafları (küçük önizleme) ayrı anahtarda; Sofra kaydının hiçbiri iCloud'a eşitlenmez (saglik-cihazda.js) */
 try{const f=JSON.parse(localStorage.getItem(LSF)||"{}");for(const k in f){if(S.days[k])S.days[k].photos=f[k];}}catch(e){}
 S.lang=YR_DIL()==="en"?"en":"tr";if(S.mode)U.screen="app";
 const L=(tr,en)=>S.lang==="en"?en:tr;
@@ -840,6 +840,7 @@ function vProf(){const P=S.profile;const T=targets();
  <div class="row" style="margin-top:8px"><button class="btn x" id="setErase" onclick="resetAsk()">🗑 ${L("Sofra kayıtlarını sil","Delete Sofra data")}</button><span class="small muted" style="margin-left:auto">${L("Sürüm","Version")} ${VERSION}</span></div>`)}</div>${notifPanel()}`;}
 function resetAsk(){openModal(L("Tüm verileri sil","Delete all data"),`<p>${L("Profil, öğünler, kilo ve sağlık kayıtlarının hepsi silinecek. Bu geri alınamaz.","Profile, meals, weight and health logs will all be deleted. This can't be undone.")}</p><div class="row"><button class="btn" onclick="closeModal()">${L("Vazgeç","Cancel")}</button><button class="btn" style="background:linear-gradient(#e2574c,#9b1d14);color:#fff;border-color:#6b120c" onclick="doReset()">${L("Evet, sil","Yes, delete")}</button></div>`);}
 async function doReset(){const ga=document.querySelector("#toast button");if(ga){ga.remove();document.getElementById("toast").classList.remove("show","geri");}const keys=Object.keys(S.days);const lang=S.lang;S={lang,mode:null,profile:null,days:{},weights:[],inbox:[],plan:null,hlog:{bp:[],glu:[],sleep:[],waist:[]},updatedAt:Date.now()};yerelYaz();
+ try{const c=window.parent.SAGLIK_CIHAZDA;if(c)c.silindi().catch(()=>{});}catch(e){} // eski sürümün iCloud kopyası geri getirmesin
  if(DB&&UID){const col=DB.collection("data/users/"+UID);for(const k of keys){try{await col.doc("d-"+k).delete();}catch(e){}}try{await col.doc("main").set(mainPayload());}catch(e){}}
  closeModal();U.screen="menu";render();toast(L("Veriler silindi","Data deleted"));}
 

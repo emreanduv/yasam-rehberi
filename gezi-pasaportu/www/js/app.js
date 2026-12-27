@@ -10,7 +10,7 @@
   const EN = DIL === 'en';
   const T = (tr, en) => (EN ? en : tr);
   document.documentElement.lang = EN ? 'en' : 'tr';
-  const katla = (s) => String(s || '').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i');
+  const katla = (s) => String(s || '').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i').replace(/ß/g, 'ss');
   const buyuk = (s) => String(s || '').toLocaleUpperCase(EN ? 'en-US' : 'tr-TR');
   const NF = new Intl.NumberFormat(EN ? 'en-US' : 'tr-TR');
   const AY = EN ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
@@ -20,7 +20,7 @@
     : { EU: 'Avrupa', AS: 'Asya', AF: 'Afrika', NA: 'Kuzey Amerika', SA: 'Güney Amerika', OC: 'Okyanusya' };
   const say = (n, tr, en1, en2) => `${n} ${EN ? (n === 1 ? en1 : en2) : tr}`;   // 1 city / 2 cities
   const ondalik = (x) => EN ? String(x) : String(x).replace('.', ',');
-  const KRENK = { EU: '#1f4e8c', AS: '#b3261e', AF: '#a0571b', NA: '#1f7a4d', SA: '#6b3fa0', OC: '#0e7c86' };
+  const KRENK = { EU: '#1f4e8c', AS: '#b3261e', AF: '#84430f', NA: '#155c38', SA: '#6b3fa0', OC: '#0a5b64' };
   const KSIRA = ['EU', 'AS', 'AF', 'NA', 'SA', 'OC'];
 
   const UL = window.ULKELER || [];
@@ -120,42 +120,43 @@
     return `${a.getDate()} ${AY[a.getMonth()]} ${a.getFullYear()} – ${b.getDate()} ${AY[b.getMonth()]} ${b.getFullYear()}`;
   };
   const ayYil = (t) => { if (!t || t.startsWith('0000')) return ''; const [y, m] = t.split('-'); return +m ? `${AY[+m - 1]} ${y}` : y; };
-  const yildiz = (n) => n ? `<span class="yildiz">${'★'.repeat(n)}<span class="s">${'★'.repeat(5 - n)}</span></span>` : '';
+  const yildiz = (n) => n ? `<span class="yildiz" role="img" aria-label="${n}/5">${'★'.repeat(n)}<span class="s">${'☆'.repeat(5 - n)}</span></span>` : '';
 
   // ── damga (her ülkeye kendine özgü pasaport damgası) ──
   const hash = (s) => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
   function damga(k, tarih, boyut = 120) {
     const u = U[k]; if (!u) return '';
-    const h = hash(k), renk = k === V.ev ? '#b08900' : KRENK[u.kt] || '#173b40';
+    const h = hash(k), renk = k === V.ev ? '#735600' : KRENK[u.kt] || '#173b40';
     const sekil = h % 4, don = ((h >> 3) % 25) - 12, id = 'd' + k + boyut;
     const ad = buyuk(EN ? u.kse || ua(u) : u.ks || ua(u)), uzun = ad.length > 11;
+    const sigdir = ad.length > 17 ? ' textLength="78" lengthAdjust="spacingAndGlyphs"' : '';   // çok uzun ad çerçevenin üstüne taşmasın
     const t = tarih ? (() => { const [y, m] = tarih.split('-'); return (+m ? AYK[+m - 1] + ' ' : '') + y; })() : '';
     let cerceve, yazi;
     if (sekil === 0) {   // yuvarlak, kavisli ad
       cerceve = `<circle cx="60" cy="60" r="52" fill="none" stroke="${renk}" stroke-width="4"/><circle cx="60" cy="60" r="44" fill="none" stroke="${renk}" stroke-width="1.6"/>
-        <path id="${id}y" d="M22 60a38 38 0 0 1 76 0" fill="none"/>`;
+        <path id="${id}y" d="M29.5 71.1a32.5 32.5 0 1 1 61 0" fill="none"/>`;
       yazi = `<text font-size="${uzun ? 9.5 : 12}" font-weight="900" fill="${renk}" letter-spacing="1" text-anchor="middle"><textPath href="#${id}y" startOffset="50%">${esc(ad)}</textPath></text>
         <text x="60" y="68" font-size="21" text-anchor="middle" fill="${renk}">✈</text>
         <text x="60" y="88" font-size="11" font-weight="900" text-anchor="middle" fill="${renk}" letter-spacing="1">${esc(t)}</text>`;
     } else if (sekil === 1) {   // dikdörtgen vize
       cerceve = `<rect x="10" y="26" width="100" height="68" rx="8" fill="none" stroke="${renk}" stroke-width="4"/><rect x="16" y="32" width="88" height="56" rx="4" fill="none" stroke="${renk}" stroke-width="1.4" stroke-dasharray="3 2"/>`;
-      yazi = `<text x="60" y="49" font-size="${uzun ? 9 : 12}" font-weight="900" text-anchor="middle" fill="${renk}" letter-spacing="1">${esc(ad)}</text>
+      yazi = `<text x="60" y="49"${sigdir} font-size="${uzun ? 9 : 12}" font-weight="900" text-anchor="middle" fill="${renk}" letter-spacing="1">${esc(ad)}</text>
         <text x="60" y="64" font-size="8.5" font-weight="800" text-anchor="middle" fill="${renk}" letter-spacing="2">GİRİŞ · ENTRY</text>
         <text x="60" y="81" font-size="12" font-weight="900" text-anchor="middle" fill="${renk}">${esc(t)}</text>`;
     } else if (sekil === 2) {   // sekizgen
       cerceve = `<polygon points="38,10 82,10 110,38 110,82 82,110 38,110 10,82 10,38" fill="none" stroke="${renk}" stroke-width="4"/><polygon points="41,18 79,18 102,41 102,79 79,102 41,102 18,79 18,41" fill="none" stroke="${renk}" stroke-width="1.4"/>`;
       yazi = `<text x="60" y="46" font-size="18" text-anchor="middle" fill="${renk}">★</text>
-        <text x="60" y="64" font-size="${uzun ? 9 : 12}" font-weight="900" text-anchor="middle" fill="${renk}" letter-spacing="1">${esc(ad)}</text>
+        <text x="60" y="64"${sigdir} font-size="${uzun ? 9 : 12}" font-weight="900" text-anchor="middle" fill="${renk}" letter-spacing="1">${esc(ad)}</text>
         <text x="60" y="82" font-size="11" font-weight="900" text-anchor="middle" fill="${renk}">${esc(t)}</text>`;
     } else {   // oval
       cerceve = `<ellipse cx="60" cy="60" rx="54" ry="38" fill="none" stroke="${renk}" stroke-width="4"/><ellipse cx="60" cy="60" rx="46" ry="30" fill="none" stroke="${renk}" stroke-width="1.4"/>`;
-      yazi = `<text x="60" y="54" font-size="${uzun ? 9 : 12}" font-weight="900" text-anchor="middle" fill="${renk}" letter-spacing="1">${esc(ad)}</text>
+      yazi = `<text x="60" y="54"${sigdir} font-size="${uzun ? 9 : 12}" font-weight="900" text-anchor="middle" fill="${renk}" letter-spacing="1">${esc(ad)}</text>
         <line x1="26" y1="60" x2="94" y2="60" stroke="${renk}" stroke-width="1.2"/>
         <text x="60" y="74" font-size="11" font-weight="900" text-anchor="middle" fill="${renk}">${esc(t || '✈')}</text>`;
     }
     return `<svg viewBox="0 0 120 120" width="${boyut}" height="${boyut}" aria-label="${esc(T(u.a + ' damgası', u.en + ' stamp'))}">
       <defs><filter id="${id}f"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="${h % 97}"/><feDisplacementMap in="SourceGraphic" scale="2.2"/><feComponentTransfer><feFuncA type="table" tableValues="0 .85 .9"/></feComponentTransfer></filter></defs>
-      <g transform="rotate(${don} 60 60)" filter="url(#${id}f)" font-family="'Barlow Condensed','DM Sans',sans-serif" opacity=".88">${cerceve}${yazi}</g></svg>`;
+      <g transform="rotate(${don} 60 60)" font-family="'Barlow Condensed','DM Sans',sans-serif"><g filter="url(#${id}f)">${cerceve}</g>${yazi}</g></svg>`;
   }
 
   // ── harita ──
@@ -301,7 +302,7 @@
         <button data-sehir="1" class="${durum.sehirGoster ? 'on' : ''}">● ${T('Şehirler', 'Cities')}</button></div></div>
       <div class="harita-tam">${haritaSvg({ etkilesim: true, vb: durum.harita })}
         <div class="h-arac"><button data-zoom="+" aria-label="${T('Yakınlaş', 'Zoom in')}">＋</button><button data-zoom="-" aria-label="${T('Uzaklaş', 'Zoom out')}">−</button><button data-zoom="0" aria-label="${T('Tüm dünya', 'Whole world')}" style="font-size:16px">⤢</button></div></div>
-      <div class="lejant"><span><i style="background:var(--ok)"></i>${T('Gittim', 'Visited')} · ${H.kodlar.length - (H.gittim.has(V.ev) ? 1 : 0)}</span><span><i style="background:#f6b38e"></i>${T('Hayalim', 'Wish list')} · ${H.hayal.length}</span>${V.ev ? `<span><i style="background:var(--ev)"></i>${T('Ev', 'Home')} · ${esc(ua(U[V.ev]))}</span>` : ''}<span><i style="background:#e3262c;border-radius:50%"></i>${T('Şehir', 'City')}</span></div>`;
+      <div class="lejant"><span><i style="background:var(--ok)"></i>${T('Gittim', 'Visited')} · ${H.kodlar.length - (H.gittim.has(V.ev) ? 1 : 0)}</span><span><i style="background:var(--hayal)"></i>${T('Hayalim', 'Wish list')} · ${H.hayal.length}</span>${V.ev ? `<span><i style="background:var(--ev)"></i>${T('Ev', 'Home')} · ${esc(ua(U[V.ev]))}</span>` : ''}<span><i style="background:#e3262c;border-radius:50%"></i>${T('Şehir', 'City')}</span></div>`;
     haritaEtkilesim();
   }
 
@@ -363,16 +364,43 @@
   function bilgi() {
     $('#ekran').innerHTML = `
       <div class="bilgi-kutu"><h4>🌐 Dil · Language</h4><div class="secenek"><button data-dil="tr" class="${EN ? '' : 'on'}">🇹🇷 Türkçe</button><button data-dil="en" class="${EN ? 'on' : ''}">🇬🇧 English</button></div></div>
+      <div class="bilgi-kutu"><h4>🎨 ${T('Tema', 'Theme')}</h4><p>${T('Otomatik, cihazının aydınlık ya da koyu ayarını izler.', 'Automatic follows your device’s light or dark setting.')}</p><div class="secenek">${temaSecenek()}</div></div>
       <div class="bilgi-kutu"><h4>🧳 ${T('Yedek', 'Backup')}</h4><p>${T('Bütün pasaportun (ülkeler, şehirler, seyahatler, notlar) tek bir dosya olur. Telefon değiştirince ya da uygulamayı silmeden önce yedek al; dosyayı kendine e-postayla gönderebilir ya da Dosyalar’a kaydedebilirsin.', 'Your whole passport (countries, cities, trips, notes) becomes a single file. Back up before changing phones or deleting the app; email the file to yourself or save it to Files.')}</p>
         <div class="rh-dugmeler"><button class="btn" data-yedek="1">⬇ ${T('Yedekle', 'Back up')}</button><button class="btn sec" data-geri="1">⬆ ${T('Geri yükle', 'Restore')}</button></div></div>
       <div class="bilgi-kutu"><h4>🖼️ ${T('Gezi kartı', 'Travel card')}</h4><p>${T('Haritan ve sayıların tek bir resimde; istediğin yerde paylaş.', 'Your map and numbers in one picture; share it anywhere.')}</p><button class="btn tur" data-kart="1">${T('Gezi kartını paylaş', 'Share travel card')}</button></div>
       <div class="bilgi-kutu"><h4>🏠 ${T('Ev ülkem', 'Home country')}</h4><p>${T('Ev ülken haritada altın renkle görünür ve sayıya dahil edilir.', 'Your home country shows in gold on the map and counts towards your total.')}</p>
         <select class="girdi" id="evSec"><option value="">— ${T('Yok', 'None')} —</option>${ULS.filter((u) => u.s).map((u) => `<option value="${u.k}" ${u.k === V.ev ? 'selected' : ''}>${esc(ua(u))}</option>`).join('')}</select></div>
-      <div class="bilgi-kutu"><h4>${T('Gezi Pasaportu nedir?', 'What is Travel Passport?')}</h4><p>${T('Gezdiğin ülkeleri ve şehirleri, seyahatlerinin tarihini ve anılarını tutan kişisel bir pasaport. Üyelik yok, reklam yok, internet gerekmez; bilgilerin yalnız bu telefonda kalır.', 'A personal passport for the countries and cities you have visited, with your trip dates and memories. No sign-up, no ads, no internet needed; your data stays on this phone.')}</p>
-        <p class="kaynak">${T('Kaynaklar: ülke sınırları Natural Earth (kamu malı) · şehirler GeoNames (CC BY 4.0, geonames.org) · ülke adları countries-list ve i18n-iso-countries (MIT). Harita sınırları bilgi amaçlıdır.', 'Sources: borders Natural Earth (public domain) · cities GeoNames (CC BY 4.0, geonames.org) · country names countries-list and i18n-iso-countries (MIT). Map borders are for information only.')}</p></div>
+      <div class="bilgi-kutu"><h4>${T('Gezi Pasaportu nedir?', 'What is Travel Passport?')}</h4><p>${T('Gezdiğin ülkeleri ve şehirleri, seyahatlerinin tarihini ve anılarını tutan kişisel bir pasaport. Üyelik yok, reklam yok, internet gerekmez; bilgilerin yalnız bu telefonda kalır.', 'A personal passport for the countries and cities you have visited, with your trip dates and memories. No sign-up, no ads, no internet needed; your data stays on this phone.')}</p></div>
+      ${lisansKutu()}
       ${imzaKutu()}`;
     $('#evSec').onchange = (e) => { V.ev = e.target.value; kaydet(); yenile(); toast(V.ev ? T('Ev ülken: ', 'Home country: ') + ua(U[V.ev]) : T('Ev ülkesi kaldırıldı', 'Home country removed')); };
   }
+
+  function temaSecenek() {
+    const s = window.TEMA.secim(), simdi = document.documentElement.dataset.tema === 'koyu' ? T('Koyu', 'Dark') : T('Aydınlık', 'Light');
+    return [['oto', T('Otomatik', 'Automatic') + (s === 'oto' ? ` (${simdi})` : '')], ['aydinlik', T('Aydınlık', 'Light')], ['koyu', T('Koyu', 'Dark')]]
+      .map(([k, a]) => `<button data-tema-sec="${k}" class="${k === s ? 'on' : ''}" aria-pressed="${k === s}">${a}</button>`).join('');
+  }
+  document.addEventListener('gp-tema', () => { const b = $('[data-tema-sec]'); if (b) b.parentElement.innerHTML = temaSecenek(); });
+  const LISANS_METNI = [['barlow-condensed', 'Barlow Condensed · OFL 1.1'], ['dm-sans', 'DM Sans · OFL 1.1'], ['pacifico', 'Pacifico · OFL 1.1'], ['veri-ve-kod', T('Harita, ülke ve şehir verisi, uygulama kabuğu · ISC ve MIT', 'Map, country and city data, app shell · ISC and MIT')]];
+  const lisansKutu = () => `<div class="bilgi-kutu lisanslar"><h4>${T('Lisanslar ve kaynaklar', 'Licences and sources')}</h4>
+        <p><b>${T('Yazı tipleri', 'Fonts')}</b> · SIL Open Font License 1.1</p><ul>
+          <li>Barlow Condensed · The Barlow Project Authors (Jeremy Tribby) · github.com/jpt/barlow</li>
+          <li>DM Sans · The DM Sans Project Authors · github.com/googlefonts/dm-fonts</li>
+          <li>Pacifico · The Pacifico Project Authors · github.com/googlefonts/Pacifico</li></ul>
+        <p><b>${T('Harita ve veriler', 'Map and data')}</b></p><ul>
+          <li>${T('Ülke sınırları', 'Borders')}: Natural Earth (${T('kamu malı', 'public domain')}) · naturalearthdata.com · world-atlas, Michael Bostock (ISC)</li>
+          <li>${T('Şehirler', 'Cities')}: GeoNames (CC BY 4.0; ${T('Türkçe adlar ve KKTC düzenlendi', 'Turkish names and TRNC edited')}) · geonames.org · all-the-cities, Nabil Ashraf (MIT)</li>
+          <li>${T('Ülke adları ve bilgileri', 'Country names and facts')}: countries-list, Annexare Studio (MIT) · i18n-iso-countries, widdix GmbH (MIT)</li></ul>
+        <p><b>${T('Çizimler', 'Artwork')}</b> · ${T('Simge, damgalar ve KKTC bayrağı bu uygulama için çizildi; öbür bayraklar cihazının emoji yazı tipinden gelir.', 'The icon, stamps and TRNC flag were drawn for this app; other flags come from your device’s emoji font.')}</p>
+        <p><b>${T('Telefon uygulaması', 'Phone app')}</b> · Capacitor, Drifty Co. (MIT) · in-app-review, Daniel Suchý (MIT)</p>
+        ${LISANS_METNI.map(([d, a]) => `<details data-lisans="${d}"><summary>${a}</summary><pre></pre></details>`).join('')}
+        <p class="kaynak">${T('Harita sınırları bilgi amaçlıdır.', 'Map borders are for information only.')}</p></div>`;
+  // lisans metni pakettedir, açılınca okunur (toggle olayı yukarı çıkmaz: yakalama aşamasında dinlenir)
+  document.addEventListener('toggle', async (e) => {
+    const d = e.target, k = d.dataset?.lisans, y = d.open && k && d.querySelector('pre'); if (!y || y.textContent) return;
+    try { const r = await fetch(`lisanslar/${k}.txt`); if (!r.ok) throw new Error(r.status); y.textContent = await r.text(); } catch (x) { y.textContent = T('Metin açılamadı.', 'Could not open the text.'); }
+  }, true);
 
   const imzaKutu = () => `<div class="imza-kutu bilgi-kutu" style="box-shadow:none;background:none">Bir <b>Mr. Anduv!</b> yapımıdır.</div>`;
 
@@ -401,23 +429,34 @@
   const dizin = () => {
     if (DIZIN || !window.SEHIRLER) return DIZIN;
     DIZIN = [];
-    for (const [k, L] of Object.entries(window.SEHIRLER)) if (U[k]) for (const c of L) { DIZIN.push([katla(c[0]), c[0], k, c[3]]); for (const o of [c[4], ...(c[5] ? c[5].split(',').slice(0, 3) : [])]) if (o && o.trim() && katla(o) !== katla(c[0])) DIZIN.push([katla(o.trim()), c[0], k, c[3]]); }
+    for (const [k, L] of Object.entries(window.SEHIRLER)) if (U[k]) for (const c of L) { DIZIN.push([katla(c[0]), c[0], k, c[3], c[0].toLocaleLowerCase('tr-TR')]); for (const o of [c[4], ...(c[5] ? c[5].split(',').slice(0, 3) : [])]) if (o && o.trim() && katla(o) !== katla(c[0])) DIZIN.push([katla(o.trim()), c[0], k, c[3], o.trim().toLocaleLowerCase('tr-TR')]); }
+    for (const [ad, asil] of Object.entries(TAKMA)) { const c = (window.SEHIRLER.TR || []).find((x) => x[0] === asil); if (c) DIZIN.push([katla(ad), c[0], 'TR', c[3], ad.toLocaleLowerCase('tr-TR')]); }
     DIZIN.sort((a, b) => b[3] - a[3]);   // kalabalık şehir önce: "Paris" yazınca önce Fransa'daki Paris
     return DIZIN;
   };
+  // aynı adlı şehirlerde Türkçe kullanımda il adı Türkiye'den gelir ("Sinop": Brezilya'daki daha kalabalık)
+  const IL = new Set(EN ? [] : 'adana adıyaman afyonkarahisar ağrı aksaray amasya ankara antalya ardahan artvin aydın balıkesir bartın batman bayburt bilecik bingöl bitlis bolu burdur bursa çanakkale çankırı çorum denizli diyarbakır düzce edirne elazığ erzincan erzurum eskişehir gaziantep giresun gümüşhane hakkâri hatay ığdır isparta istanbul izmir kahramanmaraş karabük karaman kars kastamonu kayseri kilis kırıkkale kırklareli kırşehir kocaeli konya kütahya malatya manisa mardin mersin muğla muş nevşehir niğde ordu osmaniye rize sakarya samsun şanlıurfa siirt sinop şırnak sivas tekirdağ tokat trabzon tunceli uşak van yalova yozgat zonguldak'.split(' ').map(katla));
+  // merkezi başka adla geçen iller ve kısa adlar → listedeki şehir
+  const TAKMA = { Hatay: 'Antakya', Kocaeli: 'İzmit', Sakarya: 'Adapazarı', Maraş: 'Kahramanmaraş', Antep: 'Gaziantep', Urfa: 'Şanlıurfa' };
+  const ulkeTam = (u, a) => [u.a, u.en, u.ks, u.kse].some((x) => x && katla(x) === a);
+  // satırın 6. alanı: yalnız içinde geçiyorsa 1 (Enter bunu eklemez)
   function dunyaAra(q, n = 8) {
     const a = katla(q.trim()); if (a.length < 2 || !dizin()) return [];
-    const bas = [], ic = [], gor = new Set();
+    // sıra: harfi harfine aynı ad ("Muş", "Of") → harf farkıyla aynı ("Mus") → böyle başlayan ("Muscat") → içinde geçen; hepsinde kalabalık önce
+    const h = q.trim().toLocaleLowerCase('tr-TR'), kume = [[], [], [], []], gor = kume.map(() => new Set());
     for (const x of DIZIN) {
-      const anahtar = x[2] + '|' + x[1]; if (gor.has(anahtar)) continue;
-      if (x[0].startsWith(a)) { bas.push(x); gor.add(anahtar); if (bas.length >= n) break; }
-      else if (ic.length < n && a.length >= 3 && x[0].includes(a)) { ic.push(x); gor.add(anahtar); }
+      const s = x[0] === a ? (x[4] === h ? 0 : 1) : kume[2].length < n && x[0].startsWith(a) ? 2 : a.length >= 3 && kume[3].length < n && x[0].includes(a) ? 3 : 4;
+      if (s > 3) continue;
+      const anahtar = x[2] + '|' + x[1]; if (!gor[s].has(anahtar)) { gor[s].add(anahtar); kume[s].push(x); }
     }
-    return [...bas, ...ic].slice(0, n);
+    // il adı Türkiye'den, ülke adı o ülkenin şehrinden ("Lüksemburg") başlar
+    const onde = (x) => (IL.has(a) && x[2] === 'TR') || ulkeTam(U[x[2]], a);
+    for (const i of [0, 1]) kume[i].sort((x, y) => onde(y) - onde(x));
+    return kume.flatMap((L, s) => L.filter((x) => { const k = x[2] + '|' + x[1]; for (let i = 0; i < s; ++i) if (gor[i].has(k)) return false; return true; }).map((x) => [...x.slice(0, 5), s === 3 ? 1 : 0])).slice(0, n);
   }
   const ulkeAra = (q, haric = new Set(), n = 4) => {
     const a = katla(q.trim()); if (!a) return [];
-    return UL.filter((u) => !haric.has(u.k) && (katla(u.a).startsWith(a) || katla(u.en).startsWith(a))).slice(0, n);
+    return UL.filter((u) => !haric.has(u.k) && [u.a, u.en, u.ks, u.kse].some((x) => x && katla(x).startsWith(a))).sort((x, y) => ulkeTam(y, a) - ulkeTam(x, a)).slice(0, n);
   };
   function sehirEkle(k, ad) {
     const y = (V.ulkeler[k] ||= {});
@@ -439,10 +478,15 @@
     const inp = $('#dSehir'), on = $('#dOneri');
     const ciz = () => {
       const q = inp.value.trim(), L = dunyaAra(q);
-      on.innerHTML = L.map((x) => `<button data-d-ekle="${x[2]}|${esc(x[1])}"><span><span class="bayrak" style="font-size:18px">${bayrak(x[2])}</span> <b>${esc(sehirAdi(x[2], x[1]))}</b> · ${esc(ua(U[x[2]]))}</span><small>${nufus(x[3])}</small></button>`).join('')
-        + (q.length >= 2 ? ulkeAra(q, new Set(), 2).map((u) => `<button data-d-ulke="${u.k}"><span><span class="bayrak" style="font-size:18px">${bayrak(u.k)}</span> ${esc(ua(u))} <small style="display:inline">${T('(yalnız ülke)', '(country only)')}</small></span><small>${T('ülke', 'country')}</small></button>`).join('') : '');
+      const satir = (x) => `<button${x[5] ? ' data-ic' : ''} data-d-ekle="${x[2]}|${esc(x[1])}"><span><span class="bayrak" style="font-size:18px">${bayrak(x[2])}</span> <b>${esc(sehirAdi(x[2], x[1]))}</b> · ${esc(ua(U[x[2]]))}</span><small>${nufus(x[3])}</small></button>`;
+      const U2 = q.length >= 2 ? ulkeAra(q, new Set(), 2) : [], ulkeler = U2.map((u) => `<button data-d-ulke="${u.k}"><span><span class="bayrak" style="font-size:18px">${bayrak(u.k)}</span> ${esc(ua(u))} <small style="display:inline">${T('(yalnız ülke)', '(country only)')}</small></span><small>${T('ülke', 'country')}</small></button>`).join('');
+      // tam yazılan ülke adı ("Çin", "Peru") başka ülkedeki şehirden önce; aynı ülkenin adaş şehri varsa ("Lüksemburg") şehir önce. İçinde geçenler en sonda
+      const a = katla(q), tam = U2.filter((u) => ulkeTam(u, a)), ulkeOnce = tam.length && !(L[0]?.[0] === a && tam.some((u) => u.k === L[0][2]));
+      const yakin = L.filter((x) => !x[5]).map(satir).join(''), uzak = L.filter((x) => x[5]).map(satir).join('');
+      on.innerHTML = (ulkeOnce ? ulkeler + yakin : yakin + ulkeler) + uzak;
     };
     inp.oninput = ciz;
+    inp.onkeydown = (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); on.querySelector('button:not([data-ic])')?.click(); } };   // Enter ilk öneriyi ekler; adı yalnız içinde geçeni eklemez
     on.onclick = (e) => {
       const b = e.target.closest('button'); if (!b) return;
       let k, ad;
@@ -527,7 +571,7 @@
       <div class="alan"><label>${T('Seyahatin adı (isteğe bağlı)', 'Trip name (optional)')}</label><input type="text" id="fAd" value="${esc(F.ad)}" placeholder="${esc(gAd({ ...F, ad: '' }))}"></div>
       <div class="alan"><label>${T('Kiminle?', 'Who with?')}</label><div class="secenek" style="margin-bottom:8px">${KIM.map(([tr, en]) => `<button data-kim="${tr}" class="${F.kim === tr || F.kim === en ? 'on' : ''}">${T(tr, en)}</button>`).join('')}</div>
         <input type="text" id="fKim" value="${esc(kimAdi(F.kim))}" placeholder="${T('ya da yaz', 'or type')}"></div>
-      <div class="alan"><label>${T('Puanım', 'My rating')}</label><div class="puan-sec">${[1, 2, 3, 4, 5].map((n) => `<button data-puan="${n}" class="${F.puan >= n ? 'on' : ''}">★</button>`).join('')}</div></div>
+      <div class="alan"><label>${T('Puanım', 'My rating')}</label><div class="puan-sec">${[1, 2, 3, 4, 5].map((n) => `<button data-puan="${n}" class="${F.puan >= n ? 'on' : ''}" aria-label="${n}/5">${F.puan >= n ? '★' : '☆'}</button>`).join('')}</div></div>
       <div class="alan"><label>${T('Notlarım', 'My notes')}</label><textarea id="fNot" placeholder="${T('Unutmak istemediklerin: yemekler, insanlar, anlar…', 'Things you don’t want to forget: food, people, moments…')}">${esc(F.not)}</textarea></div>
       <div class="f-alt">${F.yeni ? '' : `<button class="btn sil-btn ${F.silOnay ? 'onay' : ''}" data-f-sil="1">${F.silOnay ? T('Emin misin? Sil', 'Sure? Delete') : T('Sil', 'Delete')}</button>`}<button class="btn" data-kapat>${T('Vazgeç', 'Cancel')}</button><button class="btn tur" data-f-kaydet="1">${T('Kaydet', 'Save')}</button></div>`);
     const al = () => { F.ad = $('#fAd').value.trim(); F.bas = $('#fBas').value; F.bit = $('#fBit').value; F.yil = $('#fYil').value; F.kim = (() => { const v = $('#fKim').value.trim(); const x = KIM.find((k) => k[0] === v || k[1] === v); return x ? x[0] : v; })(); F.not = $('#fNot').value; };
@@ -682,6 +726,7 @@
     if (d.sehirler) { sehirSayfasi(); return; }
     if (d.uSehir) { const [k, ad] = d.uSehir.split('|'); const yeni = sehirEkle(k, ad); const g = sehirAdi(k, ad); toast(yeni ? T(`${g} · ${ua(U[k])} pasaportuna eklendi 🛂`, `${g} · ${ua(U[k])} stamped in your passport 🛂`) : T(`${g} eklendi`, `${g} added`)); ulkeler(); return; }
     if (d.dil) { dilSec(d.dil); return; }
+    if (d.temaSec) { window.TEMA.sec(d.temaSec); if (Pref) kayit.koy('gp.tema', d.temaSec); return; }
     // form
     if (F && $('#sheetIn [data-f-kaydet]')) {
       if (d.fSehirEkle) { F.al(); const [k, ad] = d.fSehirEkle.split('|'); let p = F.yerler.find((x) => x.u === k); if (!p) F.yerler.push(p = { u: k, s: [] }); if (!p.s.includes(ad)) p.s.push(ad); formCiz(); setTimeout(() => $('#fUlke')?.focus(), 30); return; }
@@ -728,6 +773,7 @@
       if (d === 'tr' || d === 'en') { try { localStorage.setItem('gp.dil', d); } catch (e) {} location.reload(); return; }
       dilSor();
     }
+    if (Pref && window.TEMA.secim() === 'oto') { const t = await kayit.al('gp.tema', null); if (t === 'koyu' || t === 'aydinlik') window.TEMA.sec(t); }   // localStorage silinmişse
     sabitMetinler();
     const v = await kayit.al(ANAHTAR, null);
     if (v && v.ulkeler) V = { ...V, ...v };

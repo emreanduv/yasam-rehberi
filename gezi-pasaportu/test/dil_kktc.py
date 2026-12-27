@@ -15,7 +15,7 @@ with sync_playwright() as p:
     assert not s.query_selector('.dil-ekran'); assert 'Passport' in s.inner_text('#hBaslik'), s.inner_text('#hBaslik')
     body = s.inner_text('body'); assert 'Bir Mr. Anduv! yapımıdır.' in body.replace('\n', ' ')
     s.click('[data-sehirler]'); s.wait_for_timeout(300)
-    for q, beklenen in [('kyren', 'Kyrenia · Turkish Republic of Northern Cyprus'), ('rome', 'Rome · Italy'), ('vienna', 'Vienna · Austria'), ('baku', 'Baku · Azerbaijan'), ('samark', 'Samarkand · Uzbekistan')]:
+    for q, beklenen in [('kyreni', 'Kyrenia · Turkish Republic of Northern Cyprus'), ('rome', 'Rome · Italy'), ('vienna', 'Vienna · Austria'), ('baku', 'Baku · Azerbaijan'), ('samark', 'Samarkand · Uzbekistan')]:
         s.fill('#dSehir', q); s.wait_for_timeout(250); ilk = ' '.join(s.inner_text('#dOneri button:first-child').split())
         print(q, '→', ilk); assert beklenen in ilk, (q, ilk)
         s.click('#dOneri button:first-child'); s.wait_for_timeout(200)

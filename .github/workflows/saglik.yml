@@ -1,0 +1,21 @@
+name: Sağlık kaydı cihazda ve Verilerimi sil
+# Sofra kaydı iCloud'a gitmez, eski sürümlü ikinci cihazda kaybolmaz; silme kaydı, konumu ve kullanım günlerini kaldırır. Derleme ya da yükleme yapmaz.
+on:
+  pull_request:
+    paths: ['www/**', 'test/saglik.py', 'test/saglik-rastgele.mjs', 'test/esitle-v1.js', '.github/workflows/saglik.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: saglik-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  olc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - run: python3 -m pip install --quiet --break-system-packages playwright && python3 -m playwright install --with-deps chromium
+      - run: node test/saglik-rastgele.mjs
+      - run: python3 test/saglik.py
