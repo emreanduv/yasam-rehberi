@@ -6,7 +6,7 @@ const cinsB = kaynak.indexOf('  const cins = ('), cinsS = kaynak.indexOf('  func
 const { cins, gorsel } = new Function(al('katla') + al('tur') + kaynak.slice(cinsB, cinsS) + 'return { cins, gorsel };')();
 const D = [
   ['saat', 'Çelik Kordonlu Erkek Kol Saati', 'saat'], ['saat', 'NC34-29B637-DCL2-SET Erkek Kol Saati', 'saat'], ['saat', 'Taşlı Kadran Gümüş Çelik Kadın Kol Saati', 'saat'], ['saat', 'Model 5082', 'saat'],
-  ['saat', 'Altın Detaylı Çelik Halat Bileklik', 'bileklik'], ['saat', '925 Ayar Gümüş Kaplan Gözü Taşlı Erkek Bileklik', 'bileklik'], ['saat', 'Bej Tişört', 'aksesuar'], ['saat', 'Dışı Kahverengi, İçi Turuncu Cüzdan', 'aksesuar'],
+  ['saat', 'Altın Detaylı Çelik Halat Bileklik', 'bileklik'], ['saat', 'Çelik Zarafet Bilekliği', 'bileklik'], ['saat', 'Altın Bileziği', 'bileklik'], ['saat', '925 Ayar Gümüş Kaplan Gözü Taşlı Erkek Bileklik', 'bileklik'], ['saat', 'Bej Tişört', 'aksesuar'], ['saat', 'Dışı Kahverengi, İçi Turuncu Cüzdan', 'aksesuar'],
   ['saat', 'NC89-K3048 Masa Saati', 'masa'], ['saat', 'NC99-2235-ALU5 Duvar Saati', 'masa'], ['saat', '50 mm Cep Saati', 'cep'], ['saat', 'Limited Kurmalı CEP SAATİ', 'cep'], ['saat', 'Polarize Güneş Gözlüğü 58 mm', 'gozluk'],
   ['akilli', 'Pembe Akıllı Saat (41 mm)', 'akilli'], ['aksesuar', 'Mavi ÇAKMAK GAZI', 'aksesuar'], ['aksesuar', 'Taş Çakmak Taşı', 'aksesuar'], ['aksesuar', '020171 Çakmak', 'cakmak'], ['aksesuar', 'Howling Wolf', 'cakmak', 'Zippo'],
   ['aksesuar', 'Kesme Oltu Taşlı Tespih', 'tespih'], ['aksesuar', 'Gümüş Tesbih 113', 'tespih'], ['aksesuar', 'Serçe Parmak Erkek Yüzük', 'yuzuk'], ['aksesuar', 'Tuğralı Kol Düğmesi 22', 'dugme'], ['aksesuar', '262205 Kalem', 'kalem'], ['aksesuar', 'Puro Kılıfı', 'aksesuar'],

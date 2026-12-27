@@ -118,7 +118,7 @@
   const cins = (u) => { const a = katla(u.ad), t = tur(u), var_ = (r) => r.test(a);
     if(var_(/gozlu[kg]/)) return 'gozluk'; if(var_(/kol saat/)) return t === 'akilli' ? t : 'saat';
     if(var_(/(cep|kostek\w*) saat/)) return 'cep'; if(var_(/(masa|duvar|calar) saat/)) return 'masa';
-    if(var_(/yuzu[kg]/)) return 'yuzuk'; if(var_(/bileklik|bilezik|kunye/)) return 'bileklik'; if(var_(/tes[bp]ih/)) return 'tespih'; if(var_(/kol dugme/)) return 'dugme'; if(var_(/kalem/)) return 'kalem';
+    if(var_(/yuzu[kg]/)) return 'yuzuk'; if(var_(/bilekli[kg]|bilezi[kg]|kunye/)) return 'bileklik'; if(var_(/tes[bp]ih/)) return 'tespih'; if(var_(/kol dugme/)) return 'dugme'; if(var_(/kalem/)) return 'kalem';
     if(var_(/kilif|cuzdan|tisort|t-?shirt|sapka|cakmak (gaz|tas)|fitil|benzin/)) return 'aksesuar'; if(var_(/cakmak/) || u.marka === 'Zippo') return 'cakmak';
     return t === 'kulup' && var_(/saat/) ? 'saat' : t; };
   // ürünün 3B görseli: adında ve özelliklerinde yazana göre. Yazmayan kol saatinde sade üç modelden biri; uyan model yoksa '' (simge görünür)
@@ -169,6 +169,7 @@
   }
 
   // ── ekranlar ──
+  const TEMSILI = () => `<p class="not">${T('Görseller temsilîdir; ürünün fotoğrafı satıcının sitesinde', "Images are illustrative; the real photo is on the shop's site")}</p>`;
   function vitrin(){
     const say = Object.create(null); V.items.forEach((u) => { say[tur(u)] = (say[tur(u)] || 0) + 1; });
     const l = suz(), fs = filtreSayisi(), f = durum.ara || fs || durum.bolum !== 'tumu' ? null : saatinFirsati();
@@ -178,6 +179,7 @@
       <div class="arac"><label class="ara">🔎<input id="ara" type="search" placeholder="${T('Marka, model, satıcı ara', 'Search brand, model, shop')}" value="${esc(durum.ara)}" enterkeyhint="search"></label>
         <button class="btn sec" id="filtreAc">${T('Filtre', 'Filter')}${fs ? ` <b>${fs}</b>` : ''}</button></div>
       ${etk ? `<div class="etiketler">${etk}</div>` : ''}
+      ${TEMSILI()}
       ${f ? `<div class="firsat" tabindex="0" data-id="${esc(f.id)}"><div class="f-img">${simge(f)}</div><div class="f-in"><span class="kick">⏰ ${T('SAATİN FIRSATI', 'DEAL OF THE HOUR')}</span><h3 lang="tr">${esc(f.marka)} · ${esc(f.ad)}</h3><div class="f-fy">${tl(f.fiyat)}<s>${tl(f.eski)}</s></div></div></div>` : ''}
       ${l.length ? `<div class="grid">${l.slice(0, durum.goster).map(kartHTML).join('')}</div>
         ${l.length > durum.goster ? `<button class="btn sec daha" id="daha">${T(`Daha fazla göster (${NF.format(l.length - durum.goster)} ürün daha)`, `Show more (${NF.format(l.length - durum.goster)} more)`)}</button>` : ''}`
@@ -194,7 +196,7 @@
       return `<div class="satir" tabindex="0" data-id="${esc(id)}" style="--bc:${renk(t.marka)}">${simge(u || { ...t, id })}<div class="s-in"><b lang="tr">${esc(t.marka.toUpperCase())}</b><span lang="tr">${esc(t.ad)}</span>${durumYazi}</div>
         <div class="s-fy">${u ? tl(u.fiyat) : '—'}<br><small class="yok" style="font:700 11px 'DM Sans'">${T('eklerken', 'when added')} ${tl(t.fiyat)}</small></div></div>`; }).join('');
     $('#ekran').innerHTML = `<div class="ara-baslik">${T(`TAKİP LİSTEN · ${ids.length} ÜRÜN`, `YOUR LIST · ${ids.length} ITEM${ids.length === 1 ? '' : 'S'}`)}</div>
-      ${ids.length ? `<div class="liste">${satirlar}</div>` : `<div class="bos"><b>${T('Henüz takip ettiğin ürün yok', 'You are not following anything yet')}</b>${T('Vitrinde beğendiğin ürünün ♥ simgesine dokun.', 'Tap the ♥ on an item you like.')} ${LN ? T('Fiyatı düşünce uygulama sana haber verir.', 'The app lets you know when its price drops.') : T('Fiyatı düşerse uygulamayı açtığında söyler.', 'If its price drops, the app tells you when you open it.')}</div>`}
+      ${ids.length ? `${TEMSILI()}<div class="liste">${satirlar}</div>` : `<div class="bos"><b>${T('Henüz takip ettiğin ürün yok', 'You are not following anything yet')}</b>${T('Vitrinde beğendiğin ürünün ♥ simgesine dokun.', 'Tap the ♥ on an item you like.')} ${LN ? T('Fiyatı düşünce uygulama sana haber verir.', 'The app lets you know when its price drops.') : T('Fiyatı düşerse uygulamayı açtığında söyler.', 'If its price drops, the app tells you when you open it.')}</div>`}
       <div class="bilgi-kutu"><h4>🔔 ${T('Fiyat düşünce haber', 'Price drop alerts')}</h4><p>${T(`Uygulama her açıldığında ve vitrin yenilendiğinde takip ettiğin ürünlerin fiyatına bakar; düşen olursa ${LN ? 'bildirim gönderir' : 'ekranda söyler'}.`, `Whenever the app opens or the list refreshes, it checks the prices of the items you follow and ${LN ? 'sends a notification' : 'tells you on screen'} if one drops.`)}</p></div>`;
   }
 
