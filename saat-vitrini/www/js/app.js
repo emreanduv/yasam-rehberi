@@ -113,15 +113,32 @@
     return c[Math.floor(Date.now() / 3600000) % c.length];
   }
 
-  // ── ürün çizimi: satıcı fotoğrafı kullanılmaz (izin kaydımız yok); türüne göre kendi simgemiz, marka renginde ──
+  // ── ürün görseli: satıcı fotoğrafı kullanılmaz (izin kaydımız yok); kendi 3B modellerimiz (urunler/), modeli olmayan üründe marka renginde simge ──
   // çizim ürünün adına göre: yüzük, tespih, çakmak kayış gibi; güneş gözlüğü saat gibi görünmesin. Adından anlaşılmayan aksesuar hediye kutusu
   const cins = (u) => { const a = katla(u.ad), t = tur(u), var_ = (r) => r.test(a);
     if(var_(/gozlu[kg]/)) return 'gozluk'; if(var_(/kol saat/)) return t === 'akilli' ? t : 'saat';
     if(var_(/(cep|kostek\w*) saat/)) return 'cep'; if(var_(/(masa|duvar|calar) saat/)) return 'masa';
-    if(var_(/yuzu[kg]/)) return 'yuzuk'; if(var_(/bileklik|bilezik|kunye/)) return 'bileklik'; if(var_(/tes[bp]ih/)) return 'tespih'; if(var_(/kol dugme/)) return 'dugme'; if(var_(/kalem/)) return 'kalem';
+    if(var_(/yuzu[kg]/)) return 'yuzuk'; if(var_(/bilekli[kg]|bilezi[kg]|kunye/)) return 'bileklik'; if(var_(/tes[bp]ih/)) return 'tespih'; if(var_(/kol dugme/)) return 'dugme'; if(var_(/kalem/)) return 'kalem';
     if(var_(/kilif|cuzdan|tisort|t-?shirt|sapka|cakmak (gaz|tas)|fitil|benzin/)) return 'aksesuar'; if(var_(/cakmak/) || u.marka === 'Zippo') return 'cakmak';
     return t === 'kulup' && var_(/saat/) ? 'saat' : t; };
+  // ürünün 3B görseli: adında ve özelliklerinde yazana göre. Yazmayan kol saatinde sade üç modelden biri; uyan model yoksa '' (simge görünür)
+  const gorsel = (u) => { const c = cins(u), a = katla([u.ad, ...(u.ozellik || [])].join(' ')), var_ = (r) => r.test(a);
+    if(c === 'saat'){
+      if(var_(/hasir|orgu|mesh/)) return 'saat-hasir'; if(var_(/\bderi\b/)) return var_(/siyah/) ? 'saat-klasik' : 'saat-deri'; if(var_(/klasik/)) return 'saat-klasik';
+      if(var_(/\bspor|sportif|dijital|silikon|kaucuk|titanyum/)) return 'saat-spor'; if(var_(/takvim|\b(sari|altin|gold)\b/)) return 'saat-takvim'; if(var_(/celik/)) return 'saat-celik';
+      let h = 7; for(const x of u.id || u.ad || '') h = (h * 31 + x.charCodeAt(0)) >>> 0; return ['saat-celik', 'saat-klasik', 'saat-spor'][h % 3]; }
+    if(c === 'bileklik') return var_(/kunye/) ? 'kunye' : var_(/\b(deri|ip)\b|makrome|orgu|paracord|halat/) && !var_(/celik|gumus|altin/) ? 'bileklik-deri' : var_(/dogal ?tas|silikon|lastik|boncuk/) ? '' : 'bileklik-gumus';
+    if(c === 'yuzuk') return var_(/tasli|\btas\b|pirlanta|oniks|akik|zirkon|safir|yakut|zumrut|turkuaz|kehribar|ametist|gozu/) ? 'yuzuk-tasli' : 'yuzuk';
+    if(c === 'aksesuar') return var_(/kilif|cuzdan/) ? 'kilif' : 'hediye';
+    return { akilli: 'akilli', gozluk: 'gozluk', cep: 'cep-saati', masa: 'masa-saati', tespih: 'tespih', cakmak: 'cakmak', dugme: 'kol-dugmesi', kalem: 'kalem' }[c] || ''; };
+  const acilmayan = new Set();   // dosyası açılmayan görsel: yerine simge
   function simge(u){
+    const g = gorsel(u);
+    return g && !acilmayan.has(g) ? `<img class="simge" src="urunler/${g}.webp" alt="" width="640" height="640" loading="lazy" decoding="async" draggable="false" data-g3="${g}" data-u="${esc(u.id)}">` : cizim(u);
+  }
+  document.addEventListener('error', (e) => { const i = e.target, id = i.dataset?.u; if(!i.matches?.('img.simge')) return;
+    acilmayan.add(i.dataset.g3); const u = V?.byId.get(id) || (takip[id] && { ...takip[id], id }); if(u) i.outerHTML = cizim(u); }, true);
+  function cizim(u){
     const c = renk(u.marka); let h = 7; for(const x of u.id || u.ad || '') h = (h * 31 + x.charCodeAt(0)) >>> 0;
     const kol = (aci, boy, en) => { const r = aci * Math.PI / 180; return `<path d="M60 60L${(60 + Math.sin(r) * boy).toFixed(1)} ${(60 - Math.cos(r) * boy).toFixed(1)}" stroke="#173b40" stroke-width="${en}" stroke-linecap="round"/>`; };
     const kayis = `<path d="M44 36l4-30h24l4 30zM44 84l4 30h24l4-30z" fill="${c}"/>`;
@@ -152,6 +169,7 @@
   }
 
   // ── ekranlar ──
+  const TEMSILI = () => `<p class="not">${T('Görseller temsilîdir; ürünün fotoğrafı satıcının sitesinde', "Images are illustrative; the real photo is on the shop's site")}</p>`;
   function vitrin(){
     const say = Object.create(null); V.items.forEach((u) => { say[tur(u)] = (say[tur(u)] || 0) + 1; });
     const l = suz(), fs = filtreSayisi(), f = durum.ara || fs || durum.bolum !== 'tumu' ? null : saatinFirsati();
@@ -161,6 +179,7 @@
       <div class="arac"><label class="ara">🔎<input id="ara" type="search" placeholder="${T('Marka, model, satıcı ara', 'Search brand, model, shop')}" value="${esc(durum.ara)}" enterkeyhint="search"></label>
         <button class="btn sec" id="filtreAc">${T('Filtre', 'Filter')}${fs ? ` <b>${fs}</b>` : ''}</button></div>
       ${etk ? `<div class="etiketler">${etk}</div>` : ''}
+      ${TEMSILI()}
       ${f ? `<div class="firsat" tabindex="0" data-id="${esc(f.id)}"><div class="f-img">${simge(f)}</div><div class="f-in"><span class="kick">⏰ ${T('SAATİN FIRSATI', 'DEAL OF THE HOUR')}</span><h3 lang="tr">${esc(f.marka)} · ${esc(f.ad)}</h3><div class="f-fy">${tl(f.fiyat)}<s>${tl(f.eski)}</s></div></div></div>` : ''}
       ${l.length ? `<div class="grid">${l.slice(0, durum.goster).map(kartHTML).join('')}</div>
         ${l.length > durum.goster ? `<button class="btn sec daha" id="daha">${T(`Daha fazla göster (${NF.format(l.length - durum.goster)} ürün daha)`, `Show more (${NF.format(l.length - durum.goster)} more)`)}</button>` : ''}`
@@ -177,7 +196,7 @@
       return `<div class="satir" tabindex="0" data-id="${esc(id)}" style="--bc:${renk(t.marka)}">${simge(u || { ...t, id })}<div class="s-in"><b lang="tr">${esc(t.marka.toUpperCase())}</b><span lang="tr">${esc(t.ad)}</span>${durumYazi}</div>
         <div class="s-fy">${u ? tl(u.fiyat) : '—'}<br><small class="yok" style="font:700 11px 'DM Sans'">${T('eklerken', 'when added')} ${tl(t.fiyat)}</small></div></div>`; }).join('');
     $('#ekran').innerHTML = `<div class="ara-baslik">${T(`TAKİP LİSTEN · ${ids.length} ÜRÜN`, `YOUR LIST · ${ids.length} ITEM${ids.length === 1 ? '' : 'S'}`)}</div>
-      ${ids.length ? `<div class="liste">${satirlar}</div>` : `<div class="bos"><b>${T('Henüz takip ettiğin ürün yok', 'You are not following anything yet')}</b>${T('Vitrinde beğendiğin ürünün ♥ simgesine dokun.', 'Tap the ♥ on an item you like.')} ${LN ? T('Fiyatı düşünce uygulama sana haber verir.', 'The app lets you know when its price drops.') : T('Fiyatı düşerse uygulamayı açtığında söyler.', 'If its price drops, the app tells you when you open it.')}</div>`}
+      ${ids.length ? `${TEMSILI()}<div class="liste">${satirlar}</div>` : `<div class="bos"><b>${T('Henüz takip ettiğin ürün yok', 'You are not following anything yet')}</b>${T('Vitrinde beğendiğin ürünün ♥ simgesine dokun.', 'Tap the ♥ on an item you like.')} ${LN ? T('Fiyatı düşünce uygulama sana haber verir.', 'The app lets you know when its price drops.') : T('Fiyatı düşerse uygulamayı açtığında söyler.', 'If its price drops, the app tells you when you open it.')}</div>`}
       <div class="bilgi-kutu"><h4>🔔 ${T('Fiyat düşünce haber', 'Price drop alerts')}</h4><p>${T(`Uygulama her açıldığında ve vitrin yenilendiğinde takip ettiğin ürünlerin fiyatına bakar; düşen olursa ${LN ? 'bildirim gönderir' : 'ekranda söyler'}.`, `Whenever the app opens or the list refreshes, it checks the prices of the items you follow and ${LN ? 'sends a notification' : 'tells you on screen'} if one drops.`)}</p></div>`;
   }
 
@@ -198,14 +217,14 @@
       kutu('What is Saat Vitrini?', `<p>A showcase that brings together, in one place, the watches, accessories and club products sold in Türkiye by the brands' own shops and by established watch retailers.</p>
         <p><b>We do not sell anything.</b> The "Open on the shop's site" button on each item takes you to that shop's own page; price and stock are the ones on the shop's site, and the time of the last check is shown on the item.</p><p>Product names come from the shops, so they are in Turkish.</p>`),
       kutu('The showcase right now', `<p>${say[0]} items · ${say[1]} brands · ${say[2]} shops<br>Last update: ${an} (Türkiye time)</p><p><b>Shops:</b> ${saticilar}</p>`),
-      kutu('Our rules', ul(["Only the brands' own shops and established retailers; no marketplaces.", "We respect each site's robots.txt.", "Shop photos are not used; items are shown with our own drawings, the photo is on the shop's site.", 'No personal data is collected; your list is kept only on your device.'])),
-      kutu('Fonts and drawings', '<p>DM Sans, Barlow Condensed and Pacifico are used under the SIL Open Font License 1.1. <button class="bag" data-lisans>Copyright lines and licence text</button></p><p>Product drawings and app icon: drawn by Mr. Anduv!</p>'),
+      kutu('Our rules', ul(["Only the brands' own shops and established retailers; no marketplaces.", "We respect each site's robots.txt.", "Shop photos are not used; items are shown with our own 3D images, the photo is on the shop's site.", 'No personal data is collected; your list is kept only on your device.'])),
+      kutu('Fonts and images', '<p>DM Sans, Barlow Condensed and Pacifico are used under the SIL Open Font License 1.1. <button class="bag" data-lisans>Copyright lines and licence text</button></p><p>Product images: Mr. Anduv! 3D models, made in Blender; they stand for the type of item, not the exact item. Icons and app icon: drawn by Mr. Anduv!</p>'),
     ] : [
       kutu('Saat Vitrini nedir?', `<p>Türkiye'de markaların kendi mağazalarında ve kurumsal saatçilerde satılan saatleri, aksesuarları ve kulüp ürünlerini tek yerde gösteren bir vitrin.</p>
         <p><b>Satış bizde değil.</b> Her ürünün "Satıcının sitesinde aç" düğmesi seni o satıcının kendi sayfasına götürür; fiyat ve stok satıcının sitesindekidir, son kontrol zamanı kartta yazar.</p>`),
       kutu('Vitrin şu an', `<p>${say[0]} ürün · ${say[1]} marka · ${say[2]} satıcı<br>Son güncelleme: ${an}</p><p><b>Satıcılar:</b> ${saticilar}</p>`),
-      kutu('Kurallarımız', ul(['Yalnız markaların kendi mağazaları ve kurumsal satıcılar; pazar yerleri yok.', 'Sitelerin robots.txt kurallarına uyulur.', 'Satıcıların fotoğrafları kullanılmaz; ürünler kendi çizimlerimizle gösterilir, fotoğraf satıcının sitesindedir.', 'Kişisel verin toplanmaz; takip listen yalnız cihazında tutulur.'])),
-      kutu('Yazı tipleri ve çizimler', '<p>DM Sans, Barlow Condensed ve Pacifico, SIL Open Font License 1.1 ile kullanılır. <button class="bag" data-lisans>Telif satırları ve lisans metni</button></p><p>Ürün çizimleri ve uygulama simgesi: Mr. Anduv! çizimi.</p>'),
+      kutu('Kurallarımız', ul(['Yalnız markaların kendi mağazaları ve kurumsal satıcılar; pazar yerleri yok.', 'Sitelerin robots.txt kurallarına uyulur.', 'Satıcıların fotoğrafları kullanılmaz; ürünler kendi 3B görsellerimizle gösterilir, fotoğraf satıcının sitesindedir.', 'Kişisel verin toplanmaz; takip listen yalnız cihazında tutulur.'])),
+      kutu('Yazı tipleri ve görseller', '<p>DM Sans, Barlow Condensed ve Pacifico, SIL Open Font License 1.1 ile kullanılır. <button class="bag" data-lisans>Telif satırları ve lisans metni</button></p><p>Ürün görselleri: Mr. Anduv! 3B modelleri, Blender ile yapıldı; ürünün kendisini değil türünü gösterir. Simgeler ve uygulama simgesi: Mr. Anduv! çizimi.</p>'),
     ]).join('') + `<div class="bilgi-kutu" style="text-align:center"><span class="imza" style="color:var(--ink);max-width:none;font-size:13px">${T('Bir', 'A')} <b style="display:inline;font-size:20px;color:var(--turuncu)">Mr. Anduv!</b> ${T('yapımıdır.', 'production.')}</span></div>`;
   }
 
@@ -223,7 +242,7 @@
     const satirlar = [u.cins && [T('Kullanım', 'For'), KIM[u.cins] || u.cins], [T('Satıcı', 'Shop'), `${u.satici} · ${u.site}`, 1], [T('Stok', 'Stock'), u.stok ? T('Satıcıda var', 'In stock at the shop') : T('Satıcıda tükendi', 'Sold out at the shop')],
       ayni.length > 1 && [T(`${u.marka} vitrinde`, `${u.marka} listed here`), `${ayni.length} ${T('ürün', 'items')} · ${tl(Math.min(...ayni))} – ${tl(Math.max(...ayni))}`]].filter(Boolean);
     sheet(`<div class="s-bas"><h2 lang="tr">${esc(u.marka)}</h2><button data-kapat aria-label="${T('Kapat', 'Close')}">✕</button></div>
-      <div class="d-foto">${simge(u)}<small>${T('Temsilî çizim · ürünün fotoğrafı satıcının sitesinde', "Illustration · the real photo is on the shop's site")}</small></div>
+      <div class="d-foto">${simge(u)}<small>${T('Temsilî görsel · ürünün fotoğrafı satıcının sitesinde', "Illustrative image · the real photo is on the shop's site")}</small></div>
       <div class="d-in" style="--bc:${renk(u.marka)}"><span class="marka" lang="tr">${esc(u.marka.toUpperCase())}</span><h3 lang="tr">${esc(u.ad)}</h3>
         <div class="cips" lang="tr">${u.model ? `<span class="k">${esc(u.model)}</span>` : ''}${(u.ozellik || []).map((x) => `<span>${esc(x)}</span>`).join('')}</div>
         <div class="tablo">${satirlar.map(([a, b, veri]) => `<div><span>${esc(a)}</span><b${veri ? ' lang="tr"' : ''}>${esc(b)}</b></div>`).join('')}</div>

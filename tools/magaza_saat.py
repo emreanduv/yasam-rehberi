@@ -1,6 +1,6 @@
 """Saat Vitrini mağaza görselleri: python3 tools/magaza_saat.py [çıkış kökü]   (playwright ve Chrome/Chromium ister; TARAYICI ile yol verilebilir)
 Ekranlar uygulamanın kendisinden çekilir. Mağaza karesinde gerçek marka ve satıcı adı görünmez: canlı taramanın saat fiyatları ve ürün türleri kalır,
-marka, satıcı ve ürün adları burada örnek adlarla değişir (ornekle). Uygulama ve gerçek verisi değişmez. Her karede gerçek ad araması yapılır, bulunursa durur."""
+marka, satıcı ve ürün adları burada örnek adlarla değişir (ornekle). Uygulama ve gerçek verisi değişmez; ürün görselleri uygulamanın kendi görselleridir (www/urunler). Her karede gerçek ad araması yapılır, bulunursa durur."""
 import base64, functools, http.server, json, os, re, sys, threading, urllib.request
 from datetime import datetime
 from pathlib import Path
@@ -27,12 +27,6 @@ SAAT_AD = ['Çelik kordonlu kol saati', 'Deri kordonlu kol saati', 'Klasik kol s
 # aksesuarda gerçek fiyat örnek adla birlikte inandırıcı durmuyor (altın bir ürünün fiyatı "Deri bileklik"te görünüyordu): türüne göre aralık
 FIYAT = {'Güneş gözlüğü': (1200, 4500), 'Gümüş yüzük': (900, 3200), 'Taşlı yüzük': (1200, 4800), 'Gümüş bileklik': (1100, 3900), 'Deri bileklik': (450, 1400), 'Çelik künye': (500, 1500), 'Doğal taş tespih': (600, 2800),
          'Köstekli cep saati': (1400, 5200), 'Ahşap masa saati': (900, 3600), 'Kol düğmesi': (700, 2600), 'Tükenmez kalem': (600, 2400), 'Deri kılıf': (400, 1300), 'Metal çakmak': (900, 3200), 'Hediyelik aksesuar': (300, 1200)}
-# mağaza karesindeki ürün görseli: kendi 3B modellerimiz (tools/urun_modelleri.py); uygulamanın içindeki çizimler değişmez
-URUN = KOK / 'store/saat-vitrini/urunler'
-GORSEL = {**dict(zip(SAAT_AD, ['saat-celik', 'saat-deri', 'saat-klasik', 'saat-spor', 'saat-takvim', 'saat-hasir'])), 'Kol saati': 'saat-celik', 'Akıllı saat': 'akilli', "GPS'li akıllı saat": 'akilli', 'Güneş gözlüğü': 'gozluk', 'Gümüş yüzük': 'yuzuk', 'Taşlı yüzük': 'yuzuk-tasli',
-          'Gümüş bileklik': 'bileklik-gumus', 'Deri bileklik': 'bileklik-deri', 'Çelik künye': 'kunye', 'Doğal taş tespih': 'tespih', 'Kol düğmesi': 'kol-dugmesi', 'Tükenmez kalem': 'kalem', 'Deri kılıf': 'kilif', 'Metal çakmak': 'cakmak', 'Köstekli cep saati': 'cep-saati', 'Ahşap masa saati': 'masa-saati', 'Hediyelik aksesuar': 'hediye'}
-UYG = (WWW / 'js/app.js').read_text(); SIMGE = 'function simge(u){'; assert UYG.count(SIMGE) == 1, 'uygulamada simge() değişmiş'
-UYG = UYG.replace(SIMGE, SIMGE + f'{{const g={json.dumps(GORSEL, ensure_ascii=False)}[u.ad];if(!g)throw new Error("görseli yok: "+u.ad);return `<img class="simge" src="urunler/${{g}}.webp" alt="">`;}}')
 def ornekle(u):
     n, t, h = kucuk(u['ad']), u.get('tur'), int(u['id'][:6], 16)
     if t in ('aksesuar', 'kulup') or 'gözlü' in n: adlar = next((a for k, a in TUR_AD if k in n), ['Metal çakmak'] if u['marka'] == 'Zippo' else ['Kol saati'] if 'saat' in n else ['Hediyelik aksesuar'])
@@ -59,7 +53,6 @@ with sync_playwright() as p:
         c = b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=k, locale='tr-TR', timezone_id='Europe/Istanbul')
         c.route('https://raw.githubusercontent.com/**', lambda r: r.fulfill(body=json.dumps(canli), content_type='application/json'))
         c.route('**/data/kose.json', lambda r: r.fulfill(body=json.dumps(kose), content_type='application/json')); c.route('**/data/vitrin.json', lambda r: r.fulfill(body=json.dumps(canli), content_type='application/json'))
-        c.route('**/js/app.js*', lambda r: r.fulfill(body=UYG, content_type='text/javascript')); c.route('**/urunler/*.webp', lambda r: r.fulfill(body=(URUN / r.request.url.rsplit('/', 1)[1]).read_bytes(), content_type='image/webp'))
         c.add_init_script(f"{{const O=Date;Date=class extends O{{constructor(...a){{a.length?super(...a):super({an})}}static now(){{return {an}}}}}}}")
         # telefondaki uygulama gibi: bildirim eklentisi var, ekrandaki yazılar da telefondakiler
         c.add_init_script("window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>'ios',Plugins:{LocalNotifications:new Proxy({},{get:(_, a)=>a==='then'?undefined:async()=>({display:'granted',notifications:[]})})}}")
@@ -70,7 +63,7 @@ with sync_playwright() as p:
             s.wait_for_function("[...document.querySelectorAll('img.simge')].filter(i=>i.getBoundingClientRect().top<innerHeight).every(i=>i.complete&&i.naturalWidth)")
             s.wait_for_timeout(450); kacak = set(ARA.findall(kucuk(s.evaluate("document.body.innerText")))); assert not kacak, f'{ad}: gerçek ad görünüyor {kacak}'
             s.screenshot(path=str(CIK / yer / f'{ad}.png'))
-        ac({}); assert s.locator('#ekran svg.simge').count() == 0 and s.locator('#ekran img:not(.simge)').count() == 0; cek('1-vitrin')
+        ac({}); assert s.locator('#ekran img.simge').count() >= 10 and s.locator('#ekran img:not(.simge)').count() == 0; cek('1-vitrin')
         s.click('[data-bolum=saat]'); s.locator('.kart').first.click(position={'x': 40, 'y': 60}); cek('2-detay'); s.keyboard.press('Escape')
         s.click('#filtreAc'); cek('3-filtre'); s.keyboard.press('Escape')
         s.click('[data-bolum=aksesuar]'); cek('4-aksesuar')
