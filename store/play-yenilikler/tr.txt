@@ -1,6 +1,3 @@
-- Kur'an'dan dualar, yakındaki camiler, zekât ve fitre hesabı.
-- Sekmeler günün sırasıyla: Bugün, Kıble, Kur'an, Tesbih, Menü.
-- Sepetim sadeleşti: Okut'a bir kez bas, arka arkaya okut; ürün adı kendiliğinden gelir.
-- Sade menü ve Sepetim: barkod okut, bu ay ne kadarı Türkiye barkodlu gör. Öğütler sofradan, mahalleden, çarşıdan.
-Müzik açıkken yaşanan takılma giderildi, oyun yeniden akıcı.
-- Okunurluk: açık zeminde açık yazı kalmadı, iki temada da net.
+• Yazılar her ekranda, gündüz ve gece temasında daha okunur.
+• Yanlışlıkla sildiğin kayıt Geri al ile yerine döner: yemek, egzersiz, kilo, hatırlatma ve sepet.
+• Su yüzdesi okunur oldu, bazı İngilizce yazılar düzeltildi.
