@@ -27,12 +27,6 @@
     how:['WClub üyesi ol, kampanya iletisini (SMS/uygulama) kontrol et.','750 TL ve üzeri alışverişte uygulanır.'], conditions:['En fazla 200 TL indirim.','İletim tarihinden itibaren 7 gün.'],
     calc:{mode:'percent', rate:20, min:750, cap:200, label:'Sepet tutarın'},
     url:'https://www.watsons.com.tr/kampanyalar', source:'Watsons kampanyalar' }),
-  D({ id:'watsons-hizli', store:'Watsons', title:'Watsons’ta “Mağazadan hızlı teslim” ile 1.000 TL üzeri siparişe 100 TL WClub puan', category:'Kişisel Bakım', type:'points', emoji:'🚀',
-    offer:'100 TL puan', value:100, channels:['Online'],
-    detail:'1.000 TL ve üzeri alışverişte “Mağazadan hızlı teslim” seçeneğini seçene 100 TL WClub puanı. Aylık kampanya; puan sonraki ayın ikinci perşembesi yüklenir.',
-    how:['Sepette teslimat olarak “Mağazadan hızlı teslim”i seç.','WClub numaranla giriş yap.'], conditions:['1.000 TL ve üzeri.','Puan bir sonraki ayın 2. perşembesi yüklenir.'],
-    calc:{mode:'threshold', threshold:1000, reward:100, label:'Sipariş tutarın'},
-    url:'https://www.watsons.com.tr/kampanyalar', source:'Watsons kampanyalar' }),
 
   // ───────────── EV & YAŞAM: EVIDEA ─────────────
   D({ id:'evidea-mobilya', store:'Evidea', added:'2026-10-04T22:22:00+03:00', title:'Evidea’da seçili mobilyalarda %25’e varan indirim', category:'Ev & Yaşam', type:'percent', emoji:'🛋️',

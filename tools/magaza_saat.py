@@ -65,7 +65,7 @@ with sync_playwright() as p:
         c.add_init_script("window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>'ios',Plugins:{LocalNotifications:new Proxy({},{get:(_, a)=>a==='then'?undefined:async()=>({display:'granted',notifications:[]})})}}")
         s = c.new_page(); hata = []; s.on('pageerror', lambda e: hata.append(str(e)))
         def ac(tk):
-            s.goto(adres); s.evaluate("t=>{localStorage.setItem('sv.rehber',JSON.stringify({gor:{},kapali:true}));localStorage.setItem('takip',JSON.stringify(t));localStorage.setItem('haber',JSON.stringify(Object.fromEntries(Object.keys(t).map(k=>[k,1]))))}", tk); s.reload(); s.wait_for_selector('.kart'); s.evaluate('document.fonts.ready'); s.wait_for_timeout(500)
+            s.goto(adres); s.evaluate("t=>{localStorage.setItem('mranduv.dil','tr');localStorage.setItem('mranduv.gorunum','aydinlik');localStorage.setItem('sv.rehber',JSON.stringify({gor:{},kapali:true}));localStorage.setItem('takip',JSON.stringify(t));localStorage.setItem('haber',JSON.stringify(Object.fromEntries(Object.keys(t).map(k=>[k,1]))))}", tk); s.reload(); s.wait_for_selector('.kart'); s.evaluate('document.fonts.ready'); s.wait_for_timeout(500)
         def cek(ad):
             s.wait_for_function("[...document.querySelectorAll('img.simge')].filter(i=>i.getBoundingClientRect().top<innerHeight).every(i=>i.complete&&i.naturalWidth)")
             s.wait_for_timeout(450); kacak = set(ARA.findall(kucuk(s.evaluate("document.body.innerText")))); assert not kacak, f'{ad}: gerçek ad görünüyor {kacak}'

@@ -27,3 +27,10 @@
 ## 4 Kasım 2026 · 1.0.1
 - Test önerileri paketi: sekmelerde ipucu kartı, Bilgi > Nasıl kullanılır, Rehberi baştan göster, Puan ver (3. ve 10. kullanım gününde nazik soru), Arkadaşına öner, Bize yaz, Verilerimi sil (Yaşam Rehberi 1.0.1 ile aynı)
 - Ortak dosya: tools/rehber-vitrin.js → www/js/rehber.js
+
+## 27 Aralık 2026 · koyu tema ve İngilizce
+- Bilgi › Genel: **Tema** Sistem / Aydınlık / Koyu (açılışta Sistem) ve **Dil** Türkçe / English; taslak + "Değişiklikleri kaydet", kaydetmeden çıkarken soru. İlk açılışta dil sorulur (`www/dil.js`, Yaşam Rehberi ile aynı dosya). Verilerimi sil ikisini de sıfırlar.
+- Ortak dosya: tools/gorunum-vitrin.js → www/js/gorunum.js (Saat ve Fırsat'ta aynı); rehber.js de iki dilli.
+- Türkçe kalanlar: kampanya başlığı, açıklaması, koşulları ve mağaza adları (kaynaktaki gibi), kalıba uymayan teklifler ("hediye Seti" gibi), lisans metni.
+- Düzeltildi: Watsons "mağazadan hızlı teslim" kampanyası iki kez çıkıyordu; "%10 A", "%5 E" gibi yarım teklifler. Kullanılmayan `.kart .k-m` kuralının satır yüksekliği de Saat Vitrini ile eşitlendi (Ö, Ü, İ üstten kesilmesin). Teklif düzeltmesi canlı veride birleştirmeden sonraki ilk taramayla görünür.
+- Mağaza sürümü alınmadı; mağaza metinleri ve görselleri değişmedi. Gerçek telefonda deneme: Yapılmadı.

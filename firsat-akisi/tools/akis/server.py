@@ -139,7 +139,8 @@ def plausible_percent(label, m):
     after = label[m.start() + num.end(): m.start() + num.end() + 14]   # “%100 pamuk” → “ pamuk”
     return not MATERIAL.search(after)
 
-PERCENT = re.compile(r"%\s*\d{1,3}(?:[.,]\d+)?(?:['’]?(?:ye|ya|e|a))?(?:\s*'?(?:ye|ya|e|a))?\s*(?:varan\s*)?(?:indirim)?", re.I)
+# Ek (“'ye”, “ a”) yalnız ayrı bir sözcükse alınır: “%10 Az Öde” → “%10” (“%10 A” değil), “%5 Ek İndirim” → “%5 Ek indirim”.
+PERCENT = re.compile(r"%\s*\d{1,3}(?:[.,]\d+)?(?:\s*['’]?(?:ye|ya|e|a)\b)?\s*(?:varan\s*)?(?:(?:ek\s+)?indirim)?", re.I)
 # Bozuk okunmuş afiş yazıları: “Twist 'ye 1'ye 'ye İndirim” gibi boşta kalan ekler → başlık atlanır.
 ORPHAN_SUFFIX = re.compile(r"(?:^|\s)['’][a-zçğıöşü]{1,4}(?=[\s.,!]|$)", re.I)
 REPEATED_SUFFIX = re.compile(r"['’]([a-zçğıöşü]{1,4})\b.*['’]\1\b.*['’]\1\b", re.I)
