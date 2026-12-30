@@ -22,6 +22,7 @@ HERE = Path(__file__).resolve().parent.parent
 TERMINAL = Path(sys.argv[1] if len(sys.argv) > 1 else HERE.parent / "kuran-terminal").resolve()
 sys.path.insert(0, str(TERMINAL))
 
+from arapca_tanzil import oku as arapca  # noqa: E402
 from kuran.text import tokens  # noqa: E402
 
 DB = TERMINAL / "kuran" / "data" / "kuran_magaza.db"
@@ -39,7 +40,9 @@ def main() -> None:
     # Ayetleri mushaf sırasıyla tek dizide tut: index → (sure, ayet)
     refs = [(s, a) for s, a in con.execute("SELECT surah, ayah FROM verses ORDER BY surah, ayah")]
     pos = {r: i for i, r in enumerate(refs)}
-    arabic = [t for (t,) in con.execute("SELECT arabic FROM verses ORDER BY surah, ayah")]
+    trefs, arabic, telif = arapca()   # veritabanındaki eski kopya değil, kaynak/ altındaki özeti sabit dosya
+    if trefs != refs:
+        raise SystemExit("Tanzil dosyasıyla veritabanının ayet sırası aynı değil.")
 
     sources = []
     for tid, name, role, version, updated, credit in con.execute(
@@ -69,6 +72,7 @@ def main() -> None:
 
     core = {
         "meta": {"built": meta.get("built"), "arabic_credit": meta.get("arabic_credit"),
+                 "arabic_notice": telif,
                  "terms": meta.get("quranenc_terms", "").split("\n")},
         "surahs": surahs, "refs": refs, "arabic": arabic,
         "sources": sources, "texts": texts, "footnotes": notes, "concepts": concepts,
