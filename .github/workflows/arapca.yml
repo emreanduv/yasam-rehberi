@@ -1,0 +1,17 @@
+name: Kur'an metni denetimi
+on:
+  pull_request:
+    paths: ['www/data/**', 'docs/onizleme/data/**', 'www/js/**', 'kaynak/**', 'tools/**', 'test/**', '.github/workflows/arapca.yml']
+  push:
+    branches: [main]
+    paths: ['www/data/**', 'docs/onizleme/data/**', 'www/js/**', 'kaynak/**', 'tools/**', 'test/**', '.github/workflows/arapca.yml']
+permissions:
+  contents: read
+jobs:
+  arapca:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 20 }
+      - run: npm test
